@@ -1,0 +1,183 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:lottie/lottie.dart';
+import 'package:provider/provider.dart';
+import 'package:tourist/common/theme_model.dart';
+import 'package:tourist/data/explore/category_model.dart';
+import 'package:tourist/screens/explore/models/cart_provider.dart';
+import 'package:tourist/screens/explore/models/explore_provider.dart';
+import 'package:tourist/screens/explore/models/service_items_provider.dart';
+import 'package:tourist/screens/explore/views/cart_screen.dart';
+import 'package:tourist/screens/explore/widgets/shop_product_card.dart';
+import 'package:tourist/utils/assets.dart';
+
+class ServiceItemsScreen extends StatefulWidget {
+  static const routeName = "/service-items";
+  final String serviceName;
+  final int serviceId;
+
+  const ServiceItemsScreen(
+      {required this.serviceName, required this.serviceId, super.key});
+
+  @override
+  State<ServiceItemsScreen> createState() => _ServiceItemsScreenState();
+}
+
+class _ServiceItemsScreenState extends State<ServiceItemsScreen> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+      if(context.read<ExploreProvider>().selectedServiceIndex==0){
+        context.read<ServiceItemsProvider>().getProducts(widget.serviceId);
+      }else{
+        context.read<ServiceItemsProvider>().getRestaurantServices(widget.serviceId);
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final themeModel = context.watch<ThemeModel>();
+    final serviceProvider = context.watch<ServiceItemsProvider>();
+    final cartProvider = context.watch<CartProvider>();
+    final exploreProvider = context.watch<ExploreProvider>();
+    final bool isShop= exploreProvider.selectedServiceIndex==0;
+    return Scaffold(
+      appBar: AppBar(
+        scrolledUnderElevation: 0,
+        backgroundColor: themeModel.backgroundColor,
+        leading: IconButton(
+            icon: const Icon(Icons.close),
+            onPressed: () {
+              Navigator.pop(context);
+            }),
+        title: Text(
+          isShop?"${widget.serviceName}'s Shop" : widget.serviceName,
+          style: themeModel.theme.appBarTheme.titleTextStyle!
+              .copyWith(color: Colors.black87),
+        ),
+        centerTitle: true,
+        actions: [
+         if(isShop) Stack(
+            alignment: Alignment.topRight,
+            children: [
+              IconButton(
+                  icon: const Icon(Icons.shopping_cart_outlined),
+                  onPressed: () {
+                    if (cartProvider.items.isNotEmpty) {
+                      Navigator.pushNamed(context, CartScreen.routeName);
+                    }
+                  }),
+              if (cartProvider.items.isNotEmpty)
+                Positioned(
+                  right: 5,
+                  child: CircleAvatar(
+                    radius: 10,
+                    backgroundColor: themeModel.secondaryColor.withOpacity(.8),
+                    child: Transform.translate(
+                      offset: const Offset(0, -1.5),
+                      child: Text(cartProvider.items.length.toString()),
+                    ),
+                  ),
+                )
+            ],
+          )
+        ],
+      ),
+      body: serviceProvider.isLoading
+          ? Center(
+              child: SizedBox(
+                  height: 100,
+                  child: Lottie.asset("assets/images/progress.json")),
+            )
+          : (serviceProvider.items.isNotEmpty && isShop) || serviceProvider.services.isNotEmpty
+              ? Column(
+                  children: [
+                  const SizedBox(height: 12),
+                    SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      child: Row(
+                        children: serviceProvider.categories.map((category) {
+                          return _buildFilterChip(category, context);
+                        }).toList(),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        child: GridView.builder(
+                          itemCount:isShop?  serviceProvider.filteredItems.length:serviceProvider.filteredServices.length,
+                          gridDelegate:
+                              SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: !isShop
+                                ? 1
+                                : 2,
+                            crossAxisSpacing: 12,
+                            childAspectRatio:
+                                !isShop
+                                    ? 1.4
+                                    : 0.62,
+                          ),
+                          itemBuilder: (context, index) {
+                            return ServiceItemCard(
+                                item: isShop? serviceProvider.filteredItems[index]:serviceProvider.filteredServices[index]);
+                          },
+                        ),
+                      ),
+                    ),
+                  ],
+                )
+              : Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 30.0),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      const SizedBox(width: double.maxFinite,),
+                      SvgPicture.asset(
+                        Assets.kNoItemImage,
+                        height: MediaQuery.of(context).size.height / 3,
+                      ),
+                      const SizedBox(
+                        height: 20,
+                      ),
+                      Text( !isShop?'No services available yet !':
+                        'No products available yet !',
+                        style: themeModel.theme.appBarTheme.titleTextStyle!
+                            .copyWith(color: Colors.black87),
+                      ),
+                      SizedBox(height: MediaQuery.of(context).size.height/5,),
+                    ],
+                  ),
+                ),
+    );
+  }
+
+  Widget _buildFilterChip(CategoryModel categoryModel, BuildContext context) {
+    final provider = context.watch<ServiceItemsProvider>();
+    final selected = provider.isSelected(categoryModel.id);
+    final themeModel = context.watch<ThemeModel>();
+    return Padding(
+      padding: const EdgeInsets.only(right: 8),
+      child: FilterChip(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: BorderSide(
+            color:
+                selected ? themeModel.secondaryColor : const Color(0xFFE6E6E6),
+          ),
+        ),
+        selected: selected,
+        onSelected: (_) => provider.selectCategory(categoryModel.id),
+        label: Text(categoryModel.label),
+        labelStyle: themeModel.theme.textTheme.bodySmall!
+            .copyWith(color: selected ? Colors.white : const Color(0xFF7E7B89)),
+        backgroundColor: Colors.white,
+        selectedColor: themeModel.secondaryColor,
+      ),
+    );
+  }
+}

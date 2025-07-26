@@ -1,0 +1,49 @@
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:tourist/common/auth.dart';
+import 'package:tourist/common/config_notifer.dart';
+import 'package:tourist/data/app_exception.dart';
+import 'package:tourist/screens/home/views/home_screen.dart';
+import 'package:tourist/utils/toast_utils.dart';
+
+class LoginNotifier with ChangeNotifier {
+  bool _isLoading = false;
+  bool get isLoading => _isLoading;
+
+  Future<void> login(
+    BuildContext context, {
+    required String email,
+    required String password,
+  }) async {
+    try {
+      _isLoading = true;
+      notifyListeners();
+
+      final auth = context.read<Auth>();
+      final configNotifier = context.read<ConfigNotifier>();
+
+      await auth.login(email: email, password: password);
+
+
+      await configNotifier.load();
+
+      ToastUtils.show("User login successfully!");
+      if (context.mounted) {
+        Navigator.pushReplacementNamed(context, HomeScreen.routeName);
+      }
+    } catch (e) {
+      ToastUtils.show(
+        e is SocketException
+            ? "Unable to reach the server. Check your internet connection!"
+            : e is AppException
+                ? e.message
+                : "Unknown error!",
+      );
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
+}

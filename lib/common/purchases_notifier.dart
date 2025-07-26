@@ -1,0 +1,46 @@
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_stripe/flutter_stripe.dart';
+import 'package:get_it/get_it.dart';
+import 'package:tourist/data/app_exception.dart';
+import 'package:tourist/services/tx_service.dart';
+import 'package:tourist/utils/toast_utils.dart';
+import 'package:tourist/widgets/dialogs/loading_dialog.dart';
+
+class PurchasesNotifier with ChangeNotifier {
+  final _txService = GetIt.I.get<TxService>();
+  final _stripe = Stripe.instance;
+
+  Future<void> purchase(
+    BuildContext context, {
+    required String amount,
+    required String paymentMethodId,
+  }) async {
+    try {
+      LoadingDialog.create(context);
+
+      final clientSecret = await _txService.purchase(amount: int.parse(amount), paymentMethodId: paymentMethodId);
+      await _stripe.confirmPayment(paymentIntentClientSecret: clientSecret);
+
+      ToastUtils.show("Payment made succcessfully!");
+    } on StripeException catch (e) {
+      if (e.error.code == FailureCode.Failed) {
+        ToastUtils.show("Card not accepted. Please verify your card!");
+      } else if (e.error.code == FailureCode.Timeout) {
+        ToastUtils.show("Timeout while trying to pay!");
+      }
+    } catch (e) {
+
+      ToastUtils.show(
+        e is SocketException
+            ? "Unable to reach the server. Check your internet connection!"
+            : e is AppException
+                ? e.message
+                : "Unknown error!",
+      );
+    } finally {
+      if (context.mounted) Navigator.pop(context);
+    }
+  }
+}

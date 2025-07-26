@@ -1,0 +1,54 @@
+import 'dart:convert';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:tourist/data/ws_response/ws_response.dart';
+import 'package:web_socket_channel/io.dart';
+
+class WsConnection {
+  final void Function(EventType) onEventReceived;
+
+  WsConnection(this.onEventReceived);
+
+  final wsUrl = dotenv.env['WS_URL']!;
+  IOWebSocketChannel? _channel;
+
+  String? _accessToken;
+
+  bool get isInitialized => _accessToken != null;
+
+  Future<void> disconnect() async {
+    try {
+      _accessToken = null;
+      await _channel?.sink.close();
+    }catch(e){
+      debugPrint(e.toString());
+    }
+  }
+
+  Future<void> connect(String accessToken) async {
+    await disconnect();
+
+    _accessToken = accessToken;
+
+    _channel = IOWebSocketChannel.connect(wsUrl, headers: {
+      'Content-type': 'application/json',
+      'Accept': 'application/json',
+      'Authorization': 'Bearer $_accessToken'
+    });
+
+    _channel?.stream.listen(
+      (dynamic raw) {
+        final data = json.decode(raw);
+
+        final event = WsResponse.fromJson(data);
+
+        onEventReceived(event.event);
+      },
+      onDone: () async {},
+      onError: (error) async {
+        await Future.delayed(const Duration(seconds: 4));
+        connect(accessToken);
+      },
+    );
+  }
+}
