@@ -38,7 +38,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
   Future<void> submit() async {
     if (_formKey.currentState!.validate()) {
-      Navigator.pushReplacementNamed(context, ResetPasswordEmailSentScreen.routeName);
+      Navigator.of(context,rootNavigator: true).pushReplacementNamed(ResetPasswordEmailSentScreen.routeName);
     }
   }
 

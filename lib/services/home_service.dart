@@ -1,0 +1,134 @@
+
+
+
+
+import 'dart:convert';
+
+import 'package:tourist/data/experience/experience_model.dart';
+import 'package:tourist/data/merchant/merchant_model.dart';
+import 'package:tourist/data/shop/shop_model.dart';
+
+import '../data/app_exception.dart';
+import '../utils/api_client.dart';
+import '../utils/endpoints.dart';
+
+class HomeService{
+  Future<List<MerchantModel>> getFastestRestaurantsNearYou(double lat,double lng) async {
+    final result = await ApiClient.get(Endpoints.fastestNearYou(lat,lng), isAuthRequired: true);
+
+    print(Endpoints.fastestNearYou(lat,lng));
+    final data = json.decode(result.body);
+
+    print(data);
+    if (result.statusCode == 200) {
+      return (data['result']['restaurants'] as List).map((restaurant)=>MerchantModel.fromJson(restaurant)).toList();
+    } else {
+      throw AppException(errorCode: result.statusCode, message: data['error'] ?? "Unknown Error!");
+    }
+  }
+
+  Future<List<MerchantModel>> getTodaysOffer() async {
+    final result = await ApiClient.get(Endpoints.todaysOffer, isAuthRequired: true);
+
+    final data = json.decode(result.body);
+
+    if (result.statusCode == 200) {
+      return (data['result'] as List).map((restaurant)=>MerchantModel.fromJson(restaurant)).toList();
+    } else {
+      throw AppException(errorCode: result.statusCode, message: data['error'] ?? "Unknown Error!");
+    }
+  }
+
+
+  Future<List<MerchantModel>> getFeaturedRestaurants() async {
+    final result = await ApiClient.get(Endpoints.featuredRestaurant, isAuthRequired: true);
+
+    final data = json.decode(result.body);
+
+    print("Get featured res");
+    print(data);
+
+    if (result.statusCode == 200) {
+      return (data['result'] as List).map((restaurant)=>MerchantModel.fromJson(restaurant)).toList();
+    } else {
+      throw AppException(errorCode: result.statusCode, message: data['error'] ?? "Unknown Error!");
+    }
+  }
+
+  Future<List<MerchantModel>> getNationalFavourite() async {
+    final result = await ApiClient.get(Endpoints.nationalFavourite, isAuthRequired: true);
+
+    final data = json.decode(result.body);
+
+    if (result.statusCode == 200) {
+      return (data['result'] as List).map((restaurant)=>MerchantModel.fromJson(restaurant)).toList();
+    } else {
+      throw AppException(errorCode: result.statusCode, message: data['error'] ?? "Unknown Error!");
+    }
+  }
+
+
+  Future<List<MerchantModel>> getStoresNearYou(double lat, double lng) async {
+    final result = await ApiClient.get(Endpoints.storesNearYou(lat,lng), isAuthRequired: true);
+
+    final data = json.decode(result.body);
+
+    if (result.statusCode == 200) {
+      return (data['result']['stores'] as List).map((restaurant)=>MerchantModel.fromJson(restaurant)).toList();
+    } else {
+      throw AppException(errorCode: result.statusCode, message: data['error'] ?? "Unknown Error!");
+    }
+  }
+
+
+  Future<List<MerchantModel>> getFeaturedGroceryStores() async {
+    final result = await ApiClient.get(Endpoints.featuredGroceryStore, isAuthRequired: true);
+
+    final data = json.decode(result.body);
+
+    if (result.statusCode == 200) {
+      return (data['result'] as List).map((restaurant)=>MerchantModel.fromJson(restaurant)).toList();
+    } else {
+      throw AppException(errorCode: result.statusCode, message: data['error'] ?? "Unknown Error!");
+    }
+  }
+
+  Future<List<MerchantModel>> getTrySomethingNew() async {
+    final result = await ApiClient.get(Endpoints.trySomethingNew, isAuthRequired: true);
+
+    final data = json.decode(result.body);
+
+    if (result.statusCode == 200) {
+      return (data['result'] as List).map((restaurant)=>MerchantModel.fromJson(restaurant)).toList();
+    } else {
+      throw AppException(errorCode: result.statusCode, message: data['error'] ?? "Unknown Error!");
+    }
+  }
+
+  Future<List<ShopModel>> getAllStores() async {
+    final result = await ApiClient.get(Endpoints.allShops, isAuthRequired: true);
+
+    final data = json.decode(result.body);
+
+    if (result.statusCode == 200) {
+      return (data['result'] as List).map((shop)=>ShopModel.fromJson(shop)).toList();
+    } else {
+      throw AppException(errorCode: result.statusCode, message: data['error'] ?? "Unknown Error!");
+    }
+  }
+
+
+  Future<List<ExperienceModel>> getAllExperiences() async {
+    final result = await ApiClient.get(Endpoints.experiences, isAuthRequired: true);
+
+    final data = json.decode(result.body);
+
+    if (result.statusCode == 200) {
+      return (data['result'] as List).map((shop)=>ExperienceModel.fromJson(shop)).toList();
+    } else {
+      throw AppException(errorCode: result.statusCode, message: data['error'] ?? "Unknown Error!");
+    }
+  }
+
+
+}

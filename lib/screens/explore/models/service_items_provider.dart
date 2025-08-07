@@ -147,7 +147,7 @@ class ServiceItemsProvider extends ChangeNotifier {
       return _items;
     }
     return _items
-        .where((item) => item.category.toUpperCase() == _selectedCategory.label.toUpperCase())
+        .where((item) => item.category!.toUpperCase() == _selectedCategory.label.toUpperCase())
         .toList();
   }
 

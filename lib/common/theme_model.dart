@@ -52,7 +52,7 @@ class ThemeModel {
         backgroundColor: backgroundColor,
         selectedItemColor: accentColor,
       ),
-      tabBarTheme: TabBarTheme(
+      tabBarTheme: TabBarThemeData(
         labelColor: backgroundColor,
         unselectedLabelStyle: const TextStyle(
           fontFamily: fontFamily,
@@ -75,13 +75,13 @@ class ThemeModel {
           )),
       textButtonTheme: TextButtonThemeData(
         style: ButtonStyle(
-            foregroundColor: MaterialStateProperty.all(Colors.white),
-            elevation: MaterialStateProperty.all<double>(2.5),
-            textStyle: MaterialStateProperty.all<TextStyle>(buttonTextStyle),
-            shape: MaterialStateProperty.all<RoundedRectangleBorder>(RoundedRectangleBorder(
+            foregroundColor: WidgetStateProperty.all(Colors.white),
+            elevation: WidgetStateProperty.all<double>(2.5),
+            textStyle: WidgetStateProperty.all<TextStyle>(buttonTextStyle),
+            shape: WidgetStateProperty.all<RoundedRectangleBorder>(RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(50),
             )),
-            backgroundColor: MaterialStateProperty.all(const Color(0xFF347AF0))),
+            backgroundColor: WidgetStateProperty.all(const Color(0xFF347AF0))),
       ),
       iconTheme: IconThemeData(
         color: secondTextColor,

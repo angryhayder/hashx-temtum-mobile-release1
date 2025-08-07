@@ -38,20 +38,21 @@ class MyProfileScreen extends StatelessWidget {
                       children: [
                         _MyProfileCard(
                           title: "Personal information",
-                          onPressed: () => Navigator.pushNamed(context, PersonalInformationScreen.routeName),
+                          onPressed: () => Navigator.of(context,rootNavigator: true).pushNamed(PersonalInformationScreen.routeName),
                         ),
                         _MyProfileCard(
                           title: "My cards",
-                          onPressed: () => Navigator.pushNamed(context, MyPaymentMethods.routeName),
+                          onPressed: () => Navigator.of(context,rootNavigator: true).pushNamed(MyPaymentMethods.routeName),
                         ),
-                        _MyProfileCard(title: "Order history", onPressed: () => Navigator.pushNamed(context, OrderHistoryScreen.routeName)),
-                        _MyProfileCard(title: "Reservation history", onPressed: () => Navigator.pushNamed(context, ReservationHistoryScreen.routeName)),
+                        _MyProfileCard(title: "Order history", onPressed: () => Navigator.of(context,rootNavigator: true).pushNamed(OrderHistoryScreen.routeName)),
+                        _MyProfileCard(title: "Reservation history", onPressed: () => Navigator.of(context,rootNavigator: true).pushNamed(ReservationHistoryScreen.routeName)),
                         _MyProfileCard(
                           title: "Logout",
                           onPressed: () async {
                             final auth = context.read<Auth>();
-                            Navigator.pushReplacementNamed(context, LoginScreen.routeName);
                             await auth.logout();
+                            // Navigator.pushReplacementNamed(context, LoginScreen.routeName);
+                            Navigator.of(context, rootNavigator: true).pushNamed(LoginScreen.routeName);
                           },
                           icon: const Icon(Icons.logout, color: Colors.red),
                         ),

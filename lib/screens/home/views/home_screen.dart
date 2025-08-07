@@ -15,7 +15,6 @@ import 'package:tourist/screens/explore/views/explore_screen.dart';
 import 'package:tourist/screens/explore/views/service_items_screen.dart';
 import 'package:tourist/screens/my_profile/views/my_profile_screen.dart';
 import 'package:tourist/screens/scan/view/qr_scan_screen.dart';
-import 'package:tourist/utils/toast_utils.dart';
 import 'package:tourist/widgets/bounce.dart';
 import 'package:tourist/widgets/error_screen.dart';
 import 'package:tuple/tuple.dart';
@@ -81,8 +80,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       title: const Text('TSW Tourist App'),
                       actions: [
                         IconButton(
-                          onPressed: () => Navigator.pushNamed(
-                              context, MyProfileScreen.routeName),
+                          onPressed: () => Navigator.of(context,rootNavigator: true).pushNamed(MyProfileScreen.routeName),
                           icon: const Icon(Icons.person_outline,
                               color: Colors.white),
                         ),
@@ -240,24 +238,21 @@ class _Header extends SliverPersistentHeaderDelegate {
                     child: _ActionButton(
                       iconData: Icons.document_scanner_outlined,
                       title: "Scan",
-                      onPressed: () => Navigator.pushNamed(
-                          context, QRScanScreen.routeName),
+                      onPressed: () => Navigator.of(context,rootNavigator: true).pushNamed(QRScanScreen.routeName),
                     ),
                   ),
                   Flexible(
                     child: _ActionButton(
                       iconData: Icons.map,
                       title: "Explore",
-                      onPressed: () => Navigator.pushNamed(
-                          context, ExploreScreen.routeName),
+                      onPressed: () => Navigator.of(context,rootNavigator: true).pushNamed(ExploreScreen.routeName),
                     ),
                   ),
                   Flexible(
                     child: _ActionButton(
                       iconData: Icons.shopping_bag_outlined,
                       title: "Shop",
-                      onPressed: () => Navigator.pushNamed(
-                          context, ServiceItemsScreen.routeName,arguments: {'shopName':"Saif",'serviceId':5}),
+                      onPressed: () => Navigator.of(context,rootNavigator: true).pushNamed(ServiceItemsScreen.routeName,arguments: {'shopName':"Saif",'serviceId':5}),
                     ),
                   ),
                 ],

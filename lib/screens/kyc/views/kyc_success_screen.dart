@@ -53,7 +53,7 @@ class KycSuccessScreen extends StatelessWidget {
                 child: DefaultButton(
                   width: 250,
                   height: 45,
-                  onPressed: () => Navigator.pushReplacementNamed(context, LoginScreen.routeName),
+                  onPressed: () => Navigator.of(context,rootNavigator: true).pushReplacementNamed(LoginScreen.routeName),
                   child: const Text("Go Back"),
                 ),
               ),

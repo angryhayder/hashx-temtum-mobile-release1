@@ -27,7 +27,7 @@ class RegisterNotifier with ChangeNotifier {
       await auth.register(email: email, phone: phone, password: password);
       ToastUtils.show("User registered successfully!");
       if (context.mounted) {
-        Navigator.pushReplacementNamed(context, KycScreen.routeName);
+        Navigator.of(context,rootNavigator: true).pushReplacementNamed(KycScreen.routeName);
       }
     } catch (e) {
       print(e.toString());

@@ -36,7 +36,7 @@ class ScanProvider with ChangeNotifier {
     try {
       isLoading = true;
       productModel = await _productService.getProductsById(qrCodeResult);
-      Navigator.pushNamed(context, ProductDetailsScreen.routeName,arguments: {
+      Navigator.of(context,rootNavigator: true).pushNamed(ProductDetailsScreen.routeName,arguments: {
         'product': productModel,
         'fromScan': true,
       },);

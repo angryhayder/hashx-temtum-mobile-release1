@@ -1,6 +1,5 @@
 import 'dart:convert';
 import 'package:tourist/data/app_exception.dart';
-import 'package:tourist/data/explore/category_model.dart';
 import 'package:tourist/data/explore/explore_service_model.dart';
 import 'package:tourist/utils/api_client.dart';
 import 'package:tourist/utils/endpoints.dart';

@@ -21,4 +21,22 @@ class Endpoints {
   static String reservationHistory ='/restaurant-reservation/tourist';
 
 
+  static String fastestNearYou(double lat, double lng) => '/merchant/fastest?lat=$lat&lng=$lng';
+  static String storesNearYou(double lat, double lng) => '/merchant/near-you?lat=$lat&lng=$lng';
+  static String todaysOffer ='/merchant/todays-offer';
+  static String featuredRestaurant ='/products/grouped/merchant';
+  static String nationalFavourite ='/merchant/national-favourite';
+  static String featuredGroceryStore ='/merchant/featured-grocery-store';
+  static String trySomethingNew ='/merchant/try-something-new';
+
+  static String allShops ='/tourist/shops';
+  static String experiences ='/experiences';
+
+  static String addToBasket ='/baskets';
+  static String deleteBasketItem(int itemId) => '/baskets/items/$itemId';
+  static String updateBasketItemQuantity(int itemId) => '/baskets/items/$itemId';
+  static String touristBasket ='/baskets';
+
+  static String getRestaurantServiceById(int serviceId) => '/restaurant-service/$serviceId';
+  static String getRestaurantServices(int merchantId) => '/restaurant-service/merchant/$merchantId';
 }

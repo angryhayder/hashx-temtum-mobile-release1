@@ -1,0 +1,198 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:tourist/new_layout/utils/constants.dart';
+import 'package:tourist/new_layout/widgets/heading_widget.dart';
+
+class OrderDetailPage extends StatefulWidget {
+  static const routeName="order_detail";
+
+  const OrderDetailPage({super.key});
+  @override
+  State<StatefulWidget> createState() => _OrderDetailPageState();
+}
+
+class _OrderDetailPageState extends State<OrderDetailPage> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Constants.colorWhite,
+      body: SafeArea(
+          child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Stack(
+            alignment: Alignment.center,
+            children: [
+              Align(
+                alignment: Alignment.centerLeft,
+                child: IconButton(
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                  },
+                  icon: const Icon(Icons.arrow_back_rounded, color: Constants.colorBlack),
+                ),
+              ),
+              const Center(
+                child: Text(
+                  "Order Details",
+                  style: TextStyle(
+                    color: Constants.colorBlack,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          Expanded(child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  color: Constants.colorSecondaryBackground,
+                  padding: const EdgeInsets.symmetric(horizontal: 16,vertical: 16),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      SvgPicture.asset("assets/icons/ic_success.svg"),
+                      const SizedBox(width: 4,),
+                      const Text("Purchase completed",style: TextStyle(color: Constants.colorBlack,fontWeight: FontWeight.w400),),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 20,),
+                Container(
+                  margin: const EdgeInsets.symmetric(horizontal: 12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text("Purchase",style: TextStyle(color: Constants.colorBlack,fontSize: 20,fontWeight: FontWeight.w700),),
+                              const SizedBox(height: 2,),
+                              RichText(text: const TextSpan(text: "From ",style: TextStyle(color: Constants.colorGray,fontSize: 14,fontWeight: FontWeight.w400),children: [
+                                TextSpan(text: "Costco Wholesale",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400,decoration: TextDecoration.underline))
+                              ]))
+                            ],
+                          ),
+                          ClipRRect(
+                            borderRadius: const BorderRadius.all(Radius.circular(8)),
+                            child: Image.asset("assets/images/sample_restaurant.png",height: 72,width: 72,fit: BoxFit.cover,),
+                          )
+                        ],
+                      ),
+                      const SizedBox(height: 20,),
+                      const Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text("Order ID: 5377494",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
+                          Text("20 July, 2025",style: TextStyle(color: Constants.colorGray,fontSize: 14,fontWeight: FontWeight.w400),)
+                        ],
+                      ),
+                      const SizedBox(height: 10,),
+                      const Divider(color: Constants.colorGray2,),
+                      const SizedBox(height: 10,),
+                      HeadingWidget("Purchase Details"),
+                      const SizedBox(height: 4,),
+                      const Text("3 Items included",style: TextStyle(color: Constants.colorGray,fontSize: 14,fontWeight: FontWeight.w400),),
+                      const SizedBox(height: 10,),
+                      ListView.builder(
+                          itemCount: 3,
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          itemBuilder: (context,index){
+                            return _buildProductItem();
+                          }),
+                      const SizedBox(height: 20,),
+                      const Divider(color: Constants.colorGray2,),
+                      const SizedBox(height: 10,),
+                      HeadingWidget("Summary"),
+                      const SizedBox(height: 16,),
+                      const Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text("Items",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
+                          Text("73,00 TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
+                        ],
+                      ),
+                      const SizedBox(height: 16,),
+                      const Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Row(
+                            children: [
+                              Text("Platform fees",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
+                              SizedBox(width: 2,),
+                              Icon(Icons.info_outline,color: Constants.colorBlack,size: 14,),
+                            ],
+                          ),
+                          Text("0,30 TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
+                        ],
+                      ),
+                      const SizedBox(height: 16,),
+                      const Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text("Total",style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w700),),
+                          Text("73,30 TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w700),),
+                        ],
+                      ),
+                      const SizedBox(height: 40,)
+                    ],
+                  ),
+                )
+              ],
+            ),
+          )),
+          Container(
+            width: double.infinity,
+            height: 80,
+            padding: const EdgeInsets.symmetric(vertical: 16,horizontal: 12),
+            child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Constants.colorPrimaryDark,
+                  shape: const RoundedRectangleBorder(
+                    borderRadius: BorderRadius.all(Radius.circular(10)),
+                  ),
+                ),
+                onPressed: (){
+                  Navigator.of(context).pop();
+                }, child: const Text("Reorder",style: TextStyle(color: Constants.colorWhite),)),
+          ),
+        ],
+      )),
+    );
+  }
+
+  Widget _buildProductItem(){
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 4,vertical: 4),
+      margin: const EdgeInsets.symmetric(vertical: 4),
+      child: const Row(
+        children: [
+          Expanded(
+              flex: 1,
+              child: Text("1X",style: TextStyle(color: Constants.colorBlack,fontSize: 16),)),
+          Expanded(
+              flex: 5,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text("Classic Beef Burger",style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w500),),
+                  SizedBox(height: 4,),
+                  Text("1x Extra Cheese, 1x Diet Coke",style: TextStyle(color: Constants.colorGray,fontSize: 14,fontWeight: FontWeight.w400),)
+                ],
+              )),
+          Expanded(
+              flex: 2,
+              child: Text("41,00 TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w500),)),
+
+        ],
+      ),
+    );
+  }
+}

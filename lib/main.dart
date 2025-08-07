@@ -6,11 +6,29 @@ import 'package:logging/logging.dart';
 import 'package:provider/provider.dart';
 import 'package:tourist/common/auth.dart';
 import 'package:tourist/common/config_notifer.dart';
+import 'package:tourist/common/home_notifier.dart';
 import 'package:tourist/common/purchases_notifier.dart';
+import 'package:tourist/common/restaurant_notifier.dart';
 import 'package:tourist/common/theme_model.dart';
 import 'package:tourist/common/transactions_notifier.dart';
 import 'package:tourist/data/explore/restaurant/service_model.dart';
 import 'package:tourist/data/explore/shop/product_model.dart';
+import 'package:tourist/new_layout/providers/basket_provider.dart';
+import 'package:tourist/new_layout/providers/merchant_products_provider.dart';
+import 'package:tourist/new_layout/providers/product_detail_provider.dart';
+import 'package:tourist/new_layout/screens/basket_detail_page.dart';
+import 'package:tourist/new_layout/screens/basket_page.dart';
+import 'package:tourist/new_layout/screens/category_product_page.dart';
+import 'package:tourist/new_layout/screens/make_reservation_page.dart';
+import 'package:tourist/new_layout/screens/order_detail_page.dart';
+import 'package:tourist/new_layout/screens/order_status.dart';
+import 'package:tourist/new_layout/screens/orders_page.dart';
+import 'package:tourist/new_layout/screens/product_one/product_one_page.dart';
+import 'package:tourist/new_layout/screens/main_container/main_container.dart';
+import 'package:tourist/new_layout/screens/product_one_configure_page.dart';
+import 'package:tourist/new_layout/screens/product_place_order_page/product_place_order_page.dart';
+import 'package:tourist/new_layout/screens/product_two_detail_page.dart';
+import 'package:tourist/new_layout/screens/product_two_page.dart';
 import 'package:tourist/screens/authentication/views/email_verification_screen.dart';
 import 'package:tourist/screens/authentication/views/forgot_password_screen.dart';
 import 'package:tourist/screens/authentication/views/login_screen.dart';
@@ -41,6 +59,10 @@ import 'package:tourist/screens/scan/model/scan_provider.dart';
 import 'package:tourist/screens/scan/view/qr_scan_screen.dart';
 import 'package:tourist/screens/splash_screen/views/splash_screen.dart';
 import 'package:tuple/tuple.dart';
+
+import 'new_layout/screens/checkout_page.dart';
+import 'new_layout/screens/home/home_page.dart';
+import 'new_layout/screens/product_detail/product_one_detail_page.dart';
 
 
 void main() async {
@@ -78,6 +100,7 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => ServiceItemsProvider()),
         ChangeNotifierProvider(create: (_) => HistoryProvider()),
         ChangeNotifierProvider(create: (context) => Auth()),
+        ChangeNotifierProvider(create: (context) => HomeNotifier()),
         ChangeNotifierProxyProvider<Auth, PaymentMethodsNotifier>(
           create: (context) => PaymentMethodsNotifier(),
           update: (context, auth, paymentMethodsNotifier) {
@@ -110,6 +133,10 @@ class MyApp extends StatelessWidget {
         ),
         ChangeNotifierProvider(create: (context) => PurchasesNotifier()),
         ChangeNotifierProvider(create: (context) => ConfigNotifier()),
+        ChangeNotifierProvider(create: (context) => MerchantProductsProvider()),
+        ChangeNotifierProvider(create: (context) => ProductDetailProvider()),
+        ChangeNotifierProvider(create: (context) => BasketProvider()),
+        ChangeNotifierProvider(create: (context) => RestaurantNotifier()),
       ],
       child: Consumer<ThemeModel>(builder: (context, model, _) {
         return MaterialApp(
@@ -122,7 +149,6 @@ class MyApp extends StatelessWidget {
             TransactionScreen.routeName: (context) => const TransactionScreen(),
             CheckoutScreen.routeName: (context) => const CheckoutScreen(),
             ExploreScreen.routeName: (context) => const ExploreScreen(),
-            SplashScreen.routeName: (context) => const SplashScreen(),
             LoginScreen.routeName: (context) => const LoginScreen(),
             RegisterScreen.routeName: (context) => const RegisterScreen(),
             ForgotPasswordScreen.routeName: (context) =>
@@ -149,6 +175,23 @@ class MyApp extends StatelessWidget {
             PersonalInformationScreen.routeName: (context) =>
                 const PersonalInformationScreen(),
             CartScreen.routeName: (context) => const CartScreen(),
+            ProductOnePage.routeName: (context) => const ProductOnePage(),
+            ProductOneDetailPage.routeName: (context) => const ProductOneDetailPage(),
+            ProductPlaceOrderPage.routeName: (context) => const ProductPlaceOrderPage(),
+            ProductTwoPage.routeName: (context) => const ProductTwoPage(),
+            ProductTwoDetailPage.routeName: (context) => const ProductTwoDetailPage(),
+            ProductOneConfigurePage.routeName: (context) => const ProductOneConfigurePage(),
+            MakeReservationPage.routeName: (context) => const MakeReservationPage(),
+            BasketPage.routeName: (context) => const BasketPage(),
+            BasketDetailPage.routeName: (context) => const BasketDetailPage(),
+            CheckoutPage.routeName: (context) => const CheckoutPage(),
+            OrderStatus.routeName: (context) => const OrderStatus(),
+            OrdersPage.routeName: (context) => const OrdersPage(),
+            OrderDetailPage.routeName: (context) => const OrderDetailPage(),
+            HomePage.routeName: (context) => const HomePage(),
+            CategoryProductPage.routeName: (context) => const CategoryProductPage(),
+            MainContainer.routeName: (context) => const MainContainer(),
+            SplashScreen.routeName: (context) => const SplashScreen(),
           },
           onGenerateRoute: (settings) {
             if (settings.name == ProductDetailsScreen.routeName) {

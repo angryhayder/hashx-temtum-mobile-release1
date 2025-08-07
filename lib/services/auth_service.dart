@@ -52,6 +52,7 @@ class AuthService {
     
     final data = json.decode(result.body) as Map<String, dynamic>;
 
+    print(data);
     if (result.statusCode == 200) {
       return data['result']['access_token'];
     } else {

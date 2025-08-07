@@ -1,5 +1,4 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tourist/common/config_notifer.dart';
@@ -24,12 +23,12 @@ class ServiceItemCard extends StatelessWidget {
     return Bounce(
       onPressed: () {
         if (isShop) {
-          Navigator.pushNamed(context, ProductDetailsScreen.routeName,
+          Navigator.of(context,rootNavigator: true).pushNamed(ProductDetailsScreen.routeName,
               arguments: {
                 'product': item,
               });
         } else {
-          Navigator.pushNamed(context, ServiceDetailsScreen.routeName,
+          Navigator.of(context,rootNavigator: true).pushNamed(ServiceDetailsScreen.routeName,
               arguments: {
                 'serviceModel': item,
               });

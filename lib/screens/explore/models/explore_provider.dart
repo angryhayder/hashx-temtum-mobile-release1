@@ -2,7 +2,6 @@ import 'package:carousel_slider/carousel_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:tourist/data/explore/category_model.dart';
 import 'package:tourist/data/explore/explore_service_model.dart';
 import 'package:tourist/services/explore_service.dart';
 

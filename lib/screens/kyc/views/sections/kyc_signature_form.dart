@@ -83,7 +83,7 @@ class _KycSignatureFormState extends State<KycSignatureForm> with AutomaticKeepA
       if (mounted) {
         Navigator.pop(context);
 
-        Navigator.pushReplacementNamed(context, KycSuccessScreen.routeName);
+        Navigator.of(context,rootNavigator: true).pushReplacementNamed(KycSuccessScreen.routeName);
       }
     } catch (e) {
       ToastUtils.show(

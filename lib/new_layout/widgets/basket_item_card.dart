@@ -1,0 +1,52 @@
+
+
+
+
+import 'package:flutter/material.dart';
+import 'package:tourist/data/basket/basket_model.dart';
+import 'package:tourist/new_layout/utils/constants.dart';
+
+class BasketItemCard extends StatelessWidget{
+  BasketModel basket;
+
+  BasketItemCard(this.basket);
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.symmetric(vertical: 12),
+      child: Row(
+        children: [
+          ClipRRect(
+            borderRadius: const BorderRadius.all(Radius.circular(8)),
+            child: Image.network(basket.merchant.front_image,width: 80,height: 80,fit: BoxFit.cover,),
+          ),
+          const SizedBox(width: 8,),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text("${basket.merchant.first_name} ${basket.merchant.last_name}" ,maxLines: 2,overflow: TextOverflow.ellipsis,style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w600),),
+                SizedBox(height: 2,),
+
+                if(basket.merchant.business_nature=="restaurant")
+                Row(
+                  children: [
+                    Icon(Icons.date_range_rounded,color: Constants.colorGray,size: 18,),
+                    SizedBox(width: 4,),
+                    Text("20 Jul 8:00 PM",style: TextStyle(color: Constants.colorGray,fontSize: 14,fontWeight: FontWeight.w400),),
+                  ],
+                ),
+                SizedBox(height: 2,),
+                Text("${basket.items_count} Items",style: TextStyle(color: Constants.colorGray,fontSize: 14,fontWeight: FontWeight.w400),),
+              ],
+            ),
+          ),
+          const SizedBox(width: 4,),
+          const Text("73,00 TSW",style: TextStyle(color: Constants.colorBlack,fontWeight: FontWeight.w700,fontSize: 16),),
+          const SizedBox(width: 4,),
+        ],
+      ),
+    );
+  }
+}

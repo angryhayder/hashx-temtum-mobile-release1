@@ -1,0 +1,106 @@
+
+
+
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:tourist/data/basket_item_model/basket_item_model.dart';
+import 'package:tourist/new_layout/providers/basket_provider.dart';
+import 'package:tourist/new_layout/utils/constants.dart';
+
+class BasketProductItemCard extends StatefulWidget{
+  BasketItemModel basketItem;
+
+  BasketProductItemCard(this.basketItem);
+
+  @override
+  State<StatefulWidget> createState() =>_BasketProductItemCardState();
+}
+
+class _BasketProductItemCardState extends State<BasketProductItemCard>{
+  int count=1;
+
+  @override
+  void initState() {
+    super.initState();
+    count=widget.basketItem.quantity;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 2,vertical: 6),
+      margin: const EdgeInsets.symmetric(vertical: 10),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ClipRRect(
+            borderRadius: const BorderRadius.all(Radius.circular(8)),
+            child: Image.network(widget.basketItem.product.images.first,height: 72,width: 72,fit: BoxFit.cover,),
+          ),
+          const SizedBox(width: 8,),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(widget.basketItem.product.name,style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w500),),
+                SizedBox(height: 4,),
+                Text(widget.basketItem.product.description,style: TextStyle(color: Constants.colorGray,fontSize: 12,fontWeight: FontWeight.w400),),
+                SizedBox(height: 2,),
+                Text("${widget.basketItem.product.pricing} TSW",style: TextStyle(color: Constants.colorBlack,fontWeight: FontWeight.w600,fontSize: 14),),
+              ],
+            ),
+          ),
+          const SizedBox(width: 4,),
+          Container(
+            decoration: const BoxDecoration(
+              borderRadius: BorderRadius.all(Radius.circular(40)),
+              color: Constants.colorGray2
+            ),
+            padding: const EdgeInsets.all(4),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if(count==1)
+                 InkWell(
+                   onTap: (){
+                     context.read<BasketProvider>().deleteBasketItem(widget.basketItem.id);
+                   },
+                   child: Padding(
+                      padding:EdgeInsets.all(2),
+                      child: Icon(Icons.delete_outline_rounded,color: Colors.red,)),
+                 ),
+                if(count>1)
+                InkWell(
+                  onTap: (){
+                    setState(() {
+                      if(count>1){
+                        count--;
+                      }
+                    });
+                    context.read<BasketProvider>().updateBasketItem(widget.basketItem.id, count);
+                  },
+                  child: const Padding(
+                      padding: EdgeInsets.all(2),
+                      child: Icon(Icons.remove,color: Constants.colorBlack,)),
+                ),
+                SizedBox(width: 20,child: Text("$count",style: const TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w600),textAlign: TextAlign.center,),),
+                InkWell(
+                  onTap: (){
+                    setState(() {
+                      count++;
+                    });
+                    context.read<BasketProvider>().updateBasketItem(widget.basketItem.id, count);
+                  },
+                  child: const Padding(
+                      padding: EdgeInsets.all(2),
+                      child: Icon(Icons.add,color: Constants.colorBlack,)),
+                ),
+              ],
+            ),
+          )
+        ],
+      ),
+    );
+  }
+}

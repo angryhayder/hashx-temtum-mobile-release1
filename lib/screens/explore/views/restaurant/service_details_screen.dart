@@ -1,5 +1,4 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:time_range/time_range.dart';
@@ -7,7 +6,6 @@ import 'package:tourist/common/theme_model.dart';
 import 'package:tourist/data/explore/restaurant/service_model.dart';
 import 'package:tourist/extensions/time_extensions.dart';
 import 'package:tourist/screens/explore/models/service_items_provider.dart';
-import 'package:tourist/screens/explore/views/cart_screen.dart';
 import 'package:tourist/screens/explore/views/checkout/checkout_screen.dart';
 import 'package:tourist/widgets/bounce.dart';
 import 'package:tourist/widgets/buttons/default_button.dart';
@@ -184,8 +182,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                           width: double.maxFinite,
                           onPressed: () {
                             if (serviceItemsProvider.isReserveButtonEnabled()) {
-                              Navigator.pushNamed(
-                                  context, CheckoutScreen.routeName);
+                              Navigator.of(context,rootNavigator: true).pushNamed(CheckoutScreen.routeName);
                             }
                           },
                           child: Text(

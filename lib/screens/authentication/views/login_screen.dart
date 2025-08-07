@@ -172,7 +172,7 @@ class _LoginScreenState extends State<_LoginScreen> {
                                 GestureDetector(
                                   onTap: isLoading
                                       ? null
-                                      : () => Navigator.pushNamed(context, ForgotPasswordScreen.routeName),
+                                      : () => Navigator.of(context,rootNavigator: true).pushNamed(ForgotPasswordScreen.routeName),
                                   behavior: HitTestBehavior.translucent,
                                   child: Align(
                                     alignment: Alignment.centerRight,
@@ -203,7 +203,7 @@ class _LoginScreenState extends State<_LoginScreen> {
                                             ..onTap = isLoading
                                                 ? null
                                                 : () =>
-                                                    Navigator.pushReplacementNamed(context, RegisterScreen.routeName),
+                                                    Navigator.of(context,rootNavigator: true).pushReplacementNamed(RegisterScreen.routeName),
                                         )
                                       ]),
                                 ),

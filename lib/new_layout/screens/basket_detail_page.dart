@@ -1,0 +1,717 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:tourist/data/basket/basket_model.dart';
+import 'package:tourist/data/basket_item_model/basket_item_model.dart';
+import 'package:tourist/new_layout/screens/checkout_page.dart';
+import 'package:tourist/new_layout/utils/constants.dart';
+import 'package:tourist/new_layout/widgets/basket_product_item_card.dart';
+
+import 'make_reservation_page.dart';
+
+class BasketDetailPage extends StatefulWidget {
+  static const routeName = "basket-detail";
+
+  const BasketDetailPage({super.key});
+  @override
+  State<StatefulWidget> createState() => _BasketDetailPageState();
+}
+
+class _BasketDetailPageState extends State<BasketDetailPage> {
+  BasketModel? basket=null;
+  bool _isInitialized = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_isInitialized) {
+      final args = ModalRoute.of(context)?.settings.arguments as BasketModel;
+      basket = args;
+      _isInitialized = true;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (basket == null) {
+      return const Scaffold(
+        body: Center(child: CircularProgressIndicator()),
+      );
+    }
+    return Scaffold(
+      backgroundColor: Constants.colorWhite,
+      body: SafeArea(
+          child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Stack(
+            alignment: Alignment.center,
+            children: [
+              Align(
+                alignment: Alignment.centerLeft,
+                child: IconButton(
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                  },
+                  icon: const Icon(Icons.clear, color: Constants.colorBlack),
+                ),
+              ),
+              const Center(
+                child: Text(
+                  "Basket",
+                  style: TextStyle(
+                    color: Constants.colorBlack,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          Expanded(
+              child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const SizedBox(
+                  height: 20,
+                ),
+                Container(
+                  margin: const EdgeInsets.symmetric(horizontal: 12),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            "Your Basket",
+                            style: TextStyle(
+                                color: Constants.colorBlack,
+                                fontSize: 24,
+                                fontWeight: FontWeight.w600),
+                          ),
+                          const SizedBox(
+                            height: 8,
+                          ),
+                          RichText(
+                              text: TextSpan(
+                                  text: basket!.merchant.business_nature=="restaurant"?"Reservation at ":"Purchase from ",
+                                  style: TextStyle(
+                                      color: Constants.colorGray,
+                                      fontWeight: FontWeight.w400),
+                                  children: [
+                                TextSpan(
+                                    text: "${basket!.merchant.first_name} ${basket!.merchant.last_name}",
+                                    style: TextStyle(
+                                        color: Constants.colorBlack,
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w400,
+                                        decoration: TextDecoration.underline))
+                              ]))
+                        ],
+                      ),
+                      IconButton(
+                          onPressed: () {},
+                          icon: SvgPicture.asset("assets/icons/ic_delete.svg"))
+                    ],
+                  ),
+                ),
+                const SizedBox(
+                  height: 16,
+                ),
+
+                if(basket!.merchant.business_nature=="restaurant")
+                Container(
+                  color: Constants.colorGray2,
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                "Sunday 20th July",
+                                style: TextStyle(
+                                    color: Constants.colorBlack,
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w600),
+                              ),
+                              SizedBox(
+                                width: 8,
+                              ),
+                              Text(
+                                "8:00 PM",
+                                style: TextStyle(
+                                    color: Constants.colorGray,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w400),
+                              ),
+                              SizedBox(
+                                width: 4,
+                              ),
+                              Icon(
+                                Icons.arrow_forward_outlined,
+                                color: Constants.colorGray,
+                                size: 20,
+                              ),
+                              SizedBox(
+                                width: 4,
+                              ),
+                              Text(
+                                "10:00 PM",
+                                style: TextStyle(
+                                    color: Constants.colorGray,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w400),
+                              ),
+                            ],
+                          ),
+                          SizedBox(
+                            height: 6,
+                          ),
+                          Text(
+                            "2 Guests",
+                            style: TextStyle(
+                                color: Constants.colorGray,
+                                fontWeight: FontWeight.w400),
+                          )
+                        ],
+                      ),
+                      GestureDetector(
+                        onTap: (){
+                          showReservationBottomSheet(context);
+                        },
+                        child: const Padding(
+                          padding:
+                              EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                          child: Text(
+                            "Edit",
+                            style: TextStyle(
+                              color: Constants.colorBlack,
+                              fontWeight: FontWeight.w700
+                            ),
+                          ),
+                        ),
+                      )
+                    ],
+                  ),
+                ),
+                Container(
+                  margin: const EdgeInsets.symmetric(horizontal: 12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const SizedBox(height: 10,),
+                      Text("${basket!.items_count} Items Included",style: TextStyle(color: Constants.colorGray,fontSize: 14,fontWeight: FontWeight.w400),),
+                      const SizedBox(height: 10,),
+
+                      if(basket!.items.isNotEmpty)
+                      ListView.builder(
+                          itemCount: basket!.items.length,
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          itemBuilder: (context,index){
+                            BasketItemModel basketItem=basket!.items.elementAt(index);
+
+                            return BasketProductItemCard(basketItem);
+                      }),
+                      const SizedBox(height: 10,),
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: Container(
+                          decoration: const BoxDecoration(
+                            color: Constants.colorGray2,
+                            borderRadius: BorderRadius.all(Radius.circular(40)),
+                          ),
+                          padding: const EdgeInsets.symmetric(horizontal: 12,vertical:10),
+                          child: const Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(Icons.add,color: Constants.colorBlack,size: 20,),
+                              SizedBox(width: 2,),
+                              Text("Add more items",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w600),)
+                            ],
+                          ),
+                        ),
+                      )
+                    ],
+                  ),
+                )
+              ],
+            ),
+          )),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Divider(color: Constants.colorGray2,),
+                const SizedBox(height: 4,),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Text("Total",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
+                        const SizedBox(width: 4,),
+                        GestureDetector(
+                          onTap: (){
+                            showFeeBottomSheet(context);
+                          },
+                          child: const Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 4,vertical: 8),
+                            child: Row(
+                              children: [
+                                Text("+ fee",style: TextStyle(color: Constants.colorGray,fontSize: 12,fontWeight: FontWeight.w400),),
+                                SizedBox(width: 2,),
+                                Icon(Icons.info_outline,color: Constants.colorGray,size: 16,),
+                              ],
+                            ),
+                          ),
+                        )
+                      ],
+                    ),
+                    const Text("73,00 TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w700),),
+                  ],
+                ),
+                const SizedBox(height: 4,),
+                Container(
+                  width: double.infinity,
+                  height: 80,
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Constants.colorPrimaryDark,
+                        shape: const RoundedRectangleBorder(
+                          borderRadius: BorderRadius.all(Radius.circular(10)),
+                        ),
+                      ),
+                      onPressed: (){
+                        Navigator.of(context,rootNavigator: true).pushNamed(CheckoutPage.routeName);
+                      }, child: const Text("Checkout",style: TextStyle(color: Constants.colorWhite),)),
+                ),
+              ],
+            ),
+          )
+        ],
+      )),
+    );
+  }
+
+  void showFeeBottomSheet(BuildContext context) {
+
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+      ),
+      builder: (context) {
+        return StatefulBuilder(
+          builder: (context, setState) {
+
+            return Padding(
+              padding: MediaQuery.of(context).viewInsets,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+                color: Constants.colorWhite,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Top Title
+                    const Text(
+                      "How our fee work",
+                      style: TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                        color: Constants.colorBlack,
+                      ),
+                    ),
+                    const SizedBox(height: 20),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        SvgPicture.asset("assets/icons/ic_fee.svg",height: 16,width: 16,),
+                        const SizedBox(width: 8,),
+                        const Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text("Platform fess",style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w400),),
+                              SizedBox(height: 4,),
+                              Text("This helps us run our app, operations, and support teams. It’s a flat fee of 0,30 TSW",style: TextStyle(
+                                color: Constants.colorGray,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w400
+                              ),)
+                            ],
+                          ),
+                        )
+                      ],
+                    ),
+                    const SizedBox(height: 20,),
+                    // Continue Button
+                    Container(
+                      width: double.infinity,
+                      height: 80,
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Constants.colorPrimaryDark,
+                            shape: const RoundedRectangleBorder(
+                              borderRadius: BorderRadius.all(Radius.circular(10)),
+                            ),
+                          ),
+                          onPressed: (){
+                            Navigator.pop(context);
+                          }, child: const Text("Got it",style: TextStyle(color: Constants.colorWhite),)),
+                    ),
+                    const SizedBox(height: 8),
+                  ],
+                ),
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+
+  void showReservationBottomSheet(BuildContext context) {
+    int guestCount = 1;
+
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+      ),
+      builder: (context) {
+        return StatefulBuilder(
+          builder: (context, setState) {
+
+            return Padding(
+              padding: MediaQuery.of(context).viewInsets,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+                color: Constants.colorWhite,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Top Title
+                    const Text(
+                      "Edit Reservation",
+                      style: TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                        color: Constants.colorBlack,
+                      ),
+                    ),
+                    const SizedBox(height: 20),
+
+                    // Date Picker
+                    const Text("Date", style: TextStyle(color: Constants.colorGray, fontSize: 14, fontWeight: FontWeight.w400)),
+                    const SizedBox(height: 8),
+                    InkWell(
+                      onTap: () async {
+                        DateTime? picked = await showIOSDatePickerBottomSheet(context);
+                        if (picked != null) {
+                          print("Picked Date: $picked");
+                        }
+                      },
+                      child: Container(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(4),
+                          border: Border.all(color: Constants.colorSecondaryBackground),
+                        ),
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                        child: const Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text("Sunday 20th July", style: TextStyle(color: Constants.colorBlack, fontWeight: FontWeight.w600, fontSize: 16)),
+                            Icon(Icons.date_range, color: Constants.colorBlack, size: 20),
+                          ],
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(height: 16),
+
+                    // Time Picker
+                    const Text("Time", style: TextStyle(color: Constants.colorGray, fontSize: 14, fontWeight: FontWeight.w400)),
+                    const SizedBox(height: 8),
+                    InkWell(
+                      onTap: () async {
+                        final result = await showTimeRangePicker(context);
+                        if (result != null) {
+                          print("Start: ${result['start']}, End: ${result['end']}");
+                        }
+                      },
+                      child: Container(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(4),
+                          border: Border.all(color: Constants.colorSecondaryBackground),
+                        ),
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                        child: const Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text("8:00 PM", style: TextStyle(color: Constants.colorBlack, fontWeight: FontWeight.w600, fontSize: 16)),
+                                SizedBox(width: 4),
+                                Icon(Icons.arrow_forward_outlined, color: Constants.colorBlack, size: 20),
+                                SizedBox(width: 4),
+                                Text("10:00 PM", style: TextStyle(color: Constants.colorBlack, fontWeight: FontWeight.w600, fontSize: 16)),
+                              ],
+                            ),
+                            Icon(Icons.access_time, color: Constants.colorBlack, size: 20),
+                          ],
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(height: 16),
+
+                    // Guest Picker
+                    const Text("Guests", style: TextStyle(color: Constants.colorGray, fontSize: 14, fontWeight: FontWeight.w400)),
+                    const SizedBox(height: 8),
+                    Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(4),
+                        border: Border.all(color: Constants.colorSecondaryBackground),
+                      ),
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          GestureDetector(
+                            onTap: () {
+                              setState(() {
+                                if (guestCount > 1) guestCount--;
+                              });
+                            },
+                            child: const Icon(Icons.remove, color: Constants.colorBlack),
+                          ),
+                          Text("$guestCount Guests", style: const TextStyle(color: Constants.colorBlack, fontWeight: FontWeight.w600, fontSize: 16)),
+                          GestureDetector(
+                            onTap: () {
+                              setState(() {
+                                guestCount++;
+                              });
+                            },
+                            child: const Icon(Icons.add, color: Constants.colorBlack),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 20,),
+                    // Continue Button
+                    Container(
+                      width: double.infinity,
+                      height: 80,
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Constants.colorPrimaryDark,
+                            shape: const RoundedRectangleBorder(
+                              borderRadius: BorderRadius.all(Radius.circular(10)),
+                            ),
+                          ),
+                          onPressed: (){
+                            Navigator.pop(context);
+                          }, child: const Text("Save",style: TextStyle(color: Constants.colorWhite),)),
+                    ),
+                    const SizedBox(height: 8),
+                  ],
+                ),
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+
+
+
+  Future<DateTime?> showIOSDatePickerBottomSheet(BuildContext context,
+      {DateTime? initialDate}) async {
+    DateTime tempPickedDate = initialDate ?? DateTime.now();
+
+    return await showModalBottomSheet<DateTime>(
+      context: context,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (context) {
+        return SizedBox(
+          height: 300,
+          child: Column(
+            children: [
+              // Header with Cancel and Done buttons
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    CupertinoButton(
+                      padding: EdgeInsets.zero,
+                      child: const Text("Cancel"),
+                      onPressed: () {
+                        Navigator.pop(context); // dismiss without result
+                      },
+                    ),
+                    CupertinoButton(
+                      padding: EdgeInsets.zero,
+                      child: const Text("Done", style: TextStyle(fontWeight: FontWeight.bold)),
+                      onPressed: () {
+                        Navigator.pop(context, tempPickedDate); // return selected date
+                      },
+                    ),
+                  ],
+                ),
+              ),
+              const Divider(height: 1),
+              Expanded(
+                child: CupertinoDatePicker(
+                  initialDateTime: initialDate ?? DateTime.now(),
+                  mode: CupertinoDatePickerMode.date,
+                  onDateTimeChanged: (DateTime newDate) {
+                    tempPickedDate = newDate;
+                  },
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+
+  Future<Map<String, String>?> showTimeRangePicker(BuildContext rootContext) async {
+    final timeSlots = generateTimeSlots();
+    int startIndex = 16; // 8:00 AM
+    int endIndex = 20;   // 10:00 AM
+
+    FixedExtentScrollController startController =
+    FixedExtentScrollController(initialItem: startIndex);
+    FixedExtentScrollController endController =
+    FixedExtentScrollController(initialItem: endIndex);
+
+    return await showModalBottomSheet<Map<String, String>>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
+      builder: (context) {
+        return SizedBox(
+          height: 360,
+          child: Column(
+            children: [
+              // Top bar
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    CupertinoButton(
+                      padding: EdgeInsets.zero,
+                      child: const Text("Cancel"),
+                      onPressed: () => Navigator.pop(context),
+                    ),
+                    CupertinoButton(
+                      padding: EdgeInsets.zero,
+                      child:
+                      const Text("Done", style: TextStyle(fontWeight: FontWeight.bold)),
+                      onPressed: () {
+                        if (endIndex <= startIndex) {
+                          Navigator.of(context).pop(); // First close the bottom sheet
+                          Future.delayed(const Duration(milliseconds: 100), () {
+                            ScaffoldMessenger.of(rootContext).showSnackBar(const SnackBar(
+                              content: Text("End time must be after start time"),
+                              backgroundColor: Colors.red,
+                            ));
+                          });
+                          return;
+                        }
+                        Navigator.pop(context, {
+                          "start": timeSlots[startIndex],
+                          "end": timeSlots[endIndex],
+                        });
+                      },
+                    ),
+                  ],
+                ),
+              ),
+              const Divider(height: 1),
+              // Labels
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 20.0),
+                child: Row(
+                  children: [
+                    Expanded(
+                        child: Text("From",
+                            textAlign: TextAlign.center,
+                            style: TextStyle(fontWeight: FontWeight.w500))),
+                    Expanded(
+                        child: Text("To",
+                            textAlign: TextAlign.center,
+                            style: TextStyle(fontWeight: FontWeight.w500))),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 8),
+              // Pickers
+              Expanded(
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: CupertinoPicker(
+                        scrollController: startController,
+                        itemExtent: 32.0,
+                        onSelectedItemChanged: (int index) {
+                          startIndex = index;
+                        },
+                        children: List.generate(
+                          timeSlots.length,
+                              (index) => Center(child: Text(timeSlots[index])),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: CupertinoPicker(
+                        scrollController: endController,
+                        itemExtent: 32.0,
+                        onSelectedItemChanged: (int index) {
+                          endIndex = index;
+                        },
+                        children: List.generate(
+                          timeSlots.length,
+                              (index) => Center(child: Text(timeSlots[index])),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}

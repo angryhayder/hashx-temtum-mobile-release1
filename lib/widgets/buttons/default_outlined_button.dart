@@ -28,20 +28,20 @@ class DefaultOutlinedButton extends StatelessWidget {
       height: height,
       child: TextButton(
           style: themeModel.theme.textButtonTheme.style!.copyWith(
-              foregroundColor: MaterialStateProperty.all<Color>(
+              foregroundColor: WidgetStateProperty.all<Color>(
                   color ?? themeModel.secondTextColor),
-              backgroundColor: MaterialStateProperty.all(Colors.white),
-              shape: MaterialStateProperty.all(RoundedRectangleBorder(
+              backgroundColor: WidgetStateProperty.all(Colors.white),
+              shape: WidgetStateProperty.all(RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(borderRadius),
                   side: BorderSide(
                       color: color ?? themeModel.secondTextColor, width: 2))),
-              textStyle: MaterialStateProperty.all(
+              textStyle: WidgetStateProperty.all(
                   themeModel.theme.textTheme.displaySmall!.apply(
                 decoration: withUnderline
                     ? TextDecoration.underline
                     : TextDecoration.none,
               )),
-              elevation: MaterialStateProperty.all(0)),
+              elevation: WidgetStateProperty.all(0)),
           onPressed: onPressed,
           child: child,
         ),

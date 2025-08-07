@@ -63,7 +63,7 @@ class _DepositBottomSheetState extends State<DepositBottomSheet> {
   }
 
   Future<void> submit() async {
-    final selectedCard = await Navigator.pushNamed(context, MyPaymentMethods.routeName,
+    final selectedCard = await Navigator.of(context,rootNavigator: true).pushNamed(MyPaymentMethods.routeName,
         arguments: Tuple2(tswPrice, MyPaymentMethodsAction.pay)) as PaymentMethod?;
 
     if (mounted && (selectedCard != null)) {

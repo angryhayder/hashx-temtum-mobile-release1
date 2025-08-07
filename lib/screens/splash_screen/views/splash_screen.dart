@@ -8,12 +8,14 @@ import 'package:tourist/common/theme_model.dart';
 import 'package:tourist/common/transactions_notifier.dart';
 import 'package:tourist/common/ws_connection.dart';
 import 'package:tourist/data/ws_response/ws_response.dart';
-import 'package:tourist/screens/authentication/views/login_screen.dart';
-import 'package:tourist/screens/home/views/home_screen.dart';
 import 'package:tourist/common/payment_methods_notifer.dart';
+import 'package:tourist/new_layout/screens/main_container/main_container.dart';
+import 'package:tourist/screens/authentication/views/login_screen.dart';
 import 'package:tourist/services/auth_service.dart';
+import 'package:tourist/services/basket_service.dart';
 import 'package:tourist/services/config_service.dart';
 import 'package:tourist/services/explore_service.dart';
+import 'package:tourist/services/home_service.dart';
 import 'package:tourist/services/orders_service.dart';
 import 'package:tourist/services/payment_methods_service.dart';
 import 'package:tourist/services/product_service.dart';
@@ -35,6 +37,7 @@ class _SplashScreenState extends State<SplashScreen> {
     super.initState();
     GetIt.I.registerSingleton(const FlutterSecureStorage());
     GetIt.I.registerSingleton(AuthService());
+    GetIt.I.registerSingleton(HomeService());
     GetIt.I.registerSingleton(PaymentMethodsService());
     GetIt.I.registerSingleton(TxService());
     GetIt.I.registerSingleton(ConfigService());
@@ -42,7 +45,7 @@ class _SplashScreenState extends State<SplashScreen> {
     GetIt.I.registerSingleton(ProductService());
     GetIt.I.registerSingleton(OrdersService());
     GetIt.I.registerLazySingleton(() => ExploreService(),);
-
+    GetIt.I.registerSingleton(BasketService());
     final auth = context.read<Auth>();
     final transactionsNotifier = context.read<TransactionsNotifier>();
     final paymentMethodsNotifier = context.read<PaymentMethodsNotifier>();
@@ -74,9 +77,9 @@ class _SplashScreenState extends State<SplashScreen> {
 
         if (!mounted) return;
 
-        Navigator.pushReplacementNamed(context, HomeScreen.routeName);
+        Navigator.of(context,rootNavigator: true).pushReplacementNamed(MainContainer.routeName);
       } else {
-        Navigator.pushReplacementNamed(context, LoginScreen.routeName);
+        Navigator.of(context,rootNavigator: true).pushReplacementNamed(LoginScreen.routeName);
       }
     });
   }

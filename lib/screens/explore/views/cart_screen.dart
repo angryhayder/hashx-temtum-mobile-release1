@@ -74,7 +74,7 @@ class CartScreen extends StatelessWidget {
                   width: double.maxFinite,
                   onPressed: () {
                     if(items.isNotEmpty){
-                      Navigator.pushNamed(context, CheckoutScreen.routeName);
+                      Navigator.of(context,rootNavigator: true).pushNamed(CheckoutScreen.routeName);
                     }
                   },
                   child: Text(

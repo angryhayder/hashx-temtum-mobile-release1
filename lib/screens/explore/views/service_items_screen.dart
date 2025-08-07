@@ -66,7 +66,7 @@ class _ServiceItemsScreenState extends State<ServiceItemsScreen> {
                   icon: const Icon(Icons.shopping_cart_outlined),
                   onPressed: () {
                     if (cartProvider.items.isNotEmpty) {
-                      Navigator.pushNamed(context, CartScreen.routeName);
+                      Navigator.of(context,rootNavigator: true).pushNamed(CartScreen.routeName);
                     }
                   }),
               if (cartProvider.items.isNotEmpty)

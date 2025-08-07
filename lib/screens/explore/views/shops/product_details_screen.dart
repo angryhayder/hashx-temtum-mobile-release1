@@ -79,7 +79,7 @@ class ProductDetailsScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      product.category,
+                      product.category!,
                       style: themeModel.theme.textTheme.bodySmall!
                           .copyWith(fontSize: 14),
                     ),
@@ -173,7 +173,7 @@ class ProductDetailsScreen extends StatelessWidget {
                             child: DefaultButton(
                           onPressed: () {
                             cartProvider.addItem(product);
-                            Navigator.pushNamed(context, CartScreen.routeName);
+                            Navigator.of(context,rootNavigator: true).pushNamed(CartScreen.routeName);
                           },
                           child: Text(
                             'Buy Now',

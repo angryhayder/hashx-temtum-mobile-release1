@@ -33,7 +33,7 @@ class DefaultButton extends StatelessWidget {
         child: TextButton(
           onPressed: null,
           style: themeModel.theme.textButtonTheme.style
-              ?.copyWith(backgroundColor: color != null ? MaterialStateProperty.all(color) : null),
+              ?.copyWith(backgroundColor: color != null ? WidgetStateProperty.all(color) : null),
           child: child,
         ),
       ),

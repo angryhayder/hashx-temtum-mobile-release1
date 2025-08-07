@@ -235,7 +235,7 @@ class _RegisterScreenState extends State<_RegisterScreen> {
                                           recognizer: TapGestureRecognizer()
                                             ..onTap = isLoading
                                                 ? null
-                                                : () => Navigator.pushReplacementNamed(context, LoginScreen.routeName),
+                                                : () => Navigator.of(context,rootNavigator: true).pushReplacementNamed(LoginScreen.routeName),
                                         )
                                       ]),
                                 ),

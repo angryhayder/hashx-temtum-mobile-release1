@@ -5,7 +5,7 @@ import 'package:provider/provider.dart';
 import 'package:tourist/common/auth.dart';
 import 'package:tourist/common/config_notifer.dart';
 import 'package:tourist/data/app_exception.dart';
-import 'package:tourist/screens/home/views/home_screen.dart';
+import 'package:tourist/new_layout/screens/main_container/main_container.dart';
 import 'package:tourist/utils/toast_utils.dart';
 
 class LoginNotifier with ChangeNotifier {
@@ -31,9 +31,10 @@ class LoginNotifier with ChangeNotifier {
 
       ToastUtils.show("User login successfully!");
       if (context.mounted) {
-        Navigator.pushReplacementNamed(context, HomeScreen.routeName);
+        Navigator.of(context,rootNavigator: true).pushReplacementNamed(MainContainer.routeName);
       }
     } catch (e) {
+      print(e);
       ToastUtils.show(
         e is SocketException
             ? "Unable to reach the server. Check your internet connection!"

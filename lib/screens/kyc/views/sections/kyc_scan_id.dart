@@ -76,7 +76,7 @@ class KycScanIdState extends State<KycScanId>  with AutomaticKeepAliveClientMixi
                 asset: "assets/images/national_id_front.svg",
                 file: (document as NationalId).frontSide,
                 onPressed: () async {
-                  final file = await Navigator.pushNamed(context, DocumentScanScreen.routeName) as CroppedFile?;
+                  final file = await Navigator.of(context,rootNavigator: true).pushNamed(DocumentScanScreen.routeName) as CroppedFile?;
 
                   if (file != null) {
                     setState(() {
@@ -91,7 +91,7 @@ class KycScanIdState extends State<KycScanId>  with AutomaticKeepAliveClientMixi
                 asset: "assets/images/national_id_back.svg",
                 file: (document as NationalId).backSide,
                 onPressed: () async {
-                  final file = await Navigator.pushNamed(context, DocumentScanScreen.routeName) as CroppedFile?;
+                  final file = await Navigator.of(context,rootNavigator: true).pushNamed(DocumentScanScreen.routeName) as CroppedFile?;
 
                   if (file != null) {
                     setState(() {
@@ -106,7 +106,7 @@ class KycScanIdState extends State<KycScanId>  with AutomaticKeepAliveClientMixi
                 asset: "assets/images/national_id_front.svg",
                 file: (document as Passport).image,
                 onPressed: () async {
-                  final file = await Navigator.pushNamed(context, DocumentScanScreen.routeName) as CroppedFile?;
+                  final file = await Navigator.of(context,rootNavigator: true).pushNamed(DocumentScanScreen.routeName) as CroppedFile?;
 
                   if (file != null) {
                     setState(() {
@@ -121,7 +121,7 @@ class KycScanIdState extends State<KycScanId>  with AutomaticKeepAliveClientMixi
                 asset: "assets/images/national_id_front.svg",
                 file: (document as DriverLicence).frontSide,
                 onPressed: () async {
-                  final file = await Navigator.pushNamed(context, DocumentScanScreen.routeName) as CroppedFile?;
+                  final file = await Navigator.of(context,rootNavigator: true).pushNamed(DocumentScanScreen.routeName) as CroppedFile?;
 
                   if (file != null) {
                     setState(() {
@@ -136,7 +136,7 @@ class KycScanIdState extends State<KycScanId>  with AutomaticKeepAliveClientMixi
                 asset: "assets/images/national_id_back.svg",
                 file: (document as DriverLicence).backSide,
                 onPressed: () async {
-                  final file = await Navigator.pushNamed(context, DocumentScanScreen.routeName) as CroppedFile?;
+                  final file = await Navigator.of(context,rootNavigator: true).pushNamed(DocumentScanScreen.routeName) as CroppedFile?;
 
                   if (file != null) {
                     setState(() {

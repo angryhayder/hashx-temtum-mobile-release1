@@ -7,7 +7,6 @@ import 'package:provider/provider.dart';
 import 'package:tourist/common/theme_model.dart';
 import 'package:tourist/screens/explore/models/explore_provider.dart';
 import 'package:tourist/screens/explore/widgets/service_card.dart';
-import 'package:tourist/utils/assets.dart';
 import 'package:tourist/widgets/bounce.dart';
 
 class ExploreScreen extends StatefulWidget {
@@ -66,19 +65,19 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   },
                 ),
               ),
-              Positioned(
-                top: 40,
-                left: 16,
-                child: Bounce(
-                  onPressed: () {
-                    Navigator.pop(context);
-                  },
-                  child: CircleAvatar(
-                      radius: 20,
-                      backgroundColor: themeModel.secondBackgroundColor,
-                      child: const Icon(Icons.arrow_back, color: Colors.black)),
-                ),
-              ),
+              // Positioned(
+              //   top: 40,
+              //   left: 16,
+              //   child: Bounce(
+              //     onPressed: () {
+              //       Navigator.pop(context);
+              //     },
+              //     child: CircleAvatar(
+              //         radius: 20,
+              //         backgroundColor: themeModel.secondBackgroundColor,
+              //         child: const Icon(Icons.arrow_back, color: Colors.black)),
+              //   ),
+              // ),
               DraggableScrollableSheet(
                 initialChildSize: bottomSheetFraction,
                 minChildSize: bottomSheetFraction,

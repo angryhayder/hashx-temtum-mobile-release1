@@ -54,7 +54,7 @@ class EmailVerificationScreen extends StatelessWidget {
               child: DefaultButton(
                 width: 250,
                 height: 45,
-                onPressed: () => Navigator.pushReplacementNamed(context, KycScreen.routeName),
+                onPressed: () => Navigator.of(context,rootNavigator: true).pushReplacementNamed(KycScreen.routeName),
                 child: const Text("Done"),
               ),
             ),

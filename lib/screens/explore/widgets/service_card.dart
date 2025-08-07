@@ -19,7 +19,7 @@ class ServiceCard extends StatelessWidget {
     final themeModel = context.watch<ThemeModel>();
     final exploreProvider = context.watch<ExploreProvider>();
     return Bounce(
-      onPressed: () => Navigator.pushNamed(context, ServiceItemsScreen.routeName,arguments: {
+      onPressed: () => Navigator.of(context,rootNavigator: true).pushNamed(ServiceItemsScreen.routeName,arguments: {
         'serviceId': exploreServiceModel.id,
         'shopName': exploreProvider.selectedServiceIndex==0? exploreServiceModel.shopName:exploreServiceModel.shopName,
       }),
