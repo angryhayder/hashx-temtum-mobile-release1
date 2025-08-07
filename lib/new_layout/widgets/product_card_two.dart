@@ -3,6 +3,7 @@
 
 
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
 import '../utils/constants.dart';
@@ -46,7 +47,9 @@ class _ProductCardTwoState extends State<ProductCardTwo>{
               children: [
                 Positioned.fill(child: ClipRRect(
                   borderRadius: const BorderRadius.all(Radius.circular(8)),
-                  child: Image.asset(widget.itemImage,fit: BoxFit.cover,height: 120,width: double.infinity,),
+                  child: CachedNetworkImage(imageUrl: widget.itemImage,fit: BoxFit.cover,height: 120,width: double.infinity,errorWidget: (error,stack,obj){
+                    return Image.asset("assets/images/sample_restaurant.png",fit: BoxFit.cover,height: 120,width: double.infinity);
+                  },),
                 )),
                 Positioned(
                   top: 8,
@@ -80,7 +83,7 @@ class _ProductCardTwoState extends State<ProductCardTwo>{
                 children: [
                   const SizedBox(height: 4,),
                   Text(widget.itemName,maxLines: 2,overflow: TextOverflow.ellipsis,style: const TextStyle(color: Constants.colorBlack,fontWeight: FontWeight.w700,fontSize: 14),),
-                  Text(widget.itemTag,style: const TextStyle(color: Constants.colorGray,fontSize: 10),),
+                  Text(widget.itemTag,maxLines: 1,overflow: TextOverflow.ellipsis,style: const TextStyle(color: Constants.colorGray,fontSize: 10),),
                   const Spacer(),
                   Expanded(
                     child: Row(

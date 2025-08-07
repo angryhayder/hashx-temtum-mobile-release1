@@ -21,7 +21,8 @@ BasketItemModel _$BasketItemModelFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$BasketItemModel {
   int get id => throw _privateConstructorUsedError;
-  ProductModel get product => throw _privateConstructorUsedError;
+  ProductModel? get product => throw _privateConstructorUsedError;
+  RestaurantServiceModel? get service => throw _privateConstructorUsedError;
   int get quantity => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -36,9 +37,14 @@ abstract class $BasketItemModelCopyWith<$Res> {
           BasketItemModel value, $Res Function(BasketItemModel) then) =
       _$BasketItemModelCopyWithImpl<$Res, BasketItemModel>;
   @useResult
-  $Res call({int id, ProductModel product, int quantity});
+  $Res call(
+      {int id,
+      ProductModel? product,
+      RestaurantServiceModel? service,
+      int quantity});
 
-  $ProductModelCopyWith<$Res> get product;
+  $ProductModelCopyWith<$Res>? get product;
+  $RestaurantServiceModelCopyWith<$Res>? get service;
 }
 
 /// @nodoc
@@ -55,7 +61,8 @@ class _$BasketItemModelCopyWithImpl<$Res, $Val extends BasketItemModel>
   @override
   $Res call({
     Object? id = null,
-    Object? product = null,
+    Object? product = freezed,
+    Object? service = freezed,
     Object? quantity = null,
   }) {
     return _then(_value.copyWith(
@@ -63,10 +70,14 @@ class _$BasketItemModelCopyWithImpl<$Res, $Val extends BasketItemModel>
           ? _value.id
           : id // ignore: cast_nullable_to_non_nullable
               as int,
-      product: null == product
+      product: freezed == product
           ? _value.product
           : product // ignore: cast_nullable_to_non_nullable
-              as ProductModel,
+              as ProductModel?,
+      service: freezed == service
+          ? _value.service
+          : service // ignore: cast_nullable_to_non_nullable
+              as RestaurantServiceModel?,
       quantity: null == quantity
           ? _value.quantity
           : quantity // ignore: cast_nullable_to_non_nullable
@@ -76,9 +87,25 @@ class _$BasketItemModelCopyWithImpl<$Res, $Val extends BasketItemModel>
 
   @override
   @pragma('vm:prefer-inline')
-  $ProductModelCopyWith<$Res> get product {
-    return $ProductModelCopyWith<$Res>(_value.product, (value) {
+  $ProductModelCopyWith<$Res>? get product {
+    if (_value.product == null) {
+      return null;
+    }
+
+    return $ProductModelCopyWith<$Res>(_value.product!, (value) {
       return _then(_value.copyWith(product: value) as $Val);
+    });
+  }
+
+  @override
+  @pragma('vm:prefer-inline')
+  $RestaurantServiceModelCopyWith<$Res>? get service {
+    if (_value.service == null) {
+      return null;
+    }
+
+    return $RestaurantServiceModelCopyWith<$Res>(_value.service!, (value) {
+      return _then(_value.copyWith(service: value) as $Val);
     });
   }
 }
@@ -91,10 +118,16 @@ abstract class _$$BasketItemModelImplCopyWith<$Res>
       __$$BasketItemModelImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({int id, ProductModel product, int quantity});
+  $Res call(
+      {int id,
+      ProductModel? product,
+      RestaurantServiceModel? service,
+      int quantity});
 
   @override
-  $ProductModelCopyWith<$Res> get product;
+  $ProductModelCopyWith<$Res>? get product;
+  @override
+  $RestaurantServiceModelCopyWith<$Res>? get service;
 }
 
 /// @nodoc
@@ -109,7 +142,8 @@ class __$$BasketItemModelImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? id = null,
-    Object? product = null,
+    Object? product = freezed,
+    Object? service = freezed,
     Object? quantity = null,
   }) {
     return _then(_$BasketItemModelImpl(
@@ -117,10 +151,14 @@ class __$$BasketItemModelImplCopyWithImpl<$Res>
           ? _value.id
           : id // ignore: cast_nullable_to_non_nullable
               as int,
-      product: null == product
+      product: freezed == product
           ? _value.product
           : product // ignore: cast_nullable_to_non_nullable
-              as ProductModel,
+              as ProductModel?,
+      service: freezed == service
+          ? _value.service
+          : service // ignore: cast_nullable_to_non_nullable
+              as RestaurantServiceModel?,
       quantity: null == quantity
           ? _value.quantity
           : quantity // ignore: cast_nullable_to_non_nullable
@@ -133,7 +171,7 @@ class __$$BasketItemModelImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$BasketItemModelImpl implements _BasketItemModel {
   _$BasketItemModelImpl(
-      {required this.id, required this.product, required this.quantity});
+      {required this.id, this.product, this.service, required this.quantity});
 
   factory _$BasketItemModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$BasketItemModelImplFromJson(json);
@@ -141,13 +179,15 @@ class _$BasketItemModelImpl implements _BasketItemModel {
   @override
   final int id;
   @override
-  final ProductModel product;
+  final ProductModel? product;
+  @override
+  final RestaurantServiceModel? service;
   @override
   final int quantity;
 
   @override
   String toString() {
-    return 'BasketItemModel(id: $id, product: $product, quantity: $quantity)';
+    return 'BasketItemModel(id: $id, product: $product, service: $service, quantity: $quantity)';
   }
 
   @override
@@ -157,13 +197,14 @@ class _$BasketItemModelImpl implements _BasketItemModel {
             other is _$BasketItemModelImpl &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.product, product) || other.product == product) &&
+            (identical(other.service, service) || other.service == service) &&
             (identical(other.quantity, quantity) ||
                 other.quantity == quantity));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(runtimeType, id, product, quantity);
+  int get hashCode => Object.hash(runtimeType, id, product, service, quantity);
 
   @JsonKey(ignore: true)
   @override
@@ -183,7 +224,8 @@ class _$BasketItemModelImpl implements _BasketItemModel {
 abstract class _BasketItemModel implements BasketItemModel {
   factory _BasketItemModel(
       {required final int id,
-      required final ProductModel product,
+      final ProductModel? product,
+      final RestaurantServiceModel? service,
       required final int quantity}) = _$BasketItemModelImpl;
 
   factory _BasketItemModel.fromJson(Map<String, dynamic> json) =
@@ -192,7 +234,9 @@ abstract class _BasketItemModel implements BasketItemModel {
   @override
   int get id;
   @override
-  ProductModel get product;
+  ProductModel? get product;
+  @override
+  RestaurantServiceModel? get service;
   @override
   int get quantity;
   @override

@@ -4,6 +4,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:tourist/data/basket/basket_model.dart';
 import 'package:tourist/new_layout/screens/orders_page.dart';
 import 'package:tourist/new_layout/utils/constants.dart';
 import 'package:tourist/new_layout/widgets/heading_widget.dart';
@@ -17,6 +18,21 @@ class OrderStatus extends StatefulWidget{
 }
 
 class _OrderStatusState extends State<OrderStatus>{
+  BasketModel? basketModel;
+  bool _isInitialized = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+
+    if (!_isInitialized) {
+      final args = ModalRoute.of(context)?.settings.arguments as BasketModel?;
+      basketModel = args;
+
+      _isInitialized = true;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -62,7 +78,7 @@ class _OrderStatusState extends State<OrderStatus>{
                   const SizedBox(height: 8,),
                   Row(
                     children: [
-                      const Expanded(child: Text("0x5e2d22f2d08c5e30b8a6e54d84db3f6c3c9b084a229fbd066b8f709e6f58e3d4",style: TextStyle(
+                      Expanded(child: Text("${basketModel!.tx_hash}",style: TextStyle(
                         color: Constants.colorGray,
                         fontWeight: FontWeight.w400,
                         fontSize: 14
@@ -76,27 +92,27 @@ class _OrderStatusState extends State<OrderStatus>{
                   const SizedBox(height: 20,),
                   const Divider(color: Constants.colorGray2,),
                   const SizedBox(height: 20,),
-                  const Row(
+                  Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text("Amount",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
-                      Text("81,80 TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
+                      Text("${basketModel!.total} TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
                     ],
                   ),
                   const SizedBox(height: 16,),
-                  const Row(
+                  Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text("Previous Balance",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
-                      Text("2471,260 TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
+                      Text("${basketModel!.previous_balance} TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
                     ],
                   ),
                   const SizedBox(height: 16,),
-                  const Row(
+                  Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text("Current Balance",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
-                      Text("2389,460 TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
+                      Text("${basketModel!.new_balance} TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
                     ],
                   ),
                   const SizedBox(height: 16,),
@@ -116,7 +132,7 @@ class _OrderStatusState extends State<OrderStatus>{
                   ),
                 ),
                 onPressed: (){
-                  Navigator.of(context,rootNavigator: true).pushNamed(OrdersPage.routeName);
+                  Navigator.of(context).popUntil((route)=>route.isFirst);
                 }, child: const Text("Continue",style: TextStyle(color: Constants.colorWhite),)),
           ),
         ],

@@ -15,8 +15,13 @@ class BasketModel with _$BasketModel{
   factory BasketModel({
     required int id,
     required int items_count,
+    required double total,
+    required double service_fees,
     required BasketMerchantModel merchant,
-    required List<BasketItemModel>items
+    required List<BasketItemModel>items,
+    @Default("") String tx_hash,
+    @Default(0.0) double previous_balance,
+    @Default(0.0) double new_balance
 })=_BasketModel;
 
   factory BasketModel.fromJson(Map<String,dynamic>json)=>_$BasketModelFromJson(json);

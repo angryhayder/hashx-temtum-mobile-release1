@@ -1,6 +1,7 @@
 
 
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:tourist/new_layout/utils/constants.dart';
 
@@ -34,7 +35,7 @@ class StoreCard extends StatelessWidget{
             borderRadius: const BorderRadius.all(Radius.circular(10)),
             child: Stack(
               children: [
-                Image.network(storeImage,height: 120,width: double.infinity,fit: BoxFit.cover,),
+                CachedNetworkImage(imageUrl: storeImage,height: 120,width: double.infinity,fit: BoxFit.cover,),
                 Container(
                   decoration: const BoxDecoration(
                     borderRadius: BorderRadius.all(Radius.circular(8)),

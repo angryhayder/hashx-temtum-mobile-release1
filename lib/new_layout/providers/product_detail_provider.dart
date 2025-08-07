@@ -20,10 +20,23 @@ class ProductDetailProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> getProductById(BuildContext context,String id) async {
+  int _quantity = 1;
+  int get quantity => _quantity;
+  set quantity(int value) {
+    _quantity = value;
+    notifyListeners();
+  }
+
+  List<ProductModel> _products=[];
+
+  List<ProductModel> get products=>_products;
+
+
+  Future<void> getProductById(String id) async {
     try {
       productModel == null;
       isLoading = true;
+      notifyListeners();
       productModel = await _productService.getProductsById(id);
     } catch (e) {
       ToastUtils.show(
@@ -37,6 +50,29 @@ class ProductDetailProvider extends ChangeNotifier {
       debugPrint(e.toString());
     } finally {
       isLoading = false;
+      notifyListeners();
+    }
+  }
+
+
+  Future<void> getMerchantProducts(int merchantId) async {
+    try {
+      isLoading = true;
+      notifyListeners();
+      _products = await _productService.getProductsByMerchant(merchantId);
+    } catch (e) {
+      ToastUtils.show(
+        color: Colors.red,
+        e is SocketException
+            ? "Unable to reach the server. Check your internet connection!"
+            : e is AppException
+            ? e.message
+            : "Unknown error!",
+      );
+      debugPrint(e.toString());
+    } finally {
+      isLoading = false;
+      notifyListeners();
     }
   }
 

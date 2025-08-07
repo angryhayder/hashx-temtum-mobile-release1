@@ -1,6 +1,7 @@
 
 
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:tourist/new_layout/utils/constants.dart';
 
@@ -23,7 +24,7 @@ class StoreHeading extends StatelessWidget{
           child: Row(
             children: [
               ClipOval(
-                child: Image.network(image,height: 52,width: 52,fit: BoxFit.cover,),
+                child: CachedNetworkImage(imageUrl: image,height: 52,width: 52,fit: BoxFit.cover,),
               ),
               const SizedBox(width: 10,),
               Expanded(child: Column(

@@ -1,6 +1,7 @@
 
 
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tourist/data/basket_item_model/basket_item_model.dart';
@@ -36,18 +37,18 @@ class _BasketProductItemCardState extends State<BasketProductItemCard>{
         children: [
           ClipRRect(
             borderRadius: const BorderRadius.all(Radius.circular(8)),
-            child: Image.network(widget.basketItem.product.images.first,height: 72,width: 72,fit: BoxFit.cover,),
+            child: CachedNetworkImage(imageUrl: widget.basketItem.product!.images.first,height: 72,width: 72,fit: BoxFit.cover,),
           ),
           const SizedBox(width: 8,),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(widget.basketItem.product.name,style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w500),),
+                Text(widget.basketItem.product!.name,style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w500),),
                 SizedBox(height: 4,),
-                Text(widget.basketItem.product.description,style: TextStyle(color: Constants.colorGray,fontSize: 12,fontWeight: FontWeight.w400),),
+                Text(widget.basketItem.product!.description,style: TextStyle(color: Constants.colorGray,fontSize: 12,fontWeight: FontWeight.w400),),
                 SizedBox(height: 2,),
-                Text("${widget.basketItem.product.pricing} TSW",style: TextStyle(color: Constants.colorBlack,fontWeight: FontWeight.w600,fontSize: 14),),
+                Text("${widget.basketItem.product!.pricing} TSW",style: TextStyle(color: Constants.colorBlack,fontWeight: FontWeight.w600,fontSize: 14),),
               ],
             ),
           ),

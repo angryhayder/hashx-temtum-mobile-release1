@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
+import 'package:tourist/common/restaurant_notifier.dart';
 import 'package:tourist/common/theme_model.dart';
+import 'package:tourist/new_layout/providers/basket_provider.dart';
 import 'package:tourist/new_layout/providers/product_detail_provider.dart';
 import 'package:tourist/new_layout/screens/product_one_configure_page.dart';
 import 'package:tourist/new_layout/screens/product_place_order_page/product_place_order_page.dart';
@@ -19,29 +21,31 @@ class ProductOneDetailPage extends StatefulWidget {
 }
 
 class _ProductOneDetailPageState extends State<ProductOneDetailPage> {
+  int? serviceId;
   bool _isInitialized = false;
-  int? productId;
-  String? productName;
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+
     if (!_isInitialized) {
       final args = ModalRoute.of(context)?.settings.arguments as Map?;
-      productId = args?['productId'];
-      productName = args?['productName'] ?? '';
+      serviceId = args?['serviceId'];
 
-      if (productId != null) {
-        context
-            .read<ProductDetailProvider>()
-            .getProductById(context, productId.toString());
+      if (serviceId != null) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          context.read<RestaurantNotifier>().getRestaurantServiceById(serviceId!);
+          context.read<RestaurantNotifier>().quantity=context.read<BasketProvider>().getServiceBasketCount(serviceId!);
+        });
       }
+
       _isInitialized = true;
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final productDetailProvider = context.watch<ProductDetailProvider>();
+    final restaurantServiceNotifier = context.watch<RestaurantNotifier>();
     final themeModel = context.watch<ThemeModel>();
     return Scaffold(
         backgroundColor: Constants.colorWhite,
@@ -57,7 +61,7 @@ class _ProductOneDetailPageState extends State<ProductOneDetailPage> {
                   Icons.clear,
                   color: Constants.colorGray,
                 )),
-            productDetailProvider.isLoading
+            restaurantServiceNotifier.isLoading
                 ? SizedBox(
                     height: MediaQuery.of(context).size.height * 0.75,
                     child: Center(
@@ -65,7 +69,7 @@ class _ProductOneDetailPageState extends State<ProductOneDetailPage> {
                           height: 100,
                           child: Lottie.asset("assets/images/progress.json")),
                     ))
-                : (productDetailProvider.productModel != null)
+                : (restaurantServiceNotifier.restaurantServiceModel != null)
                     ? Expanded(
                         child: SingleChildScrollView(
                           child: Container(
@@ -77,8 +81,8 @@ class _ProductOneDetailPageState extends State<ProductOneDetailPage> {
                                   height: 8,
                                 ),
                                 CustomImageCarousel(
-                                    imageUrls: productDetailProvider
-                                        .productModel!.images),
+                                    imageUrls: restaurantServiceNotifier
+                                        .restaurantServiceModel!.gallery),
                                 // Stack(
                                 //   children: [
                                 //     ClipRRect(
@@ -120,7 +124,7 @@ class _ProductOneDetailPageState extends State<ProductOneDetailPage> {
                                   height: 16,
                                 ),
                                 Text(
-                                  productDetailProvider.productModel!.name,
+                                  restaurantServiceNotifier.restaurantServiceModel!.public_name,
                                   style: const TextStyle(
                                       color: Constants.colorBlack,
                                       fontSize: 18,
@@ -130,7 +134,7 @@ class _ProductOneDetailPageState extends State<ProductOneDetailPage> {
                                   height: 2,
                                 ),
                                 Text(
-                                  productDetailProvider.productModel!.description,
+                                  restaurantServiceNotifier.restaurantServiceModel!.full_description,
                                   style: const TextStyle(
                                       color: Constants.colorBlack,
                                       fontWeight: FontWeight.w400,
@@ -148,7 +152,7 @@ class _ProductOneDetailPageState extends State<ProductOneDetailPage> {
                                         children: [
                                       TextSpan(
                                           text:
-                                              "TSW ${productDetailProvider.productModel!.pricing}",
+                                              "TSW ${restaurantServiceNotifier.restaurantServiceModel!.base_price}",
                                           style: const TextStyle(
                                               color: Constants.colorPrimary,
                                               fontWeight: FontWeight.w600))
@@ -168,8 +172,8 @@ class _ProductOneDetailPageState extends State<ProductOneDetailPage> {
                                         const SizedBox(
                                           height: 4,
                                         ),
-                                        const Text(
-                                          "N/A",
+                                        Text(
+                                          "${restaurantServiceNotifier.restaurantServiceModel!.dietary_tags.join(",")}",
                                           style: TextStyle(
                                               color: Constants.colorGray,
                                               fontSize: 14,
@@ -188,7 +192,7 @@ class _ProductOneDetailPageState extends State<ProductOneDetailPage> {
                                           height: 4,
                                         ),
                                         Text(
-                                          "${productDetailProvider.productModel!.category}",
+                                          "${restaurantServiceNotifier.restaurantServiceModel!.side_origin}",
                                           style: const TextStyle(
                                               color: Constants.colorGray,
                                               fontSize: 14,
@@ -206,8 +210,8 @@ class _ProductOneDetailPageState extends State<ProductOneDetailPage> {
                                         const SizedBox(
                                           height: 4,
                                         ),
-                                        const Text(
-                                          "23 min",
+                                        Text(
+                                          "${restaurantServiceNotifier.restaurantServiceModel!.prep_time}",
                                           style: TextStyle(
                                               color: Constants.colorGray,
                                               fontSize: 14,
@@ -220,7 +224,7 @@ class _ProductOneDetailPageState extends State<ProductOneDetailPage> {
                                 const SizedBox(
                                   height: 24,
                                 ),
-                                const Row(
+                                Row(
                                   mainAxisSize: MainAxisSize.min,
                                   mainAxisAlignment: MainAxisAlignment.start,
                                   children: [
@@ -243,7 +247,7 @@ class _ProductOneDetailPageState extends State<ProductOneDetailPage> {
                                       width: 2,
                                     ),
                                     Text(
-                                      "Contains dairy and gluten.",
+                                      "${restaurantServiceNotifier.restaurantServiceModel!.allergy_disclaimer}",
                                       style: TextStyle(
                                           color: Constants.colorGray,
                                           fontSize: 14),
@@ -271,8 +275,8 @@ class _ProductOneDetailPageState extends State<ProductOneDetailPage> {
                                 const SizedBox(
                                   height: 4,
                                 ),
-                                const Text(
-                                  "Halloumi (milk), cherry tomatoes, zucchini, red onion, olive oil, flatbread (wheat)",
+                                Text(
+                                  "${restaurantServiceNotifier.restaurantServiceModel!.ingredient_list.join(",")}",
                                   style: TextStyle(
                                       color: Constants.colorGray,
                                       fontWeight: FontWeight.w500),
@@ -291,41 +295,41 @@ class _ProductOneDetailPageState extends State<ProductOneDetailPage> {
                                           fontSize: 14,
                                           fontWeight: FontWeight.w600),
                                     ),
-                                    // Text(
-                                    //   "Large",
-                                    //   style: TextStyle(
-                                    //       color: Constants.colorGray,
-                                    //       fontWeight: FontWeight.w500),
-                                    // ),
-                                    Wrap(
-                                      spacing: 8, // space between items
-                                      children: productDetailProvider
-                                          .productModel!.sizes
-                                          .map((size) {
-                                        return Container(
-                                          padding: const EdgeInsets.symmetric(
-                                              horizontal: 12, vertical: 6),
-                                          decoration: BoxDecoration(
-                                            color: Colors.grey[200],
-                                            borderRadius:
-                                                BorderRadius.circular(20),
-                                          ),
-                                          child: Text(
-                                            size,
-                                            style: const TextStyle(
-                                              color: Constants.colorGray,
-                                              fontWeight: FontWeight.w500,
-                                            ),
-                                          ),
-                                        );
-                                      }).toList(),
+                                    Text(
+                                      "${restaurantServiceNotifier.restaurantServiceModel!.serving_size}",
+                                      style: TextStyle(
+                                          color: Constants.colorGray,
+                                          fontWeight: FontWeight.w500),
                                     ),
+                                    // Wrap(
+                                    //   spacing: 8, // space between items
+                                    //   children: productDetailProvider
+                                    //       .productModel!.sizes
+                                    //       .map((size) {
+                                    //     return Container(
+                                    //       padding: const EdgeInsets.symmetric(
+                                    //           horizontal: 12, vertical: 6),
+                                    //       decoration: BoxDecoration(
+                                    //         color: Colors.grey[200],
+                                    //         borderRadius:
+                                    //             BorderRadius.circular(20),
+                                    //       ),
+                                    //       child: Text(
+                                    //         size,
+                                    //         style: const TextStyle(
+                                    //           color: Constants.colorGray,
+                                    //           fontWeight: FontWeight.w500,
+                                    //         ),
+                                    //       ),
+                                    //     );
+                                    //   }).toList(),
+                                    // ),
                                   ],
                                 ),
                                 const SizedBox(
                                   height: 10,
                                 ),
-                                const Row(
+                                Row(
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceBetween,
                                   children: [
@@ -337,7 +341,7 @@ class _ProductOneDetailPageState extends State<ProductOneDetailPage> {
                                           fontWeight: FontWeight.w600),
                                     ),
                                     Text(
-                                      "Dish Garnish description",
+                                      "${restaurantServiceNotifier.restaurantServiceModel!.garnish}",
                                       style: TextStyle(
                                           color: Constants.colorGray,
                                           fontWeight: FontWeight.w500),
@@ -347,7 +351,7 @@ class _ProductOneDetailPageState extends State<ProductOneDetailPage> {
                                 const SizedBox(
                                   height: 10,
                                 ),
-                                const Row(
+                                Row(
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceBetween,
                                   children: [
@@ -359,7 +363,7 @@ class _ProductOneDetailPageState extends State<ProductOneDetailPage> {
                                           fontWeight: FontWeight.w600),
                                     ),
                                     Text(
-                                      "Local farm",
+                                      "${restaurantServiceNotifier.restaurantServiceModel!.side_origin}",
                                       style: TextStyle(
                                           color: Constants.colorGray,
                                           fontWeight: FontWeight.w500),
@@ -402,7 +406,7 @@ class _ProductOneDetailPageState extends State<ProductOneDetailPage> {
                           ],
                         ),
                       ),
-            productDetailProvider.productModel == null
+            restaurantServiceNotifier.restaurantServiceModel == null
                 ? const SizedBox.shrink()
                 : Container(
                     width: double.infinity,
@@ -417,7 +421,7 @@ class _ProductOneDetailPageState extends State<ProductOneDetailPage> {
                         ),
                         onPressed: () {
                           Navigator.of(context, rootNavigator: true)
-                              .pushNamed(ProductOneConfigurePage.routeName);
+                              .pushNamed(ProductOneConfigurePage.routeName,arguments: restaurantServiceNotifier.restaurantServiceModel);
                         },
                         child: const Text(
                           "Place Order",

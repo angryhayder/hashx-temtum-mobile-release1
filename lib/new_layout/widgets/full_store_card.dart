@@ -1,5 +1,6 @@
 
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import '../utils/constants.dart';
 
@@ -23,7 +24,7 @@ class FullStoreCard extends StatelessWidget{
         children: [
           ClipRRect(
             borderRadius: const BorderRadius.all(Radius.circular(10)),
-            child: Image.network(storeImage,height: 140,width: double.infinity,fit: BoxFit.cover,),
+            child: CachedNetworkImage(imageUrl: storeImage,height: 140,width: double.infinity,fit: BoxFit.cover,),
           ),
           const SizedBox(height: 4,),
           Text(storeName,style: const TextStyle(color: Constants.colorBlack,fontWeight: FontWeight.w700,fontSize: 16),),

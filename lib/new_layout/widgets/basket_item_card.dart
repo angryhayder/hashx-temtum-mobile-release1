@@ -2,6 +2,7 @@
 
 
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:tourist/data/basket/basket_model.dart';
 import 'package:tourist/new_layout/utils/constants.dart';
@@ -19,7 +20,7 @@ class BasketItemCard extends StatelessWidget{
         children: [
           ClipRRect(
             borderRadius: const BorderRadius.all(Radius.circular(8)),
-            child: Image.network(basket.merchant.front_image,width: 80,height: 80,fit: BoxFit.cover,),
+            child: CachedNetworkImage(imageUrl: basket.merchant.front_image,width: 80,height: 80,fit: BoxFit.cover,),
           ),
           const SizedBox(width: 8,),
           Expanded(
@@ -43,7 +44,7 @@ class BasketItemCard extends StatelessWidget{
             ),
           ),
           const SizedBox(width: 4,),
-          const Text("73,00 TSW",style: TextStyle(color: Constants.colorBlack,fontWeight: FontWeight.w700,fontSize: 16),),
+          Text("${basket.total} TSW",style: TextStyle(color: Constants.colorBlack,fontWeight: FontWeight.w700,fontSize: 16),),
           const SizedBox(width: 4,),
         ],
       ),

@@ -68,7 +68,8 @@ class _BasketPageState extends State<BasketPage>{
 
               return InkWell(
                   onTap: (){
-                    Navigator.of(context,rootNavigator: true).pushNamed(BasketDetailPage.routeName,arguments: basket);
+                    context.read<BasketProvider>().basketModel=basket;
+                    Navigator.of(context,rootNavigator: true).pushNamed(BasketDetailPage.routeName);
                   },
                   child: BasketItemCard(basket));
             }),

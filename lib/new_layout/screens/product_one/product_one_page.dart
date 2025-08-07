@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
+import 'package:tourist/common/restaurant_notifier.dart';
 import 'package:tourist/common/theme_model.dart';
 import 'package:tourist/new_layout/providers/merchant_products_provider.dart';
 import 'package:tourist/new_layout/screens/product_detail/product_one_detail_page.dart';
@@ -26,25 +27,31 @@ class _ProductOnePageState extends State<ProductOnePage>{
   int? merchantId;
   String? merchantName;
   final List<String> tabs = ['All', 'Starters', 'Mains', 'Desserts'];
+
   bool _isInitialized = false;
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+
     if (!_isInitialized) {
       final args = ModalRoute.of(context)?.settings.arguments as Map?;
       merchantId = args?['merchantId'];
       merchantName = args?['merchantName'] ?? '';
 
       if (merchantId != null) {
-        context.read<MerchantProductsProvider>().getProducts(merchantId!);
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          context.read<RestaurantNotifier>().getRestaurantServices(merchantId!);
+        });
       }
+
       _isInitialized = true;
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final merchantProductsProvider = context.watch<MerchantProductsProvider>();
+    final restaurantNotifier = context.watch<RestaurantNotifier>();
     final themeModel = context.watch<ThemeModel>();
     return Scaffold(
       backgroundColor: Constants.colorWhite,
@@ -98,7 +105,7 @@ class _ProductOnePageState extends State<ProductOnePage>{
             ),
           ),
 
-          merchantProductsProvider.isLoading
+          restaurantNotifier.isLoading
               ? SizedBox(
               height: MediaQuery.of(context).size.height * 0.8,
               child:Center(
@@ -106,21 +113,21 @@ class _ProductOnePageState extends State<ProductOnePage>{
                 height: 100,
                 child: Lottie.asset("assets/images/progress.json")),
           ))
-              : (merchantProductsProvider.items.isNotEmpty)
+              : (restaurantNotifier.restaurantServices.isNotEmpty)
               ?
           Expanded(
             child:
             ListView.builder(
                 shrinkWrap: true,
-                itemCount: merchantProductsProvider.items.length,
+                itemCount: restaurantNotifier.restaurantServices.length,
                 padding: const EdgeInsets.only(left: 10,right: 10,bottom: 10,top: 10),
                 itemBuilder: (context,index){
-                  var product = merchantProductsProvider.items[index];
+                  var restaurant = restaurantNotifier.restaurantServices[index];
               return InkWell(
                   onTap: (){
-                    Navigator.of(context,rootNavigator: true).pushNamed(ProductOneDetailPage.routeName, arguments: {'productId': product.id,'merchantName': product.name}, );
+                    Navigator.of(context,rootNavigator: true).pushNamed(ProductOneDetailPage.routeName, arguments: {'serviceId': restaurant.id}, );
                   },
-                  child: ProductCardOne(itemImage: product.imageUrl, itemOffer: "-5% from 7PM to 9M", itemName: product.name, itemTag: product.category??'', itemDuration: "15 min", itemRating: "3.8", priceStartingAt: "${product.pricing} TSW", isFav: index%2==0));
+                  child: ProductCardOne(itemImage: restaurant.hero_image, itemOffer: "-5% from 7PM to 9M", itemName: restaurant.public_name, itemTag: restaurant.dietary_tags.join(","), itemDuration: "${restaurant.prep_time} min", itemRating: "${restaurant.rating}", priceStartingAt: "${restaurant.base_price} TSW", isFav: false,));
             }),
           ):Padding(
             padding: const EdgeInsets.symmetric(horizontal: 30.0),

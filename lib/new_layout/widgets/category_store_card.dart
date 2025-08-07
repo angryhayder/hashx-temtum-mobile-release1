@@ -1,10 +1,11 @@
 
 
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:tourist/new_layout/utils/constants.dart';
 
-class StoreCard extends StatelessWidget{
+class CategoryStoreCard extends StatelessWidget{
   String storeName;
   String priceStartingAt;
   String storeTag;
@@ -13,7 +14,7 @@ class StoreCard extends StatelessWidget{
   String storeImage;
   bool showSubheading;
 
-  StoreCard(
+  CategoryStoreCard(
       {super.key, required this.storeName,
       required this.priceStartingAt,
       required this.storeTag,
@@ -24,8 +25,7 @@ class StoreCard extends StatelessWidget{
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: MediaQuery.of(context).size.width*0.6,
-      margin: const EdgeInsets.symmetric(horizontal: 10),
+      margin: const EdgeInsets.symmetric(horizontal: 10,vertical: 10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
@@ -34,7 +34,7 @@ class StoreCard extends StatelessWidget{
             borderRadius: const BorderRadius.all(Radius.circular(10)),
             child: Stack(
               children: [
-                Image.network(storeImage,height: 120,width: double.infinity,fit: BoxFit.cover,),
+                CachedNetworkImage(imageUrl: storeImage,height: 120,width: double.infinity,fit: BoxFit.cover,),
                 Container(
                   decoration: const BoxDecoration(
                     borderRadius: BorderRadius.all(Radius.circular(8)),

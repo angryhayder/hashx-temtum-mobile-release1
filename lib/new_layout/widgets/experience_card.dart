@@ -3,6 +3,7 @@
 
 
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:tourist/new_layout/utils/constants.dart';
 
@@ -45,7 +46,7 @@ class ExperienceCard extends StatelessWidget{
           ),
           ClipRRect(
               borderRadius: const BorderRadius.only(topRight: Radius.circular(12),bottomRight: Radius.circular(12)),
-              child: Image.network(image,width: 100,height: double.infinity,fit: BoxFit.cover,errorBuilder: (error,stack,obj){
+              child: CachedNetworkImage(imageUrl: image,width: 100,height: double.infinity,fit: BoxFit.cover,errorWidget: (error,stack,obj){
                 return Image.asset("assets/images/img_exp_1.png",width: 100,height: double.infinity,fit: BoxFit.cover);
               },))
         ],

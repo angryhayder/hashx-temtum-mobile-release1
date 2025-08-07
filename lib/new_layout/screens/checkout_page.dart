@@ -2,6 +2,8 @@
 
 
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:tourist/new_layout/providers/basket_provider.dart';
 import 'package:tourist/new_layout/screens/order_status.dart';
 import 'package:tourist/new_layout/utils/constants.dart';
 import 'package:tourist/new_layout/widgets/heading_widget.dart';
@@ -19,6 +21,8 @@ class _CheckoutPageState extends State<CheckoutPage>{
   
   @override
   Widget build(BuildContext context) {
+    final basketProvider=context.watch<BasketProvider>();
+
     return Scaffold(
       backgroundColor: Constants.colorWhite,
       body: SafeArea(child: Column(
@@ -73,14 +77,14 @@ class _CheckoutPageState extends State<CheckoutPage>{
                             height: 8,
                           ),
                           RichText(
-                              text: const TextSpan(
-                                  text: "Reservation at ",
+                              text:  TextSpan(
+                                  text: basketProvider.basketModel!.merchant!.business_nature=="restaurant"? "Reservation at ":"Purchase from ",
                                   style: TextStyle(
                                       color: Constants.colorGray,
                                       fontWeight: FontWeight.w400),
                                   children: [
                                     TextSpan(
-                                        text: "Chakalaka Steak House",
+                                        text: basketProvider.basketModel!.merchant.first_name+" "+basketProvider.basketModel!.merchant!.last_name,
                                         style: TextStyle(
                                             color: Constants.colorBlack,
                                             fontSize: 14,
@@ -92,36 +96,40 @@ class _CheckoutPageState extends State<CheckoutPage>{
                     ],
                   ),
 
-                  const SizedBox(height: 30,),
-                  HeadingWidget("Reservation Details"),
-                  const SizedBox(height: 16,),
-                  const Row(
-                    children: [
-                      Icon(Icons.date_range,color: Constants.colorBlack,size: 20,),
-                      SizedBox(width: 4,),
-                      Text("Sunday 20th July",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),)
+                  if(basketProvider.basketModel!.merchant.business_nature=="restaurant")
+                    ...[
+                      const SizedBox(height: 30,),
+                      HeadingWidget("Reservation Details"),
+                      const SizedBox(height: 16,),
+                      const Row(
+                        children: [
+                          Icon(Icons.date_range,color: Constants.colorBlack,size: 20,),
+                          SizedBox(width: 4,),
+                          Text("Sunday 20th July",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),)
+                        ],
+                      ),
+                      const SizedBox(height: 16,),
+                      const Row(
+                        children: [
+                          Icon(Icons.access_time_sharp,color: Constants.colorBlack,size: 20,),
+                          SizedBox(width: 4,),
+                          Text("8:00 PM", style: TextStyle(color: Constants.colorBlack, fontWeight: FontWeight.w400, fontSize: 14)),
+                          SizedBox(width: 4),
+                          Icon(Icons.arrow_forward_outlined, color: Constants.colorGray, size: 20),
+                          SizedBox(width: 4),
+                          Text("10:00 PM", style: TextStyle(color: Constants.colorBlack, fontWeight: FontWeight.w400, fontSize: 14)),
+                        ],
+                      ),
+                      const SizedBox(height: 16,),
+                      const Row(
+                        children: [
+                          Icon(Icons.person_outline,color: Constants.colorBlack,size: 20,),
+                          SizedBox(width: 4,),
+                          Text("2 Guests",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),)
+                        ],
+                      ),
                     ],
-                  ),
-                  const SizedBox(height: 16,),
-                  const Row(
-                    children: [
-                      Icon(Icons.access_time_sharp,color: Constants.colorBlack,size: 20,),
-                      SizedBox(width: 4,),
-                      Text("8:00 PM", style: TextStyle(color: Constants.colorBlack, fontWeight: FontWeight.w400, fontSize: 14)),
-                      SizedBox(width: 4),
-                      Icon(Icons.arrow_forward_outlined, color: Constants.colorGray, size: 20),
-                      SizedBox(width: 4),
-                      Text("10:00 PM", style: TextStyle(color: Constants.colorBlack, fontWeight: FontWeight.w400, fontSize: 14)),
-                    ],
-                  ),
-                  const SizedBox(height: 16,),
-                  const Row(
-                    children: [
-                      Icon(Icons.person_outline,color: Constants.colorBlack,size: 20,),
-                      SizedBox(width: 4,),
-                      Text("2 Guests",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),)
-                    ],
-                  ),
+
                   const SizedBox(height: 20,),
                   GestureDetector(
                     onTap: (){
@@ -132,7 +140,7 @@ class _CheckoutPageState extends State<CheckoutPage>{
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const Text("2 Items included",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w600),),
+                        Text("${basketProvider.basketModel!.items_count} Items included",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w600),),
                         IconButton(onPressed: (){
                           setState(() {
                             isItemShown=!isItemShown;
@@ -146,11 +154,15 @@ class _CheckoutPageState extends State<CheckoutPage>{
                   ...[
                     const SizedBox(height: 8,),
                     ListView.builder(
-                        itemCount: 2,
+                        itemCount: basketProvider.basketModel!.items.length,
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
                         itemBuilder: (context,index){
-                          return _buildProductItem();
+                          if(basketProvider.basketModel!.merchant.business_nature=="restaurant"){
+                            return _buildProductItem(basketProvider.basketModel!.items.elementAt(index).quantity,basketProvider.basketModel!.items.elementAt(index).service!.public_name,basketProvider.basketModel!.items.elementAt(index).service!.short_description,basketProvider.basketModel!.items.elementAt(index).service!.base_price);
+                          }else{
+                            return _buildProductItem(basketProvider.basketModel!.items.elementAt(index).quantity,basketProvider.basketModel!.items.elementAt(index).product!.name,basketProvider.basketModel!.items.elementAt(index).product!.description,basketProvider.basketModel!.items.elementAt(index).product!.pricing);
+                          }
                         }),
                     const SizedBox(height: 20,),
                   ],
@@ -158,15 +170,15 @@ class _CheckoutPageState extends State<CheckoutPage>{
                   const SizedBox(height: 10,),
                   HeadingWidget("Summary"),
                   const SizedBox(height: 16,),
-                  const Row(
+                  Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text("Items",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
-                      Text("73,00 TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
+                      Text("${basketProvider.basketModel!.total-basketProvider.basketModel!.service_fees} TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
                     ],
                   ),
                   const SizedBox(height: 16,),
-                  const Row(
+                  Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Row(
@@ -176,15 +188,15 @@ class _CheckoutPageState extends State<CheckoutPage>{
                           Icon(Icons.info_outline,color: Constants.colorBlack,size: 14,),
                         ],
                       ),
-                      Text("0,30 TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
+                      Text("${basketProvider.basketModel!.service_fees} TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
                     ],
                   ),
                   const SizedBox(height: 16,),
-                  const Row(
+                  Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text("Total",style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w700),),
-                      Text("73,30 TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w700),),
+                      Text("${basketProvider.basketModel!.total} TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w700),),
                     ],
                   ),
                 ],
@@ -203,7 +215,16 @@ class _CheckoutPageState extends State<CheckoutPage>{
                   ),
                 ),
                 onPressed: (){
-                  Navigator.of(context,rootNavigator: true).pushNamed(OrderStatus.routeName);
+                  if(context.read<BasketProvider>().isLoading){
+                    return;
+                  }
+                  context.read<BasketProvider>().purchaseBasket(basketProvider.basketModel!.id).then((value){
+                    if(value!=null){
+                      Navigator.of(context,rootNavigator: true).pushReplacementNamed(OrderStatus.routeName, arguments: value,);
+                    }
+                  }).onError((error,stack){
+
+                  });
                 }, child: const Text("Confirm and pay",style: TextStyle(color: Constants.colorWhite),)),
           ),
         ],
@@ -212,28 +233,28 @@ class _CheckoutPageState extends State<CheckoutPage>{
   }
   
   
-  Widget _buildProductItem(){
+  Widget _buildProductItem(int quantity, String title,String description,double price){
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 4,vertical: 4),
       margin: const EdgeInsets.symmetric(vertical: 4),
-      child: const Row(
+      child:  Row(
         children: [
           Expanded(
               flex: 1,
-              child: Text("1X",style: TextStyle(color: Constants.colorBlack,fontSize: 16),)),
+              child: Text("${quantity}X",style: TextStyle(color: Constants.colorBlack,fontSize: 16),)),
           Expanded(
               flex: 5,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text("Classic Beef Burger",style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w500),),
+                  Text("${title}",style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w500),),
                   SizedBox(height: 4,),
-                  Text("1x Extra Cheese, 1x Diet Coke",style: TextStyle(color: Constants.colorGray,fontSize: 14,fontWeight: FontWeight.w400),)
+                  Text("${description}",style: TextStyle(color: Constants.colorGray,fontSize: 14,fontWeight: FontWeight.w400),)
                 ],
               )),
           Expanded(
               flex: 2,
-              child: Text("41,00 TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w500),)),
+              child: Text("${price} TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w500),)),
 
         ],
       ),

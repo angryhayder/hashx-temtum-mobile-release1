@@ -2,6 +2,7 @@
 
 
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../utils/constants.dart';
@@ -42,7 +43,7 @@ class _StoreItemCardState extends State<StoreItemCard>{
             borderRadius: const BorderRadius.all(Radius.circular(10)),
             child: Stack(
               children: [
-                Image.network(widget.itemImage,height: 120,width: double.infinity,fit: BoxFit.cover,),
+                CachedNetworkImage(imageUrl: widget.itemImage,height: 120,width: double.infinity,fit: BoxFit.cover,),
                 Positioned(
                   bottom: 8,
                   right: 8,

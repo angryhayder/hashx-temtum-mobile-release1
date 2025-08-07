@@ -3,6 +3,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:tourist/data/restaurant_service_model/service_variant_model.dart';
 import 'package:tourist/new_layout/models/variant_model.dart';
 import 'package:tourist/new_layout/utils/constants.dart';
 
@@ -10,7 +11,7 @@ class ProductConfigFeature extends StatefulWidget{
   String title;
   String subTitle;
   bool isRequired;
-  List<VariantModel>variants;
+  List<ServiceVariantModel>variants;
 
   ProductConfigFeature(
       {super.key, required this.title, required this.subTitle, required this.isRequired, required this.variants});
@@ -59,7 +60,7 @@ class _ProductConfigFeatureState extends State<ProductConfigFeature>{
     );
   }
   
-  Widget _buildVariant(VariantModel variant){
+  Widget _buildVariant(ServiceVariantModel variant){
     return Column(
       children: [
         const SizedBox(height: 10,),
@@ -69,19 +70,12 @@ class _ProductConfigFeatureState extends State<ProductConfigFeature>{
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(variant.variantName,style: const TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w500),),
-                Text(variant.variantPrice,style: const TextStyle(color: Constants.colorBlack,fontWeight: FontWeight.w400,fontSize: 14),),
+                Text(variant.name,style: const TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w500),),
+                Text("${variant.price}",style: const TextStyle(color: Constants.colorBlack,fontWeight: FontWeight.w400,fontSize: 14),),
               ],
             ),
             GestureDetector(
               onTap: (){
-                setState(() {
-                  if(!variant.isSelected){
-                    variant.isSelected=true;
-                  }else{
-                    variant.isSelected=false;
-                  }
-                });
               },
               child: Center(
                 child: AnimatedSwitcher(
@@ -89,7 +83,7 @@ class _ProductConfigFeatureState extends State<ProductConfigFeature>{
                   transitionBuilder: (Widget child, Animation<double> animation) {
                     return ScaleTransition(scale: animation, child: child);
                   },
-                  child: !variant.isSelected
+                  child: true
                       ? SvgPicture.asset(
                     'assets/icons/ic_add_white.svg',
                     key: const ValueKey('icon1'),

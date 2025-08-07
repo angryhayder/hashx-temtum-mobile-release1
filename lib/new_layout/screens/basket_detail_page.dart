@@ -1,8 +1,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:provider/provider.dart';
 import 'package:tourist/data/basket/basket_model.dart';
 import 'package:tourist/data/basket_item_model/basket_item_model.dart';
+import 'package:tourist/new_layout/providers/basket_provider.dart';
 import 'package:tourist/new_layout/screens/checkout_page.dart';
 import 'package:tourist/new_layout/utils/constants.dart';
 import 'package:tourist/new_layout/widgets/basket_product_item_card.dart';
@@ -18,22 +20,10 @@ class BasketDetailPage extends StatefulWidget {
 }
 
 class _BasketDetailPageState extends State<BasketDetailPage> {
-  BasketModel? basket=null;
-  bool _isInitialized = false;
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (!_isInitialized) {
-      final args = ModalRoute.of(context)?.settings.arguments as BasketModel;
-      basket = args;
-      _isInitialized = true;
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
-    if (basket == null) {
+    if (context.watch<BasketProvider>().basketModel == null) {
       return const Scaffold(
         body: Center(child: CircularProgressIndicator()),
       );
@@ -96,13 +86,13 @@ class _BasketDetailPageState extends State<BasketDetailPage> {
                           ),
                           RichText(
                               text: TextSpan(
-                                  text: basket!.merchant.business_nature=="restaurant"?"Reservation at ":"Purchase from ",
+                                  text: context.watch<BasketProvider>().basketModel!.merchant.business_nature=="restaurant"?"Reservation at ":"Purchase from ",
                                   style: TextStyle(
                                       color: Constants.colorGray,
                                       fontWeight: FontWeight.w400),
                                   children: [
                                 TextSpan(
-                                    text: "${basket!.merchant.first_name} ${basket!.merchant.last_name}",
+                                    text: "${context.watch<BasketProvider>().basketModel!.merchant.first_name} ${context.watch<BasketProvider>().basketModel!.merchant.last_name}",
                                     style: TextStyle(
                                         color: Constants.colorBlack,
                                         fontSize: 14,
@@ -121,7 +111,7 @@ class _BasketDetailPageState extends State<BasketDetailPage> {
                   height: 16,
                 ),
 
-                if(basket!.merchant.business_nature=="restaurant")
+                if(context.watch<BasketProvider>().basketModel!.merchant.business_nature=="restaurant")
                 Container(
                   color: Constants.colorGray2,
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
@@ -208,16 +198,16 @@ class _BasketDetailPageState extends State<BasketDetailPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const SizedBox(height: 10,),
-                      Text("${basket!.items_count} Items Included",style: TextStyle(color: Constants.colorGray,fontSize: 14,fontWeight: FontWeight.w400),),
+                      Text("${context.watch<BasketProvider>().basketModel!.items_count} Items Included",style: TextStyle(color: Constants.colorGray,fontSize: 14,fontWeight: FontWeight.w400),),
                       const SizedBox(height: 10,),
 
-                      if(basket!.items.isNotEmpty)
+                      if(context.watch<BasketProvider>().basketModel!.items.isNotEmpty)
                       ListView.builder(
-                          itemCount: basket!.items.length,
+                          itemCount: context.watch<BasketProvider>().basketModel!.items.length,
                           shrinkWrap: true,
                           physics: const NeverScrollableScrollPhysics(),
                           itemBuilder: (context,index){
-                            BasketItemModel basketItem=basket!.items.elementAt(index);
+                            BasketItemModel basketItem=context.watch<BasketProvider>().basketModel!.items.elementAt(index);
 
                             return BasketProductItemCard(basketItem);
                       }),
@@ -278,7 +268,7 @@ class _BasketDetailPageState extends State<BasketDetailPage> {
                         )
                       ],
                     ),
-                    const Text("73,00 TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w700),),
+                    Text("${context.read<BasketProvider>().basketModel!.total} TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w700),),
                   ],
                 ),
                 const SizedBox(height: 4,),
@@ -305,10 +295,10 @@ class _BasketDetailPageState extends State<BasketDetailPage> {
     );
   }
 
-  void showFeeBottomSheet(BuildContext context) {
+  void showFeeBottomSheet(BuildContext rootContext) {
 
     showModalBottomSheet(
-      context: context,
+      context: rootContext,
       isScrollControlled: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
@@ -341,13 +331,13 @@ class _BasketDetailPageState extends State<BasketDetailPage> {
                       children: [
                         SvgPicture.asset("assets/icons/ic_fee.svg",height: 16,width: 16,),
                         const SizedBox(width: 8,),
-                        const Expanded(
+                        Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text("Platform fess",style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w400),),
                               SizedBox(height: 4,),
-                              Text("This helps us run our app, operations, and support teams. It’s a flat fee of 0,30 TSW",style: TextStyle(
+                              Text("This helps us run our app, operations, and support teams. It’s a flat fee of ${rootContext.read<BasketProvider>().basketModel!.service_fees} TSW",style: TextStyle(
                                 color: Constants.colorGray,
                                 fontSize: 14,
                                 fontWeight: FontWeight.w400

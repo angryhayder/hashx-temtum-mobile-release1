@@ -2,6 +2,7 @@
 
 
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:tourist/data/restaurant_service_model/restaurant_service_model.dart';
 
 import '../product/product_model.dart';
 
@@ -12,7 +13,8 @@ part 'basket_item_model.g.dart';
 class BasketItemModel with _$BasketItemModel{
   factory BasketItemModel({
     required int id,
-    required ProductModel product,
+    ProductModel? product,
+    RestaurantServiceModel? service,
     required int quantity
 })=_BasketItemModel;
 

@@ -9,6 +9,7 @@ import 'package:tourist/data/merchant/merchant_model.dart';
 import 'package:tourist/data/shop/shop_model.dart';
 import 'package:tourist/new_layout/screens/basket_page.dart';
 import 'package:tourist/new_layout/screens/category_product_page.dart';
+import 'package:tourist/new_layout/screens/product_two_detail_page.dart';
 import 'package:tourist/new_layout/screens/product_two_page.dart';
 import 'package:tourist/new_layout/utils/constants.dart';
 import 'package:tourist/new_layout/widgets/custom_chip.dart';
@@ -172,7 +173,11 @@ class _HomePageState extends State<HomePage>
 
                           return  InkWell(
                               onTap: (){
-                            Navigator.of(context,rootNavigator: true).pushNamed(ProductOnePage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
+                                if(merchant.business_nature=="shop"){
+                                  Navigator.of(context,rootNavigator: true).pushNamed(ProductTwoPage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
+                                }else{
+                                  Navigator.of(context,rootNavigator: true).pushNamed(ProductOnePage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
+                                }
                           },
                           child:StoreCard(
                             storeName: merchant.shop_name,
@@ -211,7 +216,11 @@ class _HomePageState extends State<HomePage>
 
                           return  InkWell(
                               onTap: (){
-                            Navigator.of(context,rootNavigator: true).pushNamed(ProductOnePage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
+                                if(merchant.business_nature=="shop"){
+                                  Navigator.of(context,rootNavigator: true).pushNamed(ProductTwoPage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
+                                }else{
+                                  Navigator.of(context,rootNavigator: true).pushNamed(ProductOnePage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
+                                }
                           },
                           child:StoreCard(
                             storeName: merchant.shop_name,
@@ -246,7 +255,11 @@ class _HomePageState extends State<HomePage>
                             ),
                             InkWell(
                               onTap:(){
-                                Navigator.of(context,rootNavigator: true).pushNamed(ProductOnePage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
+                                if(merchant.business_nature=="shop"){
+                                  Navigator.of(context,rootNavigator: true).pushNamed(ProductTwoPage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
+                                }else{
+                                  Navigator.of(context,rootNavigator: true).pushNamed(ProductOnePage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
+                                }
                               },
                               child: StoreHeading(
                                   heading: merchant.shop_name,
@@ -270,7 +283,11 @@ class _HomePageState extends State<HomePage>
 
                                     return InkWell(
                                       onTap: (){
-                                        Navigator.of(context,rootNavigator: true).pushNamed(ProductOneDetailPage.routeName, arguments: {'productId': product.id,'merchantName': product.name}, );
+                                        if(merchant.business_nature=="shop"){
+                                          Navigator.of(context,rootNavigator: true).pushNamed(ProductTwoDetailPage.routeName, arguments: {'productId': product.id,}, );
+                                        }else{
+                                          Navigator.of(context,rootNavigator: true).pushNamed(ProductOneDetailPage.routeName, arguments: {'serviceId': product.id,}, );
+                                        }
                                       },
                                       child: StoreItemCard(
                                           itemName: product.name,
@@ -279,13 +296,18 @@ class _HomePageState extends State<HomePage>
                                           itemDuration: "20 - 30 min",
                                           itemImage: product.imageUrl,
                                       cartCount: context.watch<BasketProvider>().getProductBasketCount(product.id),
-                                      onCartClicked: (){
+                                      onCartClicked: ()async{
                                         if(context.read<BasketProvider>().getProductBasketCount(product.id)>0){
                                           int itemId=context.read<BasketProvider>().getItemIdByProduct(product.id);
-                                          context.read<BasketProvider>().deleteBasketItem(itemId);
+                                          await context.read<BasketProvider>().deleteBasketItem(itemId);
                                         }else{
-                                          context.read<BasketProvider>().addToBasket(product.id, 1);
+                                          await context.read<BasketProvider>().addToBasket(product.id, 1);
+                                          print("Cart count");
+                                          print(context.read<BasketProvider>().getProductBasketCount(product.id));
                                         }
+                                        setState(() {
+
+                                        });
                                       },),
                                     );
                                   }),
@@ -319,7 +341,11 @@ class _HomePageState extends State<HomePage>
 
                           return  InkWell(
                               onTap: (){
-                            Navigator.of(context,rootNavigator: true).pushNamed(ProductOnePage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
+                                if(merchant.business_nature=="shop"){
+                                  Navigator.of(context,rootNavigator: true).pushNamed(ProductTwoPage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
+                                }else{
+                                  Navigator.of(context,rootNavigator: true).pushNamed(ProductOnePage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
+                                }
                           },
                           child:StoreCard(
                             storeName: merchant.shop_name,
@@ -376,7 +402,11 @@ class _HomePageState extends State<HomePage>
 
                           return  InkWell(
                               onTap: (){
-                            Navigator.of(context,rootNavigator: true).pushNamed(ProductOnePage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
+                                if(merchant.business_nature=="shop"){
+                                  Navigator.of(context,rootNavigator: true).pushNamed(ProductTwoPage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
+                                }else{
+                                  Navigator.of(context,rootNavigator: true).pushNamed(ProductOnePage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
+                                }
                           },
                           child:StoreCard(
                             storeName: merchant.shop_name,
@@ -404,11 +434,16 @@ class _HomePageState extends State<HomePage>
                           children: [
 
                             const SizedBox(height: 10,),
-                            StoreHeading(
-                              heading: merchant.shop_name,
-                              subHeading: "From Cotsco Wholesale",
-                              rating: "4.5",
-                              image: merchant.shop_front_image,ratingAtLast: false,),
+                            InkWell(
+                              onTap:(){
+                                Navigator.of(context,rootNavigator: true).pushNamed(ProductTwoPage.routeName);
+                              },
+                              child: StoreHeading(
+                                heading: merchant.shop_name,
+                                subHeading: "From Cotsco Wholesale",
+                                rating: "4.5",
+                                image: merchant.shop_front_image,ratingAtLast: false,),
+                            ),
                             const SizedBox(
                               height: 16,
                             ),
@@ -424,7 +459,11 @@ class _HomePageState extends State<HomePage>
 
                                     return InkWell(
                                       onTap: (){
-                                        Navigator.of(context,rootNavigator: true).pushNamed(ProductTwoPage.routeName);
+                                        if(merchant.business_nature=="shop"){
+                                          Navigator.of(context,rootNavigator: true).pushNamed(ProductTwoDetailPage.routeName, arguments: {'productId': product.id,}, );
+                                        }else{
+                                          Navigator.of(context,rootNavigator: true).pushNamed(ProductOneDetailPage.routeName, arguments: {'serviceId': product.id,}, );
+                                        }
                                       },
                                       child: StoreItemCard(
                                           itemName: product.name,
@@ -432,13 +471,19 @@ class _HomePageState extends State<HomePage>
                                           itemRating: "4.5",
                                           itemDuration: "20 - 30 min",
                                           cartCount: context.watch<BasketProvider>().getProductBasketCount(product.id),
-                                          itemImage: product.imageUrl,onCartClicked: (){
+                                          itemImage: product.imageUrl,onCartClicked: ()async{
                                             if(context.read<BasketProvider>().getProductBasketCount(product.id)>0){
                                               int itemId=context.read<BasketProvider>().getItemIdByProduct(product.id);
-                                              context.read<BasketProvider>().deleteBasketItem(itemId);
+                                              await context.read<BasketProvider>().deleteBasketItem(itemId);
                                             }else{
-                                              context.read<BasketProvider>().addToBasket(product.id, 1);
+                                              await context.read<BasketProvider>().addToBasket(product.id, 1);
+
+                                              print("Cart count");
+                                              print(context.read<BasketProvider>().getProductBasketCount(product.id));
                                             }
+                                            setState(() {
+
+                                            });
                                       },),
                                     );
                                   }),
@@ -527,7 +572,11 @@ class _HomePageState extends State<HomePage>
                       itemBuilder: (context,index){
                         ShopModel shop=context.watch<HomeNotifier>().allShops.elementAt(index);
 
-                        return FullStoreCard(storeName: "${shop.firstname} ${shop.lastname}", storeRating: '4.5', storeDuration: '20 - 30 min', storeImage: shop.shop_front_image,);
+                        return InkWell(
+                            onTap: (){
+                              Navigator.of(context,rootNavigator: true).pushNamed(ProductTwoPage.routeName, arguments: {'merchantId': shop.id,'merchantName': shop.firstname+" "+shop.lastname},);
+                            },
+                            child: FullStoreCard(storeName: "${shop.firstname} ${shop.lastname}", storeRating: '4.5', storeDuration: '20 - 30 min', storeImage: shop.shop_front_image,));
                       })
                 ],
               ),

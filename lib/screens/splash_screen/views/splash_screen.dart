@@ -19,6 +19,7 @@ import 'package:tourist/services/home_service.dart';
 import 'package:tourist/services/orders_service.dart';
 import 'package:tourist/services/payment_methods_service.dart';
 import 'package:tourist/services/product_service.dart';
+import 'package:tourist/services/restaurant_service.dart';
 import 'package:tourist/services/transactions_service.dart';
 import 'package:tourist/services/tx_service.dart';
 import 'package:transparent_image/transparent_image.dart';
@@ -38,6 +39,7 @@ class _SplashScreenState extends State<SplashScreen> {
     GetIt.I.registerSingleton(const FlutterSecureStorage());
     GetIt.I.registerSingleton(AuthService());
     GetIt.I.registerSingleton(HomeService());
+    GetIt.I.registerSingleton(RestaurantService());
     GetIt.I.registerSingleton(PaymentMethodsService());
     GetIt.I.registerSingleton(TxService());
     GetIt.I.registerSingleton(ConfigService());

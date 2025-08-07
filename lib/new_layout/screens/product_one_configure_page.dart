@@ -3,6 +3,10 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:lottie/lottie.dart';
+import 'package:provider/provider.dart';
+import 'package:tourist/common/restaurant_notifier.dart';
+import 'package:tourist/data/restaurant_service_model/restaurant_service_model.dart';
 import 'package:tourist/new_layout/models/variant_model.dart';
 import 'package:tourist/new_layout/models/variant_type_model.dart';
 import 'package:tourist/new_layout/screens/make_reservation_page.dart';
@@ -19,20 +23,23 @@ class ProductOneConfigurePage extends StatefulWidget{
 }
 
 class _ProductOneConfigurePageState extends State<ProductOneConfigurePage>{
-  List<VariantTypeModel>variantTypes=[
-    VariantTypeModel("Choose Dish Variant", "Select 1 option", true, [VariantModel("Standard Option", "15.4 TSW", true),VariantModel("Variant Option 1", "18.4 TSW", false),VariantModel("Variant Option 2", "22.0 TSW", false)]),
-    VariantTypeModel("Choose Add-Ons", "", false, [VariantModel("Extra Halloumi", "2.4 TSW", true),VariantModel("Gluten-Free Flatbread", "0.4 TSW", false)]),
-    VariantTypeModel("Suggested Beverages", "", false, [VariantModel("Coke", "2.4 TSW", true)])
-  ];
-  int quantity=1;
+  RestaurantServiceModel? restaurantServiceModel=null;
+  bool _isInitialized = false;
 
   @override
-  void initState() {
-    super.initState();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_isInitialized) {
+      final args = ModalRoute.of(context)?.settings.arguments as RestaurantServiceModel;
+      restaurantServiceModel = args;
+      _isInitialized = true;
+    }
   }
 
   @override
   Widget build(BuildContext context) {
+    final restaurantNotifier = context.watch<RestaurantNotifier>();
+
     return Scaffold(
       backgroundColor: Constants.colorWhite,
       body: SafeArea(child: Column(
@@ -62,23 +69,38 @@ class _ProductOneConfigurePageState extends State<ProductOneConfigurePage>{
               ),
             ],
           ),
-          Expanded(child: SingleChildScrollView(
+          restaurantNotifier.isLoading
+              ? SizedBox(
+              height: MediaQuery.of(context).size.height * 0.8,
+              child:Center(
+                child: SizedBox(
+                    height: 100,
+                    child: Lottie.asset("assets/images/progress.json")),
+              ))
+              :Expanded(child: SingleChildScrollView(
             child: Container(
               margin: const EdgeInsets.symmetric(horizontal: 12),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const SizedBox(height: 20,),
-                  ListView.builder(
-                      itemCount: variantTypes.length,
-                      physics: const NeverScrollableScrollPhysics(),
-                      shrinkWrap: true,
-                      itemBuilder: (context,index){
-                        VariantTypeModel variantType=variantTypes.elementAt(index);
-                        return ProductConfigFeature(title: variantType.title, subTitle: variantType.subTitle, isRequired: variantType.isRequired, variants: variantType.variants);
-                      }),
-                  _buildHeadingSubHeading("Special Order Rule", "Gluten-free flatbread requires 24h notice"),
-                  _buildHeadingSubHeading("Cancellation Terms", "Cancellable up to 1 hour before pickup."),
+                  if(restaurantServiceModel!.suggested_addons.isNotEmpty)
+                    ProductConfigFeature(title: "Choose Add-Ons", subTitle: "", isRequired: false, variants: restaurantServiceModel!.suggested_addons),
+                  if(restaurantServiceModel!.beverage_pairings.isNotEmpty)
+                    ProductConfigFeature(title: "Suggested Beverages", subTitle: "", isRequired: false, variants: restaurantServiceModel!.beverage_pairings),
+
+                  // ListView.builder(
+                  //     itemCount: variantTypes.length,
+                  //     physics: const NeverScrollableScrollPhysics(),
+                  //     shrinkWrap: true,
+                  //     itemBuilder: (context,index){
+                  //       VariantTypeModel variantType=variantTypes.elementAt(index);
+                  //       return ProductConfigFeature(title: variantType.title, subTitle: variantType.subTitle, isRequired: variantType.isRequired, variants: variantType.variants);
+                  //     }),
+
+                  if(restaurantServiceModel!.special_order_rules.isNotEmpty)
+                    _buildHeadingSubHeading("Special Order Rule", restaurantServiceModel!.special_order_rules),
+                  _buildHeadingSubHeading("Cancellation Terms", "Cancellable up to ${restaurantServiceModel!.cancellation_window} hour before pickup."),
                   const SizedBox(height: 20,)
                 ],
               ),
@@ -102,8 +124,8 @@ class _ProductOneConfigurePageState extends State<ProductOneConfigurePage>{
                         InkWell(
                           onTap: (){
                             setState(() {
-                              if(quantity>1){
-                                quantity--;
+                              if(restaurantNotifier.quantity>1){
+                                restaurantNotifier.quantity=restaurantNotifier.quantity-1;
                               }
                             });
                           },
@@ -111,11 +133,11 @@ class _ProductOneConfigurePageState extends State<ProductOneConfigurePage>{
                         ),
                         Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 8),
-                            child: Text("$quantity",style: const TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w600),)),
+                            child: Text("${restaurantNotifier.quantity}",style: const TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w600),)),
                         InkWell(
                           onTap: (){
                             setState(() {
-                              quantity++;
+                              restaurantNotifier.quantity=restaurantNotifier.quantity+1;
                             });
                           },
                           child: SvgPicture.asset("assets/icons/ic_plus.svg"),
@@ -137,7 +159,7 @@ class _ProductOneConfigurePageState extends State<ProductOneConfigurePage>{
                       ),
                       onPressed: (){
                         Navigator.of(context,rootNavigator: true).pushNamed(MakeReservationPage.routeName);
-                      }, child: const Text("Add 1 for 32.00 TSW",style: TextStyle(color: Constants.colorWhite),)),
+                      }, child: Text("Add ${restaurantNotifier.quantity} for ${restaurantNotifier.quantity*restaurantServiceModel!.base_price} TSW",style: TextStyle(color: Constants.colorWhite),)),
                 )
               ],
             ),

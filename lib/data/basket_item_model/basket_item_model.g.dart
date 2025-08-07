@@ -10,7 +10,13 @@ _$BasketItemModelImpl _$$BasketItemModelImplFromJson(
         Map<String, dynamic> json) =>
     _$BasketItemModelImpl(
       id: (json['id'] as num).toInt(),
-      product: ProductModel.fromJson(json['product'] as Map<String, dynamic>),
+      product: json['product'] == null
+          ? null
+          : ProductModel.fromJson(json['product'] as Map<String, dynamic>),
+      service: json['service'] == null
+          ? null
+          : RestaurantServiceModel.fromJson(
+              json['service'] as Map<String, dynamic>),
       quantity: (json['quantity'] as num).toInt(),
     );
 
@@ -19,5 +25,6 @@ Map<String, dynamic> _$$BasketItemModelImplToJson(
     <String, dynamic>{
       'id': instance.id,
       'product': instance.product,
+      'service': instance.service,
       'quantity': instance.quantity,
     };
