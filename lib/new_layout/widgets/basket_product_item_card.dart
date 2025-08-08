@@ -10,8 +10,9 @@ import 'package:tourist/new_layout/utils/constants.dart';
 
 class BasketProductItemCard extends StatefulWidget{
   BasketItemModel basketItem;
+  String type;
 
-  BasketProductItemCard(this.basketItem);
+  BasketProductItemCard(this.basketItem,this.type);
 
   @override
   State<StatefulWidget> createState() =>_BasketProductItemCardState();
@@ -37,18 +38,18 @@ class _BasketProductItemCardState extends State<BasketProductItemCard>{
         children: [
           ClipRRect(
             borderRadius: const BorderRadius.all(Radius.circular(8)),
-            child: CachedNetworkImage(imageUrl: widget.basketItem.product!.images.first,height: 72,width: 72,fit: BoxFit.cover,),
+            child: CachedNetworkImage(imageUrl: widget.type=="shop"?widget.basketItem.product!.images.first:widget.basketItem.service!.hero_image,height: 72,width: 72,fit: BoxFit.cover,),
           ),
           const SizedBox(width: 8,),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(widget.basketItem.product!.name,style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w500),),
+                Text(widget.type=="shop"?widget.basketItem.product!.name:widget.basketItem.service!.public_name,style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w500),),
                 SizedBox(height: 4,),
-                Text(widget.basketItem.product!.description,style: TextStyle(color: Constants.colorGray,fontSize: 12,fontWeight: FontWeight.w400),),
+                Text(widget.type=="shop"?widget.basketItem.product!.description:widget.basketItem.service!.short_description,style: TextStyle(color: Constants.colorGray,fontSize: 12,fontWeight: FontWeight.w400),),
                 SizedBox(height: 2,),
-                Text("${widget.basketItem.product!.pricing} TSW",style: TextStyle(color: Constants.colorBlack,fontWeight: FontWeight.w600,fontSize: 14),),
+                Text("${widget.type=="shop"?widget.basketItem.product!.pricing:(widget.basketItem.service!.base_price +widget.basketItem.service!.suggested_addons.fold(0, (sum, item) => sum + item.price)+widget.basketItem.service!.beverage_pairings.fold(0, (sum, item) => sum + item.price))} TSW",style: TextStyle(color: Constants.colorBlack,fontWeight: FontWeight.w600,fontSize: 14),),
               ],
             ),
           ),

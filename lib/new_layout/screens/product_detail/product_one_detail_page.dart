@@ -35,7 +35,11 @@ class _ProductOneDetailPageState extends State<ProductOneDetailPage> {
       if (serviceId != null) {
         WidgetsBinding.instance.addPostFrameCallback((_) {
           context.read<RestaurantNotifier>().getRestaurantServiceById(serviceId!);
-          context.read<RestaurantNotifier>().quantity=context.read<BasketProvider>().getServiceBasketCount(serviceId!);
+          int count=context.read<BasketProvider>().getServiceBasketCount(serviceId!);
+          if(count==0){
+            count=1;
+          }
+          context.read<RestaurantNotifier>().quantity= count;
         });
       }
 

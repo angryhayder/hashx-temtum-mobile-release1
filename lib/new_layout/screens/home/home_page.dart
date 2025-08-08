@@ -9,6 +9,7 @@ import 'package:tourist/data/merchant/merchant_model.dart';
 import 'package:tourist/data/shop/shop_model.dart';
 import 'package:tourist/new_layout/screens/basket_page.dart';
 import 'package:tourist/new_layout/screens/category_product_page.dart';
+import 'package:tourist/new_layout/screens/orders_page.dart';
 import 'package:tourist/new_layout/screens/product_two_detail_page.dart';
 import 'package:tourist/new_layout/screens/product_two_page.dart';
 import 'package:tourist/new_layout/utils/constants.dart';
@@ -78,12 +79,17 @@ class _HomePageState extends State<HomePage>
           children: [
             Row(
               children: [
-                const Text(
-                  "Welcome Back",
-                  style: TextStyle(
-                      color: Constants.colorBlack,
-                      fontSize: 20,
-                      fontWeight: FontWeight.w600),
+                InkWell(
+                  onTap: (){
+                    Navigator.of(context,rootNavigator: true).pushNamed(OrdersPage.routeName);
+                  },
+                  child: const Text(
+                    "Welcome Back",
+                    style: TextStyle(
+                        color: Constants.colorBlack,
+                        fontSize: 20,
+                        fontWeight: FontWeight.w600),
+                  ),
                 ),
                 const Spacer(),
                 IconButton(

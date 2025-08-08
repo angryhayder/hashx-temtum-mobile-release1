@@ -2,9 +2,16 @@
 
 
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:lottie/lottie.dart';
+import 'package:provider/provider.dart';
+import 'package:tourist/new_layout/providers/basket_provider.dart';
 import 'package:tourist/new_layout/screens/order_detail_page.dart';
 import 'package:tourist/new_layout/utils/constants.dart';
 import 'package:tourist/new_layout/widgets/order_history_item.dart';
+
+import '../../common/theme_model.dart';
+import '../../utils/assets.dart';
 
 class OrdersPage extends StatefulWidget{
   static const routeName="orders";
@@ -15,8 +22,20 @@ class OrdersPage extends StatefulWidget{
 }
 
 class _OrdersPageState extends State<OrdersPage>{
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+      context.read<BasketProvider>().getBasketHistory();
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
+    var basketProvider = context.watch<BasketProvider>();
+    final themeModel = context.watch<ThemeModel>();
+
     return Scaffold(
       backgroundColor: Constants.colorWhite,
       body: SafeArea(child: Column(
@@ -46,20 +65,57 @@ class _OrdersPageState extends State<OrdersPage>{
               ),
             ],
           ),
-          Container(
-            margin: const EdgeInsets.symmetric(horizontal: 12),
-            child: ListView.builder(
-                itemCount: 2,
-                shrinkWrap: true,
-                padding: const EdgeInsets.only(top: 20),
-                itemBuilder: (context,index){
-              return InkWell(
-                  onTap: (){
-                    Navigator.of(context,rootNavigator: true).pushNamed(OrderDetailPage.routeName);
-                  },
-                  child: const OrderHistoryItem());
-            }),
-          )
+
+          basketProvider.isLoading
+              ? SizedBox(
+              height: MediaQuery.of(context).size.height * 0.75,
+              child: Center(
+                child: SizedBox(
+                    height: 100,
+                    child: Lottie.asset("assets/images/progress.json")),
+              ))
+              : (basketProvider.basketHistory.isNotEmpty)
+              ?
+          Expanded(
+            child: Container(
+              margin: const EdgeInsets.symmetric(horizontal: 12),
+              child: ListView.builder(
+                  itemCount: context.watch<BasketProvider>().basketHistory.length,
+                  shrinkWrap: true,
+                  padding: const EdgeInsets.only(top: 20),
+                  itemBuilder: (context,index){
+                    var basket = context.watch<BasketProvider>().basketHistory.elementAt(index);
+                    return OrderHistoryItem(id: basket.id, image: basket.merchant.front_image, name: basket.merchant.first_name+" "+basket.merchant.last_name, totalItem: basket.items_count, totalPrice: basket.total,basketModel: basket,);
+              }),
+            ),
+          ):Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 30.0),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                const SizedBox(
+                  width: double.maxFinite,
+                ),
+                SvgPicture.asset(
+                  Assets.kNoItemImage,
+                  height: MediaQuery.of(context).size.height / 3,
+                ),
+                const SizedBox(
+                  height: 20,
+                ),
+                Text(
+                  'No orders !',
+                  style: themeModel
+                      .theme.appBarTheme.titleTextStyle!
+                      .copyWith(color: Colors.black87),
+                ),
+                SizedBox(
+                  height: MediaQuery.of(context).size.height / 5,
+                ),
+              ],
+            ),
+          ),
         ],
       )),
     );

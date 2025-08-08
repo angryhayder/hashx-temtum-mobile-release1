@@ -3,6 +3,8 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:provider/provider.dart';
+import 'package:tourist/common/restaurant_notifier.dart';
 import 'package:tourist/data/restaurant_service_model/service_variant_model.dart';
 import 'package:tourist/new_layout/models/variant_model.dart';
 import 'package:tourist/new_layout/utils/constants.dart';
@@ -12,9 +14,10 @@ class ProductConfigFeature extends StatefulWidget{
   String subTitle;
   bool isRequired;
   List<ServiceVariantModel>variants;
+  String type;
 
   ProductConfigFeature(
-      {super.key, required this.title, required this.subTitle, required this.isRequired, required this.variants});
+      {super.key, required this.title, required this.subTitle, required this.isRequired, required this.variants,required this.type});
 
   @override
   State<StatefulWidget> createState() =>_ProductConfigFeatureState();
@@ -50,7 +53,7 @@ class _ProductConfigFeatureState extends State<ProductConfigFeature>{
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               itemBuilder: (context,index){
-            return _buildVariant(widget.variants.elementAt(index));
+            return _buildVariant(context,widget.variants.elementAt(index));
           }),
           const SizedBox(height: 10,),
           Divider(color: Constants.colorGray.withValues(alpha: 0.3),),
@@ -60,7 +63,8 @@ class _ProductConfigFeatureState extends State<ProductConfigFeature>{
     );
   }
   
-  Widget _buildVariant(ServiceVariantModel variant){
+  Widget _buildVariant(BuildContext context,ServiceVariantModel variant){
+
     return Column(
       children: [
         const SizedBox(height: 10,),
@@ -76,6 +80,28 @@ class _ProductConfigFeatureState extends State<ProductConfigFeature>{
             ),
             GestureDetector(
               onTap: (){
+                if(widget.type=="addon"){
+                  List<ServiceVariantModel>ss=context.read<RestaurantNotifier>().addOns;
+                  if(context.read<RestaurantNotifier>().addOns.contains(variant)){
+                    ss.remove(variant);
+                    context.read<RestaurantNotifier>().addOns=ss;
+                  }else{
+                    ss.add(variant);
+                    context.read<RestaurantNotifier>().addOns=ss;
+                  }
+                }else{
+                  List<ServiceVariantModel>ss=context.read<RestaurantNotifier>().beverages;
+                  if(context.read<RestaurantNotifier>().beverages.contains(variant)){
+                    ss.remove(variant);
+                    context.read<RestaurantNotifier>().beverages=ss;
+                  }else{
+                    ss.add(variant);
+                    context.read<RestaurantNotifier>().beverages=ss;
+                  }
+                }
+                setState(() {
+
+                });
               },
               child: Center(
                 child: AnimatedSwitcher(
@@ -83,7 +109,7 @@ class _ProductConfigFeatureState extends State<ProductConfigFeature>{
                   transitionBuilder: (Widget child, Animation<double> animation) {
                     return ScaleTransition(scale: animation, child: child);
                   },
-                  child: true
+                  child: ((widget.type=="addon" && !context.watch<RestaurantNotifier>().addOns.contains(variant)) || (widget.type=="beverage" && !context.watch<RestaurantNotifier>().beverages.contains(variant)) )
                       ? SvgPicture.asset(
                     'assets/icons/ic_add_white.svg',
                     key: const ValueKey('icon1'),

@@ -113,6 +113,14 @@ class ExploreProvider extends ChangeNotifier {
   int? _selectedServiceIndex;
   int? get selectedServiceIndex => _selectedServiceIndex;
 
+  int _currentPage=1;
+  int get currentPage=>_currentPage;
+
+  void setCurrentPage(int page){
+    _currentPage=page;
+    notifyListeners();
+  }
+
   void showServiceDetails(int index) {
     _selectedServiceIndex = index;
     _currentSection = ExploreSection.serviceDetails;
@@ -127,9 +135,15 @@ class ExploreProvider extends ChangeNotifier {
 
   Future<void> getShops(String type)async{
     try{
-      isLoading=true;
-      services=[];
-      services = await _shopService.getShops(type);
+
+      if(currentPage==1){
+        isLoading=true;
+        services=[];
+        services = await _shopService.getShops(type);
+      }else{
+        services.addAll(await _shopService.getShops(type));
+      }
+
       if(services.isNotEmpty) {
         print(services[0].latitude);
         print(services[0].longitude);
@@ -146,6 +160,7 @@ class ExploreProvider extends ChangeNotifier {
       debugPrint(e.toString());
     }finally{
       isLoading=false;
+      notifyListeners();
     }
   }
 

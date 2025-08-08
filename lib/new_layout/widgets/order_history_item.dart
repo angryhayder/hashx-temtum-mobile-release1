@@ -1,12 +1,25 @@
 
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:tourist/data/basket/basket_model.dart';
 
+import '../screens/order_detail_page.dart';
 import '../utils/constants.dart';
 
 class OrderHistoryItem extends StatelessWidget{
-  const OrderHistoryItem({super.key});
+  int id;
+  String image;
+  String name;
+  String? datetime;
+  int totalItem;
+  double totalPrice;
+  BasketModel basketModel;
+
+
+  OrderHistoryItem(
+      {required this.id,required this.image, required this.name, this.datetime, required this.totalItem, required this.totalPrice,required this.basketModel});
 
   @override
   Widget build(BuildContext context) {
@@ -18,24 +31,25 @@ class OrderHistoryItem extends StatelessWidget{
             children: [
               ClipRRect(
                 borderRadius: const BorderRadius.all(Radius.circular(8)),
-                child: Image.asset("assets/images/sample_restaurant.png",width: 80,height: 80,fit: BoxFit.cover,),
+                child: CachedNetworkImage(imageUrl: image,width: 80,height: 80,fit: BoxFit.cover,),
               ),
               const SizedBox(width: 8,),
-              const Expanded(
+              Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text("Chakalaka Steak House",maxLines: 2,overflow: TextOverflow.ellipsis,style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w600),),
+                    Text(name,maxLines: 2,overflow: TextOverflow.ellipsis,style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w600),),
                     SizedBox(height: 2,),
+                    if(datetime!=null)
                     Row(
                       children: [
                         Icon(Icons.date_range_rounded,color: Constants.colorGray,size: 18,),
                         SizedBox(width: 4,),
-                        Text("20 Jul 8:00 PM",style: TextStyle(color: Constants.colorGray,fontSize: 14,fontWeight: FontWeight.w400),),
+                        Text(datetime??"",style: TextStyle(color: Constants.colorGray,fontSize: 14,fontWeight: FontWeight.w400),),
                       ],
                     ),
                     SizedBox(height: 2,),
-                    Text("2 Items - 73,30 TSW",style: TextStyle(color: Constants.colorGray,fontSize: 14,fontWeight: FontWeight.w400),),
+                    Text("${totalItem} Items - ${totalPrice} TSW",style: TextStyle(color: Constants.colorGray,fontSize: 14,fontWeight: FontWeight.w400),),
                   ],
                 ),
               ),
@@ -56,7 +70,7 @@ class OrderHistoryItem extends StatelessWidget{
                   )
                 ),
                 onPressed: (){
-
+                  Navigator.of(context,rootNavigator: true).pushNamed(OrderDetailPage.routeName,arguments: basketModel);
             }, child: const Text("View Order",style: TextStyle(color: Constants.colorBlack),)),
           )
         ],

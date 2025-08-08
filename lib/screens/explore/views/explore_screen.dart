@@ -23,6 +23,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+      context.read<ExploreProvider>().setCurrentPage(1);
       context.read<ExploreProvider>()
         ..showServicesList()
         ..getShops("all");
@@ -142,9 +143,11 @@ Widget _buildServiceItem(
     onTap: () {
       if (index == 0) {
         provider.showServiceDetails(index);
+        provider.setCurrentPage(1);
         provider.getShops("shop");
       } else if (index == 1) {
         provider.showServiceDetails(index);
+        provider.setCurrentPage(1);
         provider.getShops("restaurant");
       }
     },
@@ -191,6 +194,15 @@ Widget _buildServiceDetail(
             options: CarouselOptions(
               onPageChanged: (index, reason) {
                 provider.setCurrentCarouselIndex(index);
+                if(index==provider.services.length-2){
+                  if(provider.selectedServiceIndex==0){
+                    provider.setCurrentPage(provider.currentPage+1);
+                    provider.getShops("shop");
+                  }else{
+                    provider.setCurrentPage(provider.currentPage+1);
+                    provider.getShops("restaurant");
+                  }
+                }
               },
               initialPage: provider.currentCarouselIndex,
               enlargeFactor: 0.25,

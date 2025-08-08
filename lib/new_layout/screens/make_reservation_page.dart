@@ -3,8 +3,15 @@
 
 
 
+import 'dart:math';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
+import 'package:tourist/common/restaurant_notifier.dart';
+import 'package:tourist/new_layout/providers/basket_provider.dart';
+import 'package:tourist/new_layout/screens/basket_page.dart';
 import 'package:tourist/new_layout/utils/constants.dart';
 
 class MakeReservationPage extends StatefulWidget{
@@ -16,10 +23,11 @@ class MakeReservationPage extends StatefulWidget{
 }
 
 class _MakeReservationPageState extends State<MakeReservationPage>{
-  int guestCount=1;
 
   @override
   Widget build(BuildContext context) {
+    final restaurantNotifier = context.watch<RestaurantNotifier>();
+
     return Scaffold(
       backgroundColor: Constants.colorWhite,
       body: SafeArea(child: Column(
@@ -59,10 +67,11 @@ class _MakeReservationPageState extends State<MakeReservationPage>{
                 const SizedBox(height: 8,),
                 InkWell(
                   onTap: ()async{
-                    DateTime? picked = await showIOSDatePickerBottomSheet(context);
+                    DateTime? picked = await showIOSDatePickerBottomSheet(context,initialDate: DateFormat("yyyy-MM-dd").parse(context.read<RestaurantNotifier>().date));
                     if (picked != null) {
                       print("Picked Date: $picked");
-                    }
+                      context.read<RestaurantNotifier>().date=DateFormat("yyyy-MM-dd").format(picked);
+                  }
                   },
                   child: Container(
                     decoration: BoxDecoration(
@@ -70,10 +79,10 @@ class _MakeReservationPageState extends State<MakeReservationPage>{
                       border: Border.all(color: Constants.colorSecondaryBackground,width: 1,style: BorderStyle.solid),
                     ),
                     padding: const EdgeInsets.symmetric(horizontal: 12,vertical: 8),
-                    child: const Row(
+                    child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text("Sunday 20th July",style: TextStyle(color: Constants.colorBlack,fontWeight: FontWeight.w600,fontSize: 16),),
+                        Text("${DateFormat("EEEE dd MMM").format(DateFormat("yyyy-MM-dd").parse(context.read<RestaurantNotifier>().date))}",style: TextStyle(color: Constants.colorBlack,fontWeight: FontWeight.w600,fontSize: 16),),
                         Icon(Icons.date_range,color: Constants.colorBlack,size: 20,)
                       ],
                     ),
@@ -84,9 +93,13 @@ class _MakeReservationPageState extends State<MakeReservationPage>{
                 const SizedBox(height: 8,),
                 InkWell(
                   onTap: ()async{
-                    final result = await showTimeRangePicker(context);
+                    final result = await showTimeRangePicker(context,fromTime: context.read<RestaurantNotifier>().fromTime,toTime: context.read<RestaurantNotifier>().toTime);
                     if (result != null) {
                       print("Start: ${result['start']}, End: ${result['end']}");
+                      if(result['start']!=null && result['end']!=null){
+                        context.read<RestaurantNotifier>().fromTime=result['start']!;
+                        context.read<RestaurantNotifier>().toTime=result['end']!;
+                      }
                     }
                   },
                   child: Container(
@@ -95,17 +108,17 @@ class _MakeReservationPageState extends State<MakeReservationPage>{
                       border: Border.all(color: Constants.colorSecondaryBackground,width: 1,style: BorderStyle.solid),
                     ),
                     padding: const EdgeInsets.symmetric(horizontal: 12,vertical: 8),
-                    child: const Row(
+                    child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Text("8:00 PM",style: TextStyle(color: Constants.colorBlack,fontWeight: FontWeight.w600,fontSize: 16),),
+                            Text("${context.watch<RestaurantNotifier>().fromTime}",style: TextStyle(color: Constants.colorBlack,fontWeight: FontWeight.w600,fontSize: 16),),
                             SizedBox(width: 4,),
                             Icon(Icons.arrow_forward_outlined,color: Constants.colorBlack,size: 20,),
                             SizedBox(width: 4,),
-                            Text("10:00 PM",style: TextStyle(color: Constants.colorBlack,fontWeight: FontWeight.w600,fontSize: 16),),
+                            Text("${context.watch<RestaurantNotifier>().toTime}",style: TextStyle(color: Constants.colorBlack,fontWeight: FontWeight.w600,fontSize: 16),),
                           ],
                         ),
                         Icon(Icons.access_time,color: Constants.colorBlack,size: 20,)
@@ -128,19 +141,17 @@ class _MakeReservationPageState extends State<MakeReservationPage>{
                       GestureDetector(
                         onTap: (){
                           setState(() {
-                            if(guestCount>1){
-                              guestCount--;
+                            if(context.read<RestaurantNotifier>().guestCount>1){
+                              context.read<RestaurantNotifier>().guestCount=context.read<RestaurantNotifier>().guestCount-1;
                             }
                           });
                         },
                         child: const Icon(Icons.remove,color: Constants.colorBlack,),
                       ),
-                      Text("$guestCount Guests",style: const TextStyle(color: Constants.colorBlack,fontWeight: FontWeight.w600,fontSize: 16),),
+                      Text("${context.watch<RestaurantNotifier>().guestCount} Guests",style: const TextStyle(color: Constants.colorBlack,fontWeight: FontWeight.w600,fontSize: 16),),
                       GestureDetector(
                         onTap: (){
-                          setState(() {
-                            guestCount++;
-                          });
+                          context.read<RestaurantNotifier>().guestCount=context.read<RestaurantNotifier>().guestCount+1;
                         },
                         child: const Icon(Icons.add,color: Constants.colorBlack,),
                       ),
@@ -160,7 +171,12 @@ class _MakeReservationPageState extends State<MakeReservationPage>{
                         ),
                       ),
                       onPressed: (){
+                        context.read<BasketProvider>().addServiceToBasket(restaurantNotifier.restaurantServiceModel!.id, restaurantNotifier.quantity,DateFormat("yyyy-MM-dd HH:mm").format(DateFormat("yyyy-MM-dd hh:mm a").parse(restaurantNotifier.date+" "+restaurantNotifier.fromTime)),DateFormat("yyyy-MM-dd HH:mm").format(DateFormat("yyyy-MM-dd hh:mm a").parse(restaurantNotifier.date+" "+restaurantNotifier.toTime)),restaurantNotifier.addOns.map((addOn)=>addOn.name).toList(),restaurantNotifier.beverages.map((beverage)=>beverage.name).toList(),restaurantNotifier.guestCount).then((value){
+                          Navigator.popUntil(context, (route) => route.isFirst);
+                          Navigator.of(context,rootNavigator: true).pushNamed(BasketPage.routeName);
+                        }).onError((error,stack){
 
+                        });
                       }, child: const Text("Continue",style: TextStyle(color: Constants.colorWhite),)),
                 ),
                 const SizedBox(height: 16,),
@@ -230,10 +246,11 @@ class _MakeReservationPageState extends State<MakeReservationPage>{
   }
 
 
-  Future<Map<String, String>?> showTimeRangePicker(BuildContext rootContext) async {
+  Future<Map<String, String>?> showTimeRangePicker(BuildContext rootContext,
+      {String? fromTime,String? toTime}) async {
     final timeSlots = generateTimeSlots();
-    int startIndex = 16; // 8:00 AM
-    int endIndex = 20;   // 10:00 AM
+    int startIndex = fromTime!=null?timeSlots.indexOf(fromTime!):16;
+    int endIndex = toTime!=null?timeSlots.indexOf(toTime!):18;
 
     FixedExtentScrollController startController =
     FixedExtentScrollController(initialItem: startIndex);

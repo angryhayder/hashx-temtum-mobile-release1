@@ -1,5 +1,8 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:lottie/lottie.dart';
+import 'package:tourist/data/basket/basket_model.dart';
 import 'package:tourist/new_layout/utils/constants.dart';
 import 'package:tourist/new_layout/widgets/heading_widget.dart';
 
@@ -12,6 +15,17 @@ class OrderDetailPage extends StatefulWidget {
 }
 
 class _OrderDetailPageState extends State<OrderDetailPage> {
+  BasketModel? basketModel;
+  bool _isInitialized = false;
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_isInitialized) {
+      final args = ModalRoute.of(context)?.settings.arguments as BasketModel?;
+      basketModel = args;
+      _isInitialized = true;
+    }
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -44,7 +58,15 @@ class _OrderDetailPageState extends State<OrderDetailPage> {
               ),
             ],
           ),
-          Expanded(child: SingleChildScrollView(
+          basketModel==null
+              ? SizedBox(
+              height: MediaQuery.of(context).size.height * 0.75,
+              child: Center(
+                child: SizedBox(
+                    height: 100,
+                    child: Lottie.asset("assets/images/progress.json")),
+              ))
+              : Expanded(child: SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -74,14 +96,14 @@ class _OrderDetailPageState extends State<OrderDetailPage> {
                             children: [
                               const Text("Purchase",style: TextStyle(color: Constants.colorBlack,fontSize: 20,fontWeight: FontWeight.w700),),
                               const SizedBox(height: 2,),
-                              RichText(text: const TextSpan(text: "From ",style: TextStyle(color: Constants.colorGray,fontSize: 14,fontWeight: FontWeight.w400),children: [
-                                TextSpan(text: "Costco Wholesale",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400,decoration: TextDecoration.underline))
+                              RichText(text:  TextSpan(text: "From ",style: TextStyle(color: Constants.colorGray,fontSize: 14,fontWeight: FontWeight.w400),children: [
+                                TextSpan(text: basketModel!.merchant.first_name+" "+basketModel!.merchant.last_name,style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400,decoration: TextDecoration.underline))
                               ]))
                             ],
                           ),
                           ClipRRect(
                             borderRadius: const BorderRadius.all(Radius.circular(8)),
-                            child: Image.asset("assets/images/sample_restaurant.png",height: 72,width: 72,fit: BoxFit.cover,),
+                            child: CachedNetworkImage(imageUrl: basketModel!.merchant.front_image,height: 72,width: 72,fit: BoxFit.cover,),
                           )
                         ],
                       ),
@@ -98,29 +120,34 @@ class _OrderDetailPageState extends State<OrderDetailPage> {
                       const SizedBox(height: 10,),
                       HeadingWidget("Purchase Details"),
                       const SizedBox(height: 4,),
-                      const Text("3 Items included",style: TextStyle(color: Constants.colorGray,fontSize: 14,fontWeight: FontWeight.w400),),
+                      Text("${basketModel!.items_count} Items included",style: TextStyle(color: Constants.colorGray,fontSize: 14,fontWeight: FontWeight.w400),),
                       const SizedBox(height: 10,),
                       ListView.builder(
-                          itemCount: 3,
+                          itemCount: basketModel!.items.length,
                           shrinkWrap: true,
                           physics: const NeverScrollableScrollPhysics(),
                           itemBuilder: (context,index){
-                            return _buildProductItem();
+                            var basketItem=basketModel!.items.elementAt(index);
+                            if(basketModel!.merchant.business_nature=="shop"){
+                              return _buildProductItem(basketItem.quantity,basketItem.product!.name,basketItem.product!.description,basketItem.product!.pricing);
+                            }else{
+                              return _buildProductItem(basketItem.quantity,basketItem.service!.public_name,basketItem.service!.short_description,basketItem.service!.base_price);
+                            }
                           }),
                       const SizedBox(height: 20,),
                       const Divider(color: Constants.colorGray2,),
                       const SizedBox(height: 10,),
                       HeadingWidget("Summary"),
                       const SizedBox(height: 16,),
-                      const Row(
+                      Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text("Items",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
-                          Text("73,00 TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
+                          Text("${basketModel!.total-basketModel!.service_fees} TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
                         ],
                       ),
                       const SizedBox(height: 16,),
-                      const Row(
+                      Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Row(
@@ -130,15 +157,15 @@ class _OrderDetailPageState extends State<OrderDetailPage> {
                               Icon(Icons.info_outline,color: Constants.colorBlack,size: 14,),
                             ],
                           ),
-                          Text("0,30 TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
+                          Text("${basketModel!.service_fees} TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
                         ],
                       ),
                       const SizedBox(height: 16,),
-                      const Row(
+                      Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text("Total",style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w700),),
-                          Text("73,30 TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w700),),
+                          Text("${basketModel!.total} TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w700),),
                         ],
                       ),
                       const SizedBox(height: 40,)
@@ -160,7 +187,7 @@ class _OrderDetailPageState extends State<OrderDetailPage> {
                   ),
                 ),
                 onPressed: (){
-                  Navigator.of(context).pop();
+                  Navigator.of(context).popUntil((route)=>route.isFirst);
                 }, child: const Text("Reorder",style: TextStyle(color: Constants.colorWhite),)),
           ),
         ],
@@ -168,28 +195,28 @@ class _OrderDetailPageState extends State<OrderDetailPage> {
     );
   }
 
-  Widget _buildProductItem(){
+  Widget _buildProductItem(int quantity,String name,String description,double price){
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 4,vertical: 4),
       margin: const EdgeInsets.symmetric(vertical: 4),
-      child: const Row(
+      child: Row(
         children: [
           Expanded(
               flex: 1,
-              child: Text("1X",style: TextStyle(color: Constants.colorBlack,fontSize: 16),)),
+              child: Text("${quantity}X",style: TextStyle(color: Constants.colorBlack,fontSize: 16),)),
           Expanded(
               flex: 5,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text("Classic Beef Burger",style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w500),),
+                  Text("${name}",style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w500),),
                   SizedBox(height: 4,),
-                  Text("1x Extra Cheese, 1x Diet Coke",style: TextStyle(color: Constants.colorGray,fontSize: 14,fontWeight: FontWeight.w400),)
+                  Text("${description}",style: TextStyle(color: Constants.colorGray,fontSize: 14,fontWeight: FontWeight.w400),)
                 ],
               )),
           Expanded(
               flex: 2,
-              child: Text("41,00 TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w500),)),
+              child: Text("${price} TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w500),)),
 
         ],
       ),

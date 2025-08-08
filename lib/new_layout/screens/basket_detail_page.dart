@@ -102,7 +102,13 @@ class _BasketDetailPageState extends State<BasketDetailPage> {
                         ],
                       ),
                       IconButton(
-                          onPressed: () {},
+                          onPressed: () {
+                            context.read<BasketProvider>().deleteBasket(context.read<BasketProvider>().basketModel!.id).then((value){
+                              Navigator.of(context).pop();
+                            }).onError((error,stack){
+
+                            });
+                          },
                           icon: SvgPicture.asset("assets/icons/ic_delete.svg"))
                     ],
                   ),
@@ -209,7 +215,7 @@ class _BasketDetailPageState extends State<BasketDetailPage> {
                           itemBuilder: (context,index){
                             BasketItemModel basketItem=context.watch<BasketProvider>().basketModel!.items.elementAt(index);
 
-                            return BasketProductItemCard(basketItem);
+                            return BasketProductItemCard(basketItem,context.read<BasketProvider>().basketModel!.merchant.business_nature);
                       }),
                       const SizedBox(height: 10,),
                       Align(

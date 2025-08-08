@@ -9,6 +9,7 @@ import 'package:tourist/common/restaurant_notifier.dart';
 import 'package:tourist/data/restaurant_service_model/restaurant_service_model.dart';
 import 'package:tourist/new_layout/models/variant_model.dart';
 import 'package:tourist/new_layout/models/variant_type_model.dart';
+import 'package:tourist/new_layout/providers/basket_provider.dart';
 import 'package:tourist/new_layout/screens/make_reservation_page.dart';
 import 'package:tourist/new_layout/utils/constants.dart';
 import 'package:tourist/new_layout/widgets/product_config_feature.dart';
@@ -31,7 +32,11 @@ class _ProductOneConfigurePageState extends State<ProductOneConfigurePage>{
     super.didChangeDependencies();
     if (!_isInitialized) {
       final args = ModalRoute.of(context)?.settings.arguments as RestaurantServiceModel;
-      restaurantServiceModel = args;
+      WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+        restaurantServiceModel = args;
+        context.read<RestaurantNotifier>().addOns=context.read<BasketProvider>().getServiceAddOns(restaurantServiceModel!.id);
+        context.read<RestaurantNotifier>().beverages=context.read<BasketProvider>().getServiceBeverages(restaurantServiceModel!.id);
+      });
       _isInitialized = true;
     }
   }
@@ -85,9 +90,9 @@ class _ProductOneConfigurePageState extends State<ProductOneConfigurePage>{
                 children: [
                   const SizedBox(height: 20,),
                   if(restaurantServiceModel!.suggested_addons.isNotEmpty)
-                    ProductConfigFeature(title: "Choose Add-Ons", subTitle: "", isRequired: false, variants: restaurantServiceModel!.suggested_addons),
+                    ProductConfigFeature(title: "Choose Add-Ons", subTitle: "", isRequired: false, variants: restaurantServiceModel!.suggested_addons,type: "addon",),
                   if(restaurantServiceModel!.beverage_pairings.isNotEmpty)
-                    ProductConfigFeature(title: "Suggested Beverages", subTitle: "", isRequired: false, variants: restaurantServiceModel!.beverage_pairings),
+                    ProductConfigFeature(title: "Suggested Beverages", subTitle: "", isRequired: false, variants: restaurantServiceModel!.beverage_pairings,type: "beverage",),
 
                   // ListView.builder(
                   //     itemCount: variantTypes.length,
@@ -159,7 +164,7 @@ class _ProductOneConfigurePageState extends State<ProductOneConfigurePage>{
                       ),
                       onPressed: (){
                         Navigator.of(context,rootNavigator: true).pushNamed(MakeReservationPage.routeName);
-                      }, child: Text("Add ${restaurantNotifier.quantity} for ${restaurantNotifier.quantity*restaurantServiceModel!.base_price} TSW",style: TextStyle(color: Constants.colorWhite),)),
+                      }, child: Text("Add ${restaurantNotifier.quantity} for ${restaurantNotifier.quantity*(restaurantServiceModel!.base_price + restaurantNotifier.addOns.fold(0, (sum, item) => sum + item.price) + restaurantNotifier.beverages.fold(0, (sum, item) => sum + item.price))} TSW",style: TextStyle(color: Constants.colorWhite),)),
                 )
               ],
             ),
