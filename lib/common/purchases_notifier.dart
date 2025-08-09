@@ -23,7 +23,7 @@ class PurchasesNotifier with ChangeNotifier {
       final clientSecret = await _txService.purchase(amount: int.parse(amount), paymentMethodId: paymentMethodId);
       await _stripe.confirmPayment(paymentIntentClientSecret: clientSecret);
 
-      ToastUtils.show("Payment made succcessfully!");
+      ToastUtils.show("Payment made successfully!");
     } on StripeException catch (e) {
       if (e.error.code == FailureCode.Failed) {
         ToastUtils.show("Card not accepted. Please verify your card!");

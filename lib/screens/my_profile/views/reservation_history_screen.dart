@@ -77,7 +77,7 @@ class _ReservationHistoryScreenState extends State<ReservationHistoryScreen> {
                             title: Text(item.item.publicName),
                             subtitle: Text("Qty: ${item.count}"),
                             trailing: Text(
-                                "\$${(item.item.basePrice * item.count).toStringAsFixed(2)}"),
+                                "${(item.item.basePrice * item.count).toStringAsFixed(2)} TSW"),
                           );
                         }).toList(),
                       );

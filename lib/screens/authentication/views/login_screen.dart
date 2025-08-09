@@ -156,7 +156,7 @@ class _LoginScreenState extends State<_LoginScreen> {
                                   suffixIcon: IconButton(
                                     onPressed: () => setState(() => isPasswordVisible = !isPasswordVisible),
                                     icon: Icon(
-                                      isPasswordVisible ? Icons.visibility_off : Icons.visibility_outlined,
+                                      isPasswordVisible ? Icons.visibility_outlined : Icons.visibility_off,
                                       color: isPasswordVisible ? themeModel.accentColor : themeModel.secondTextColor,
                                     ),
                                   ),

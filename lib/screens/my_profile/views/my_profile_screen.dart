@@ -20,7 +20,8 @@ class MyProfileScreen extends StatelessWidget {
     return Scaffold(
       body: Column(
         children: [
-          const _AppBar(),
+          // const _AppBar(),
+          SizedBox(height: 20,),
           Expanded(
             child: GestureDetector(
               onTap: FocusScope.of(context).unfocus,
@@ -51,8 +52,8 @@ class MyProfileScreen extends StatelessWidget {
                           onPressed: () async {
                             final auth = context.read<Auth>();
                             await auth.logout();
-                            // Navigator.pushReplacementNamed(context, LoginScreen.routeName);
-                            Navigator.of(context, rootNavigator: true).pushNamed(LoginScreen.routeName);
+                                                      // Navigator.pushReplacementNamed(context, LoginScreen.routeName);
+                            Navigator.of(context,rootNavigator: true).pushNamed(LoginScreen.routeName);
                           },
                           icon: const Icon(Icons.logout, color: Colors.red),
                         ),
@@ -66,7 +67,7 @@ class MyProfileScreen extends StatelessWidget {
                         ),
                         _MyProfileCard(title: "Security", onPressed: () {}),
                         _MyProfileCard(title: "Help & Support", onPressed: () {}),
-                        _MyProfileCard(title: "Legaly", onPressed: () {}),
+                        _MyProfileCard(title: "Legal", onPressed: () {}),
                       ],
                     ),
                   ),

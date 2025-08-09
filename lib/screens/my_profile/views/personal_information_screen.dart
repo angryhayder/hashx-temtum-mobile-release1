@@ -188,7 +188,7 @@ class _PersonalInformationScreenState extends State<PersonalInformationScreen> {
                           controller: postalCodeController,
                           textCapitalization: TextCapitalization.words,
                           textInputAction: TextInputAction.next,
-                          keyboardType: const TextInputType.numberWithOptions(),
+                          keyboardType: TextInputType.text,
                           inputFormatters: [
                             FilteringTextInputFormatter.digitsOnly
                           ],

@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:tourist/common/config_notifer.dart';
 import 'package:tourist/common/theme_model.dart';
 import 'package:tourist/data/payment_method/payment_method.dart';
+import 'package:tourist/new_layout/utils/constants.dart';
 import 'package:tourist/screens/my_payment_methods/cards/payment_method_card.dart';
 import 'package:tourist/common/payment_methods_notifer.dart';
 import 'package:tourist/widgets/buttons/default_button.dart';
@@ -113,22 +114,29 @@ class _MyPaymentMethodsState extends State<MyPaymentMethods> {
                 ),
                 child: Row(
                   children: [
-                    TextButton(
-                      style: TextButton.styleFrom(
-                        backgroundColor: themeModel.backgroundColor,
-                        shape: const CircleBorder(),
-                        elevation: 0,
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.all(5),
-                        child: Icon(
-                          Icons.arrow_back,
-                          size: 18,
-                          color: themeModel.textColor,
-                        ),
-                      ),
-                      onPressed: () => Navigator.pop(context),
+                    DefaultButton(
+                      width: 80,
+                      height: 45,
+                      color: themeModel.thirdTextColor,
+                      onPressed:  () => Navigator.pop(context),
+                      child: Text("Back",style: TextStyle(color: themeModel.accentColor),),
                     ),
+                    // TextButton(
+                    //   style: TextButton.styleFrom(
+                    //     backgroundColor: themeModel.backgroundColor,
+                    //     shape: const CircleBorder(),
+                    //     elevation: 0,
+                    //   ),
+                    //   child: Padding(
+                    //     padding: const EdgeInsets.all(5),
+                    //     child: Icon(
+                    //       Icons.arrow_back,
+                    //       size: 18,
+                    //       color: themeModel.textColor,
+                    //     ),
+                    //   ),
+                    //   onPressed: () => Navigator.pop(context),
+                    // ),
                     const Spacer(),
                     if (widget.action == MyPaymentMethodsAction.pay)
                       DefaultButton(
@@ -140,8 +148,14 @@ class _MyPaymentMethodsState extends State<MyPaymentMethods> {
                         onPressed: selectedCard != null
                             ? () => Navigator.pop(context, selectedCard!)
                             : null,
-                        child: Text(
-                            "Pay${widget.amount != null ? " ${widget.amount} ${configNotifier.config?.symbol}" : ""}"),
+                        child: Row(
+                          children: [
+                            Text(
+                                "Pay${widget.amount != null ? " ${widget.amount} ${configNotifier.config?.symbol}" : ""}"),
+                            SizedBox(width: 8,),
+                            Icon(Icons.arrow_forward,color: Constants.colorWhite,)
+                          ],
+                        ),
                       ),
                   ],
                 ),

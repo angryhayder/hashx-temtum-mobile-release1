@@ -36,7 +36,9 @@ class Endpoints {
   static String deleteBasketItem(int itemId) => '/baskets/items/$itemId';
   static String updateBasketItemQuantity(int itemId) => '/baskets/items/$itemId';
   static String touristBasket ='/baskets';
+  static String basketHistory ='/baskets/history';
   static String purchaseBasket(int basketId) => '/baskets/purchase/$basketId';
+  static String deleteBasket(int basketId) => '/baskets/$basketId';
 
   static String getRestaurantServiceById(int serviceId) => '/restaurant-service/$serviceId';
   static String getRestaurantServices(int merchantId) => '/restaurant-service/merchant/$merchantId';

@@ -52,6 +52,18 @@ class _DepositBottomSheetState extends State<DepositBottomSheet> {
     setState(() {});
   }
 
+  void onUSDPriceChanged(String value) {
+    final configNotifier = context.read<ConfigNotifier>();
+    final conversionRate = configNotifier.config!.conversionRate;
+
+    if (value.isEmpty) {
+      tswController.clear();
+    } else {
+      tswController.text = (num.parse(value) / conversionRate).removeDecimalZeroFormat;
+    }
+    setState(() {});
+  }
+
   String? get tswPrice {
     final price = num.tryParse(tswController.text);
 
@@ -100,7 +112,8 @@ class _DepositBottomSheetState extends State<DepositBottomSheet> {
                   ),
                 ),
                 _TSWField(controller: tswController, onChanged: onTSWPriceChanged),
-                _USDField(controller: usdController),
+                _TSWField(controller: usdController, onChanged: onUSDPriceChanged),
+                // _USDField(controller: usdController),
                 Padding(
                   padding: const EdgeInsets.only(bottom: 20),
                   child: DefaultButton(

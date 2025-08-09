@@ -6,6 +6,7 @@ import 'package:tourist/data/explore/category_model.dart';
 import 'package:tourist/data/explore/restaurant/booking_request_model.dart';
 import 'package:tourist/data/explore/restaurant/service_model.dart';
 import 'package:tourist/data/explore/shop/product_model.dart';
+import 'package:tourist/data/restaurant_service_model/service_variant_model.dart';
 import 'package:tourist/utils/api_client.dart';
 import 'package:tourist/utils/endpoints.dart';
 
@@ -14,6 +15,34 @@ class BasketService {
     final body = {
       "items": [
         {"product_id": productId, "quantity": quantity}
+      ]
+    };
+    print(body);
+
+    final result = await ApiClient.post(Endpoints.addToBasket,
+        isAuthRequired: true, body: body);
+    final data = json.decode(result.body);
+
+    print(data);
+    if (result.statusCode == 201) {
+      return BasketModel.fromJson(data['result']);
+    } else {
+      throw AppException(
+          errorCode: result.statusCode,
+          message: data['error'] ?? "Unknown Error!");
+    }
+  }
+
+  Future<BasketModel> addServiceToBasket(int serviceId, int quantity,String from,String to, List<String>addOns, List<String>beverages,int guestCount) async {
+    final body = {
+      "items": [
+        {"service_id": serviceId, "quantity": quantity,"data":{
+          "from":from,
+          "to":to,
+          "add_ons":addOns,
+          "beverage_pairings":beverages,
+          "guests_count":guestCount
+        }}
       ]
     };
     print(body);
@@ -100,4 +129,36 @@ class BasketService {
     }
   }
 
+
+
+  Future<bool> deleteBasket(int basketId) async {
+    final result = await ApiClient.delete(
+        Endpoints.deleteBasket(basketId), isAuthRequired: true);
+
+    final data = json.decode(result.body);
+
+    if (result.statusCode == 200) {
+      return true;
+    } else {
+      throw AppException(errorCode: result.statusCode,
+          message: data['error'] ?? "Unknown Error!");
+    }
+  }
+
+
+  Future<List<BasketModel>> getBasketHistory() async {
+    final result = await ApiClient.get(
+        Endpoints.basketHistory, isAuthRequired: true);
+
+    final data = json.decode(result.body);
+
+    if (result.statusCode == 200) {
+      return List.from(data['result'])
+          .map((e) => BasketModel.fromJson(e))
+          .toList();
+    } else {
+      throw AppException(errorCode: result.statusCode,
+          message: data['error'] ?? "Unknown Error!");
+    }
+  }
 }
