@@ -117,7 +117,7 @@ class _MyPaymentMethodsState extends State<MyPaymentMethods> {
                     DefaultButton(
                       width: 80,
                       height: 45,
-                      color: themeModel.thirdTextColor,
+                      color: themeModel.backgroundColor,
                       onPressed:  () => Navigator.pop(context),
                       child: Text("Back",style: TextStyle(color: themeModel.accentColor),),
                     ),
@@ -148,13 +148,16 @@ class _MyPaymentMethodsState extends State<MyPaymentMethods> {
                         onPressed: selectedCard != null
                             ? () => Navigator.pop(context, selectedCard!)
                             : null,
-                        child: Row(
-                          children: [
-                            Text(
-                                "Pay${widget.amount != null ? " ${widget.amount} ${configNotifier.config?.symbol}" : ""}"),
-                            SizedBox(width: 8,),
-                            Icon(Icons.arrow_forward,color: Constants.colorWhite,)
-                          ],
+                        child: Center(
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                  "Pay${widget.amount != null ? " ${widget.amount} ${configNotifier.config?.symbol}" : ""}"),
+                              SizedBox(width: 8,),
+                              Icon(Icons.arrow_forward,color: Constants.colorWhite,)
+                            ],
+                          ),
                         ),
                       ),
                   ],

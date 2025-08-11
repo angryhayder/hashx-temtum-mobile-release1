@@ -118,7 +118,7 @@ class _ServiceItemsScreenState extends State<ServiceItemsScreen> {
                             crossAxisSpacing: 12,
                             childAspectRatio:
                                 !isShop
-                                    ? 1.4
+                                    ? 1.26
                                     : 0.62,
                           ),
                           itemBuilder: (context, index) {

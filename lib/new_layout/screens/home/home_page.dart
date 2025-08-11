@@ -44,7 +44,7 @@ class _HomePageState extends State<HomePage>
   final List<String> tabs = ['All', 'Restaurants', 'Grocery', 'Convenience'];
 
 
-  void callData()async{
+  Future<void> callData()async{
     final position = await Utils.getUserCoordinates();
     context.read<HomeNotifier>().setPosition(position);
     context.read<HomeNotifier>().getFastestRestaurantNearYou();
@@ -55,7 +55,7 @@ class _HomePageState extends State<HomePage>
     context.read<HomeNotifier>().getFeaturedGroceryStores();
     context.read<HomeNotifier>().getTrySomethingNew();
     context.read<HomeNotifier>().getAllShops();
-    context.read<HomeNotifier>().getAllExperiences();
+    await context.read<HomeNotifier>().getAllExperiences();
   }
 
   @override
@@ -137,456 +137,462 @@ class _HomePageState extends State<HomePage>
               height: 12,
             ),
             Expanded(
-                child: SingleChildScrollView(
-              scrollDirection: Axis.vertical,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: Row(
-                      children: [
-                        CustomChip("Offers",
-                            SvgPicture.asset("assets/icons/ic_offers.svg")),
-                        CustomChip(
-                            "Make Reservation",
-                            SvgPicture.asset(
-                                "assets/icons/ic_reservation.svg")),
-                        CustomChip("Deliver",
-                            SvgPicture.asset("assets/icons/ic_deliver.svg")),
-                        CustomChip("Experience",
-                            SvgPicture.asset("assets/icons/ic_experience.svg")),
-                      ],
+                child: RefreshIndicator(
+                  onRefresh: ()async{
+                    await callData();
+                  },
+                  child: SingleChildScrollView(
+                                scrollDirection: Axis.vertical,
+                    physics: const AlwaysScrollableScrollPhysics(),
+                                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Row(
+                        children: [
+                          CustomChip("Offers",
+                              SvgPicture.asset("assets/icons/ic_offers.svg")),
+                          CustomChip(
+                              "Make Reservation",
+                              SvgPicture.asset(
+                                  "assets/icons/ic_reservation.svg")),
+                          CustomChip("Deliver",
+                              SvgPicture.asset("assets/icons/ic_deliver.svg")),
+                          CustomChip("Experience",
+                              SvgPicture.asset("assets/icons/ic_experience.svg")),
+                        ],
+                      ),
                     ),
-                  ),
-                  const SizedBox(
-                    height: 20,
-                  ),
-                  CustomHeading("Fastest near you",(){
-                    Navigator.of(context,rootNavigator: true).pushNamed(CategoryProductPage.routeName, arguments: {'categoryType': "fastest_near_you",'categoryName': "Fastest near you"},);
-                  }),
-                  const SizedBox(
-                    height: 20,
-                  ),
-                  SizedBox(
-                    height: 200,
-                    child: ListView.builder(
-                        scrollDirection: Axis.horizontal,
+                    const SizedBox(
+                      height: 20,
+                    ),
+                    CustomHeading("Fastest near you",(){
+                      Navigator.of(context,rootNavigator: true).pushNamed(CategoryProductPage.routeName, arguments: {'categoryType': "fastest_near_you",'categoryName': "Fastest near you"},);
+                    }),
+                    const SizedBox(
+                      height: 20,
+                    ),
+                    SizedBox(
+                      height: 200,
+                      child: ListView.builder(
+                          scrollDirection: Axis.horizontal,
+                          shrinkWrap: true,
+                          itemCount: context.watch<HomeNotifier>().fastestRestaurantNearYou.length,
+                          itemBuilder: (context, index) {
+                            MerchantModel merchant=context.watch<HomeNotifier>().fastestRestaurantNearYou.elementAt(index);
+
+                            return  InkWell(
+                                onTap: (){
+                                  if(merchant.business_nature=="shop"){
+                                    Navigator.of(context,rootNavigator: true).pushNamed(ProductTwoPage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
+                                  }else{
+                                    Navigator.of(context,rootNavigator: true).pushNamed(ProductOnePage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
+                                  }
+                            },
+                            child:StoreCard(
+                              storeName: merchant.shop_name,
+                              priceStartingAt: "2.30 TSW",
+                              storeTag: "Delivery Fee",
+                              storeRating: "4.5",
+                              storeDuration: "20 - 30 min",
+                              storeImage: merchant.shop_front_image,
+                              showSubheading: true,
+                            ));
+                          }),
+                    ),
+                    const SizedBox(
+                      height: 10,
+                    ),
+                    Divider(
+                      color: Constants.colorGray.withValues(alpha: 0.3),
+                    ),
+                    const SizedBox(
+                      height: 10,
+                    ),
+                    CustomHeading("Today's offers",(){
+                      Navigator.of(context,rootNavigator: true).pushNamed(CategoryProductPage.routeName, arguments: {'categoryType': "todays_offer",'categoryName': "Today's offers"},);
+                    }),
+                    const SizedBox(
+                      height: 20,
+                    ),
+                    SizedBox(
+                      height: 200,
+                      child: ListView.builder(
+                          scrollDirection: Axis.horizontal,
+                          shrinkWrap: true,
+                          itemCount: context.watch<HomeNotifier>().todaysOffer.length,
+                          itemBuilder: (context, index) {
+                            MerchantModel merchant=context.watch<HomeNotifier>().todaysOffer.elementAt(index);
+
+                            return  InkWell(
+                                onTap: (){
+                                  if(merchant.business_nature=="shop"){
+                                    Navigator.of(context,rootNavigator: true).pushNamed(ProductTwoPage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
+                                  }else{
+                                    Navigator.of(context,rootNavigator: true).pushNamed(ProductOnePage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
+                                  }
+                            },
+                            child:StoreCard(
+                              storeName: merchant.shop_name,
+                              priceStartingAt: "2.30 TSW",
+                              storeTag: "Delivery Fee",
+                              storeRating: "4.5",
+                              storeDuration: "20 - 30 min",
+                              storeImage: merchant.shop_front_image,
+                              showSubheading: true,
+                            ));
+                          }),
+                    ),
+                    const SizedBox(
+                      height: 10,
+                    ),
+                    Divider(
+                      color: Constants.colorGray.withValues(alpha: 0.3),
+                    ),
+
+                    ListView.builder(
+                        itemCount: context.watch<HomeNotifier>().featuredRestaurants.length,
+                        physics: const NeverScrollableScrollPhysics(),
                         shrinkWrap: true,
-                        itemCount: context.watch<HomeNotifier>().fastestRestaurantNearYou.length,
-                        itemBuilder: (context, index) {
-                          MerchantModel merchant=context.watch<HomeNotifier>().fastestRestaurantNearYou.elementAt(index);
+                        itemBuilder: (context,index){
+                          MerchantModel merchant=context.watch<HomeNotifier>().featuredRestaurants.elementAt(index);
 
-                          return  InkWell(
+                          return Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const SizedBox(
+                                height: 10,
+                              ),
+                              InkWell(
+                                onTap:(){
+                                  if(merchant.business_nature=="shop"){
+                                    Navigator.of(context,rootNavigator: true).pushNamed(ProductTwoPage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
+                                  }else{
+                                    Navigator.of(context,rootNavigator: true).pushNamed(ProductOnePage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
+                                  }
+                                },
+                                child: StoreHeading(
+                                    heading: merchant.shop_name,
+                                    subHeading: "Free Delivery",
+                                    rating: "4.5",
+                                    image: merchant.shop_front_image),
+                              ),
+                              const SizedBox(
+                                height: 16,
+                              ),
+
+                              if(merchant.products.isNotEmpty)
+                              SizedBox(
+                                height: 220,
+                                child: ListView.builder(
+                                    scrollDirection: Axis.horizontal,
+                                    shrinkWrap: true,
+                                    itemCount: merchant.products.length,
+                                    itemBuilder: (context, index) {
+                                      ProductModel product=merchant.products.elementAt(index);
+
+                                      return InkWell(
+                                        onTap: (){
+                                          if(merchant.business_nature=="shop"){
+                                            Navigator.of(context,rootNavigator: true).pushNamed(ProductTwoDetailPage.routeName, arguments: {'productId': product.id,}, );
+                                          }else{
+                                            Navigator.of(context,rootNavigator: true).pushNamed(ProductOneDetailPage.routeName, arguments: {'serviceId': product.id,}, );
+                                          }
+                                        },
+                                        child: StoreItemCard(
+                                            itemName: product.name,
+                                            itemPrice: "${product.pricing} TSW",
+                                            itemRating: "4.5",
+                                            itemDuration: "20 - 30 min",
+                                            itemImage: product.imageUrl,
+                                        cartCount: context.watch<BasketProvider>().getProductBasketCount(product.id),
+                                        onCartClicked: ()async{
+                                          if(context.read<BasketProvider>().getProductBasketCount(product.id)>0){
+                                            int itemId=context.read<BasketProvider>().getItemIdByProduct(product.id);
+                                            await context.read<BasketProvider>().deleteBasketItem(itemId);
+                                          }else{
+                                            await context.read<BasketProvider>().addToBasket(product.id, 1);
+                                            print("Cart count");
+                                            print(context.read<BasketProvider>().getProductBasketCount(product.id));
+                                          }
+                                          setState(() {
+
+                                          });
+                                        },),
+                                      );
+                                    }),
+                              ),
+                              const SizedBox(
+                                height: 10,
+                              ),
+                            ],
+                          );
+                    }),
+                    Divider(
+                      color: Constants.colorGray.withValues(alpha: 0.3),
+                    ),
+                    const SizedBox(
+                      height: 10,
+                    ),
+                    CustomHeading("National favourite",(){
+                      Navigator.of(context,rootNavigator: true).pushNamed(CategoryProductPage.routeName, arguments: {'categoryType': "national_favourite",'categoryName': "National favourite"},);
+                    }),
+                    const SizedBox(
+                      height: 20,
+                    ),
+                    SizedBox(
+                      height: 200,
+                      child: ListView.builder(
+                          scrollDirection: Axis.horizontal,
+                          shrinkWrap: true,
+                          itemCount: context.watch<HomeNotifier>().nationalFavourite.length,
+                          itemBuilder: (context, index) {
+                            MerchantModel merchant = context.watch<HomeNotifier>().nationalFavourite.elementAt(index);
+
+                            return  InkWell(
+                                onTap: (){
+                                  if(merchant.business_nature=="shop"){
+                                    Navigator.of(context,rootNavigator: true).pushNamed(ProductTwoPage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
+                                  }else{
+                                    Navigator.of(context,rootNavigator: true).pushNamed(ProductOnePage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
+                                  }
+                            },
+                            child:StoreCard(
+                              storeName: merchant.shop_name,
+                              priceStartingAt: "2.30 TSW",
+                              storeTag: "Delivery Fee",
+                              storeRating: "4.5",
+                              storeDuration: "20 - 30 min",
+                              storeImage: merchant.shop_front_image,
+                              showSubheading: true,
+                            ));
+                          }),
+                    ),
+                    const SizedBox(
+                      height: 20,
+                    ),
+                    SizedBox(
+                      height: 148,
+                      child: ListView.builder(
+                          scrollDirection: Axis.horizontal,
+                          shrinkWrap: true,
+                          itemCount: context.watch<HomeNotifier>().experiences.length,
+                          itemBuilder: (context, index) {
+                            ExperienceModel experience=context.watch<HomeNotifier>().experiences.elementAt(index);
+
+                            return InkWell(
                               onTap: (){
-                                if(merchant.business_nature=="shop"){
-                                  Navigator.of(context,rootNavigator: true).pushNamed(ProductTwoPage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
-                                }else{
-                                  Navigator.of(context,rootNavigator: true).pushNamed(ProductOnePage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
-                                }
-                          },
-                          child:StoreCard(
-                            storeName: merchant.shop_name,
-                            priceStartingAt: "2.30 TSW",
-                            storeTag: "Delivery Fee",
-                            storeRating: "4.5",
-                            storeDuration: "20 - 30 min",
-                            storeImage: merchant.shop_front_image,
-                            showSubheading: true,
-                          ));
-                        }),
-                  ),
-                  const SizedBox(
-                    height: 10,
-                  ),
-                  Divider(
-                    color: Constants.colorGray.withValues(alpha: 0.3),
-                  ),
-                  const SizedBox(
-                    height: 10,
-                  ),
-                  CustomHeading("Today's offers",(){
-                    Navigator.of(context,rootNavigator: true).pushNamed(CategoryProductPage.routeName, arguments: {'categoryType': "todays_offer",'categoryName': "Today's offers"},);
-                  }),
-                  const SizedBox(
-                    height: 20,
-                  ),
-                  SizedBox(
-                    height: 200,
-                    child: ListView.builder(
-                        scrollDirection: Axis.horizontal,
-                        shrinkWrap: true,
-                        itemCount: context.watch<HomeNotifier>().todaysOffer.length,
-                        itemBuilder: (context, index) {
-                          MerchantModel merchant=context.watch<HomeNotifier>().todaysOffer.elementAt(index);
-
-                          return  InkWell(
-                              onTap: (){
-                                if(merchant.business_nature=="shop"){
-                                  Navigator.of(context,rootNavigator: true).pushNamed(ProductTwoPage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
-                                }else{
-                                  Navigator.of(context,rootNavigator: true).pushNamed(ProductOnePage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
-                                }
-                          },
-                          child:StoreCard(
-                            storeName: merchant.shop_name,
-                            priceStartingAt: "2.30 TSW",
-                            storeTag: "Delivery Fee",
-                            storeRating: "4.5",
-                            storeDuration: "20 - 30 min",
-                            storeImage: merchant.shop_front_image,
-                            showSubheading: true,
-                          ));
-                        }),
-                  ),
-                  const SizedBox(
-                    height: 10,
-                  ),
-                  Divider(
-                    color: Constants.colorGray.withValues(alpha: 0.3),
-                  ),
-
-                  ListView.builder(
-                      itemCount: context.watch<HomeNotifier>().featuredRestaurants.length,
-                      physics: const NeverScrollableScrollPhysics(),
-                      shrinkWrap: true,
-                      itemBuilder: (context,index){
-                        MerchantModel merchant=context.watch<HomeNotifier>().featuredRestaurants.elementAt(index);
-
-                        return Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const SizedBox(
-                              height: 10,
-                            ),
-                            InkWell(
-                              onTap:(){
-                                if(merchant.business_nature=="shop"){
-                                  Navigator.of(context,rootNavigator: true).pushNamed(ProductTwoPage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
-                                }else{
-                                  Navigator.of(context,rootNavigator: true).pushNamed(ProductOnePage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
-                                }
+                                launchInBrowser(experience.link);
                               },
-                              child: StoreHeading(
+                              child: ExperienceCard(
+                                background: Colors.green.withValues(alpha: 0.08),
+                                title: experience.name,
+                                subTitle:
+                                    experience.description,
+                                image: experience.image,
+                              ),
+                            );
+                          }),
+                    ),
+                    const SizedBox(height: 20,),
+                    CustomHeading("Stores near you",(){
+                      Navigator.of(context,rootNavigator: true).pushNamed(CategoryProductPage.routeName, arguments: {'categoryType': "store_near_you",'categoryName': "Stores near you"},);
+                    }),
+                    const SizedBox(
+                      height: 20,
+                    ),
+                    SizedBox(
+                      height: 200,
+                      child: ListView.builder(
+                          scrollDirection: Axis.horizontal,
+                          shrinkWrap: true,
+                          itemCount: context.watch<HomeNotifier>().storesNearYou.length,
+                          itemBuilder: (context, index) {
+                            MerchantModel merchant=context.watch<HomeNotifier>().storesNearYou.elementAt(index);
+
+                            return  InkWell(
+                                onTap: (){
+                                  if(merchant.business_nature=="shop"){
+                                    Navigator.of(context,rootNavigator: true).pushNamed(ProductTwoPage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
+                                  }else{
+                                    Navigator.of(context,rootNavigator: true).pushNamed(ProductOnePage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
+                                  }
+                            },
+                            child:StoreCard(
+                              storeName: merchant.shop_name,
+                              priceStartingAt: "2.30 TSW",
+                              storeTag: "Delivery Fee",
+                              storeRating: "4.5",
+                              storeDuration: "20 - 30 min",
+                              storeImage: merchant.shop_front_image,
+                              showSubheading: true,
+                            ));
+                          }),
+                    ),
+                    const SizedBox(height: 10,),
+                    Divider(color: Constants.colorGray.withValues(alpha: 0.3),),
+
+                    ListView.builder(
+                        itemCount: context.watch<HomeNotifier>().featuredGroceryStores.length,
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemBuilder: (context,index){
+                          MerchantModel merchant=context.watch<HomeNotifier>().featuredGroceryStores.elementAt(index);
+
+                          return Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+
+                              const SizedBox(height: 10,),
+                              InkWell(
+                                onTap:(){
+                                  Navigator.of(context,rootNavigator: true).pushNamed(ProductTwoPage.routeName);
+                                },
+                                child: StoreHeading(
                                   heading: merchant.shop_name,
-                                  subHeading: "Free Delivery",
+                                  subHeading: "From Cotsco Wholesale",
                                   rating: "4.5",
-                                  image: merchant.shop_front_image),
-                            ),
-                            const SizedBox(
-                              height: 16,
-                            ),
+                                  image: merchant.shop_front_image,ratingAtLast: false,),
+                              ),
+                              const SizedBox(
+                                height: 16,
+                              ),
+                              if(merchant.products.isNotEmpty)
+                              SizedBox(
+                                height: 220,
+                                child: ListView.builder(
+                                    scrollDirection: Axis.horizontal,
+                                    shrinkWrap: true,
+                                    itemCount: merchant.products.length,
+                                    itemBuilder: (context, index) {
+                                      ProductModel product=merchant.products.elementAt(index);
 
-                            if(merchant.products.isNotEmpty)
-                            SizedBox(
-                              height: 220,
-                              child: ListView.builder(
-                                  scrollDirection: Axis.horizontal,
-                                  shrinkWrap: true,
-                                  itemCount: merchant.products.length,
-                                  itemBuilder: (context, index) {
-                                    ProductModel product=merchant.products.elementAt(index);
+                                      return InkWell(
+                                        onTap: (){
+                                          if(merchant.business_nature=="shop"){
+                                            Navigator.of(context,rootNavigator: true).pushNamed(ProductTwoDetailPage.routeName, arguments: {'productId': product.id,}, );
+                                          }else{
+                                            Navigator.of(context,rootNavigator: true).pushNamed(ProductOneDetailPage.routeName, arguments: {'serviceId': product.id,}, );
+                                          }
+                                        },
+                                        child: StoreItemCard(
+                                            itemName: product.name,
+                                            itemPrice: "${product.pricing} TSW",
+                                            itemRating: "4.5",
+                                            itemDuration: "20 - 30 min",
+                                            cartCount: context.watch<BasketProvider>().getProductBasketCount(product.id),
+                                            itemImage: product.imageUrl,onCartClicked: ()async{
+                                              if(context.read<BasketProvider>().getProductBasketCount(product.id)>0){
+                                                int itemId=context.read<BasketProvider>().getItemIdByProduct(product.id);
+                                                await context.read<BasketProvider>().deleteBasketItem(itemId);
+                                              }else{
+                                                await context.read<BasketProvider>().addToBasket(product.id, 1);
 
-                                    return InkWell(
-                                      onTap: (){
-                                        if(merchant.business_nature=="shop"){
-                                          Navigator.of(context,rootNavigator: true).pushNamed(ProductTwoDetailPage.routeName, arguments: {'productId': product.id,}, );
-                                        }else{
-                                          Navigator.of(context,rootNavigator: true).pushNamed(ProductOneDetailPage.routeName, arguments: {'serviceId': product.id,}, );
-                                        }
-                                      },
-                                      child: StoreItemCard(
-                                          itemName: product.name,
-                                          itemPrice: "${product.pricing} TSW",
-                                          itemRating: "4.5",
-                                          itemDuration: "20 - 30 min",
-                                          itemImage: product.imageUrl,
-                                      cartCount: context.watch<BasketProvider>().getProductBasketCount(product.id),
-                                      onCartClicked: ()async{
-                                        if(context.read<BasketProvider>().getProductBasketCount(product.id)>0){
-                                          int itemId=context.read<BasketProvider>().getItemIdByProduct(product.id);
-                                          await context.read<BasketProvider>().deleteBasketItem(itemId);
-                                        }else{
-                                          await context.read<BasketProvider>().addToBasket(product.id, 1);
-                                          print("Cart count");
-                                          print(context.read<BasketProvider>().getProductBasketCount(product.id));
-                                        }
-                                        setState(() {
+                                                print("Cart count");
+                                                print(context.read<BasketProvider>().getProductBasketCount(product.id));
+                                              }
+                                              setState(() {
 
-                                        });
-                                      },),
-                                    );
-                                  }),
-                            ),
-                            const SizedBox(
-                              height: 10,
-                            ),
-                          ],
-                        );
-                  }),
-                  Divider(
-                    color: Constants.colorGray.withValues(alpha: 0.3),
-                  ),
-                  const SizedBox(
-                    height: 10,
-                  ),
-                  CustomHeading("National favourite",(){
-                    Navigator.of(context,rootNavigator: true).pushNamed(CategoryProductPage.routeName, arguments: {'categoryType': "national_favourite",'categoryName': "National favourite"},);
-                  }),
-                  const SizedBox(
-                    height: 20,
-                  ),
-                  SizedBox(
-                    height: 200,
-                    child: ListView.builder(
-                        scrollDirection: Axis.horizontal,
+                                              });
+                                        },),
+                                      );
+                                    }),
+                              ),
+                              const SizedBox(
+                                height: 10,
+                              ),
+                            ],
+                          );
+                    }),
+
+                    Divider(
+                      color: Constants.colorGray.withValues(alpha: 0.3),
+                    ),
+                    const SizedBox(
+                      height: 10,
+                    ),
+                    CustomHeading("Try something new",(){
+                      Navigator.of(context,rootNavigator: true).pushNamed(CategoryProductPage.routeName, arguments: {'categoryType': "try_something_new",'categoryName': "Try something new"},);
+                    }),
+                    const SizedBox(
+                      height: 20,
+                    ),
+                    SizedBox(
+                      height: 200,
+                      child: ListView.builder(
+                          scrollDirection: Axis.horizontal,
+                          shrinkWrap: true,
+                          itemCount: context.watch<HomeNotifier>().trySomethingNew.length,
+                          itemBuilder: (context, index) {
+                            MerchantModel merchant=context.watch<HomeNotifier>().trySomethingNew.elementAt(index);
+
+                            return StoreCard(
+                              storeName: merchant.shop_name,
+                              priceStartingAt: "2.30 TSW",
+                              storeTag: "Delivery Fee",
+                              storeRating: "4.5",
+                              storeDuration: "20 - 30 min",
+                              storeImage: merchant.shop_front_image,
+                              showSubheading: true,
+                            );
+                          }),
+                    ),
+                    const SizedBox(height: 10,),
+                    Divider(color: Constants.colorGray.withValues(alpha: 0.3),),
+                    const SizedBox(height: 10,),
+                    CustomHeading("Hotels offers",(){
+
+                    }),
+                    const SizedBox(
+                      height: 20,
+                    ),
+                    const SizedBox(
+                      height: 200,
+                      child: Center(child: Text("Coming soon",style: TextStyle(color: Constants.colorBlack,fontSize: 20,fontWeight: FontWeight.w700),),),
+                      // child: ListView.builder(
+                      //     scrollDirection: Axis.horizontal,
+                      //     shrinkWrap: true,
+                      //     itemCount: 10,
+                      //     itemBuilder: (context, index) {
+                      //       return StoreCard(
+                      //         storeName: "Chakalaka Steak House ",
+                      //         priceStartingAt: "2.30 TSW",
+                      //         storeTag: "Delivery Fee",
+                      //         storeRating: "4.5",
+                      //         storeDuration: "20 - 30 min",
+                      //         storeImage: "assets/images/sample_food.png",
+                      //         showSubheading: true,
+                      //       );
+                      //     }),
+                    ),
+                    const SizedBox(height: 10,),
+                    Divider(color: Constants.colorGray.withValues(alpha: 0.3),),
+                    const SizedBox(height: 10,),
+                    CustomHeading("All Stores",(){
+                      Navigator.of(context,rootNavigator: true).pushNamed(CategoryProductPage.routeName, arguments: {'categoryType': "all_stores",'categoryName': "All Stores"},);
+                    }),
+                    const SizedBox(
+                      height: 10,
+                    ),
+                    ListView.builder(
+                        scrollDirection: Axis.vertical,
+                        itemCount: context.watch<HomeNotifier>().allShops.length,
                         shrinkWrap: true,
-                        itemCount: context.watch<HomeNotifier>().nationalFavourite.length,
-                        itemBuilder: (context, index) {
-                          MerchantModel merchant = context.watch<HomeNotifier>().nationalFavourite.elementAt(index);
-
-                          return  InkWell(
-                              onTap: (){
-                                if(merchant.business_nature=="shop"){
-                                  Navigator.of(context,rootNavigator: true).pushNamed(ProductTwoPage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
-                                }else{
-                                  Navigator.of(context,rootNavigator: true).pushNamed(ProductOnePage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
-                                }
-                          },
-                          child:StoreCard(
-                            storeName: merchant.shop_name,
-                            priceStartingAt: "2.30 TSW",
-                            storeTag: "Delivery Fee",
-                            storeRating: "4.5",
-                            storeDuration: "20 - 30 min",
-                            storeImage: merchant.shop_front_image,
-                            showSubheading: true,
-                          ));
-                        }),
-                  ),
-                  const SizedBox(
-                    height: 20,
-                  ),
-                  SizedBox(
-                    height: 148,
-                    child: ListView.builder(
-                        scrollDirection: Axis.horizontal,
-                        shrinkWrap: true,
-                        itemCount: context.watch<HomeNotifier>().experiences.length,
-                        itemBuilder: (context, index) {
-                          ExperienceModel experience=context.watch<HomeNotifier>().experiences.elementAt(index);
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemBuilder: (context,index){
+                          ShopModel shop=context.watch<HomeNotifier>().allShops.elementAt(index);
 
                           return InkWell(
-                            onTap: (){
-                              launchInBrowser(experience.link);
-                            },
-                            child: ExperienceCard(
-                              background: Colors.green.withValues(alpha: 0.08),
-                              title: experience.name,
-                              subTitle:
-                                  experience.description,
-                              image: experience.image,
-                            ),
-                          );
-                        }),
-                  ),
-                  const SizedBox(height: 20,),
-                  CustomHeading("Stores near you",(){
-                    Navigator.of(context,rootNavigator: true).pushNamed(CategoryProductPage.routeName, arguments: {'categoryType': "store_near_you",'categoryName': "Stores near you"},);
-                  }),
-                  const SizedBox(
-                    height: 20,
-                  ),
-                  SizedBox(
-                    height: 200,
-                    child: ListView.builder(
-                        scrollDirection: Axis.horizontal,
-                        shrinkWrap: true,
-                        itemCount: context.watch<HomeNotifier>().storesNearYou.length,
-                        itemBuilder: (context, index) {
-                          MerchantModel merchant=context.watch<HomeNotifier>().storesNearYou.elementAt(index);
-
-                          return  InkWell(
                               onTap: (){
-                                if(merchant.business_nature=="shop"){
-                                  Navigator.of(context,rootNavigator: true).pushNamed(ProductTwoPage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
-                                }else{
-                                  Navigator.of(context,rootNavigator: true).pushNamed(ProductOnePage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
-                                }
-                          },
-                          child:StoreCard(
-                            storeName: merchant.shop_name,
-                            priceStartingAt: "2.30 TSW",
-                            storeTag: "Delivery Fee",
-                            storeRating: "4.5",
-                            storeDuration: "20 - 30 min",
-                            storeImage: merchant.shop_front_image,
-                            showSubheading: true,
-                          ));
-                        }),
-                  ),
-                  const SizedBox(height: 10,),
-                  Divider(color: Constants.colorGray.withValues(alpha: 0.3),),
-
-                  ListView.builder(
-                      itemCount: context.watch<HomeNotifier>().featuredGroceryStores.length,
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      itemBuilder: (context,index){
-                        MerchantModel merchant=context.watch<HomeNotifier>().featuredGroceryStores.elementAt(index);
-
-                        return Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-
-                            const SizedBox(height: 10,),
-                            InkWell(
-                              onTap:(){
-                                Navigator.of(context,rootNavigator: true).pushNamed(ProductTwoPage.routeName);
+                                Navigator.of(context,rootNavigator: true).pushNamed(ProductTwoPage.routeName, arguments: {'merchantId': shop.id,'merchantName': shop.firstname+" "+shop.lastname},);
                               },
-                              child: StoreHeading(
-                                heading: merchant.shop_name,
-                                subHeading: "From Cotsco Wholesale",
-                                rating: "4.5",
-                                image: merchant.shop_front_image,ratingAtLast: false,),
-                            ),
-                            const SizedBox(
-                              height: 16,
-                            ),
-                            if(merchant.products.isNotEmpty)
-                            SizedBox(
-                              height: 220,
-                              child: ListView.builder(
-                                  scrollDirection: Axis.horizontal,
-                                  shrinkWrap: true,
-                                  itemCount: merchant.products.length,
-                                  itemBuilder: (context, index) {
-                                    ProductModel product=merchant.products.elementAt(index);
-
-                                    return InkWell(
-                                      onTap: (){
-                                        if(merchant.business_nature=="shop"){
-                                          Navigator.of(context,rootNavigator: true).pushNamed(ProductTwoDetailPage.routeName, arguments: {'productId': product.id,}, );
-                                        }else{
-                                          Navigator.of(context,rootNavigator: true).pushNamed(ProductOneDetailPage.routeName, arguments: {'serviceId': product.id,}, );
-                                        }
-                                      },
-                                      child: StoreItemCard(
-                                          itemName: product.name,
-                                          itemPrice: "${product.pricing} TSW",
-                                          itemRating: "4.5",
-                                          itemDuration: "20 - 30 min",
-                                          cartCount: context.watch<BasketProvider>().getProductBasketCount(product.id),
-                                          itemImage: product.imageUrl,onCartClicked: ()async{
-                                            if(context.read<BasketProvider>().getProductBasketCount(product.id)>0){
-                                              int itemId=context.read<BasketProvider>().getItemIdByProduct(product.id);
-                                              await context.read<BasketProvider>().deleteBasketItem(itemId);
-                                            }else{
-                                              await context.read<BasketProvider>().addToBasket(product.id, 1);
-
-                                              print("Cart count");
-                                              print(context.read<BasketProvider>().getProductBasketCount(product.id));
-                                            }
-                                            setState(() {
-
-                                            });
-                                      },),
-                                    );
-                                  }),
-                            ),
-                            const SizedBox(
-                              height: 10,
-                            ),
-                          ],
-                        );
-                  }),
-
-                  Divider(
-                    color: Constants.colorGray.withValues(alpha: 0.3),
-                  ),
-                  const SizedBox(
-                    height: 10,
-                  ),
-                  CustomHeading("Try something new",(){
-                    Navigator.of(context,rootNavigator: true).pushNamed(CategoryProductPage.routeName, arguments: {'categoryType': "try_something_new",'categoryName': "Try something new"},);
-                  }),
-                  const SizedBox(
-                    height: 20,
-                  ),
-                  SizedBox(
-                    height: 200,
-                    child: ListView.builder(
-                        scrollDirection: Axis.horizontal,
-                        shrinkWrap: true,
-                        itemCount: context.watch<HomeNotifier>().trySomethingNew.length,
-                        itemBuilder: (context, index) {
-                          MerchantModel merchant=context.watch<HomeNotifier>().trySomethingNew.elementAt(index);
-
-                          return StoreCard(
-                            storeName: merchant.shop_name,
-                            priceStartingAt: "2.30 TSW",
-                            storeTag: "Delivery Fee",
-                            storeRating: "4.5",
-                            storeDuration: "20 - 30 min",
-                            storeImage: merchant.shop_front_image,
-                            showSubheading: true,
-                          );
-                        }),
-                  ),
-                  const SizedBox(height: 10,),
-                  Divider(color: Constants.colorGray.withValues(alpha: 0.3),),
-                  const SizedBox(height: 10,),
-                  CustomHeading("Hotels offers",(){
-
-                  }),
-                  const SizedBox(
-                    height: 20,
-                  ),
-                  const SizedBox(
-                    height: 200,
-                    child: Center(child: Text("Coming soon",style: TextStyle(color: Constants.colorBlack,fontSize: 20,fontWeight: FontWeight.w700),),),
-                    // child: ListView.builder(
-                    //     scrollDirection: Axis.horizontal,
-                    //     shrinkWrap: true,
-                    //     itemCount: 10,
-                    //     itemBuilder: (context, index) {
-                    //       return StoreCard(
-                    //         storeName: "Chakalaka Steak House ",
-                    //         priceStartingAt: "2.30 TSW",
-                    //         storeTag: "Delivery Fee",
-                    //         storeRating: "4.5",
-                    //         storeDuration: "20 - 30 min",
-                    //         storeImage: "assets/images/sample_food.png",
-                    //         showSubheading: true,
-                    //       );
-                    //     }),
-                  ),
-                  const SizedBox(height: 10,),
-                  Divider(color: Constants.colorGray.withValues(alpha: 0.3),),
-                  const SizedBox(height: 10,),
-                  CustomHeading("All Stores",(){
-                    Navigator.of(context,rootNavigator: true).pushNamed(CategoryProductPage.routeName, arguments: {'categoryType': "all_stores",'categoryName': "All Stores"},);
-                  }),
-                  const SizedBox(
-                    height: 10,
-                  ),
-                  ListView.builder(
-                      scrollDirection: Axis.vertical,
-                      itemCount: context.watch<HomeNotifier>().allShops.length,
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      itemBuilder: (context,index){
-                        ShopModel shop=context.watch<HomeNotifier>().allShops.elementAt(index);
-
-                        return InkWell(
-                            onTap: (){
-                              Navigator.of(context,rootNavigator: true).pushNamed(ProductTwoPage.routeName, arguments: {'merchantId': shop.id,'merchantName': shop.firstname+" "+shop.lastname},);
-                            },
-                            child: FullStoreCard(storeName: "${shop.firstname} ${shop.lastname}", storeRating: '4.5', storeDuration: '20 - 30 min', storeImage: shop.shop_front_image,));
-                      })
-                ],
-              ),
-            ))
+                              child: FullStoreCard(storeName: "${shop.firstname} ${shop.lastname}", storeRating: '4.5', storeDuration: '20 - 30 min', storeImage: shop.shop_front_image,));
+                        })
+                  ],
+                                ),
+                              ),
+                ))
           ],
         ),
       )),

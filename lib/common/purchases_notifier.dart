@@ -20,8 +20,16 @@ class PurchasesNotifier with ChangeNotifier {
     try {
       LoadingDialog.create(context);
 
+      print("Before stripe");
+      print(amount);
+      print(paymentMethodId);
+
       final clientSecret = await _txService.purchase(amount: int.parse(amount), paymentMethodId: paymentMethodId);
+
+      print("After purchase");
+      print(clientSecret);
       await _stripe.confirmPayment(paymentIntentClientSecret: clientSecret);
+      print("After confirmation");
 
       ToastUtils.show("Payment made successfully!");
     } on StripeException catch (e) {
@@ -32,6 +40,8 @@ class PurchasesNotifier with ChangeNotifier {
       }
     } catch (e) {
 
+      print(e);
+
       ToastUtils.show(
         e is SocketException
             ? "Unable to reach the server. Check your internet connection!"
@@ -40,7 +50,7 @@ class PurchasesNotifier with ChangeNotifier {
                 : "Unknown error!",
       );
     } finally {
-      if (context.mounted) Navigator.pop(context);
+      if (context.mounted) Navigator.of(context,rootNavigator: true).pop();
     }
   }
 }

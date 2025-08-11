@@ -29,6 +29,7 @@ import 'package:tourist/new_layout/screens/product_one_configure_page.dart';
 import 'package:tourist/new_layout/screens/product_place_order_page/product_place_order_page.dart';
 import 'package:tourist/new_layout/screens/product_two_detail_page.dart';
 import 'package:tourist/new_layout/screens/product_two_page.dart';
+import 'package:tourist/new_layout/screens/test_page.dart';
 import 'package:tourist/screens/authentication/views/email_verification_screen.dart';
 import 'package:tourist/screens/authentication/views/forgot_password_screen.dart';
 import 'package:tourist/screens/authentication/views/login_screen.dart';
@@ -191,6 +192,7 @@ class MyApp extends StatelessWidget {
             HomePage.routeName: (context) => const HomePage(),
             CategoryProductPage.routeName: (context) => const CategoryProductPage(),
             MainContainer.routeName: (context) => const MainContainer(),
+            TestPage.routeName: (context) => const TestPage(),
             SplashScreen.routeName: (context) => const SplashScreen(),
           },
           onGenerateRoute: (settings) {

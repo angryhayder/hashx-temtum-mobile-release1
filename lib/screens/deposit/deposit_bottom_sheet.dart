@@ -15,7 +15,9 @@ class DepositBottomSheet extends StatefulWidget {
       context: context,
       isScrollControlled: true,
       builder: (context) => Padding(
-        padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.of(context).viewInsets.bottom,
+        ),
         child: const DepositBottomSheet._(),
       ),
     );
@@ -38,45 +40,42 @@ class _DepositBottomSheetState extends State<DepositBottomSheet> {
     super.dispose();
   }
 
-  final double factor = 4.2;
-
   void onTSWPriceChanged(String value) {
-    final configNotifier = context.read<ConfigNotifier>();
-    final conversionRate = configNotifier.config!.conversionRate;
+    final rate = context.read<ConfigNotifier>().config!.conversionRate;
+    final converted = value.isEmpty
+        ? ''
+        : (num.parse(value) * rate).removeDecimalZeroFormat;
 
-    if (value.isEmpty) {
-      usdController.clear();
-    } else {
-      usdController.text = (num.parse(value) * conversionRate).removeDecimalZeroFormat;
+    if (usdController.text != converted) {
+      usdController.text = converted;
     }
-    setState(() {});
   }
 
   void onUSDPriceChanged(String value) {
-    final configNotifier = context.read<ConfigNotifier>();
-    final conversionRate = configNotifier.config!.conversionRate;
+    final rate = context.read<ConfigNotifier>().config!.conversionRate;
+    final converted = value.isEmpty
+        ? ''
+        : (num.parse(value) / rate).removeDecimalZeroFormat;
 
-    if (value.isEmpty) {
-      tswController.clear();
-    } else {
-      tswController.text = (num.parse(value) / conversionRate).removeDecimalZeroFormat;
+    if (tswController.text != converted) {
+      tswController.text = converted;
     }
-    setState(() {});
   }
 
   String? get tswPrice {
     final price = num.tryParse(tswController.text);
-
     if ((price ?? 0) > 0) {
       return price!.removeDecimalZeroFormat;
     }
-
     return null;
   }
 
   Future<void> submit() async {
-    final selectedCard = await Navigator.of(context,rootNavigator: true).pushNamed(MyPaymentMethods.routeName,
-        arguments: Tuple2(tswPrice, MyPaymentMethodsAction.pay)) as PaymentMethod?;
+    final selectedCard = await Navigator.of(context, rootNavigator: true)
+        .pushNamed(
+      MyPaymentMethods.routeName,
+      arguments: Tuple2(tswPrice, MyPaymentMethodsAction.pay),
+    ) as PaymentMethod?;
 
     if (mounted && (selectedCard != null)) {
       Navigator.pop(context, Tuple2(selectedCard, tswPrice!));
@@ -86,46 +85,48 @@ class _DepositBottomSheetState extends State<DepositBottomSheet> {
   @override
   Widget build(BuildContext context) {
     final themeModel = context.watch<ThemeModel>();
+
     return GestureDetector(
       onTap: FocusScope.of(context).unfocus,
       child: Container(
         width: double.infinity,
         decoration: BoxDecoration(
-          color: themeModel.backgroundColor,
+          color: themeModel.secondBackgroundColor,
           borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
         ),
-        child: ClipRRect(
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
-          child: SafeArea(
-            top: false,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  color: themeModel.secondBackgroundColor,
-                  width: double.infinity,
-                  alignment: Alignment.centerRight,
-                  padding: const EdgeInsets.all(4),
-                  child: IconButton(
-                    onPressed: Navigator.of(context).pop,
-                    icon: Icon(Icons.clear, color: themeModel.textColor),
-                  ),
+        child: SafeArea(
+          top: false,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                alignment: Alignment.centerRight,
+                padding: const EdgeInsets.all(4),
+                child: IconButton(
+                  onPressed: Navigator.of(context).pop,
+                  icon: Icon(Icons.clear, color: themeModel.textColor),
                 ),
-                _TSWField(controller: tswController, onChanged: onTSWPriceChanged),
-                _TSWField(controller: usdController, onChanged: onUSDPriceChanged),
-                // _USDField(controller: usdController),
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 20),
-                  child: DefaultButton(
-                    width: 200,
-                    height: 45,
-                    onPressed: tswPrice != null ? submit : null,
-                    color: tswPrice != null ? null : themeModel.thirdTextColor,
-                    child: const Text("Add to wallet"),
-                  ),
+              ),
+              _TSWField(
+                controller: tswController,
+                onChanged: onTSWPriceChanged,
+              ),
+              _USDField(
+                controller: usdController,
+                onChanged: onUSDPriceChanged,
+              ),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 20),
+                child: DefaultButton(
+                  width: 200,
+                  height: 45,
+                  onPressed: tswPrice != null ? submit : null,
+                  color:
+                  tswPrice != null ? null : themeModel.thirdTextColor,
+                  child: const Text("Add to wallet"),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),
@@ -135,72 +136,19 @@ class _DepositBottomSheetState extends State<DepositBottomSheet> {
 
 class _USDField extends StatelessWidget {
   final TextEditingController controller;
-
-  const _USDField({required this.controller});
-
-  @override
-  Widget build(BuildContext context) {
-    final themeModel = context.watch<ThemeModel>();
-    return Container(
-      width: double.infinity,
-      color: themeModel.backgroundColor,
-      padding: const EdgeInsets.all(20),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Container(
-            width: 150,
-            height: 45,
-            padding: const EdgeInsets.symmetric(horizontal: 10),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(40),
-              color: themeModel.secondBackgroundColor,
-            ),
-            child: Row(
-              children: [
-                Container(
-                  width: 35,
-                  height: double.infinity,
-                  margin: const EdgeInsets.symmetric(vertical: 5),
-                  decoration: BoxDecoration(color: Colors.green.shade900, shape: BoxShape.circle),
-                  child: const Icon(Icons.attach_money, color: Colors.white),
-                ),
-                Expanded(
-                  child: Text(
-                    "USD",
-                    style: themeModel.theme.textTheme.displayMedium,
-                    textAlign: TextAlign.center,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 20),
-          _AmountTextField(controller: controller, hintText: "0.00\$", enabled: false),
-        ],
-      ),
-    );
-  }
-}
-
-class _TSWField extends StatelessWidget {
-  final TextEditingController controller;
-  final void Function(String) onChanged;
-  const _TSWField({required this.controller, required this.onChanged});
+  final void Function(String)? onChanged;
+  const _USDField({
+    required this.controller,
+    required this.onChanged,
+  });
 
   @override
   Widget build(BuildContext context) {
     final themeModel = context.watch<ThemeModel>();
-    final configNotifier = context.watch<ConfigNotifier>();
 
     return Container(
-      width: double.infinity,
-      color: themeModel.secondBackgroundColor,
       padding: const EdgeInsets.all(30),
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Container(
             width: 150,
@@ -216,13 +164,16 @@ class _TSWField extends StatelessWidget {
                   width: 35,
                   height: double.infinity,
                   margin: const EdgeInsets.symmetric(vertical: 5),
-                  decoration: BoxDecoration(color: themeModel.secondaryColor, shape: BoxShape.circle),
-                  child: const Icon(Icons.currency_bitcoin, color: Colors.white),
+                  decoration: BoxDecoration(
+                    color: Colors.green.shade900,
+                    shape: BoxShape.circle,
+                  ),
+                  child:
+                  const Icon(Icons.attach_money, color: Colors.white),
                 ),
-                Expanded(
+                const Expanded(
                   child: Text(
-                    configNotifier.config!.symbol,
-                    style: themeModel.theme.textTheme.displayMedium,
+                    "USD",
                     textAlign: TextAlign.center,
                   ),
                 ),
@@ -230,7 +181,72 @@ class _TSWField extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 20),
-          _AmountTextField(controller: controller, hintText: "0.00", onChanged: onChanged, enabled: true),
+          _AmountTextField(
+            controller: controller,
+            hintText: "0.00\$",
+            onChanged: onChanged,
+            enabled: true,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _TSWField extends StatelessWidget {
+  final TextEditingController controller;
+  final void Function(String)? onChanged;
+  const _TSWField({
+    required this.controller,
+    required this.onChanged,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final themeModel = context.watch<ThemeModel>();
+    final configNotifier = context.watch<ConfigNotifier>();
+
+    return Container(
+      padding: const EdgeInsets.all(30),
+      child: Column(
+        children: [
+          Container(
+            width: 150,
+            height: 45,
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(40),
+              color: themeModel.backgroundColor,
+            ),
+            child: Row(
+              children: [
+                Container(
+                  width: 35,
+                  height: double.infinity,
+                  margin: const EdgeInsets.symmetric(vertical: 5),
+                  decoration: BoxDecoration(
+                    color: themeModel.secondaryColor,
+                    shape: BoxShape.circle,
+                  ),
+                  child:
+                  const Icon(Icons.currency_bitcoin, color: Colors.white),
+                ),
+                Expanded(
+                  child: Text(
+                    configNotifier.config!.symbol,
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 20),
+          _AmountTextField(
+            controller: controller,
+            hintText: "0.00",
+            onChanged: onChanged,
+            enabled: true,
+          ),
         ],
       ),
     );
@@ -261,13 +277,14 @@ class _AmountTextField extends StatelessWidget {
         controller: controller,
         textAlign: TextAlign.center,
         style: themeModel.theme.textTheme.displayLarge,
+        keyboardType: TextInputType.number,
         inputFormatters: [
           TextInputFormatter.withFunction(
-            (oldValue, newValue) {
-              if (int.tryParse(newValue.text) != null || newValue.text.isEmpty) {
+                (oldValue, newValue) {
+              if (double.tryParse(newValue.text)!=null || int.tryParse(newValue.text) != null ||
+                  newValue.text.isEmpty) {
                 return newValue;
               }
-
               return oldValue;
             },
           ),
@@ -278,8 +295,8 @@ class _AmountTextField extends StatelessWidget {
           hintText: hintText,
           enabledBorder: InputBorder.none,
           focusedBorder: InputBorder.none,
-          disabledBorder: InputBorder.none,
-          hintStyle: themeModel.theme.textTheme.displayLarge?.copyWith(color: themeModel.secondTextColor),
+          hintStyle: themeModel.theme.textTheme.displayLarge
+              ?.copyWith(color: themeModel.secondTextColor),
         ),
       ),
     );

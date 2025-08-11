@@ -40,7 +40,7 @@ dependencies:
   logging: ^1.0.2
   shared_preferences: ^2.5.3
   time_range: ^1.1.1
-  fluttertoast: ^8.0.9
+  fluttertoast: ^8.2.12
   auto_size_text: ^3.0.0
   shimmer_animation: ^2.1.0+1
   http: ^1.4.0
