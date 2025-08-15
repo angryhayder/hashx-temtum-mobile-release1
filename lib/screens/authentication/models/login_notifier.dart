@@ -28,6 +28,7 @@ class LoginNotifier with ChangeNotifier {
 
 
       await configNotifier.load();
+      await configNotifier.getConversionRates();
 
       ToastUtils.show("User login successfully!");
       if (context.mounted) {

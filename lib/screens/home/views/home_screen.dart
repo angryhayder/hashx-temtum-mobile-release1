@@ -58,6 +58,7 @@ class _HomeScreenState extends State<HomeScreen> {
             final transactionsNotifier = context.read<TransactionsNotifier>();
             final configNotifier = context.read<ConfigNotifier>();
             await configNotifier.load();
+            await configNotifier.getConversionRates();
             await auth.refresh();
             await transactionsNotifier.load();
           },

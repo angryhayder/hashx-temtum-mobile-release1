@@ -10,20 +10,25 @@ import 'package:tourist/widgets/buttons/default_button.dart';
 import 'package:tuple/tuple.dart';
 
 class DepositBottomSheet extends StatefulWidget {
+  final ScrollController? scrollController;
+
   static Future<Tuple2<PaymentMethod, String>?> show(BuildContext context) {
     return showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      builder: (context) => Padding(
-        padding: EdgeInsets.only(
-          bottom: MediaQuery.of(context).viewInsets.bottom,
+      builder: (context) => DraggableScrollableSheet(
+        initialChildSize: 0.6, // You can adjust this value
+        minChildSize: 0.4,
+        maxChildSize: 0.9,
+        expand: false,
+        builder: (context, scrollController) => DepositBottomSheet._(
+          scrollController: scrollController,
         ),
-        child: const DepositBottomSheet._(),
       ),
     );
   }
 
-  const DepositBottomSheet._();
+  const DepositBottomSheet._({this.scrollController});
 
   @override
   State<DepositBottomSheet> createState() => _DepositBottomSheetState();
@@ -31,20 +36,32 @@ class DepositBottomSheet extends StatefulWidget {
 
 class _DepositBottomSheetState extends State<DepositBottomSheet> {
   final usdController = TextEditingController();
+
   final tswController = TextEditingController();
+  String selectedCurrency="USD";
 
   @override
   void dispose() {
     usdController.dispose();
+
     tswController.dispose();
+
     super.dispose();
   }
 
   void onTSWPriceChanged(String value) {
-    final rate = context.read<ConfigNotifier>().config!.conversionRate;
-    final converted = value.isEmpty
-        ? ''
-        : (num.parse(value) * rate).removeDecimalZeroFormat;
+    var rate = context.read<ConfigNotifier>().config!.conversionRate;
+
+    if(selectedCurrency=="USD"){
+      rate=context.read<ConfigNotifier>().getConversionRate("USD");
+    }else if(selectedCurrency=="ZAR"){
+      rate=context.read<ConfigNotifier>().getConversionRate("ZAR");
+    }else if(selectedCurrency=="EUR"){
+      context.read<ConfigNotifier>().getConversionRate("EUR");
+    }
+
+    final converted =
+        value.isEmpty ? '' : (num.parse(value) * rate).removeDecimalZeroFormat;
 
     if (usdController.text != converted) {
       usdController.text = converted;
@@ -52,10 +69,18 @@ class _DepositBottomSheetState extends State<DepositBottomSheet> {
   }
 
   void onUSDPriceChanged(String value) {
-    final rate = context.read<ConfigNotifier>().config!.conversionRate;
-    final converted = value.isEmpty
-        ? ''
-        : (num.parse(value) / rate).removeDecimalZeroFormat;
+    var rate = context.read<ConfigNotifier>().config!.conversionRate;
+
+    if(selectedCurrency=="USD"){
+      rate=context.read<ConfigNotifier>().getConversionRate("USD");
+    }else if(selectedCurrency=="ZAR"){
+      rate=context.read<ConfigNotifier>().getConversionRate("ZAR");
+    }else if(selectedCurrency=="EUR"){
+      context.read<ConfigNotifier>().getConversionRate("EUR");
+    }
+
+    final converted =
+        value.isEmpty ? '' : (num.parse(value) / rate).removeDecimalZeroFormat;
 
     if (tswController.text != converted) {
       tswController.text = converted;
@@ -64,15 +89,25 @@ class _DepositBottomSheetState extends State<DepositBottomSheet> {
 
   String? get tswPrice {
     final price = num.tryParse(tswController.text);
+
     if ((price ?? 0) > 0) {
-      return price!.removeDecimalZeroFormat;
+      // if(selectedCurrency=="TSW"){
+        return price!.removeDecimalZeroFormat;
+      // }else if(selectedCurrency=="USD"){
+      //   return ((price??0)/context.read<ConfigNotifier>().getConversionRate("USD")).removeDecimalZeroFormat;
+      // }else if(selectedCurrency=="ZAR"){
+      //   return ((price??0)/context.read<ConfigNotifier>().getConversionRate("ZAR")).removeDecimalZeroFormat;
+      // }else{
+      //   return ((price??0)/context.read<ConfigNotifier>().getConversionRate("EUR")).removeDecimalZeroFormat;
+      // }
     }
+
     return null;
   }
 
   Future<void> submit() async {
-    final selectedCard = await Navigator.of(context, rootNavigator: true)
-        .pushNamed(
+    final selectedCard =
+        await Navigator.of(context, rootNavigator: true).pushNamed(
       MyPaymentMethods.routeName,
       arguments: Tuple2(tswPrice, MyPaymentMethodsAction.pay),
     ) as PaymentMethod?;
@@ -82,8 +117,10 @@ class _DepositBottomSheetState extends State<DepositBottomSheet> {
     }
   }
 
+
   @override
   Widget build(BuildContext context) {
+    // No more manual padding needed here
     final themeModel = context.watch<ThemeModel>();
 
     return GestureDetector(
@@ -96,37 +133,44 @@ class _DepositBottomSheetState extends State<DepositBottomSheet> {
         ),
         child: SafeArea(
           top: false,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                alignment: Alignment.centerRight,
-                padding: const EdgeInsets.all(4),
-                child: IconButton(
-                  onPressed: Navigator.of(context).pop,
-                  icon: Icon(Icons.clear, color: themeModel.textColor),
+          child: SingleChildScrollView(
+            controller: widget.scrollController, // Use the provided controller
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  alignment: Alignment.centerRight,
+                  padding: const EdgeInsets.all(4),
+                  child: IconButton(
+                    onPressed: Navigator.of(context).pop,
+                    icon: Icon(Icons.clear, color: themeModel.textColor),
+                  ),
                 ),
-              ),
-              _TSWField(
-                controller: tswController,
-                onChanged: onTSWPriceChanged,
-              ),
-              _USDField(
-                controller: usdController,
-                onChanged: onUSDPriceChanged,
-              ),
-              Padding(
-                padding: const EdgeInsets.only(bottom: 20),
-                child: DefaultButton(
-                  width: 200,
-                  height: 45,
-                  onPressed: tswPrice != null ? submit : null,
-                  color:
-                  tswPrice != null ? null : themeModel.thirdTextColor,
-                  child: const Text("Add to wallet"),
+                _TSWField(
+                  controller: tswController,
+                  onChanged: onTSWPriceChanged,
                 ),
-              ),
-            ],
+                _CurrencyField(
+                  controller: usdController,
+                  onChanged: onUSDPriceChanged, onCurrencyChanged: (currency) {
+                    setState(() {
+                      selectedCurrency=currency;
+                    });
+                    onTSWPriceChanged(tswController.text);
+                },
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 20),
+                  child: DefaultButton(
+                    width: 200,
+                    height: 45,
+                    onPressed: tswPrice != null ? submit : null,
+                    color: tswPrice != null ? null : themeModel.thirdTextColor,
+                    child: const Text("Add to wallet"),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -134,9 +178,133 @@ class _DepositBottomSheetState extends State<DepositBottomSheet> {
   }
 }
 
+class _CurrencyField extends StatefulWidget {
+  final TextEditingController controller;
+  final void Function(String)? onChanged; // Amount changed
+  final void Function(String)? onCurrencyChanged; // Currency changed
+
+  const _CurrencyField({
+    required this.controller,
+    required this.onChanged,
+    required this.onCurrencyChanged,
+  });
+
+  @override
+  State<_CurrencyField> createState() => _CurrencyFieldState();
+}
+
+class _CurrencyFieldState extends State<_CurrencyField> {
+  String selectedCurrency = "USD";
+  IconData selectedIcon = Icons.attach_money;
+  Color selectedColor = Colors.green.shade900;
+  String hintSymbol = "\$";
+
+  final List<Map<String, dynamic>> currencies = [
+    {"code": "USD", "icon": Icons.attach_money, "color": Colors.green, "symbol": "\$"},
+    {"code": "ZAR", "icon": Icons.currency_exchange, "color": Colors.blue, "symbol": "R"},
+    {"code": "EUR", "icon": Icons.euro, "color": Colors.indigo, "symbol": "€"},
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final themeModel = context.watch<ThemeModel>();
+
+    return Container(
+      padding: const EdgeInsets.all(30),
+      child: Column(
+        children: [
+          InkWell(
+            borderRadius: BorderRadius.circular(40),
+            onTap: () async {
+              final selected = await showMenu<String>(
+                context: context,
+                position: const RelativeRect.fromLTRB(150, 200, 150, 0),
+                items: currencies.map((c) {
+                  return PopupMenuItem<String>(
+                    value: c["code"],
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 30,
+                          height: 30,
+                          decoration: BoxDecoration(
+                            color: (c["color"] as Color),
+                            shape: BoxShape.circle,
+                          ),
+                          child: Icon(c["icon"], size: 16, color: Colors.white),
+                        ),
+                        const SizedBox(width: 10),
+                        Text(c["code"]),
+                      ],
+                    ),
+                  );
+                }).toList(),
+              );
+
+              if (selected != null && selected != selectedCurrency) {
+                final currencyData =
+                currencies.firstWhere((c) => c["code"] == selected);
+
+                setState(() {
+                  selectedCurrency = selected;
+                  selectedIcon = currencyData["icon"];
+                  selectedColor = (currencyData["color"] as Color);
+                  hintSymbol = currencyData["symbol"];
+                });
+
+                widget.onCurrencyChanged?.call(selectedCurrency);
+              }
+            },
+            child: Container(
+              width: 150,
+              height: 45,
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(40),
+                color: themeModel.backgroundColor,
+              ),
+              child: Row(
+                children: [
+                  Container(
+                    width: 35,
+                    height: double.infinity,
+                    margin: const EdgeInsets.symmetric(vertical: 5),
+                    decoration: BoxDecoration(
+                      color: selectedColor,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(selectedIcon, color: Colors.white),
+                  ),
+                  Expanded(
+                    child: Text(
+                      selectedCurrency,
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                  Icon(Icons.arrow_drop_down_sharp)
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 20),
+          _AmountTextField(
+            controller: widget.controller,
+            hintText: "0.00$hintSymbol",
+            onChanged: widget.onChanged,
+            enabled: true,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+
 class _USDField extends StatelessWidget {
   final TextEditingController controller;
+
   final void Function(String)? onChanged;
+
   const _USDField({
     required this.controller,
     required this.onChanged,
@@ -150,34 +318,52 @@ class _USDField extends StatelessWidget {
       padding: const EdgeInsets.all(30),
       child: Column(
         children: [
-          Container(
-            width: 150,
-            height: 45,
-            padding: const EdgeInsets.symmetric(horizontal: 10),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(40),
-              color: themeModel.backgroundColor,
-            ),
-            child: Row(
-              children: [
-                Container(
-                  width: 35,
-                  height: double.infinity,
-                  margin: const EdgeInsets.symmetric(vertical: 5),
-                  decoration: BoxDecoration(
-                    color: Colors.green.shade900,
-                    shape: BoxShape.circle,
+          InkWell(
+            borderRadius: BorderRadius.circular(40),
+            onTap: () async {
+              final selected = await showMenu<String>(
+                context: context,
+                position: const RelativeRect.fromLTRB(150, 200, 150, 0),
+                items: [
+                  _buildCurrencyItem("USD", Icons.attach_money, Colors.green.shade900),
+                  _buildCurrencyItem("ZAR", Icons.currency_exchange, Colors.blue.shade900),
+                  _buildCurrencyItem("EUR", Icons.euro, Colors.indigo.shade900),
+                ],
+              );
+
+              if (selected != null) {
+                // You can store the selected currency in a provider or state
+                print("Selected: $selected");
+              }
+            },
+            child: Container(
+              width: 150,
+              height: 45,
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(40),
+                color: themeModel.backgroundColor,
+              ),
+              child: Row(
+                children: [
+                  Container(
+                    width: 35,
+                    height: double.infinity,
+                    margin: const EdgeInsets.symmetric(vertical: 5),
+                    decoration: BoxDecoration(
+                      color: Colors.green.shade900,
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Icon(Icons.attach_money, color: Colors.white),
                   ),
-                  child:
-                  const Icon(Icons.attach_money, color: Colors.white),
-                ),
-                const Expanded(
-                  child: Text(
-                    "USD",
-                    textAlign: TextAlign.center,
+                  const Expanded(
+                    child: Text(
+                      "USD",
+                      textAlign: TextAlign.center,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
           const SizedBox(height: 20),
@@ -191,11 +377,36 @@ class _USDField extends StatelessWidget {
       ),
     );
   }
+
+  PopupMenuItem<String> _buildCurrencyItem(String code, IconData icon, Color bgColor) {
+    return PopupMenuItem(
+      value: code,
+      child: Row(
+        children: [
+          Container(
+            width: 30,
+            height: 30,
+            decoration: BoxDecoration(
+              color: bgColor,
+              shape: BoxShape.circle,
+            ),
+            child: Icon(icon, size: 16, color: Colors.white),
+          ),
+          const SizedBox(width: 10),
+          Text(code),
+        ],
+      ),
+    );
+  }
 }
+
+
 
 class _TSWField extends StatelessWidget {
   final TextEditingController controller;
+
   final void Function(String)? onChanged;
+
   const _TSWField({
     required this.controller,
     required this.onChanged,
@@ -204,6 +415,7 @@ class _TSWField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final themeModel = context.watch<ThemeModel>();
+
     final configNotifier = context.watch<ConfigNotifier>();
 
     return Container(
@@ -229,7 +441,7 @@ class _TSWField extends StatelessWidget {
                     shape: BoxShape.circle,
                   ),
                   child:
-                  const Icon(Icons.currency_bitcoin, color: Colors.white),
+                      const Icon(Icons.currency_bitcoin, color: Colors.white),
                 ),
                 Expanded(
                   child: Text(
@@ -255,8 +467,11 @@ class _TSWField extends StatelessWidget {
 
 class _AmountTextField extends StatelessWidget {
   final TextEditingController controller;
+
   final String hintText;
+
   final bool enabled;
+
   final void Function(String)? onChanged;
 
   const _AmountTextField({
@@ -280,11 +495,13 @@ class _AmountTextField extends StatelessWidget {
         keyboardType: TextInputType.number,
         inputFormatters: [
           TextInputFormatter.withFunction(
-                (oldValue, newValue) {
-              if (double.tryParse(newValue.text)!=null || int.tryParse(newValue.text) != null ||
+            (oldValue, newValue) {
+              if (double.tryParse(newValue.text) != null ||
+                  int.tryParse(newValue.text) != null ||
                   newValue.text.isEmpty) {
                 return newValue;
               }
+
               return oldValue;
             },
           ),

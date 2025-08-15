@@ -1,0 +1,187 @@
+
+
+
+
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:lottie/lottie.dart';
+import 'package:provider/provider.dart';
+import 'package:tourist/data/basket_merchant/basket_merchant_model.dart';
+import 'package:tourist/data/restaurant_service_model/restaurant_service_model.dart';
+import 'package:tourist/new_layout/screens/product_detail/product_one_detail_page.dart';
+import 'package:tourist/new_layout/screens/product_one/product_one_page.dart';
+import 'package:tourist/new_layout/screens/product_two_detail_page.dart';
+import 'package:tourist/new_layout/screens/product_two_page.dart';
+import 'package:tourist/new_layout/utils/constants.dart';
+
+import '../../common/home_notifier.dart';
+import '../../common/theme_model.dart';
+import '../../data/merchant/merchant_model.dart';
+import '../../data/product/product_model.dart';
+import '../../utils/assets.dart';
+import '../providers/basket_provider.dart';
+import '../widgets/store_heading.dart';
+import '../widgets/store_item_card.dart';
+
+class Favourites extends StatefulWidget{
+  static const routeName="favourites";
+
+  const Favourites();
+
+  @override
+  State<StatefulWidget> createState() =>_FavouritesState();
+}
+
+class _FavouritesState extends State<Favourites>{
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+      context.read<HomeNotifier>().getAllFavourites();
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final homeProvider = context.watch<HomeNotifier>();
+    final themeModel = context.watch<ThemeModel>();
+
+    return Scaffold(
+      backgroundColor: Constants.colorWhite,
+      body: SafeArea(child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Stack(
+            alignment: Alignment.center,
+            children: [
+              Align(
+                alignment: Alignment.centerLeft,
+                child: IconButton(
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                  },
+                  icon: const Icon(Icons.arrow_back_rounded, color: Constants.colorBlack),
+                ),
+              ),
+              Center(
+                child: Text(
+                  'Favourites',
+                  style: const TextStyle(
+                    color: Constants.colorBlack,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
+            ],
+          ),
+
+          homeProvider.isLoading
+              ? SizedBox(
+              height: MediaQuery.of(context).size.height * 0.8,
+              child:Center(
+                child: SizedBox(
+                    height: 100,
+                    child: Lottie.asset("assets/images/progress.json")),
+              ))
+              : (homeProvider.favourites.isNotEmpty)
+              ?
+          Expanded(
+            child:
+            ListView.builder(
+                shrinkWrap: true,
+                itemCount: homeProvider.favourites.length,
+                padding: const EdgeInsets.only(left: 10,right: 10,bottom: 10,top: 10),
+                itemBuilder: (context,index){
+                  BasketMerchantModel merchant=context.watch<HomeNotifier>().favourites.elementAt(index).merchant;
+
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+
+                      const SizedBox(height: 10,),
+                      InkWell(
+                        onTap:(){
+                          if(merchant.business_nature=="shop"){
+                            Navigator.of(context,rootNavigator: true).pushNamed(ProductTwoPage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shopname},);
+                          }else{
+                            Navigator.of(context,rootNavigator: true).pushNamed(ProductOnePage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shopname},);
+                          }
+                        },
+                        child: StoreHeading(
+                          heading: merchant.shopname,
+                          subHeading: "From Cotsco Wholesale",
+                          rating: "4.5",
+                          showArrow: false,
+                          image: merchant.front_image,ratingAtLast: false,),
+                      ),
+                      const SizedBox(
+                        height: 16,
+                      ),
+                      if(context.watch<HomeNotifier>().favourites.elementAt(index).items.isNotEmpty)
+                        SizedBox(
+                          height: 220,
+                          child: ListView.builder(
+                              scrollDirection: Axis.horizontal,
+                              shrinkWrap: true,
+                              itemCount: context.watch<HomeNotifier>().favourites.elementAt(index).items.length,
+                              itemBuilder: (context, i) {
+                                ProductModel? product=context.watch<HomeNotifier>().favourites.elementAt(index).items.elementAt(i).product;
+                                RestaurantServiceModel? restaurant=context.watch<HomeNotifier>().favourites.elementAt(index).items.elementAt(i).service;
+                                return InkWell(
+                                  onTap: (){
+                                    if(merchant.business_nature=="shop"){
+                                      Navigator.of(context,rootNavigator: true).pushNamed(ProductTwoDetailPage.routeName, arguments: {'productId': product!.id,}, );
+                                    }else{
+                                      Navigator.of(context,rootNavigator: true).pushNamed(ProductOneDetailPage.routeName, arguments: {'serviceId': restaurant!.id,}, );
+                                    }
+                                  },
+                                  child: StoreItemCard(
+                                    itemName: merchant.business_nature=="shop"?product!.name:restaurant!.public_name,
+                                    itemPrice: "${merchant.business_nature=="shop"?product!.pricing:restaurant!.base_price} TSW",
+                                    itemRating: "4.5",
+                                    itemDuration: "20 - 30 min",
+                                    cartCount: merchant.business_nature=="shop"?context.watch<BasketProvider>().getProductBasketCount(product!.id):context.watch<BasketProvider>().getServiceBasketCount(restaurant!.id),
+                                    itemImage: merchant.business_nature=="shop"? product!.images.isNotEmpty?product.images.first:"":restaurant!.hero_image,onCartClicked: ()async{
+
+                                  },showPlus: false,),
+                                );
+                              }),
+                        ),
+                      const SizedBox(
+                        height: 20,
+                      ),
+                    ],
+                  );
+                }),
+          ):Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 30.0),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                const SizedBox(width: double.maxFinite,),
+                SvgPicture.asset(
+                  Assets.kNoItemImage,
+                  height: MediaQuery.of(context).size.height / 3,
+                ),
+                const SizedBox(
+                  height: 20,
+                ),
+                Text(
+                  'No stores available yet !',
+                  style: themeModel.theme.appBarTheme.titleTextStyle!
+                      .copyWith(color: Colors.black87),
+                ),
+                SizedBox(height: MediaQuery.of(context).size.height/5,),
+              ],
+            ),
+          )
+        ],
+      )
+      ),
+    );
+  }
+}

@@ -30,6 +30,31 @@ class _ExploreScreenState extends State<ExploreScreen> {
     });
   }
 
+  bool _isInitialized = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+
+    if (!_isInitialized) {
+      final args = ModalRoute.of(context)?.settings.arguments as Map?;
+      final source = args?['source'];
+
+      WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+        if(source=="wallet-shop"){
+          context.read<ExploreProvider>().showServiceDetails(0);
+          context.read<ExploreProvider>().getShops("shop");
+        }else if(source=="wallet-restaurant"){
+          context.read<ExploreProvider>().showServiceDetails(1);
+          context.read<ExploreProvider>().getShops("restaurant");
+        }
+      });
+
+
+      _isInitialized = true;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<ExploreProvider>();

@@ -27,7 +27,7 @@ class BasketItemCard extends StatelessWidget{
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text("${basket.merchant.first_name} ${basket.merchant.last_name}" ,maxLines: 2,overflow: TextOverflow.ellipsis,style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w600),),
+                Text("${basket.merchant.shopname}" ,maxLines: 2,overflow: TextOverflow.ellipsis,style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w600),),
                 SizedBox(height: 2,),
 
                 if(basket.merchant.business_nature=="restaurant")

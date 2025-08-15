@@ -11,9 +11,10 @@ class StoreHeading extends StatelessWidget{
   String rating;
   String image;
   bool ratingAtLast;
+  bool showArrow;
 
 
-  StoreHeading({super.key, required this.heading, required this.subHeading, required this.rating, required this.image,this.ratingAtLast=false});
+  StoreHeading({super.key, required this.heading, required this.subHeading, required this.rating, required this.image,this.ratingAtLast=false,this.showArrow=true});
 
   @override
   Widget build(BuildContext context) {
@@ -58,6 +59,8 @@ class StoreHeading extends StatelessWidget{
             ],
           ),
         ),
+
+        if(showArrow)
         Container(
           decoration: const BoxDecoration(
             shape: BoxShape.circle,

@@ -19,6 +19,7 @@ import 'package:tourist/new_layout/providers/product_detail_provider.dart';
 import 'package:tourist/new_layout/screens/basket_detail_page.dart';
 import 'package:tourist/new_layout/screens/basket_page.dart';
 import 'package:tourist/new_layout/screens/category_product_page.dart';
+import 'package:tourist/new_layout/screens/favourites.dart';
 import 'package:tourist/new_layout/screens/make_reservation_page.dart';
 import 'package:tourist/new_layout/screens/order_detail_page.dart';
 import 'package:tourist/new_layout/screens/order_status.dart';
@@ -29,7 +30,11 @@ import 'package:tourist/new_layout/screens/product_one_configure_page.dart';
 import 'package:tourist/new_layout/screens/product_place_order_page/product_place_order_page.dart';
 import 'package:tourist/new_layout/screens/product_two_detail_page.dart';
 import 'package:tourist/new_layout/screens/product_two_page.dart';
+import 'package:tourist/new_layout/screens/restaurant_service_page.dart';
+import 'package:tourist/new_layout/screens/shop_product_details.dart';
+import 'package:tourist/new_layout/screens/shops_page.dart';
 import 'package:tourist/new_layout/screens/test_page.dart';
+import 'package:tourist/new_layout/screens/wallet_page.dart';
 import 'package:tourist/screens/authentication/views/email_verification_screen.dart';
 import 'package:tourist/screens/authentication/views/forgot_password_screen.dart';
 import 'package:tourist/screens/authentication/views/login_screen.dart';
@@ -193,6 +198,11 @@ class MyApp extends StatelessWidget {
             CategoryProductPage.routeName: (context) => const CategoryProductPage(),
             MainContainer.routeName: (context) => const MainContainer(),
             TestPage.routeName: (context) => const TestPage(),
+            Favourites.routeName: (context) => const Favourites() ,
+            WalletPage.routeName: (context) => const WalletPage() ,
+            ShopsPage.routeName: (context) => const ShopsPage() ,
+            ShopProductDetails.routeName: (context) => const ShopProductDetails() ,
+            RestaurantServicePage.routeName: (context) => const RestaurantServicePage() ,
             SplashScreen.routeName: (context) => const SplashScreen(),
           },
           onGenerateRoute: (settings) {

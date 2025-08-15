@@ -51,7 +51,12 @@ class MyProfileScreen extends StatelessWidget {
                           title: "Logout",
                           onPressed: () async {
                             final auth = context.read<Auth>();
-                            await auth.logout();
+                            try {
+                              await auth.logout();
+                            } catch (e, s) {
+                              print('Logout failed: $e');
+                              print('$s');
+                            }
                                                       // Navigator.pushReplacementNamed(context, LoginScreen.routeName);
                             Navigator.of(context,rootNavigator: true).pushNamed(LoginScreen.routeName);
                           },

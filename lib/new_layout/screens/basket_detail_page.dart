@@ -92,7 +92,7 @@ class _BasketDetailPageState extends State<BasketDetailPage> {
                                       fontWeight: FontWeight.w400),
                                   children: [
                                 TextSpan(
-                                    text: "${context.watch<BasketProvider>().basketModel!.merchant.first_name} ${context.watch<BasketProvider>().basketModel!.merchant.last_name}",
+                                    text: "${context.watch<BasketProvider>().basketModel!.merchant.shopname}",
                                     style: TextStyle(
                                         color: Constants.colorBlack,
                                         fontSize: 14,
@@ -102,7 +102,10 @@ class _BasketDetailPageState extends State<BasketDetailPage> {
                         ],
                       ),
                       IconButton(
-                          onPressed: () {
+                          onPressed: () async {
+                            final shouldDelete = await showDeleteConfirmDialog(context);
+                            if (!shouldDelete) return;
+
                             context.read<BasketProvider>().deleteBasket(context.read<BasketProvider>().basketModel!.id).then((value){
                               Navigator.of(context).pop();
                             }).onError((error,stack){
@@ -274,7 +277,9 @@ class _BasketDetailPageState extends State<BasketDetailPage> {
                         )
                       ],
                     ),
-                    Text("${context.read<BasketProvider>().basketModel!.total} TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w700),),
+                    Text("${context.read<BasketProvider>().basketModel!.service_fees + context.read<BasketProvider>().basketModel!.items
+                        .map((item) => item.product!=null?(item.product!.pricing * item.quantity):(item.service!.base_price*item.quantity)) // get price for each
+                        .fold<double>(0, (sum, price) => sum + price)} TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w700),),
                   ],
                 ),
                 const SizedBox(height: 4,),
@@ -709,5 +714,30 @@ class _BasketDetailPageState extends State<BasketDetailPage> {
         );
       },
     );
+  }
+
+
+  Future<bool> showDeleteConfirmDialog(BuildContext context) {
+    return showDialog<bool>(
+      context: context,
+      barrierDismissible: true, // user must tap a button
+      builder: (context) => AlertDialog(
+        title: const Text('Confirm delete'),
+        content: Text('Are you sure you want to delete this basket?'),
+        actions: [
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text('Cancel'),
+          ),
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.red, // destructive color
+            ),
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text('Delete',style: TextStyle(color: Constants.colorWhite),),
+          ),
+        ],
+      ),
+    ).then((value) => value ?? false);
   }
 }

@@ -1,0 +1,918 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:lottie/lottie.dart';
+import 'package:provider/provider.dart';
+import 'package:tourist/extensions/num_extensions.dart';
+import 'package:tourist/new_layout/screens/restaurant_service_page.dart';
+import 'package:tourist/new_layout/screens/shop_product_details.dart';
+import 'package:tourist/new_layout/screens/shops_page.dart';
+import 'package:tourist/new_layout/utils/constants.dart';
+import 'package:tuple/tuple.dart';
+
+import '../../common/auth.dart';
+import '../../common/config_notifer.dart';
+import '../../common/purchases_notifier.dart';
+import '../../common/theme_model.dart';
+import '../../common/transactions_notifier.dart';
+import '../../data/config/config.dart';
+import '../../screens/deposit/deposit_bottom_sheet.dart';
+import '../../screens/explore/models/explore_provider.dart';
+import '../../screens/explore/views/explore_screen.dart';
+import '../../screens/explore/views/service_items_screen.dart';
+import '../../screens/my_profile/views/my_profile_screen.dart';
+import '../../screens/scan/view/qr_scan_screen.dart';
+import '../../widgets/bounce.dart';
+import '../../widgets/error_screen.dart';
+import 'orders_page.dart';
+
+class WalletPage extends StatefulWidget {
+  static const routeName = "wallet_page";
+
+  const WalletPage();
+
+  @override
+  State<StatefulWidget> createState() => _WalletPageState();
+}
+
+class _WalletPageState extends State<WalletPage> {
+  final _scrollController = ScrollController();
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final themeModel = context.watch<ThemeModel>();
+
+    return Scaffold(
+      backgroundColor: themeModel.secondBackgroundColor,
+      body: NotificationListener(
+        onNotification: (ScrollNotification notification) {
+          if (notification is ScrollEndNotification) {
+            if (_scrollController.position.extentAfter < 100) {}
+          }
+          return false;
+        },
+        child: RefreshIndicator(
+          onRefresh: () async {
+            final auth = context.read<Auth>();
+            final transactionsNotifier = context.read<TransactionsNotifier>();
+            final configNotifier = context.read<ConfigNotifier>();
+            await configNotifier.load();
+            await configNotifier.getConversionRates();
+            await auth.refresh();
+            await transactionsNotifier.load();
+          },
+          child: CustomScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            controller: _scrollController,
+            slivers: [
+              Selector2<Auth, ConfigNotifier, Tuple2<int, Config>>(
+                  selector: (context, auth, configNotifier) =>
+                      Tuple2(auth.user?.balance ?? 0, configNotifier.config!),
+                  builder: (_, data, __) {
+                    final balance = data.item1;
+                    final config = data.item2;
+                    return SliverAppBar(
+                      elevation: 0,
+                      pinned: true,
+                      floating: false,
+                      snap: false,
+                      automaticallyImplyLeading: false,
+                      surfaceTintColor: Colors.transparent,
+                      backgroundColor: Colors.white,
+                      centerTitle: true,
+                      collapsedHeight: 200 + MediaQuery.of(context).padding.top,
+                      expandedHeight: 200 + MediaQuery.of(context).padding.top,
+                      flexibleSpace: FlexibleSpaceBar(
+                        collapseMode: CollapseMode.parallax,
+                        background: Stack(
+                          fit: StackFit.expand,
+                          children: [
+                            Image.asset(
+                              'assets/images/img_wallet.png', // Your image path
+                              fit: BoxFit.cover,
+                            ),
+                            // Optional: Add a dark overlay for readability
+
+                            Positioned.fill(
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                mainAxisAlignment: MainAxisAlignment.end,
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  SizedBox(
+                                    height: 20,
+                                  ),
+                                  Text(
+                                    "Total Balance . TSW",
+                                    style: TextStyle(
+                                        color: Constants.colorWalletPrimary),
+                                  ),
+                                  Text(
+                                    "$balance",
+                                    style: TextStyle(
+                                        color: Constants.colorWalletPrimary,
+                                        fontSize: 40,
+                                        fontWeight: FontWeight.w700),
+                                  ),
+                                  Text(
+                                    "${(balance * config.conversionRate).removeDecimalZeroFormat} \$",
+                                    style: TextStyle(
+                                        color: Constants.colorWalletPrimary
+                                            .withValues(alpha: 0.46),
+                                        fontSize: 20,
+                                        fontWeight: FontWeight.w500),
+                                  ),
+                                  SizedBox(
+                                    height: 10,
+                                  ),
+                                  Stack(
+                                    alignment: Alignment.center,
+                                    children: [
+                                      Center(
+                                        child: Align(
+                                          alignment: Alignment.center,
+                                          child: SvgPicture.asset(
+                                            "assets/icons/img_btn_bg.svg",
+                                          ),
+                                        ),
+                                      ),
+                                      Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          SizedBox(
+                                            width: 8,
+                                          ),
+                                          Padding(
+                                            padding: const EdgeInsets.symmetric(
+                                                horizontal: 4),
+                                            child: Container(
+                                              width: 54,
+                                              height: 54,
+                                              decoration: BoxDecoration(
+                                                shape: BoxShape.circle,
+                                                color: Constants.colorWhite,
+                                              ),
+                                              child: Center(
+                                                child: SvgPicture.asset(
+                                                    "assets/icons/ic_exchange.svg"),
+                                              ),
+                                            ),
+                                          ),
+                                          InkWell(
+                                            onTap: () async {
+                                              final data =
+                                                  await DepositBottomSheet.show(
+                                                      context);
+
+                                              if (context.mounted &&
+                                                  data != null) {
+                                                final purchasesNotifier =
+                                                    context.read<
+                                                        PurchasesNotifier>();
+                                                purchasesNotifier.purchase(
+                                                  context,
+                                                  amount: data.item2,
+                                                  paymentMethodId:
+                                                      data.item1.id,
+                                                );
+                                              }
+                                            },
+                                            child: Padding(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                      horizontal: 4),
+                                              child: Container(
+                                                width: 54,
+                                                height: 54,
+                                                decoration: BoxDecoration(
+                                                  shape: BoxShape.circle,
+                                                  color: Constants.colorWhite,
+                                                ),
+                                                child: Center(
+                                                  child: SvgPicture.asset(
+                                                      "assets/icons/ic_add.svg"),
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                          InkWell(
+                                            onTap: () {
+                                              Navigator.of(context,
+                                                      rootNavigator: true)
+                                                  .pushNamed(
+                                                      OrdersPage.routeName);
+                                            },
+                                            child: Padding(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                      horizontal: 4),
+                                              child: Container(
+                                                width: 54,
+                                                height: 54,
+                                                decoration: BoxDecoration(
+                                                  shape: BoxShape.circle,
+                                                  color: Constants.colorWhite,
+                                                ),
+                                                child: Center(
+                                                  child: SvgPicture.asset(
+                                                      "assets/icons/ic_orders.svg"),
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                          Padding(
+                                            padding: const EdgeInsets.symmetric(
+                                                horizontal: 4),
+                                            child: Container(
+                                              width: 54,
+                                              height: 54,
+                                              decoration: BoxDecoration(
+                                                shape: BoxShape.circle,
+                                                color: Constants.colorWhite,
+                                              ),
+                                              child: Center(
+                                                child: SvgPicture.asset(
+                                                    "assets/icons/ic_more.svg"),
+                                              ),
+                                            ),
+                                          ),
+                                          SizedBox(
+                                            width: 8,
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
+                                  SizedBox(
+                                    height: 10,
+                                  )
+                                ],
+                              ),
+                            )
+                          ],
+                        ),
+                      ),
+                    );
+                  }),
+              // SliverPersistentHeader(
+              //   pinned: true,
+              //   delegate: _Header(),
+              // ),
+              SliverList.list(
+                children: [
+                  Container(
+                    decoration: BoxDecoration(
+                      color: Constants.colorWalletBg,
+                    ),
+                    padding: EdgeInsets.symmetric(vertical: 20),
+                    child: Row(
+                      children: [
+                        Image.asset(
+                          "assets/images/img_person.png",
+                          width: MediaQuery.of(context).size.width * 0.4,
+                        ),
+                        SizedBox(
+                          width: 20,
+                        ),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              "Try our trip\nplanner",
+                              style: TextStyle(
+                                  color: Constants.colorWalletPrimary,
+                                  fontWeight: FontWeight.w700,
+                                  height: 1.2,
+                                  fontSize: 24),
+                            ),
+                            SizedBox(
+                              height: 10,
+                            ),
+                            Text(
+                              "Get discounts on\nyour next flight",
+                              style: TextStyle(
+                                  color: Constants.colorWalletPrimary
+                                      .withValues(alpha: 0.4),
+                                  fontSize: 16,
+                                  height: 1,
+                                  fontWeight: FontWeight.w500),
+                            ),
+                            SizedBox(
+                              height: 16,
+                            ),
+                            Row(
+                              children: [
+                                Text(
+                                  "Try Now",
+                                  style: TextStyle(
+                                      color: Constants.colorBlack,
+                                      fontSize: 14),
+                                ),
+                                SizedBox(
+                                  width: 4,
+                                ),
+                                Icon(
+                                  Icons.chevron_right,
+                                  color: Constants.colorBlack,
+                                  size: 16,
+                                )
+                              ],
+                            )
+                          ],
+                        )
+                      ],
+                    ),
+                  ),
+                  Container(
+                    padding: EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              "Services",
+                              style: TextStyle(
+                                  color: Constants.colorWalletPrimary,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w600),
+                            ),
+                            InkWell(
+                              onTap: () {
+                                Navigator.of(context, rootNavigator: true)
+                                    .pushNamed(ExploreScreen.routeName);
+                              },
+                              child: Row(
+                                children: [
+                                  Text(
+                                    "Explore on map",
+                                    style: TextStyle(
+                                        color: Constants.colorWalletPrimary
+                                            .withValues(alpha: 0.6),
+                                        fontSize: 14),
+                                  ),
+                                  SizedBox(
+                                    width: 4,
+                                  ),
+                                  Icon(
+                                    Icons.chevron_right,
+                                    color: Constants.colorWalletPrimary
+                                        .withValues(alpha: 0.6),
+                                    size: 16,
+                                  )
+                                ],
+                              ),
+                            )
+                          ],
+                        ),
+                        SizedBox(
+                          height: 10,
+                        ),
+                        SizedBox(
+                          height: 220,
+                          child: GridView.count(
+                            crossAxisCount: 3, // 3 columns
+                            crossAxisSpacing: 12,
+                            mainAxisSpacing: 12,
+                            physics: NeverScrollableScrollPhysics(),
+                            padding: const EdgeInsets.all(8),
+                            children: [
+                              InkWell(
+                                onTap: () {
+                                  Navigator.of(context, rootNavigator: true)
+                                      .pushNamed(ExploreScreen.routeName,arguments: {"source":"wallet-shop"});
+                                },
+                                child: Container(
+                                  decoration: BoxDecoration(
+                                      color: Constants.colorGray3,
+                                      shape: BoxShape.circle),
+                                  child: Center(
+                                      child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      SvgPicture.asset(
+                                          "assets/icons/ic_shops.svg"),
+                                      SizedBox(
+                                        height: 2,
+                                      ),
+                                      Text(
+                                        "Shops",
+                                        style: TextStyle(
+                                            color: Constants.colorPrimary,
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.w500),
+                                      )
+                                    ],
+                                  )),
+                                ),
+                              ),
+                              InkWell(
+                                onTap: (){
+
+                                },
+                                child: Container(
+                                  decoration: BoxDecoration(
+                                      color: Constants.colorGray3,
+                                      shape: BoxShape.circle),
+                                  child: Center(
+                                      child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      SvgPicture.asset(
+                                          "assets/icons/ic_hotels.svg"),
+                                      SizedBox(
+                                        height: 2,
+                                      ),
+                                      Text(
+                                        "Hotels",
+                                        style: TextStyle(
+                                            color: Constants.colorPrimary,
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.w500),
+                                      )
+                                    ],
+                                  )),
+                                ),
+                              ),
+                              InkWell(
+                                onTap: (){
+                                  Navigator.of(context, rootNavigator: true)
+                                      .pushNamed(RestaurantServicePage.routeName);
+                                },
+                                child: Container(
+                                  decoration: BoxDecoration(
+                                      color: Constants.colorGray3,
+                                      shape: BoxShape.circle),
+                                  child: Center(
+                                      child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      SvgPicture.asset(
+                                          "assets/icons/ic_transport.svg"),
+                                      SizedBox(
+                                        height: 2,
+                                      ),
+                                      Text(
+                                        "Transport",
+                                        style: TextStyle(
+                                            color: Constants.colorPrimary,
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.w500),
+                                      )
+                                    ],
+                                  )),
+                                ),
+                              ),
+                              InkWell(
+                                onTap: (){
+                                  Navigator.of(context, rootNavigator: true)
+                                      .pushNamed(ExploreScreen.routeName,arguments: {"source":"wallet-restaurant"});
+                                },
+                                child: Container(
+                                  decoration: BoxDecoration(
+                                      color: Constants.colorGray3,
+                                      shape: BoxShape.circle),
+                                  child: Center(
+                                      child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      SvgPicture.asset(
+                                          "assets/icons/ic_restaurants.svg"),
+                                      SizedBox(
+                                        height: 2,
+                                      ),
+                                      Text(
+                                        "Restaurants",
+                                        style: TextStyle(
+                                            color: Constants.colorPrimary,
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.w500),
+                                      )
+                                    ],
+                                  )),
+                                ),
+                              ),
+                              Container(
+                                decoration: BoxDecoration(
+                                    color: Constants.colorGray3,
+                                    shape: BoxShape.circle),
+                                child: Center(
+                                    child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    SvgPicture.asset(
+                                        "assets/icons/ic_safari.svg"),
+                                    SizedBox(
+                                      height: 2,
+                                    ),
+                                    Text(
+                                      "Safari",
+                                      style: TextStyle(
+                                          color: Constants.colorPrimary,
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w500),
+                                    )
+                                  ],
+                                )),
+                              ),
+                              Container(
+                                decoration: BoxDecoration(
+                                    color: Constants.colorGray3,
+                                    shape: BoxShape.circle),
+                                child: Center(
+                                    child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    SvgPicture.asset(
+                                        "assets/icons/ic_others.svg"),
+                                    SizedBox(
+                                      height: 2,
+                                    ),
+                                    Text(
+                                      "Others",
+                                      style: TextStyle(
+                                          color: Constants.colorPrimary,
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w500),
+                                    )
+                                  ],
+                                )),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Container(
+                    decoration: BoxDecoration(
+                      color: Constants.colorWalletBg,
+                    ),
+                    width: double.infinity,
+                    padding: EdgeInsets.only(
+                        top: 16, bottom: 20, left: 20, right: 30),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Image.asset("assets/images/img_safari.png"),
+                        SizedBox(
+                          height: 20,
+                        ),
+                        Text(
+                          "Botswana Africa’s Best\nKept Safari Secret",
+                          style: TextStyle(
+                              color: Constants.colorWalletPrimary,
+                              fontWeight: FontWeight.w700,
+                              height: 1.2,
+                              fontSize: 24),
+                          textAlign: TextAlign.center,
+                        ),
+                        SizedBox(
+                          height: 10,
+                        ),
+                        Text(
+                          "Explore the safari magic now",
+                          style: TextStyle(
+                              color: Constants.colorWalletPrimary
+                                  .withValues(alpha: 0.4),
+                              fontSize: 16,
+                              height: 1,
+                              fontWeight: FontWeight.w500),
+                          textAlign: TextAlign.center,
+                        ),
+                        SizedBox(
+                          height: 30,
+                        ),
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              "Read article",
+                              style: TextStyle(
+                                  color: Constants.colorBlack, fontSize: 14),
+                            ),
+                            SizedBox(
+                              width: 4,
+                            ),
+                            Icon(
+                              Icons.chevron_right,
+                              color: Constants.colorBlack,
+                              size: 16,
+                            )
+                          ],
+                        )
+                      ],
+                    ),
+                  ),
+                  SizedBox(
+                    height: 20,
+                  ),
+                  Container(
+                    padding: EdgeInsets.symmetric(horizontal: 16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          "Here for food?",
+                          style: TextStyle(
+                            color: Constants.colorWalletPrimary,
+                            fontSize: 20,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        SizedBox(height: 2),
+                        Text(
+                          "Try the most famous traditional dishes",
+                          style: TextStyle(
+                            color: Constants.colorWalletPrimary
+                                .withValues(alpha: 0.4),
+                            fontWeight: FontWeight.w500,
+                            fontSize: 16,
+                          ),
+                        ),
+                        SizedBox(height: 10),
+                        SizedBox(
+                          height: 270,
+                          child: ListView.builder(
+                            itemCount: 10,
+                            scrollDirection: Axis.horizontal,
+                            shrinkWrap: true,
+                            itemBuilder: (context, index) {
+                              return Container(
+                                decoration: BoxDecoration(
+                                  color: Constants.colorWalletBg,
+                                  borderRadius:
+                                      BorderRadius.all(Radius.circular(10)),
+                                ),
+                                margin: EdgeInsets.only(right: 10),
+                                padding: EdgeInsets.all(8),
+                                width: MediaQuery.of(context).size.width * 0.7,
+                                child: Column(
+                                  children: [
+                                    ClipRRect(
+                                      borderRadius:
+                                          BorderRadius.all(Radius.circular(10)),
+                                      child: Image.asset(
+                                        "assets/images/sample_food.png",
+                                        width: double.infinity,
+                                        height: 140,
+                                        fit: BoxFit.cover,
+                                      ),
+                                    ),
+                                    Text(
+                                      "T-bone Steak with Pap & Chakalaka",
+                                      style: TextStyle(
+                                        color: Constants.colorWalletPrimary,
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                    SizedBox(
+                                      height: 4,
+                                    ),
+                                    Row(
+                                      children: [
+                                        Text(
+                                          "Main",
+                                          style: TextStyle(
+                                            color: Constants.colorWalletPrimary
+                                                .withValues(alpha: 0.4),
+                                            fontWeight: FontWeight.w400,
+                                            fontSize: 14,
+                                          ),
+                                        ),
+                                        Text(
+                                          " | ",
+                                          style: TextStyle(
+                                            color: Constants.colorPrimary,
+                                            fontWeight: FontWeight.w400,
+                                            fontSize: 14,
+                                          ),
+                                        ),
+                                        Icon(
+                                          Icons.access_time_rounded,
+                                          color: Constants.colorWalletPrimary
+                                              .withValues(alpha: 0.4),
+                                          size: 16,
+                                        ),
+                                        SizedBox(width: 2),
+                                        Text(
+                                          "35 min",
+                                          style: TextStyle(
+                                            color: Constants.colorWalletPrimary
+                                                .withValues(alpha: 0.4),
+                                            fontWeight: FontWeight.w400,
+                                            fontSize: 14,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    SizedBox(height: 12),
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Row(
+                                          children: [
+                                            Icon(
+                                              Icons.star_rate_outlined,
+                                              color:
+                                                  Constants.colorWalletPrimary,
+                                              size: 20,
+                                            ),
+                                            Text(
+                                              "4.9",
+                                              style: TextStyle(
+                                                color: Constants
+                                                    .colorWalletPrimary,
+                                                fontSize: 16,
+                                                fontWeight: FontWeight.w600,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                        Row(
+                                          children: [
+                                            Text(
+                                              "From ",
+                                              style: TextStyle(
+                                                color: Constants
+                                                    .colorWalletPrimary
+                                                    .withValues(alpha: 0.4),
+                                                fontSize: 14,
+                                                fontWeight: FontWeight.w400,
+                                              ),
+                                            ),
+                                            Text(
+                                              "14.5 TSW",
+                                              style: TextStyle(
+                                                color: Constants.colorPrimary,
+                                                fontWeight: FontWeight.w600,
+                                                fontSize: 16,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              );
+                            },
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  SizedBox(
+                    height: 20,
+                  ),
+                  Container(
+                    padding: EdgeInsets.symmetric(horizontal: 16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          "Explore Local Products",
+                          style: TextStyle(
+                              color: Constants.colorWalletPrimary,
+                              fontSize: 20,
+                              fontWeight: FontWeight.w600),
+                        ),
+                        SizedBox(
+                          height: 2,
+                        ),
+                        Text(
+                          "Find authentic Botswana products",
+                          style: TextStyle(
+                              color: Constants.colorWalletPrimary
+                                  .withValues(alpha: 0.4),
+                              fontWeight: FontWeight.w500,
+                              fontSize: 16),
+                        ),
+                        SizedBox(
+                          height: 10,
+                        ),
+                        GridView.builder(
+                          itemCount: 10,
+                          gridDelegate:
+                              SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 2, // 2 columns
+                            crossAxisSpacing: 12,
+                            mainAxisSpacing: 12,
+                            childAspectRatio: 0.58, // Adjust height vs width
+                          ),
+                          shrinkWrap: true,
+                          physics: NeverScrollableScrollPhysics(),
+                          scrollDirection: Axis.vertical,
+                          padding: EdgeInsets.all(8),
+                          itemBuilder: (context, index) {
+                            return Container(
+                              decoration: BoxDecoration(
+                                color: Constants.colorWalletBg,
+                                borderRadius:
+                                    BorderRadius.all(Radius.circular(10)),
+                              ),
+                              padding: EdgeInsets.all(8),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  ClipRRect(
+                                    borderRadius:
+                                        BorderRadius.all(Radius.circular(10)),
+                                    child: Image.asset(
+                                      "assets/images/sample_food.png",
+                                      width: double.infinity,
+                                      height: 140,
+                                      fit: BoxFit.cover,
+                                    ),
+                                  ),
+                                  SizedBox(height: 4),
+                                  Text(
+                                    "Baobab Fruit Powder",
+                                    style: TextStyle(
+                                      color: Constants.colorWalletPrimary,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                  SizedBox(height: 2),
+                                  Text(
+                                    "Local Products",
+                                    style: TextStyle(
+                                      color: Constants.colorWalletPrimary
+                                          .withValues(alpha: 0.4),
+                                      fontWeight: FontWeight.w400,
+                                      fontSize: 14,
+                                    ),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                  SizedBox(
+                                    height: 4,
+                                  ),
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(
+                                        "5.4 TSW",
+                                        style: TextStyle(
+                                          color: Constants.colorPrimary,
+                                          fontWeight: FontWeight.w600,
+                                          fontSize: 16,
+                                        ),
+                                      ),
+                                      Row(
+                                        children: [
+                                          Icon(
+                                            Icons.star_rate_outlined,
+                                            color: Constants.colorWalletPrimary,
+                                            size: 20,
+                                          ),
+                                          Text(
+                                            "4.9",
+                                            style: TextStyle(
+                                              color:
+                                                  Constants.colorWalletPrimary,
+                                              fontSize: 16,
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                          )
+                                        ],
+                                      ),
+                                    ],
+                                  )
+                                ],
+                              ),
+                            );
+                          },
+                        )
+                      ],
+                    ),
+                  ),
+                  SizedBox(
+                    height: 40,
+                  )
+                ],
+              )
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

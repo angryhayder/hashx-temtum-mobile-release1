@@ -9,6 +9,7 @@ import 'package:tourist/data/merchant/merchant_model.dart';
 import 'package:tourist/data/shop/shop_model.dart';
 import 'package:tourist/new_layout/screens/basket_page.dart';
 import 'package:tourist/new_layout/screens/category_product_page.dart';
+import 'package:tourist/new_layout/screens/favourites.dart';
 import 'package:tourist/new_layout/screens/orders_page.dart';
 import 'package:tourist/new_layout/screens/product_two_detail_page.dart';
 import 'package:tourist/new_layout/screens/product_two_page.dart';
@@ -18,9 +19,13 @@ import 'package:tourist/new_layout/widgets/custom_heading.dart';
 import 'package:tourist/new_layout/widgets/custom_search.dart';
 import 'package:tourist/new_layout/widgets/store_card.dart';
 import 'package:tourist/new_layout/widgets/store_heading.dart';
+import 'package:tourist/screens/explore/models/explore_provider.dart';
+import 'package:tourist/screens/explore/views/service_items_screen.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../common/theme_model.dart';
+import '../../../screens/explore/views/shops/product_details_screen.dart';
+import '../../../utils/toast_utils.dart';
 import '../../providers/basket_provider.dart';
 import '../../widgets/experience_card.dart';
 import '../../widgets/full_store_card.dart';
@@ -56,6 +61,7 @@ class _HomePageState extends State<HomePage>
     context.read<HomeNotifier>().getTrySomethingNew();
     context.read<HomeNotifier>().getAllShops();
     await context.read<HomeNotifier>().getAllExperiences();
+    context.read<BasketProvider>().getTouristBasket();
   }
 
   @override
@@ -95,11 +101,31 @@ class _HomePageState extends State<HomePage>
                 IconButton(
                     onPressed: () {},
                     icon: SvgPicture.asset("assets/icons/ic_notification.svg")),
-                IconButton(
-                    onPressed: () {
-                      Navigator.of(context,rootNavigator: true).pushNamed(BasketPage.routeName);
-                    },
-                    icon: SvgPicture.asset("assets/icons/ic_cart.svg")),
+                Stack(
+                  alignment: Alignment.topRight,
+                  children: [
+                    IconButton(
+                        icon: SvgPicture.asset("assets/icons/ic_cart.svg"),
+                        onPressed: () {
+                          Navigator.of(context,rootNavigator: true).pushNamed(BasketPage.routeName);
+                        }),
+                    if (context.read<BasketProvider>().basketsResult.isNotEmpty)
+                      Positioned(
+                        right: 5,
+                        child: CircleAvatar(
+                          radius: 10,
+                          backgroundColor: themeModel.secondaryColor.withOpacity(.8),
+                          child: Transform.translate(
+                            offset: const Offset(0, -1.0),
+                            child: Text(context.read<BasketProvider>().basketsResult.length.toString()),
+                          ),
+                        ),
+                      )
+                  ],
+                ),
+                IconButton(onPressed: (){
+                  Navigator.of(context,rootNavigator: true).pushNamed(Favourites.routeName);
+                }, icon: Icon(Icons.favorite_outlined,color: Colors.red,))
               ],
             ),
             const SizedBox(
@@ -185,7 +211,11 @@ class _HomePageState extends State<HomePage>
                             return  InkWell(
                                 onTap: (){
                                   if(merchant.business_nature=="shop"){
-                                    Navigator.of(context,rootNavigator: true).pushNamed(ProductTwoPage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
+                                    context.read<ExploreProvider>().showServiceDetails(0);
+                                    Navigator.of(context,rootNavigator: true).pushNamed(ServiceItemsScreen.routeName,arguments: {
+                                      'serviceId': merchant.id,
+                                      'shopName': merchant.shop_name,
+                                    });
                                   }else{
                                     Navigator.of(context,rootNavigator: true).pushNamed(ProductOnePage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
                                   }
@@ -228,7 +258,12 @@ class _HomePageState extends State<HomePage>
                             return  InkWell(
                                 onTap: (){
                                   if(merchant.business_nature=="shop"){
-                                    Navigator.of(context,rootNavigator: true).pushNamed(ProductTwoPage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
+                                    context.read<ExploreProvider>().showServiceDetails(0);
+                                    Navigator.of(context,rootNavigator: true).pushNamed(ServiceItemsScreen.routeName,arguments: {
+                                      'serviceId': merchant.id,
+                                      'shopName': merchant.shop_name,
+                                    });
+                                    // Navigator.of(context,rootNavigator: true).pushNamed(ProductTwoPage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
                                   }else{
                                     Navigator.of(context,rootNavigator: true).pushNamed(ProductOnePage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
                                   }
@@ -267,7 +302,12 @@ class _HomePageState extends State<HomePage>
                               InkWell(
                                 onTap:(){
                                   if(merchant.business_nature=="shop"){
-                                    Navigator.of(context,rootNavigator: true).pushNamed(ProductTwoPage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
+                                    context.read<ExploreProvider>().showServiceDetails(0);
+                                    Navigator.of(context,rootNavigator: true).pushNamed(ServiceItemsScreen.routeName,arguments: {
+                                      'serviceId': merchant.id,
+                                      'shopName': merchant.shop_name,
+                                    });
+                                    // Navigator.of(context,rootNavigator: true).pushNamed(ProductTwoPage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
                                   }else{
                                     Navigator.of(context,rootNavigator: true).pushNamed(ProductOnePage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
                                   }
@@ -295,7 +335,10 @@ class _HomePageState extends State<HomePage>
                                       return InkWell(
                                         onTap: (){
                                           if(merchant.business_nature=="shop"){
-                                            Navigator.of(context,rootNavigator: true).pushNamed(ProductTwoDetailPage.routeName, arguments: {'productId': product.id,}, );
+                                            Navigator.of(context,rootNavigator: true).pushNamed(ProductDetailsScreen.routeName,
+                                                arguments: {
+                                                  'product': product,
+                                                });
                                           }else{
                                             Navigator.of(context,rootNavigator: true).pushNamed(ProductOneDetailPage.routeName, arguments: {'serviceId': product.id,}, );
                                           }
@@ -353,7 +396,12 @@ class _HomePageState extends State<HomePage>
                             return  InkWell(
                                 onTap: (){
                                   if(merchant.business_nature=="shop"){
-                                    Navigator.of(context,rootNavigator: true).pushNamed(ProductTwoPage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
+                                    context.read<ExploreProvider>().showServiceDetails(0);
+                                    Navigator.of(context,rootNavigator: true).pushNamed(ServiceItemsScreen.routeName,arguments: {
+                                      'serviceId': merchant.id,
+                                      'shopName': merchant.shop_name,
+                                    });
+                                    // Navigator.of(context,rootNavigator: true).pushNamed(ProductTwoPage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
                                   }else{
                                     Navigator.of(context,rootNavigator: true).pushNamed(ProductOnePage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
                                   }
@@ -414,7 +462,12 @@ class _HomePageState extends State<HomePage>
                             return  InkWell(
                                 onTap: (){
                                   if(merchant.business_nature=="shop"){
-                                    Navigator.of(context,rootNavigator: true).pushNamed(ProductTwoPage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
+                                    context.read<ExploreProvider>().showServiceDetails(0);
+                                    Navigator.of(context,rootNavigator: true).pushNamed(ServiceItemsScreen.routeName,arguments: {
+                                      'serviceId': merchant.id,
+                                      'shopName': merchant.shop_name,
+                                    });
+                                    // Navigator.of(context,rootNavigator: true).pushNamed(ProductTwoPage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
                                   }else{
                                     Navigator.of(context,rootNavigator: true).pushNamed(ProductOnePage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
                                   }
@@ -447,7 +500,16 @@ class _HomePageState extends State<HomePage>
                               const SizedBox(height: 10,),
                               InkWell(
                                 onTap:(){
-                                  Navigator.of(context,rootNavigator: true).pushNamed(ProductTwoPage.routeName);
+                                  if(merchant.business_nature=="shop"){
+                                    context.read<ExploreProvider>().showServiceDetails(0);
+                                    Navigator.of(context,rootNavigator: true).pushNamed(ServiceItemsScreen.routeName,arguments: {
+                                      'serviceId': merchant.id,
+                                      'shopName': merchant.shop_name,
+                                    });
+                                    // Navigator.of(context,rootNavigator: true).pushNamed(ProductTwoPage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
+                                  }else{
+                                    Navigator.of(context,rootNavigator: true).pushNamed(ProductOnePage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
+                                  }
                                 },
                                 child: StoreHeading(
                                   heading: merchant.shop_name,
@@ -471,7 +533,10 @@ class _HomePageState extends State<HomePage>
                                       return InkWell(
                                         onTap: (){
                                           if(merchant.business_nature=="shop"){
-                                            Navigator.of(context,rootNavigator: true).pushNamed(ProductTwoDetailPage.routeName, arguments: {'productId': product.id,}, );
+                                            Navigator.of(context,rootNavigator: true).pushNamed(ProductDetailsScreen.routeName,
+                                                arguments: {
+                                                  'product': product,
+                                                });
                                           }else{
                                             Navigator.of(context,rootNavigator: true).pushNamed(ProductOneDetailPage.routeName, arguments: {'serviceId': product.id,}, );
                                           }
@@ -585,7 +650,12 @@ class _HomePageState extends State<HomePage>
 
                           return InkWell(
                               onTap: (){
-                                Navigator.of(context,rootNavigator: true).pushNamed(ProductTwoPage.routeName, arguments: {'merchantId': shop.id,'merchantName': shop.firstname+" "+shop.lastname},);
+                                context.read<ExploreProvider>().showServiceDetails(0);
+                                Navigator.of(context,rootNavigator: true).pushNamed(ServiceItemsScreen.routeName,arguments: {
+                                  'serviceId': shop.id,
+                                  'shopName': shop.firstname+" "+shop.lastname,
+                                });
+                                // Navigator.of(context,rootNavigator: true).pushNamed(ProductTwoPage.routeName, arguments: {'merchantId': shop.id,'merchantName': shop.firstname+" "+shop.lastname},);
                               },
                               child: FullStoreCard(storeName: "${shop.firstname} ${shop.lastname}", storeRating: '4.5', storeDuration: '20 - 30 min', storeImage: shop.shop_front_image,));
                         })
@@ -630,7 +700,9 @@ class _HomePageState extends State<HomePage>
       uri,
       mode: LaunchMode.externalApplication, // Opens in browser
     )) {
-      throw 'Could not launch $url';
+      ToastUtils.show(
+        color: Colors.red,"Cannot launch url",
+      );
     }
   }
 }

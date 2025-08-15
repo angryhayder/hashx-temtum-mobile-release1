@@ -3,13 +3,18 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
 import 'package:tourist/common/theme_model.dart';
+import 'package:tourist/data/basket/basket_model.dart';
 import 'package:tourist/data/explore/category_model.dart';
+import 'package:tourist/new_layout/providers/basket_provider.dart';
 import 'package:tourist/screens/explore/models/cart_provider.dart';
 import 'package:tourist/screens/explore/models/explore_provider.dart';
 import 'package:tourist/screens/explore/models/service_items_provider.dart';
 import 'package:tourist/screens/explore/views/cart_screen.dart';
 import 'package:tourist/screens/explore/widgets/shop_product_card.dart';
 import 'package:tourist/utils/assets.dart';
+
+import '../../../new_layout/screens/basket_detail_page.dart';
+import '../../../new_layout/screens/basket_page.dart';
 
 class ServiceItemsScreen extends StatefulWidget {
   static const routeName = "/service-items";
@@ -65,11 +70,15 @@ class _ServiceItemsScreenState extends State<ServiceItemsScreen> {
               IconButton(
                   icon: const Icon(Icons.shopping_cart_outlined),
                   onPressed: () {
-                    if (cartProvider.items.isNotEmpty) {
-                      Navigator.of(context,rootNavigator: true).pushNamed(CartScreen.routeName);
+                    BasketModel? basket=context.read<BasketProvider>().getBasketById(widget.serviceId);
+                    if(basket!=null){
+                      context.read<BasketProvider>().basketModel=basket;
+                      Navigator.of(context,rootNavigator: true).pushNamed(BasketDetailPage.routeName);
+                    }else{
+                      Navigator.of(context,rootNavigator: true).pushNamed(BasketPage.routeName);
                     }
                   }),
-              if (cartProvider.items.isNotEmpty)
+              if (context.read<BasketProvider>().basketsResult.isNotEmpty)
                 Positioned(
                   right: 5,
                   child: CircleAvatar(
@@ -77,7 +86,7 @@ class _ServiceItemsScreenState extends State<ServiceItemsScreen> {
                     backgroundColor: themeModel.secondaryColor.withOpacity(.8),
                     child: Transform.translate(
                       offset: const Offset(0, -1.5),
-                      child: Text(cartProvider.items.length.toString()),
+                      child: Text(context.read<BasketProvider>().basketsResult.length.toString()),
                     ),
                   ),
                 )
@@ -119,7 +128,7 @@ class _ServiceItemsScreenState extends State<ServiceItemsScreen> {
                             childAspectRatio:
                                 !isShop
                                     ? 1.26
-                                    : 0.62,
+                                    : 0.56,
                           ),
                           itemBuilder: (context, index) {
                             return ServiceItemCard(

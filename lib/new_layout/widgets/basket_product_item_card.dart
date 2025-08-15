@@ -65,7 +65,10 @@ class _BasketProductItemCardState extends State<BasketProductItemCard>{
               children: [
                 if(count==1)
                  InkWell(
-                   onTap: (){
+                   onTap: ()async{
+                     final shouldDelete = await showDeleteConfirmDialog(context, itemName: widget.type=="shop"?widget.basketItem.product!.name:widget.basketItem.service!.public_name);
+                     if (!shouldDelete) return;
+
                      context.read<BasketProvider>().deleteBasketItem(widget.basketItem.id);
                    },
                    child: Padding(
@@ -104,5 +107,31 @@ class _BasketProductItemCardState extends State<BasketProductItemCard>{
         ],
       ),
     );
+  }
+
+  Future<bool> showDeleteConfirmDialog(BuildContext context, {String? itemName}) {
+    return showDialog<bool>(
+      context: context,
+      barrierDismissible: true, // user must tap a button
+      builder: (context) => AlertDialog(
+        title: const Text('Confirm delete'),
+        content: Text(itemName == null
+            ? 'Are you sure you want to delete this item?'
+            : 'Are you sure you want to delete "$itemName"?'),
+        actions: [
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text('Cancel'),
+          ),
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.red, // destructive color
+            ),
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text('Delete',style: TextStyle(color: Constants.colorWhite),),
+          ),
+        ],
+      ),
+    ).then((value) => value ?? false);
   }
 }

@@ -15,6 +15,7 @@ class StoreItemCard extends StatefulWidget{
   String itemImage;
   int cartCount;
   Function() onCartClicked;
+  bool showPlus;
 
 
   StoreItemCard(
@@ -22,7 +23,7 @@ class StoreItemCard extends StatefulWidget{
         required this.itemPrice,
         required this.itemRating,
         required this.itemDuration,
-        required this.itemImage,this.cartCount=0,required this.onCartClicked});
+        required this.itemImage,this.cartCount=0,required this.onCartClicked,this.showPlus=true});
 
   @override
   State<StatefulWidget> createState() =>_StoreItemCardState();
@@ -43,7 +44,11 @@ class _StoreItemCardState extends State<StoreItemCard>{
             borderRadius: const BorderRadius.all(Radius.circular(10)),
             child: Stack(
               children: [
-                CachedNetworkImage(imageUrl: widget.itemImage,height: 120,width: double.infinity,fit: BoxFit.cover,),
+                CachedNetworkImage(imageUrl: widget.itemImage,height: 120,width: double.infinity,fit: BoxFit.cover,errorWidget: (error,stack,obj){
+                  return Image.asset("assets/images/sample_restaurant.png",height: 120,width: double.infinity,fit: BoxFit.cover);
+                },),
+
+                if(widget.showPlus)
                 Positioned(
                   bottom: 8,
                   right: 8,

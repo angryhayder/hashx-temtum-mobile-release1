@@ -87,7 +87,7 @@ class ServiceItemCard extends StatelessWidget {
             Expanded(
               child: Padding(
                 padding:
-                    const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8),
+                    const EdgeInsets.symmetric(horizontal: 8.0, vertical: 8),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -134,40 +134,42 @@ class ServiceItemCard extends StatelessWidget {
 
   List<Widget> _buildRowChildren(
       bool isShop, ThemeModel themeModel, ConfigNotifier configNotifier) {
-    final price = Text.rich(
-      TextSpan(
-        children: [
-          if (!isShop)
+    final price = Expanded(
+      child: Text.rich(
+        TextSpan(
+          children: [
+            if (!isShop)
+              TextSpan(
+                text: 'From ',
+                style: themeModel.theme.textTheme.displaySmall!.copyWith(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w400, // for example
+                  color: Colors.black, // or any different color
+                ),
+              ),
             TextSpan(
-              text: 'From ',
+              text: '${item.pricing} ${configNotifier.config!.symbol}',
               style: themeModel.theme.textTheme.displaySmall!.copyWith(
                 fontSize: 14,
-                fontWeight: FontWeight.w400, // for example
-                color: Colors.black, // or any different color
+                fontWeight: FontWeight.w700, // bolder for price
+                color: Colors.black, // main text color
               ),
             ),
-          TextSpan(
-            text: '${item.pricing} ${configNotifier.config!.symbol}',
-            style: themeModel.theme.textTheme.displaySmall!.copyWith(
-              fontSize: 15.5,
-              fontWeight: FontWeight.w700, // bolder for price
-              color: Colors.black, // main text color
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
     final row = Row(
       children: [
         const Icon(
           Icons.star_border_rounded,
-          size: 22,
+          size: 20,
           color: Colors.black87,
         ),
         Text(
           '3.1',
           style:
-              themeModel.theme.textTheme.displaySmall!.copyWith(fontSize: 15.5),
+              themeModel.theme.textTheme.displaySmall!.copyWith(fontSize: 14),
         ),
       ],
     );

@@ -4,11 +4,15 @@ import 'package:provider/provider.dart';
 import 'package:tourist/common/config_notifer.dart';
 import 'package:tourist/common/theme_model.dart';
 import 'package:tourist/data/explore/shop/product_model.dart';
+import 'package:tourist/new_layout/providers/basket_provider.dart';
 import 'package:tourist/screens/explore/models/cart_provider.dart';
 import 'package:tourist/screens/explore/views/cart_screen.dart';
 import 'package:tourist/widgets/bounce.dart';
 import 'package:tourist/widgets/buttons/default_button.dart';
 import 'package:tourist/widgets/buttons/default_outlined_button.dart';
+
+import '../../../../data/basket/basket_model.dart';
+import '../../../../new_layout/screens/basket_detail_page.dart';
 
 class ProductDetailsScreen extends StatelessWidget {
   static const routeName = "/product-details";
@@ -113,50 +117,54 @@ class ProductDetailsScreen extends StatelessWidget {
                             .copyWith(fontSize: 14),
                       ),
                     ),
-                    Container(
-                      padding: const EdgeInsets.all(12),
-                      height: 48,
-                      decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(12),
-                          color: themeModel.backgroundColor),
-                      child: Row(
-                        children: [
-                          const Icon(
-                            Icons.star_border_rounded,
-                            color: Colors.black87,
-                          ),
-                          const SizedBox(
-                            width: 4,
-                          ),
-                          Text(
-                            '3.1',
-                            style: themeModel.theme.textTheme.displayMedium!
-                                .copyWith(
-                                    fontSize: 16, fontWeight: FontWeight.bold),
-                          ),
-                          const Spacer(),
-                          Text(
-                            "21 Reviews",
-                            style: themeModel.theme.textTheme.bodySmall!
-                                .copyWith(fontSize: 14),
-                          ),
-                          const SizedBox(
-                            width: 4,
-                          ),
-                          const Icon(
-                            Icons.keyboard_arrow_down,
-                            color: Colors.black,
-                          ),
-                        ],
-                      ),
-                    ),
+                    // Container(
+                    //   padding: const EdgeInsets.all(12),
+                    //   height: 48,
+                    //   decoration: BoxDecoration(
+                    //       borderRadius: BorderRadius.circular(12),
+                    //       color: themeModel.backgroundColor),
+                    //   child: Row(
+                    //     children: [
+                    //       const Icon(
+                    //         Icons.star_border_rounded,
+                    //         color: Colors.black87,
+                    //       ),
+                    //       const SizedBox(
+                    //         width: 4,
+                    //       ),
+                    //       Text(
+                    //         '3.1',
+                    //         style: themeModel.theme.textTheme.displayMedium!
+                    //             .copyWith(
+                    //                 fontSize: 16, fontWeight: FontWeight.bold),
+                    //       ),
+                    //       const Spacer(),
+                    //       Text(
+                    //         "21 Reviews",
+                    //         style: themeModel.theme.textTheme.bodySmall!
+                    //             .copyWith(fontSize: 14),
+                    //       ),
+                    //       const SizedBox(
+                    //         width: 4,
+                    //       ),
+                    //       const Icon(
+                    //         Icons.keyboard_arrow_down,
+                    //         color: Colors.black,
+                    //       ),
+                    //     ],
+                    //   ),
+                    // ),
                     const Spacer(),
                     Row(
                       children: [
                         if(!fromScan)...[Expanded(
                             child: DefaultOutlinedButton(
-                          onPressed: () {
-                            cartProvider.addItem(product);
+                          onPressed: ()async{
+                            if(context.read<BasketProvider>().getProductBasketCount(product.id)>0){
+                              await context.read<BasketProvider>().updateBasketItem(context.read<BasketProvider>().getItemIdByProduct(product.id), context.read<BasketProvider>().getProductBasketCount(product.id)+1);
+                            }else{
+                              await context.read<BasketProvider>().addToBasket(product.id, 1);
+                            }
                             Navigator.pop(context);
                           },
                           borderRadius: 24,
@@ -171,9 +179,17 @@ class ProductDetailsScreen extends StatelessWidget {
                         ),],
                         Expanded(
                             child: DefaultButton(
-                          onPressed: () {
-                            cartProvider.addItem(product);
-                            Navigator.of(context,rootNavigator: true).pushNamed(CartScreen.routeName);
+                          onPressed: () async{
+                            if(context.read<BasketProvider>().getProductBasketCount(product.id)>0){
+                              await context.read<BasketProvider>().updateBasketItem(context.read<BasketProvider>().getItemIdByProduct(product.id), context.read<BasketProvider>().getProductBasketCount(product.id)+1);
+                            }else{
+                              await context.read<BasketProvider>().addToBasket(product.id, 1);
+                            }
+                            BasketModel? basket=await context.read<BasketProvider>().getBasketByProductId(product.id);
+                            if(basket!=null){
+                              context.read<BasketProvider>().basketModel=basket;
+                              Navigator.of(context,rootNavigator: true).pushNamed(BasketDetailPage.routeName);
+                            }
                           },
                           child: Text(
                             'Buy Now',

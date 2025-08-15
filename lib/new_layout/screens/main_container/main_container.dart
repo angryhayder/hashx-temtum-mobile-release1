@@ -6,6 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 import 'package:tourist/new_layout/screens/home/home_page.dart';
+import 'package:tourist/new_layout/screens/wallet_page.dart';
 import 'package:tourist/new_layout/utils/constants.dart';
 import 'package:tourist/screens/explore/views/explore_screen.dart';
 import 'package:tourist/screens/home/views/home_screen.dart';
@@ -28,7 +29,7 @@ class _MainContainerState extends State<MainContainer>{
       const HomePage(),
       const ExploreScreen(),
       Container(),
-      const HomeScreen(),
+      const WalletPage(),
       const MyProfileScreen(),
     ];
   }

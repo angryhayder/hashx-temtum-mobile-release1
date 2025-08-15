@@ -4,6 +4,7 @@
 
 import 'dart:convert';
 
+import 'package:tourist/data/basket/basket_model.dart';
 import 'package:tourist/data/experience/experience_model.dart';
 import 'package:tourist/data/merchant/merchant_model.dart';
 import 'package:tourist/data/shop/shop_model.dart';
@@ -130,5 +131,16 @@ class HomeService{
     }
   }
 
+  Future<List<BasketModel>> getAllFavourites() async {
+    final result = await ApiClient.get(Endpoints.favourites, isAuthRequired: true);
+
+    final data = json.decode(result.body);
+
+    if (result.statusCode == 200) {
+      return (data['result'] as List).map((favourite)=>BasketModel.fromJson(favourite)).toList();
+    } else {
+      throw AppException(errorCode: result.statusCode, message: data['error'] ?? "Unknown Error!");
+    }
+  }
 
 }

@@ -9,7 +9,9 @@ import 'package:tourist/common/transactions_notifier.dart';
 import 'package:tourist/common/ws_connection.dart';
 import 'package:tourist/data/ws_response/ws_response.dart';
 import 'package:tourist/common/payment_methods_notifer.dart';
+import 'package:tourist/new_layout/screens/home/home_page.dart';
 import 'package:tourist/new_layout/screens/main_container/main_container.dart';
+import 'package:tourist/new_layout/screens/wallet_page.dart';
 import 'package:tourist/screens/authentication/views/login_screen.dart';
 import 'package:tourist/services/auth_service.dart';
 import 'package:tourist/services/basket_service.dart';
@@ -62,6 +64,7 @@ class _SplashScreenState extends State<SplashScreen> {
         paymentMethodsNotifier.load();
       } else if (event == EventType.conversionRateUpdated) {
         configNotifier.load();
+        configNotifier.getConversionRates();
       }
     }));
 
@@ -76,6 +79,7 @@ class _SplashScreenState extends State<SplashScreen> {
         final configNotifier = context.read<ConfigNotifier>();
 
         await configNotifier.load();
+        await configNotifier.getConversionRates();
 
         if (!mounted) return;
 

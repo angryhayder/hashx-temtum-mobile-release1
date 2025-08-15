@@ -10,10 +10,14 @@ class Constants{
   static const Color colorWhite = Color(0xFFFFFFFF);
   static const Color colorBlack = Color(0xFF000000);
   static const Color colorGray = Color(0xFF666666);
+  static const Color colorGray4 = Color(0xFFF5F5F5);
+  static const Color colorGray3 = Color(0xFFF7F7F7);
   static const Color colorGray2 = Color(0xFFF3F0F3);
   static const Color colorPrimaryBackground = colorWhite;
   static const Color colorSecondaryBackground = Color(0xFFF3F0F3);
   static const Color colorPrimaryText = Color(0xFF688295);
+  static const Color colorWalletPrimary = Color(0xFF09409D);
+  static const Color colorWalletBg = Color(0xFFEDF3FD);
 
 }
 

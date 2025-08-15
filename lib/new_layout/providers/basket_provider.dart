@@ -37,7 +37,7 @@ class BasketProvider extends ChangeNotifier {
       notifyListeners();
       BasketModel basketModel = await _basketService.addToBasket(productId, quantity);
       // basketsResult.add(basketModel);
-      getTouristBasket();
+      await getTouristBasket();
     } catch (e) {
       ToastUtils.show(
         color: Colors.red,
@@ -61,7 +61,7 @@ class BasketProvider extends ChangeNotifier {
       notifyListeners();
       BasketModel basketModel = await _basketService.addServiceToBasket(serviceId, quantity,from,to,addOns,beverages,guestCount);
       // basketsResult.add(basketModel);
-      getTouristBasket();
+      await getTouristBasket();
     } catch (e) {
       ToastUtils.show(
         color: Colors.red,
@@ -102,7 +102,7 @@ class BasketProvider extends ChangeNotifier {
       //     }
       //   }
       // }
-      getTouristBasket();
+      await getTouristBasket();
       return result;
     } catch (e) {
       ToastUtils.show(
@@ -135,6 +135,32 @@ class BasketProvider extends ChangeNotifier {
       }
     }
     return quantity;
+  }
+
+  BasketModel? getBasketById(int id){
+    BasketModel? basket=null;
+
+    for(int i=0;i<basketsResult.length;i++){
+      if(basketsResult.elementAt(i).id==id){
+        basket=basketsResult.elementAt(i);
+        break;
+      }
+    }
+    return basket;
+  }
+
+  BasketModel? getBasketByProductId(int id){
+    BasketModel? basket=null;
+
+    for(int i=0;i<basketsResult.length;i++){
+      for(int j=0;j<basketsResult.elementAt(i).items.length;j++){
+        if(basketsResult.elementAt(i).items.elementAt(j).product!=null && basketsResult.elementAt(i).items.elementAt(j).product!.id==id){
+          basket=basketsResult.elementAt(i);
+          break;
+        }
+      }
+    }
+    return basket;
   }
 
   int getProductBasketCount(int productId){
@@ -213,7 +239,7 @@ class BasketProvider extends ChangeNotifier {
       //     }
       //   }
       // }
-      getTouristBasket();
+      await getTouristBasket();
       return result;
     } catch (e) {
       ToastUtils.show(
@@ -238,12 +264,13 @@ class BasketProvider extends ChangeNotifier {
       notifyListeners();
       basketsResult = await _basketService.getTouristBasket();
       if(basketModel!=null){
-        basketsResult.forEach((basket){
+        for (var basket in basketsResult) {
           if(basket.id==basketModel!.id){
             basketModel=basket;
           }
-        });
+        }
       }
+      notifyListeners();
     } catch (e) {
       ToastUtils.show(
         color: Colors.red,
@@ -267,7 +294,7 @@ class BasketProvider extends ChangeNotifier {
       var basket= await _basketService.purchaseBasket(basketId);
       isLoading = false;
       notifyListeners();
-      getTouristBasket();
+      await getTouristBasket();
       return basket;
     } catch (e) {
       ToastUtils.show(
@@ -292,7 +319,7 @@ class BasketProvider extends ChangeNotifier {
       var basket= await _basketService.deleteBasket(basketId);
       isLoading = false;
       notifyListeners();
-      getTouristBasket();
+      await getTouristBasket();
       return basket;
     } catch (e) {
       ToastUtils.show(

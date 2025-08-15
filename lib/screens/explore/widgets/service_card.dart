@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tourist/common/theme_model.dart';
 import 'package:tourist/data/explore/explore_service_model.dart';
+import 'package:tourist/new_layout/screens/restaurant_service_page.dart';
 import 'package:tourist/screens/explore/models/explore_provider.dart';
 import 'package:tourist/screens/explore/views/service_items_screen.dart';
 import 'package:tourist/widgets/bounce.dart';
@@ -19,10 +20,16 @@ class ServiceCard extends StatelessWidget {
     final themeModel = context.watch<ThemeModel>();
     final exploreProvider = context.watch<ExploreProvider>();
     return Bounce(
-      onPressed: () => Navigator.of(context,rootNavigator: true).pushNamed(ServiceItemsScreen.routeName,arguments: {
-        'serviceId': exploreServiceModel.id,
-        'shopName': exploreProvider.selectedServiceIndex==0? exploreServiceModel.shopName:exploreServiceModel.shopName,
-      }),
+      onPressed: (){
+        if(exploreServiceModel.businessNature=="shop"){
+          Navigator.of(context,rootNavigator: true).pushNamed(ServiceItemsScreen.routeName,arguments: {
+            'serviceId': exploreServiceModel.id,
+            'shopName': exploreProvider.selectedServiceIndex==0? exploreServiceModel.shopName:exploreServiceModel.shopName,
+          });
+        }else{
+          Navigator.of(context,rootNavigator: true).pushNamed(RestaurantServicePage.routeName, arguments: {'merchantId': exploreServiceModel.id,'merchantName': exploreServiceModel.shopName},);
+        }
+      },
       child: Container(
         height: MediaQuery.of(context).size.height / 3,
         padding: const EdgeInsets.all(12),

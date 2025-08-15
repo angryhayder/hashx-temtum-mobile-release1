@@ -4,7 +4,7 @@ import 'package:tourist/utils/api_client.dart';
 import 'package:tourist/utils/endpoints.dart';
 
 class TxService {
-  Future<String> purchase({required int amount, required String paymentMethodId}) async {
+  Future<String> purchase({required double amount, required String paymentMethodId}) async {
 
 
     final result = await ApiClient.post(

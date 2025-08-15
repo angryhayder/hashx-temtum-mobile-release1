@@ -8,6 +8,7 @@ class Endpoints {
   static const paymentMethods = "/tourist/payment-methods";
   static const purchase = "/tx/purchase";
   static const config = "/config";
+  static const conversionRates = "/config/conversion-rates";
   static String transactions(int page) => "/tourist/tx?page=$page";
   static String productsByMerchant(int id)=>'/products/merchant/$id';
   static String restaurantServicesByMerchant(int id)=>'/restaurant-service/merchant/$id';
@@ -31,6 +32,8 @@ class Endpoints {
 
   static String allShops ='/tourist/shops';
   static String experiences ='/experiences';
+
+  static String favourites ='/favorites';
 
   static String addToBasket ='/baskets';
   static String deleteBasketItem(int itemId) => '/baskets/items/$itemId';
