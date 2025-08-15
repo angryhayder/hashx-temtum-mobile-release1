@@ -17,9 +17,7 @@ class ShopsPage extends StatefulWidget{
 class _ShopsPageState extends State<ShopsPage>{
   String selectedTag="All";
   final tags=["All","Souvenirs","Local Products"];
-  
-  
-  
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

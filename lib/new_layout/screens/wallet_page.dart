@@ -20,8 +20,10 @@ import '../../screens/deposit/deposit_bottom_sheet.dart';
 import '../../screens/explore/models/explore_provider.dart';
 import '../../screens/explore/views/explore_screen.dart';
 import '../../screens/explore/views/service_items_screen.dart';
+import '../../screens/my_payment_methods/views/my_payment_methods.dart';
 import '../../screens/my_profile/views/my_profile_screen.dart';
 import '../../screens/scan/view/qr_scan_screen.dart';
+import '../../utils/toast_utils.dart';
 import '../../widgets/bounce.dart';
 import '../../widgets/error_screen.dart';
 import 'orders_page.dart';
@@ -227,19 +229,67 @@ class _WalletPageState extends State<WalletPage> {
                                               ),
                                             ),
                                           ),
-                                          Padding(
-                                            padding: const EdgeInsets.symmetric(
-                                                horizontal: 4),
-                                            child: Container(
-                                              width: 54,
-                                              height: 54,
-                                              decoration: BoxDecoration(
-                                                shape: BoxShape.circle,
-                                                color: Constants.colorWhite,
-                                              ),
-                                              child: Center(
-                                                child: SvgPicture.asset(
-                                                    "assets/icons/ic_more.svg"),
+                                          InkWell(
+                                            onTapDown: (TapDownDetails details) {
+                                              final RenderBox overlay = Overlay.of(context).context.findRenderObject() as RenderBox;
+
+                                              showMenu(
+                                                context: context,
+                                                position: RelativeRect.fromRect(
+                                                  details.globalPosition & const Size(30, 20),
+                                                  Offset.zero & overlay.size, // screen size
+                                                ),
+                                                shape: RoundedRectangleBorder(
+                                                  borderRadius: BorderRadius.circular(16),
+                                                ),
+                                                items: [
+                                                  const PopupMenuItem(
+                                                    value: 'manage_cards',
+                                                    child: Row(
+                                                      children: [
+                                                        Icon(Icons.credit_card_rounded,color: Constants.colorWalletPrimary,),
+                                                        SizedBox(width: 10,),
+                                                        Text('Manage Cards',style: TextStyle(color: Constants.colorWalletPrimary,fontSize: 16,fontWeight: FontWeight.w600),),
+                                                      ],
+                                                    ),
+                                                  ),
+                                                  const PopupMenuItem(
+                                                    value: 'withdrawals',
+                                                    child: Row(
+                                                      children: [
+                                                        Icon(Icons.currency_exchange_rounded,color: Constants.colorWalletPrimary,),
+                                                        SizedBox(width: 10,),
+                                                        Text('Withdrawals',style: TextStyle(color: Constants.colorWalletPrimary,fontSize: 16,fontWeight: FontWeight.w600),),
+                                                      ],
+                                                    )
+                                                  ),
+                                                ],
+                                              ).then((value) {
+                                                if (value != null) {
+                                                  if (value == 'manage_cards') {
+                                                    Navigator.of(context,rootNavigator: true).pushNamed(MyPaymentMethods.routeName);
+                                                  } else if (value == 'withdrawals') {
+                                                    ToastUtils.show(
+                                                      color: Colors.green,"Coming Soon",
+                                                    );
+                                                  }
+                                                }
+                                              });
+                                            },
+                                            child: Padding(
+                                              padding: const EdgeInsets.symmetric(
+                                                  horizontal: 4),
+                                              child: Container(
+                                                width: 54,
+                                                height: 54,
+                                                decoration: BoxDecoration(
+                                                  shape: BoxShape.circle,
+                                                  color: Constants.colorWhite,
+                                                ),
+                                                child: Center(
+                                                  child: SvgPicture.asset(
+                                                      "assets/icons/ic_more.svg"),
+                                                ),
                                               ),
                                             ),
                                           ),

@@ -30,6 +30,7 @@ import 'package:tourist/new_layout/screens/product_one_configure_page.dart';
 import 'package:tourist/new_layout/screens/product_place_order_page/product_place_order_page.dart';
 import 'package:tourist/new_layout/screens/product_two_detail_page.dart';
 import 'package:tourist/new_layout/screens/product_two_page.dart';
+import 'package:tourist/new_layout/screens/receipt_page.dart';
 import 'package:tourist/new_layout/screens/restaurant_service_page.dart';
 import 'package:tourist/new_layout/screens/shop_product_details.dart';
 import 'package:tourist/new_layout/screens/shops_page.dart';
@@ -203,6 +204,7 @@ class MyApp extends StatelessWidget {
             ShopsPage.routeName: (context) => const ShopsPage() ,
             ShopProductDetails.routeName: (context) => const ShopProductDetails() ,
             RestaurantServicePage.routeName: (context) => const RestaurantServicePage() ,
+            ReceiptPage.routeName: (context) => const ReceiptPage() ,
             SplashScreen.routeName: (context) => const SplashScreen(),
           },
           onGenerateRoute: (settings) {

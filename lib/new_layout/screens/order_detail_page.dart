@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:lottie/lottie.dart';
 import 'package:tourist/data/basket/basket_model.dart';
+import 'package:tourist/new_layout/screens/receipt_page.dart';
 import 'package:tourist/new_layout/utils/constants.dart';
 import 'package:tourist/new_layout/widgets/heading_widget.dart';
 
@@ -118,9 +119,24 @@ class _OrderDetailPageState extends State<OrderDetailPage> {
                       const SizedBox(height: 10,),
                       const Divider(color: Constants.colorGray2,),
                       const SizedBox(height: 10,),
-                      HeadingWidget("Purchase Details"),
-                      const SizedBox(height: 4,),
-                      Text("${basketModel!.items_count} Items included",style: TextStyle(color: Constants.colorGray,fontSize: 14,fontWeight: FontWeight.w400),),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              HeadingWidget("Purchase Details"),
+                              const SizedBox(height: 4,),
+                              Text("${basketModel!.items_count} Items included",style: TextStyle(color: Constants.colorGray,fontSize: 14,fontWeight: FontWeight.w400),),
+                            ],
+                          ),
+                          
+                          IconButton(onPressed: (){
+                            Navigator.of(context,rootNavigator: true).pushNamed(ReceiptPage.routeName,arguments: basketModel);
+                          }, icon: Icon(Icons.credit_card,color: Constants.colorBlack,))
+                        ],
+                      ),
                       const SizedBox(height: 10,),
                       ListView.builder(
                           itemCount: basketModel!.items.length,

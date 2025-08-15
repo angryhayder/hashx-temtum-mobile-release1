@@ -9,6 +9,8 @@ import 'package:tourist/new_layout/screens/checkout_page.dart';
 import 'package:tourist/new_layout/utils/constants.dart';
 import 'package:tourist/new_layout/widgets/basket_product_item_card.dart';
 
+import '../../screens/explore/models/explore_provider.dart';
+import '../../screens/explore/views/service_items_screen.dart';
 import 'make_reservation_page.dart';
 
 class BasketDetailPage extends StatefulWidget {
@@ -223,19 +225,44 @@ class _BasketDetailPageState extends State<BasketDetailPage> {
                       const SizedBox(height: 10,),
                       Align(
                         alignment: Alignment.centerRight,
-                        child: Container(
-                          decoration: const BoxDecoration(
-                            color: Constants.colorGray2,
-                            borderRadius: BorderRadius.all(Radius.circular(40)),
-                          ),
-                          padding: const EdgeInsets.symmetric(horizontal: 12,vertical:10),
-                          child: const Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(Icons.add,color: Constants.colorBlack,size: 20,),
-                              SizedBox(width: 2,),
-                              Text("Add more items",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w600),)
-                            ],
+                        child: InkWell(
+                          onTap: (){
+                            if(context.read<BasketProvider>().basketModel!.merchant.business_nature=="shop"){
+                              context.read<ExploreProvider>().showServiceDetails(0);
+                              Navigator.of(context, rootNavigator: true).pushNamedAndRemoveUntil(
+                                ServiceItemsScreen.routeName,
+                                arguments: {
+                                  'serviceId': context.read<BasketProvider>().basketModel!.merchant.id,
+                                  'shopName': context.read<BasketProvider>().basketModel!.merchant.shopname,
+                                },
+                                    (Route<dynamic> route) => route.isFirst,
+                              );
+                            }else if(context.read<BasketProvider>().basketModel!.merchant.business_nature=="restaurant"){
+                              context.read<ExploreProvider>().showServiceDetails(1);
+                              Navigator.of(context, rootNavigator: true).pushNamedAndRemoveUntil(
+                                ServiceItemsScreen.routeName,
+                                arguments: {
+                                  'serviceId': context.read<BasketProvider>().basketModel!.merchant.id,
+                                  'shopName': context.read<BasketProvider>().basketModel!.merchant.shopname,
+                                },
+                                    (Route<dynamic> route) => route.isFirst,
+                              );
+                            }
+                          },
+                          child: Container(
+                            decoration: const BoxDecoration(
+                              color: Constants.colorGray2,
+                              borderRadius: BorderRadius.all(Radius.circular(40)),
+                            ),
+                            padding: const EdgeInsets.symmetric(horizontal: 12,vertical:10),
+                            child: const Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(Icons.add,color: Constants.colorBlack,size: 20,),
+                                SizedBox(width: 2,),
+                                Text("Add more items",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w600),)
+                              ],
+                            ),
                           ),
                         ),
                       )

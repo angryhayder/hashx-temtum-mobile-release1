@@ -2,12 +2,17 @@
 
 
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
 import 'package:tourist/data/basket/basket_model.dart';
 import 'package:tourist/new_layout/providers/basket_provider.dart';
 import 'package:tourist/new_layout/screens/basket_detail_page.dart';
 import 'package:tourist/new_layout/utils/constants.dart';
 import 'package:tourist/new_layout/widgets/basket_item_card.dart';
+
+import '../../common/theme_model.dart';
+import '../../utils/assets.dart';
 
 class BasketPage extends StatefulWidget{
   static const routeName="basket";
@@ -29,6 +34,8 @@ class _BasketPageState extends State<BasketPage>{
 
   @override
   Widget build(BuildContext context) {
+    final themeModel = context.watch<ThemeModel>();
+
     return Scaffold(
       backgroundColor: Constants.colorWhite,
       body: SafeArea(child: Column(
@@ -58,7 +65,17 @@ class _BasketPageState extends State<BasketPage>{
               ),
             ],
           ),
-          Expanded(child: Container(
+
+          context.watch<BasketProvider>().isLoading
+              ? SizedBox(
+              height: MediaQuery.of(context).size.height * 0.8,
+              child:Center(
+                child: SizedBox(
+                    height: 100,
+                    child: Lottie.asset("assets/images/progress.json")),
+              ))
+              : (context.watch<BasketProvider>().basketsResult.isNotEmpty)
+              ?Expanded(child: Container(
             margin: const EdgeInsets.symmetric(horizontal: 12),
             child: context.watch<BasketProvider>().isLoading?Center(child: CircularProgressIndicator(color: Constants.colorPrimary,),):ListView.builder(
                 shrinkWrap: true,
@@ -73,7 +90,31 @@ class _BasketPageState extends State<BasketPage>{
                   },
                   child: BasketItemCard(basket));
             }),
-          ))
+          )):Expanded(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 30.0),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  const SizedBox(width: double.maxFinite,),
+                  SvgPicture.asset(
+                    Assets.kNoItemImage,
+                    height: MediaQuery.of(context).size.height / 3,
+                  ),
+                  const SizedBox(
+                    height: 20,
+                  ),
+                  Text(
+                    'No items available yet !',
+                    style: themeModel.theme.appBarTheme.titleTextStyle!
+                        .copyWith(color: Colors.black87),
+                  ),
+                  SizedBox(height: MediaQuery.of(context).size.height/5,),
+                ],
+              ),
+            ),
+          )
         ],
       )),
     );
