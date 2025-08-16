@@ -11,6 +11,7 @@ import 'package:tourist/common/purchases_notifier.dart';
 import 'package:tourist/common/restaurant_notifier.dart';
 import 'package:tourist/common/theme_model.dart';
 import 'package:tourist/common/transactions_notifier.dart';
+import 'package:tourist/common/wallet_notifier.dart';
 import 'package:tourist/data/explore/restaurant/service_model.dart';
 import 'package:tourist/data/explore/shop/product_model.dart';
 import 'package:tourist/new_layout/providers/basket_provider.dart';
@@ -144,6 +145,7 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (context) => ProductDetailProvider()),
         ChangeNotifierProvider(create: (context) => BasketProvider()),
         ChangeNotifierProvider(create: (context) => RestaurantNotifier()),
+        ChangeNotifierProvider(create: (context) => WalletNotifier()),
       ],
       child: Consumer<ThemeModel>(builder: (context, model, _) {
         return MaterialApp(

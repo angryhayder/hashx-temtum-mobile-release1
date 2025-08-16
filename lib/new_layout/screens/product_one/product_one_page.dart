@@ -26,7 +26,7 @@ class _ProductOnePageState extends State<ProductOnePage>{
   int selectedIndex = 0;
   int? merchantId;
   String? merchantName;
-  final List<String> tabs = ['All', 'Starters', 'Mains', 'Desserts'];
+  final List<String> tabs = ['All','Vegan', 'Kosher', 'Halal', 'Vegetarian','Siso','Volatille','Protein','Meat'];
 
   bool _isInitialized = false;
 
@@ -41,7 +41,7 @@ class _ProductOnePageState extends State<ProductOnePage>{
 
       if (merchantId != null) {
         WidgetsBinding.instance.addPostFrameCallback((_) {
-          context.read<RestaurantNotifier>().getRestaurantServices(merchantId!);
+          context.read<RestaurantNotifier>().getRestaurantServices(merchantId!,"");
         });
       }
 

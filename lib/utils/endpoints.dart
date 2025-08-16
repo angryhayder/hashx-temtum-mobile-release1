@@ -12,6 +12,7 @@ class Endpoints {
   static String transactions(int page) => "/tourist/tx?page=$page";
   static String productsByMerchant(int id)=>'/products/merchant/$id';
   static String restaurantServicesByMerchant(int id)=>'/restaurant-service/merchant/$id';
+  static String restaurantServicesByMerchantFilter(int id,String filter)=>'/restaurant-service/merchant/$id';
   static String productById(String id)=>'/products/$id';
   static String purchaseProducts ='/tx/purchase-product';
   static String bookService ='/restaurant-reservation';
@@ -25,10 +26,15 @@ class Endpoints {
   static String fastestNearYou(double lat, double lng) => '/merchant/fastest?lat=$lat&lng=$lng';
   static String storesNearYou(double lat, double lng) => '/merchant/near-you?lat=$lat&lng=$lng';
   static String todaysOffer ='/merchant/todays-offer';
-  static String featuredRestaurant ='/products/grouped/merchant';
+  static String featuredRestaurant ='/merchant/featured';
+  static String restaurants ='/merchant/featured';
   static String nationalFavourite ='/merchant/national-favourite';
-  static String featuredGroceryStore ='/merchant/featured-grocery-store';
+  static String featuredGroceryStore ='/products/grouped/merchant';
+  static String stores(String filter) =>'/products/grouped/merchant$filter';
   static String trySomethingNew ='/merchant/try-something-new';
+
+  static String products(String filter) => '/products$filter';
+  static String services(String filter) => '/restaurant-service$filter';
 
   static String allShops ='/tourist/shops';
   static String experiences ='/experiences';
@@ -43,6 +49,6 @@ class Endpoints {
   static String purchaseBasket(int basketId) => '/baskets/purchase/$basketId';
   static String deleteBasket(int basketId) => '/baskets/$basketId';
 
-  static String getRestaurantServiceById(int serviceId) => '/restaurant-service/$serviceId';
-  static String getRestaurantServices(int merchantId) => '/restaurant-service/merchant/$merchantId';
+  static String getRestaurantServiceById(int serviceId) => '/restaurant-service/tourist/$serviceId';
+  static String getRestaurantServices(int merchantId,String filter) => '/restaurant-service/merchant/$merchantId$filter';
 }

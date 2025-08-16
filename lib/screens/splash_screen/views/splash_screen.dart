@@ -24,6 +24,7 @@ import 'package:tourist/services/product_service.dart';
 import 'package:tourist/services/restaurant_service.dart';
 import 'package:tourist/services/transactions_service.dart';
 import 'package:tourist/services/tx_service.dart';
+import 'package:tourist/services/wallet_service.dart';
 import 'package:transparent_image/transparent_image.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -50,6 +51,7 @@ class _SplashScreenState extends State<SplashScreen> {
     GetIt.I.registerSingleton(OrdersService());
     GetIt.I.registerLazySingleton(() => ExploreService(),);
     GetIt.I.registerSingleton(BasketService());
+    GetIt.I.registerSingleton(WalletService());
     final auth = context.read<Auth>();
     final transactionsNotifier = context.read<TransactionsNotifier>();
     final paymentMethodsNotifier = context.read<PaymentMethodsNotifier>();

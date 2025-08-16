@@ -1,7 +1,9 @@
 
 
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:tourist/data/explore/restaurant/service_model.dart';
 import 'package:tourist/data/explore/shop/product_model.dart';
+import 'package:tourist/data/restaurant_service_model/restaurant_service_model.dart';
 
 part 'merchant_model.freezed.dart';
 part 'merchant_model.g.dart';
@@ -14,6 +16,7 @@ class MerchantModel with _$MerchantModel{
     required String shop_front_image,
     required String shop_name,
     @Default([])List<ProductModel> products,
+    @Default([]) List<RestaurantServiceModel> services,
     required String business_nature
 })= _MerchantModel;
 

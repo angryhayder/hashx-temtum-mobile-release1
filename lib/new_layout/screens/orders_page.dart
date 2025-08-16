@@ -85,7 +85,9 @@ class _OrdersPageState extends State<OrdersPage>{
                   padding: const EdgeInsets.only(top: 20),
                   itemBuilder: (context,index){
                     var basket = context.watch<BasketProvider>().basketHistory.elementAt(index);
-                    return OrderHistoryItem(id: basket.id, image: basket.merchant.front_image, name: basket.merchant.first_name+" "+basket.merchant.last_name, totalItem: basket.items_count, totalPrice: basket.total,basketModel: basket,);
+                    return OrderHistoryItem(id: basket.id, image: basket.merchant.front_image, name: basket.merchant.first_name+" "+basket.merchant.last_name, totalItem: basket.items_count, totalPrice: (basket.service_fees + basket.items
+                        .map((item) => item.product!=null?(item.product!.pricing * item.quantity):(item.service!.base_price*item.quantity)) // get price for each
+                        .fold<double>(0, (sum, price) => sum + price)).toStringAsFixed(2),basketModel: basket,);
               }),
             ),
           ):Padding(

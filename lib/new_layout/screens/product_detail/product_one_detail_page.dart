@@ -34,6 +34,7 @@ class _ProductOneDetailPageState extends State<ProductOneDetailPage> {
 
       if (serviceId != null) {
         WidgetsBinding.instance.addPostFrameCallback((_) {
+          print("Service id is "+serviceId.toString());
           context.read<RestaurantNotifier>().getRestaurantServiceById(serviceId!);
           int count=context.read<BasketProvider>().getServiceBasketCount(serviceId!);
           if(count==0){
@@ -410,6 +411,7 @@ class _ProductOneDetailPageState extends State<ProductOneDetailPage> {
                           ],
                         ),
                       ),
+
             restaurantServiceNotifier.restaurantServiceModel == null
                 ? const SizedBox.shrink()
                 : Container(

@@ -26,7 +26,8 @@ class _RestaurantServicePageState extends State<RestaurantServicePage> {
   int selectedIndex = 0;
   int? merchantId;
   String? merchantName;
-  final List<String> tabs = ['All', 'Starters', 'Mains', 'Desserts'];
+  final List<String> tabs = ['All','Vegan', 'Kosher', 'Halal', 'Vegetarian','Siso','Volatille','Protein','Meat'];
+
 
   bool _isInitialized = false;
 
@@ -41,7 +42,7 @@ class _RestaurantServicePageState extends State<RestaurantServicePage> {
 
       if (merchantId != null) {
         WidgetsBinding.instance.addPostFrameCallback((_) {
-          context.read<RestaurantNotifier>().getRestaurantServices(merchantId!);
+          context.read<RestaurantNotifier>().getRestaurantServices(merchantId!,"");
         });
       }
 
@@ -54,6 +55,7 @@ class _RestaurantServicePageState extends State<RestaurantServicePage> {
     final restaurantNotifier = context.watch<RestaurantNotifier>();
     final themeModel = context.watch<ThemeModel>();
     return Scaffold(
+      backgroundColor: Constants.colorWhite,
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -97,6 +99,12 @@ class _RestaurantServicePageState extends State<RestaurantServicePage> {
                           setState(() {
                             selectedIndex = index;
                           });
+
+                          if(tabs[index]=="All"){
+                            context.read<RestaurantNotifier>().getRestaurantServices(merchantId!,"");
+                          }else{
+                            context.read<RestaurantNotifier>().getRestaurantServices(merchantId!,tabs[index].toLowerCase());
+                          }
                         },
                         child: _buildTab(tabs[index], index),
                       );

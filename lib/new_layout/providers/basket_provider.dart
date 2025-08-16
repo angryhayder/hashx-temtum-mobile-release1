@@ -192,6 +192,20 @@ class BasketProvider extends ChangeNotifier {
     return itemId;
   }
 
+  int getItemIdByService(int serviceId){
+    int itemId=-1;
+
+    for(int i=0;i<basketsResult.length;i++){
+      for(int j=0;j<basketsResult.elementAt(i).items.length;j++){
+        if(basketsResult.elementAt(i).items.elementAt(j).service!=null && basketsResult.elementAt(i).items.elementAt(j).service!.id==serviceId){
+          itemId=basketsResult.elementAt(i).items.elementAt(j).id;
+          break;
+        }
+      }
+    }
+    return itemId;
+  }
+
   List<ServiceVariantModel> getServiceAddOns(int serviceId){
     List<ServiceVariantModel> variant=[];
 

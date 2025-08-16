@@ -30,6 +30,7 @@ mixin _$RestaurantServiceModel {
   String get full_description => throw _privateConstructorUsedError;
   String get status => throw _privateConstructorUsedError;
   String get hero_image => throw _privateConstructorUsedError;
+  String? get category => throw _privateConstructorUsedError;
   String? get alt_text => throw _privateConstructorUsedError;
   List<String> get gallery => throw _privateConstructorUsedError;
   List<String> get ingredient_list => throw _privateConstructorUsedError;
@@ -73,6 +74,7 @@ abstract class $RestaurantServiceModelCopyWith<$Res> {
       String full_description,
       String status,
       String hero_image,
+      String? category,
       String? alt_text,
       List<String> gallery,
       List<String> ingredient_list,
@@ -115,6 +117,7 @@ class _$RestaurantServiceModelCopyWithImpl<$Res,
     Object? full_description = null,
     Object? status = null,
     Object? hero_image = null,
+    Object? category = freezed,
     Object? alt_text = freezed,
     Object? gallery = null,
     Object? ingredient_list = null,
@@ -170,6 +173,10 @@ class _$RestaurantServiceModelCopyWithImpl<$Res,
           ? _value.hero_image
           : hero_image // ignore: cast_nullable_to_non_nullable
               as String,
+      category: freezed == category
+          ? _value.category
+          : category // ignore: cast_nullable_to_non_nullable
+              as String?,
       alt_text: freezed == alt_text
           ? _value.alt_text
           : alt_text // ignore: cast_nullable_to_non_nullable
@@ -261,6 +268,7 @@ abstract class _$$RestaurantServiceModelImplCopyWith<$Res>
       String full_description,
       String status,
       String hero_image,
+      String? category,
       String? alt_text,
       List<String> gallery,
       List<String> ingredient_list,
@@ -302,6 +310,7 @@ class __$$RestaurantServiceModelImplCopyWithImpl<$Res>
     Object? full_description = null,
     Object? status = null,
     Object? hero_image = null,
+    Object? category = freezed,
     Object? alt_text = freezed,
     Object? gallery = null,
     Object? ingredient_list = null,
@@ -357,6 +366,10 @@ class __$$RestaurantServiceModelImplCopyWithImpl<$Res>
           ? _value.hero_image
           : hero_image // ignore: cast_nullable_to_non_nullable
               as String,
+      category: freezed == category
+          ? _value.category
+          : category // ignore: cast_nullable_to_non_nullable
+              as String?,
       alt_text: freezed == alt_text
           ? _value.alt_text
           : alt_text // ignore: cast_nullable_to_non_nullable
@@ -442,6 +455,7 @@ class _$RestaurantServiceModelImpl implements _RestaurantServiceModel {
       required this.full_description,
       required this.status,
       required this.hero_image,
+      this.category,
       this.alt_text,
       final List<String> gallery = const [],
       final List<String> ingredient_list = const [],
@@ -487,6 +501,8 @@ class _$RestaurantServiceModelImpl implements _RestaurantServiceModel {
   final String status;
   @override
   final String hero_image;
+  @override
+  final String? category;
   @override
   final String? alt_text;
   final List<String> _gallery;
@@ -568,7 +584,7 @@ class _$RestaurantServiceModelImpl implements _RestaurantServiceModel {
 
   @override
   String toString() {
-    return 'RestaurantServiceModel(id: $id, merchant_id: $merchant_id, product_type: $product_type, product_code: $product_code, public_name: $public_name, short_description: $short_description, full_description: $full_description, status: $status, hero_image: $hero_image, alt_text: $alt_text, gallery: $gallery, ingredient_list: $ingredient_list, dietary_tags: $dietary_tags, side_origin: $side_origin, serving_size: $serving_size, garnish: $garnish, base_price: $base_price, price_variants: $price_variants, prep_time: $prep_time, suggested_addons: $suggested_addons, beverage_pairings: $beverage_pairings, allergy_disclaimer: $allergy_disclaimer, special_order_rules: $special_order_rules, cancellation_window: $cancellation_window, is_favorite: $is_favorite, rating: $rating)';
+    return 'RestaurantServiceModel(id: $id, merchant_id: $merchant_id, product_type: $product_type, product_code: $product_code, public_name: $public_name, short_description: $short_description, full_description: $full_description, status: $status, hero_image: $hero_image, category: $category, alt_text: $alt_text, gallery: $gallery, ingredient_list: $ingredient_list, dietary_tags: $dietary_tags, side_origin: $side_origin, serving_size: $serving_size, garnish: $garnish, base_price: $base_price, price_variants: $price_variants, prep_time: $prep_time, suggested_addons: $suggested_addons, beverage_pairings: $beverage_pairings, allergy_disclaimer: $allergy_disclaimer, special_order_rules: $special_order_rules, cancellation_window: $cancellation_window, is_favorite: $is_favorite, rating: $rating)';
   }
 
   @override
@@ -592,6 +608,8 @@ class _$RestaurantServiceModelImpl implements _RestaurantServiceModel {
             (identical(other.status, status) || other.status == status) &&
             (identical(other.hero_image, hero_image) ||
                 other.hero_image == hero_image) &&
+            (identical(other.category, category) ||
+                other.category == category) &&
             (identical(other.alt_text, alt_text) ||
                 other.alt_text == alt_text) &&
             const DeepCollectionEquality().equals(other._gallery, _gallery) &&
@@ -638,6 +656,7 @@ class _$RestaurantServiceModelImpl implements _RestaurantServiceModel {
         full_description,
         status,
         hero_image,
+        category,
         alt_text,
         const DeepCollectionEquality().hash(_gallery),
         const DeepCollectionEquality().hash(_ingredient_list),
@@ -683,6 +702,7 @@ abstract class _RestaurantServiceModel implements RestaurantServiceModel {
       required final String full_description,
       required final String status,
       required final String hero_image,
+      final String? category,
       final String? alt_text,
       final List<String> gallery,
       final List<String> ingredient_list,
@@ -722,6 +742,8 @@ abstract class _RestaurantServiceModel implements RestaurantServiceModel {
   String get status;
   @override
   String get hero_image;
+  @override
+  String? get category;
   @override
   String? get alt_text;
   @override

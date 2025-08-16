@@ -13,6 +13,7 @@ class BasketMerchantModel with _$BasketMerchantModel{
     required int id,
     @Default("") String first_name,
     @Default("") String last_name,
+    @Default("") String shopname,
     @Default("") String business_nature,
     @Default("") String front_image
 })=_BasketMerchantModel;

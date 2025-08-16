@@ -23,6 +23,7 @@ mixin _$BasketMerchantModel {
   int get id => throw _privateConstructorUsedError;
   String get first_name => throw _privateConstructorUsedError;
   String get last_name => throw _privateConstructorUsedError;
+  String get shopname => throw _privateConstructorUsedError;
   String get business_nature => throw _privateConstructorUsedError;
   String get front_image => throw _privateConstructorUsedError;
 
@@ -42,6 +43,7 @@ abstract class $BasketMerchantModelCopyWith<$Res> {
       {int id,
       String first_name,
       String last_name,
+      String shopname,
       String business_nature,
       String front_image});
 }
@@ -62,6 +64,7 @@ class _$BasketMerchantModelCopyWithImpl<$Res, $Val extends BasketMerchantModel>
     Object? id = null,
     Object? first_name = null,
     Object? last_name = null,
+    Object? shopname = null,
     Object? business_nature = null,
     Object? front_image = null,
   }) {
@@ -77,6 +80,10 @@ class _$BasketMerchantModelCopyWithImpl<$Res, $Val extends BasketMerchantModel>
       last_name: null == last_name
           ? _value.last_name
           : last_name // ignore: cast_nullable_to_non_nullable
+              as String,
+      shopname: null == shopname
+          ? _value.shopname
+          : shopname // ignore: cast_nullable_to_non_nullable
               as String,
       business_nature: null == business_nature
           ? _value.business_nature
@@ -102,6 +109,7 @@ abstract class _$$BasketMerchantModelImplCopyWith<$Res>
       {int id,
       String first_name,
       String last_name,
+      String shopname,
       String business_nature,
       String front_image});
 }
@@ -120,6 +128,7 @@ class __$$BasketMerchantModelImplCopyWithImpl<$Res>
     Object? id = null,
     Object? first_name = null,
     Object? last_name = null,
+    Object? shopname = null,
     Object? business_nature = null,
     Object? front_image = null,
   }) {
@@ -135,6 +144,10 @@ class __$$BasketMerchantModelImplCopyWithImpl<$Res>
       last_name: null == last_name
           ? _value.last_name
           : last_name // ignore: cast_nullable_to_non_nullable
+              as String,
+      shopname: null == shopname
+          ? _value.shopname
+          : shopname // ignore: cast_nullable_to_non_nullable
               as String,
       business_nature: null == business_nature
           ? _value.business_nature
@@ -155,6 +168,7 @@ class _$BasketMerchantModelImpl implements _BasketMerchantModel {
       {required this.id,
       this.first_name = "",
       this.last_name = "",
+      this.shopname = "",
       this.business_nature = "",
       this.front_image = ""});
 
@@ -171,6 +185,9 @@ class _$BasketMerchantModelImpl implements _BasketMerchantModel {
   final String last_name;
   @override
   @JsonKey()
+  final String shopname;
+  @override
+  @JsonKey()
   final String business_nature;
   @override
   @JsonKey()
@@ -178,7 +195,7 @@ class _$BasketMerchantModelImpl implements _BasketMerchantModel {
 
   @override
   String toString() {
-    return 'BasketMerchantModel(id: $id, first_name: $first_name, last_name: $last_name, business_nature: $business_nature, front_image: $front_image)';
+    return 'BasketMerchantModel(id: $id, first_name: $first_name, last_name: $last_name, shopname: $shopname, business_nature: $business_nature, front_image: $front_image)';
   }
 
   @override
@@ -191,6 +208,8 @@ class _$BasketMerchantModelImpl implements _BasketMerchantModel {
                 other.first_name == first_name) &&
             (identical(other.last_name, last_name) ||
                 other.last_name == last_name) &&
+            (identical(other.shopname, shopname) ||
+                other.shopname == shopname) &&
             (identical(other.business_nature, business_nature) ||
                 other.business_nature == business_nature) &&
             (identical(other.front_image, front_image) ||
@@ -199,8 +218,8 @@ class _$BasketMerchantModelImpl implements _BasketMerchantModel {
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(
-      runtimeType, id, first_name, last_name, business_nature, front_image);
+  int get hashCode => Object.hash(runtimeType, id, first_name, last_name,
+      shopname, business_nature, front_image);
 
   @JsonKey(ignore: true)
   @override
@@ -222,6 +241,7 @@ abstract class _BasketMerchantModel implements BasketMerchantModel {
       {required final int id,
       final String first_name,
       final String last_name,
+      final String shopname,
       final String business_nature,
       final String front_image}) = _$BasketMerchantModelImpl;
 
@@ -234,6 +254,8 @@ abstract class _BasketMerchantModel implements BasketMerchantModel {
   String get first_name;
   @override
   String get last_name;
+  @override
+  String get shopname;
   @override
   String get business_nature;
   @override

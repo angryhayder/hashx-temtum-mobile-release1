@@ -18,6 +18,7 @@ class RestaurantServiceModel with _$RestaurantServiceModel{
     required String full_description,
     required String status,
     required String hero_image,
+    String? category,
     String? alt_text,
     @Default([]) List<String> gallery,
     @Default([]) List<String> ingredient_list,

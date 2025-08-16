@@ -6,6 +6,7 @@ import 'package:tourist/common/theme_model.dart';
 import 'package:tourist/data/basket/basket_model.dart';
 import 'package:tourist/data/explore/category_model.dart';
 import 'package:tourist/new_layout/providers/basket_provider.dart';
+import 'package:tourist/new_layout/utils/constants.dart';
 import 'package:tourist/screens/explore/models/cart_provider.dart';
 import 'package:tourist/screens/explore/models/explore_provider.dart';
 import 'package:tourist/screens/explore/models/service_items_provider.dart';
@@ -176,7 +177,7 @@ class _ServiceItemsScreenState extends State<ServiceItemsScreen> {
           borderRadius: BorderRadius.circular(20),
           side: BorderSide(
             color:
-                selected ? themeModel.secondaryColor : const Color(0xFFE6E6E6),
+                selected ? Constants.colorPrimaryDark : const Color(0xFFE6E6E6),
           ),
         ),
         selected: selected,
@@ -185,7 +186,7 @@ class _ServiceItemsScreenState extends State<ServiceItemsScreen> {
         labelStyle: themeModel.theme.textTheme.bodySmall!
             .copyWith(color: selected ? Colors.white : const Color(0xFF7E7B89)),
         backgroundColor: Colors.white,
-        selectedColor: themeModel.secondaryColor,
+        selectedColor: Constants.colorPrimaryDark,
       ),
     );
   }

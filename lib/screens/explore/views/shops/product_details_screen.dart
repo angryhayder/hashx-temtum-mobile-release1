@@ -13,6 +13,7 @@ import 'package:tourist/widgets/buttons/default_outlined_button.dart';
 
 import '../../../../data/basket/basket_model.dart';
 import '../../../../new_layout/screens/basket_detail_page.dart';
+import '../../../../new_layout/utils/constants.dart';
 
 class ProductDetailsScreen extends StatelessWidget {
   static const routeName = "/product-details";
@@ -169,10 +170,10 @@ class ProductDetailsScreen extends StatelessWidget {
                           },
                           borderRadius: 24,
                           withUnderline: false,
-                          color: themeModel.secondaryColor,
+                          color: Constants.colorPrimaryDark,
                               child: Text('Add To Cart',
                               style: themeModel.theme.textTheme.displaySmall!
-                                  .copyWith(color: themeModel.secondaryColor)),
+                                  .copyWith(color: Constants.colorPrimaryDark)),
                         )),
                         const SizedBox(
                           width: 12,
@@ -191,6 +192,7 @@ class ProductDetailsScreen extends StatelessWidget {
                               Navigator.of(context,rootNavigator: true).pushNamed(BasketDetailPage.routeName);
                             }
                           },
+                              color: Constants.colorPrimaryDark,
                           child: Text(
                             'Buy Now',
                             style: themeModel.theme.textTheme.displaySmall!

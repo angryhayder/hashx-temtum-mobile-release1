@@ -24,6 +24,8 @@ mixin _$MerchantModel {
   String get shop_front_image => throw _privateConstructorUsedError;
   String get shop_name => throw _privateConstructorUsedError;
   List<ProductModel> get products => throw _privateConstructorUsedError;
+  List<RestaurantServiceModel> get services =>
+      throw _privateConstructorUsedError;
   String get business_nature => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -43,6 +45,7 @@ abstract class $MerchantModelCopyWith<$Res> {
       String shop_front_image,
       String shop_name,
       List<ProductModel> products,
+      List<RestaurantServiceModel> services,
       String business_nature});
 }
 
@@ -63,6 +66,7 @@ class _$MerchantModelCopyWithImpl<$Res, $Val extends MerchantModel>
     Object? shop_front_image = null,
     Object? shop_name = null,
     Object? products = null,
+    Object? services = null,
     Object? business_nature = null,
   }) {
     return _then(_value.copyWith(
@@ -82,6 +86,10 @@ class _$MerchantModelCopyWithImpl<$Res, $Val extends MerchantModel>
           ? _value.products
           : products // ignore: cast_nullable_to_non_nullable
               as List<ProductModel>,
+      services: null == services
+          ? _value.services
+          : services // ignore: cast_nullable_to_non_nullable
+              as List<RestaurantServiceModel>,
       business_nature: null == business_nature
           ? _value.business_nature
           : business_nature // ignore: cast_nullable_to_non_nullable
@@ -103,6 +111,7 @@ abstract class _$$MerchantModelImplCopyWith<$Res>
       String shop_front_image,
       String shop_name,
       List<ProductModel> products,
+      List<RestaurantServiceModel> services,
       String business_nature});
 }
 
@@ -121,6 +130,7 @@ class __$$MerchantModelImplCopyWithImpl<$Res>
     Object? shop_front_image = null,
     Object? shop_name = null,
     Object? products = null,
+    Object? services = null,
     Object? business_nature = null,
   }) {
     return _then(_$MerchantModelImpl(
@@ -140,6 +150,10 @@ class __$$MerchantModelImplCopyWithImpl<$Res>
           ? _value._products
           : products // ignore: cast_nullable_to_non_nullable
               as List<ProductModel>,
+      services: null == services
+          ? _value._services
+          : services // ignore: cast_nullable_to_non_nullable
+              as List<RestaurantServiceModel>,
       business_nature: null == business_nature
           ? _value.business_nature
           : business_nature // ignore: cast_nullable_to_non_nullable
@@ -156,8 +170,10 @@ class _$MerchantModelImpl implements _MerchantModel {
       required this.shop_front_image,
       required this.shop_name,
       final List<ProductModel> products = const [],
+      final List<RestaurantServiceModel> services = const [],
       required this.business_nature})
-      : _products = products;
+      : _products = products,
+        _services = services;
 
   factory _$MerchantModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$MerchantModelImplFromJson(json);
@@ -177,12 +193,21 @@ class _$MerchantModelImpl implements _MerchantModel {
     return EqualUnmodifiableListView(_products);
   }
 
+  final List<RestaurantServiceModel> _services;
+  @override
+  @JsonKey()
+  List<RestaurantServiceModel> get services {
+    if (_services is EqualUnmodifiableListView) return _services;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_services);
+  }
+
   @override
   final String business_nature;
 
   @override
   String toString() {
-    return 'MerchantModel(id: $id, shop_front_image: $shop_front_image, shop_name: $shop_name, products: $products, business_nature: $business_nature)';
+    return 'MerchantModel(id: $id, shop_front_image: $shop_front_image, shop_name: $shop_name, products: $products, services: $services, business_nature: $business_nature)';
   }
 
   @override
@@ -196,14 +221,21 @@ class _$MerchantModelImpl implements _MerchantModel {
             (identical(other.shop_name, shop_name) ||
                 other.shop_name == shop_name) &&
             const DeepCollectionEquality().equals(other._products, _products) &&
+            const DeepCollectionEquality().equals(other._services, _services) &&
             (identical(other.business_nature, business_nature) ||
                 other.business_nature == business_nature));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(runtimeType, id, shop_front_image, shop_name,
-      const DeepCollectionEquality().hash(_products), business_nature);
+  int get hashCode => Object.hash(
+      runtimeType,
+      id,
+      shop_front_image,
+      shop_name,
+      const DeepCollectionEquality().hash(_products),
+      const DeepCollectionEquality().hash(_services),
+      business_nature);
 
   @JsonKey(ignore: true)
   @override
@@ -225,6 +257,7 @@ abstract class _MerchantModel implements MerchantModel {
       required final String shop_front_image,
       required final String shop_name,
       final List<ProductModel> products,
+      final List<RestaurantServiceModel> services,
       required final String business_nature}) = _$MerchantModelImpl;
 
   factory _MerchantModel.fromJson(Map<String, dynamic> json) =
@@ -238,6 +271,8 @@ abstract class _MerchantModel implements MerchantModel {
   String get shop_name;
   @override
   List<ProductModel> get products;
+  @override
+  List<RestaurantServiceModel> get services;
   @override
   String get business_nature;
   @override

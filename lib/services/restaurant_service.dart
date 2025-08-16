@@ -27,9 +27,9 @@ class RestaurantService{
   }
 
 
-  Future<List<RestaurantServiceModel>> getRestaurantServices(int merchantId) async {
+  Future<List<RestaurantServiceModel>> getRestaurantServices(int merchantId,String filter) async {
 
-    final result = await ApiClient.get(Endpoints.getRestaurantServices(merchantId),
+    final result = await ApiClient.get(Endpoints.getRestaurantServices(merchantId,filter),
         isAuthRequired: true);
     final data = json.decode(result.body);
 

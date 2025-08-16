@@ -18,6 +18,7 @@ _$RestaurantServiceModelImpl _$$RestaurantServiceModelImplFromJson(
       full_description: json['full_description'] as String,
       status: json['status'] as String,
       hero_image: json['hero_image'] as String,
+      category: json['category'] as String?,
       alt_text: json['alt_text'] as String?,
       gallery: (json['gallery'] as List<dynamic>?)
               ?.map((e) => e as String)
@@ -70,6 +71,7 @@ Map<String, dynamic> _$$RestaurantServiceModelImplToJson(
       'full_description': instance.full_description,
       'status': instance.status,
       'hero_image': instance.hero_image,
+      'category': instance.category,
       'alt_text': instance.alt_text,
       'gallery': instance.gallery,
       'ingredient_list': instance.ingredient_list,

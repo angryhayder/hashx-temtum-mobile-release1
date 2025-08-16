@@ -5,6 +5,7 @@ import 'package:tourist/data/explore/category_model.dart';
 import 'package:tourist/data/explore/restaurant/booking_request_model.dart';
 import 'package:tourist/data/explore/restaurant/service_model.dart';
 import 'package:tourist/data/explore/shop/product_model.dart';
+import 'package:tourist/data/restaurant_service_model/restaurant_service_model.dart';
 import 'package:tourist/utils/api_client.dart';
 import 'package:tourist/utils/endpoints.dart';
 
@@ -56,7 +57,7 @@ class ProductService {
     }
   }
 
-  Future<List<ServiceModel>> getServicesByMerchant(int id) async {
+  Future<List<RestaurantServiceModel>> getServicesByMerchant(int id) async {
     final result = await ApiClient.get(
         Endpoints.restaurantServicesByMerchant(id), isAuthRequired: true);
 
@@ -64,7 +65,23 @@ class ProductService {
 
     if (result.statusCode == 200) {
       return List.from(data['result'])
-          .map((e) => ServiceModel.fromJson(e))
+          .map((e) => RestaurantServiceModel.fromJson(e))
+          .toList();
+    } else {
+      throw AppException(errorCode: result.statusCode,
+          message: data['error'] ?? "Unknown Error!");
+    }
+  }
+
+  Future<List<RestaurantServiceModel>> getServicesByMerchantFilter(int id,String filter) async {
+    final result = await ApiClient.get(
+        Endpoints.restaurantServicesByMerchantFilter(id,filter), isAuthRequired: true);
+
+    final data = json.decode(result.body);
+
+    if (result.statusCode == 200) {
+      return List.from(data['result'])
+          .map((e) => RestaurantServiceModel.fromJson(e))
           .toList();
     } else {
       throw AppException(errorCode: result.statusCode,

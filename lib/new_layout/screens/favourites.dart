@@ -13,6 +13,7 @@ import 'package:tourist/new_layout/screens/product_detail/product_one_detail_pag
 import 'package:tourist/new_layout/screens/product_one/product_one_page.dart';
 import 'package:tourist/new_layout/screens/product_two_detail_page.dart';
 import 'package:tourist/new_layout/screens/product_two_page.dart';
+import 'package:tourist/new_layout/screens/restaurant_service_page.dart';
 import 'package:tourist/new_layout/utils/constants.dart';
 
 import '../../common/home_notifier.dart';
@@ -107,7 +108,7 @@ class _FavouritesState extends State<Favourites>{
                           if(merchant.business_nature=="shop"){
                             Navigator.of(context,rootNavigator: true).pushNamed(ProductTwoPage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shopname},);
                           }else{
-                            Navigator.of(context,rootNavigator: true).pushNamed(ProductOnePage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shopname},);
+                            Navigator.of(context,rootNavigator: true).pushNamed(RestaurantServicePage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shopname},);
                           }
                         },
                         child: StoreHeading(

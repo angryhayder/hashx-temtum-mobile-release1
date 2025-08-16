@@ -12,6 +12,7 @@ _$BasketMerchantModelImpl _$$BasketMerchantModelImplFromJson(
       id: (json['id'] as num).toInt(),
       first_name: json['first_name'] as String? ?? "",
       last_name: json['last_name'] as String? ?? "",
+      shopname: json['shopname'] as String? ?? "",
       business_nature: json['business_nature'] as String? ?? "",
       front_image: json['front_image'] as String? ?? "",
     );
@@ -22,6 +23,7 @@ Map<String, dynamic> _$$BasketMerchantModelImplToJson(
       'id': instance.id,
       'first_name': instance.first_name,
       'last_name': instance.last_name,
+      'shopname': instance.shopname,
       'business_nature': instance.business_nature,
       'front_image': instance.front_image,
     };

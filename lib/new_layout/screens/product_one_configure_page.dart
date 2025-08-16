@@ -89,9 +89,9 @@ class _ProductOneConfigurePageState extends State<ProductOneConfigurePage>{
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const SizedBox(height: 20,),
-                  if(restaurantServiceModel!.suggested_addons.isNotEmpty)
+                  // if(restaurantServiceModel!.suggested_addons.isNotEmpty)
                     ProductConfigFeature(title: "Choose Add-Ons", subTitle: "", isRequired: false, variants: restaurantServiceModel!.suggested_addons,type: "addon",),
-                  if(restaurantServiceModel!.beverage_pairings.isNotEmpty)
+                  // if(restaurantServiceModel!.beverage_pairings.isNotEmpty)
                     ProductConfigFeature(title: "Suggested Beverages", subTitle: "", isRequired: false, variants: restaurantServiceModel!.beverage_pairings,type: "beverage",),
 
                   // ListView.builder(
@@ -103,8 +103,8 @@ class _ProductOneConfigurePageState extends State<ProductOneConfigurePage>{
                   //       return ProductConfigFeature(title: variantType.title, subTitle: variantType.subTitle, isRequired: variantType.isRequired, variants: variantType.variants);
                   //     }),
 
-                  if(restaurantServiceModel!.special_order_rules.isNotEmpty)
-                    _buildHeadingSubHeading("Special Order Rule", restaurantServiceModel!.special_order_rules),
+                  // if(restaurantServiceModel!.special_order_rules.isNotEmpty)
+                    _buildHeadingSubHeading("Special Order Rule", restaurantServiceModel!.special_order_rules.isNotEmpty?restaurantServiceModel!.special_order_rules:"-"),
                   _buildHeadingSubHeading("Cancellation Terms", "Cancellable up to ${restaurantServiceModel!.cancellation_window} hour before pickup."),
                   const SizedBox(height: 20,)
                 ],
@@ -164,7 +164,7 @@ class _ProductOneConfigurePageState extends State<ProductOneConfigurePage>{
                       ),
                       onPressed: (){
                         Navigator.of(context,rootNavigator: true).pushNamed(MakeReservationPage.routeName);
-                      }, child: Text("Add ${restaurantNotifier.quantity} for ${restaurantNotifier.quantity*(restaurantServiceModel!.base_price + restaurantNotifier.addOns.fold(0, (sum, item) => sum + item.price) + restaurantNotifier.beverages.fold(0, (sum, item) => sum + item.price))} TSW",style: TextStyle(color: Constants.colorWhite),)),
+                      }, child: Text("Add ${restaurantNotifier.quantity} for ${(restaurantNotifier.quantity*(restaurantServiceModel!.base_price + restaurantNotifier.addOns.fold(0, (sum, item) => sum + item.price) + restaurantNotifier.beverages.fold(0, (sum, item) => sum + item.price))).toStringAsFixed(2)} TSW",style: TextStyle(color: Constants.colorWhite),)),
                 )
               ],
             ),

@@ -15,6 +15,11 @@ _$MerchantModelImpl _$$MerchantModelImplFromJson(Map<String, dynamic> json) =>
               ?.map((e) => ProductModel.fromJson(e as Map<String, dynamic>))
               .toList() ??
           const [],
+      services: (json['services'] as List<dynamic>?)
+              ?.map((e) =>
+                  RestaurantServiceModel.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const [],
       business_nature: json['business_nature'] as String,
     );
 
@@ -24,5 +29,6 @@ Map<String, dynamic> _$$MerchantModelImplToJson(_$MerchantModelImpl instance) =>
       'shop_front_image': instance.shop_front_image,
       'shop_name': instance.shop_name,
       'products': instance.products,
+      'services': instance.services,
       'business_nature': instance.business_nature,
     };

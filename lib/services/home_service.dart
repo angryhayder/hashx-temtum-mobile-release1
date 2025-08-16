@@ -56,6 +56,21 @@ class HomeService{
     }
   }
 
+  Future<List<MerchantModel>> getRestaurants() async {
+    final result = await ApiClient.get(Endpoints.restaurants, isAuthRequired: true);
+
+    final data = json.decode(result.body);
+
+    print("Get featured res");
+    print(data);
+
+    if (result.statusCode == 200) {
+      return (data['result'] as List).map((restaurant)=>MerchantModel.fromJson(restaurant)).toList();
+    } else {
+      throw AppException(errorCode: result.statusCode, message: data['error'] ?? "Unknown Error!");
+    }
+  }
+
   Future<List<MerchantModel>> getNationalFavourite() async {
     final result = await ApiClient.get(Endpoints.nationalFavourite, isAuthRequired: true);
 
@@ -84,6 +99,18 @@ class HomeService{
 
   Future<List<MerchantModel>> getFeaturedGroceryStores() async {
     final result = await ApiClient.get(Endpoints.featuredGroceryStore, isAuthRequired: true);
+
+    final data = json.decode(result.body);
+
+    if (result.statusCode == 200) {
+      return (data['result'] as List).map((restaurant)=>MerchantModel.fromJson(restaurant)).toList();
+    } else {
+      throw AppException(errorCode: result.statusCode, message: data['error'] ?? "Unknown Error!");
+    }
+  }
+
+  Future<List<MerchantModel>> getStores(String filter) async {
+    final result = await ApiClient.get(Endpoints.stores(filter), isAuthRequired: true);
 
     final data = json.decode(result.body);
 

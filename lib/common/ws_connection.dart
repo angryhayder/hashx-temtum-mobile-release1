@@ -19,9 +19,27 @@ class WsConnection {
   Future<void> disconnect() async {
     try {
       _accessToken = null;
-      await _channel?.sink.close();
-    }catch(e){
-      debugPrint(e.toString());
+
+      if (_channel != null) {
+        try {
+          await _channel!.sink.close().timeout(
+            const Duration(seconds: 1),
+            onTimeout: () {
+              debugPrint('Close handshake timed out');
+            },
+          );
+        } catch (e) {
+          debugPrint('Error closing WebSocket sink: $e');
+        } finally {
+          _channel = null; // ensure it won't be reused
+        }
+      } else {
+        debugPrint('No active WebSocket channel to close');
+      }
+
+    } catch (e, s) {
+      debugPrint('Disconnect error: $e');
+      debugPrint('$s');
     }
   }
 

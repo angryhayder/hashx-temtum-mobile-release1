@@ -80,6 +80,7 @@ class RestaurantNotifier with ChangeNotifier{
     try {
       _hasError = false;
       _isLoading = true;
+      _restaurantServiceModel=null;
       notifyListeners();
       _restaurantServiceModel = await _restaurantService.getRestaurantServiceById(serviceId);
 
@@ -99,12 +100,15 @@ class RestaurantNotifier with ChangeNotifier{
   }
 
 
-  Future<void> getRestaurantServices(int merchantId) async {
+  Future<void> getRestaurantServices(int merchantId,String filter) async {
     try {
       _hasError = false;
       _isLoading = true;
       notifyListeners();
-      _restaurantServices = await _restaurantService.getRestaurantServices(merchantId);
+      if(filter.isNotEmpty){
+        filter="?product_type="+filter;
+      }
+      _restaurantServices = await _restaurantService.getRestaurantServices(merchantId,filter);
     } catch (e) {
       _hasError = true;
       ToastUtils.show(

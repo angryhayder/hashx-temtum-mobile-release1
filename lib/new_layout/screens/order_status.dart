@@ -96,9 +96,9 @@ class _OrderStatusState extends State<OrderStatus>{
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text("Amount",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
-                      Text("${basketModel!.service_fees + basketModel!.items
+                      Text("${(basketModel!.service_fees + basketModel!.items
                           .map((item) => item.product!=null?(item.product!.pricing * item.quantity):(item.service!.base_price*item.quantity)) // get price for each
-                          .fold<double>(0, (sum, price) => sum + price)} TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
+                          .fold<double>(0, (sum, price) => sum + price)).toStringAsFixed(2)} TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
                     ],
                   ),
                   const SizedBox(height: 16,),

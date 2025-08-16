@@ -1,8 +1,12 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
+import 'package:tourist/common/wallet_notifier.dart';
+import 'package:tourist/data/product/product_model.dart';
+import 'package:tourist/data/restaurant_service_model/restaurant_service_model.dart';
 import 'package:tourist/extensions/num_extensions.dart';
 import 'package:tourist/new_layout/screens/restaurant_service_page.dart';
 import 'package:tourist/new_layout/screens/shop_product_details.dart';
@@ -40,6 +44,16 @@ class WalletPage extends StatefulWidget {
 class _WalletPageState extends State<WalletPage> {
   final _scrollController = ScrollController();
 
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+      context.read<WalletNotifier>().getProducts("?categories=local_product");
+      context.read<WalletNotifier>().getServices("?product_type=dish&side_origin=local-farm");
+    });
+  }
+
   @override
   void dispose() {
     _scrollController.dispose();
@@ -49,6 +63,7 @@ class _WalletPageState extends State<WalletPage> {
   @override
   Widget build(BuildContext context) {
     final themeModel = context.watch<ThemeModel>();
+    final walletNotifier = context.watch<WalletNotifier>();
 
     return Scaffold(
       backgroundColor: themeModel.secondBackgroundColor,
@@ -666,6 +681,17 @@ class _WalletPageState extends State<WalletPage> {
                   SizedBox(
                     height: 20,
                   ),
+
+                  walletNotifier.isLoading
+                      ? SizedBox(
+                      height: MediaQuery.of(context).size.height * 0.2,
+                      child:Center(
+                        child: SizedBox(
+                            height: 100,
+                            child: Lottie.asset("assets/images/progress.json")),
+                      ))
+                      : (walletNotifier.services.isNotEmpty)
+                      ?
                   Container(
                     padding: EdgeInsets.symmetric(horizontal: 16),
                     child: Column(
@@ -693,10 +719,12 @@ class _WalletPageState extends State<WalletPage> {
                         SizedBox(
                           height: 270,
                           child: ListView.builder(
-                            itemCount: 10,
+                            itemCount: walletNotifier.services.length,
                             scrollDirection: Axis.horizontal,
                             shrinkWrap: true,
                             itemBuilder: (context, index) {
+                              RestaurantServiceModel service=walletNotifier.services.elementAt(index);
+
                               return Container(
                                 decoration: BoxDecoration(
                                   color: Constants.colorWalletBg,
@@ -707,19 +735,19 @@ class _WalletPageState extends State<WalletPage> {
                                 padding: EdgeInsets.all(8),
                                 width: MediaQuery.of(context).size.width * 0.7,
                                 child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     ClipRRect(
                                       borderRadius:
                                           BorderRadius.all(Radius.circular(10)),
-                                      child: Image.asset(
-                                        "assets/images/sample_food.png",
+                                      child: CachedNetworkImage(imageUrl: service.hero_image,
                                         width: double.infinity,
                                         height: 140,
                                         fit: BoxFit.cover,
                                       ),
                                     ),
                                     Text(
-                                      "T-bone Steak with Pap & Chakalaka",
+                                      service.public_name,
                                       style: TextStyle(
                                         color: Constants.colorWalletPrimary,
                                         fontSize: 16,
@@ -733,13 +761,17 @@ class _WalletPageState extends State<WalletPage> {
                                     ),
                                     Row(
                                       children: [
-                                        Text(
-                                          "Main",
-                                          style: TextStyle(
-                                            color: Constants.colorWalletPrimary
-                                                .withValues(alpha: 0.4),
-                                            fontWeight: FontWeight.w400,
-                                            fontSize: 14,
+                                        Expanded(
+                                          child: Text(
+                                            "${service.short_description}",
+                                            style: TextStyle(
+                                              color: Constants.colorWalletPrimary
+                                                  .withValues(alpha: 0.4),
+                                              fontWeight: FontWeight.w400,
+                                              fontSize: 14,
+                                            ),
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
                                           ),
                                         ),
                                         Text(
@@ -758,7 +790,7 @@ class _WalletPageState extends State<WalletPage> {
                                         ),
                                         SizedBox(width: 2),
                                         Text(
-                                          "35 min",
+                                          "${service.prep_time} min",
                                           style: TextStyle(
                                             color: Constants.colorWalletPrimary
                                                 .withValues(alpha: 0.4),
@@ -782,7 +814,7 @@ class _WalletPageState extends State<WalletPage> {
                                               size: 20,
                                             ),
                                             Text(
-                                              "4.9",
+                                              "${service.rating}",
                                               style: TextStyle(
                                                 color: Constants
                                                     .colorWalletPrimary,
@@ -805,7 +837,7 @@ class _WalletPageState extends State<WalletPage> {
                                               ),
                                             ),
                                             Text(
-                                              "14.5 TSW",
+                                              "${service.base_price} TSW",
                                               style: TextStyle(
                                                 color: Constants.colorPrimary,
                                                 fontWeight: FontWeight.w600,
@@ -824,10 +856,21 @@ class _WalletPageState extends State<WalletPage> {
                         ),
                       ],
                     ),
-                  ),
+                  ):SizedBox(),
                   SizedBox(
                     height: 20,
                   ),
+
+                  walletNotifier.isLoading
+                      ? SizedBox(
+                      height: MediaQuery.of(context).size.height * 0.2,
+                      child:Center(
+                        child: SizedBox(
+                            height: 100,
+                            child: Lottie.asset("assets/images/progress.json")),
+                      ))
+                      : (walletNotifier.products.isNotEmpty)
+                      ?
                   Container(
                     padding: EdgeInsets.symmetric(horizontal: 16),
                     child: Column(
@@ -855,7 +898,7 @@ class _WalletPageState extends State<WalletPage> {
                           height: 10,
                         ),
                         GridView.builder(
-                          itemCount: 10,
+                          itemCount: walletNotifier.products.length,
                           gridDelegate:
                               SliverGridDelegateWithFixedCrossAxisCount(
                             crossAxisCount: 2, // 2 columns
@@ -868,6 +911,8 @@ class _WalletPageState extends State<WalletPage> {
                           scrollDirection: Axis.vertical,
                           padding: EdgeInsets.all(8),
                           itemBuilder: (context, index) {
+                            ProductModel product=walletNotifier.products.elementAt(index);
+
                             return Container(
                               decoration: BoxDecoration(
                                 color: Constants.colorWalletBg,
@@ -881,16 +926,17 @@ class _WalletPageState extends State<WalletPage> {
                                   ClipRRect(
                                     borderRadius:
                                         BorderRadius.all(Radius.circular(10)),
-                                    child: Image.asset(
-                                      "assets/images/sample_food.png",
+                                    child: product.images.isNotEmpty?CachedNetworkImage(imageUrl: product.images.first,
                                       width: double.infinity,
                                       height: 140,
                                       fit: BoxFit.cover,
-                                    ),
+                                    ):Image.asset("assets/images/sample_food.png",width: double.infinity,
+                                      height: 140,
+                                      fit: BoxFit.cover,),
                                   ),
                                   SizedBox(height: 4),
                                   Text(
-                                    "Baobab Fruit Powder",
+                                    product.name,
                                     style: TextStyle(
                                       color: Constants.colorWalletPrimary,
                                       fontSize: 16,
@@ -901,7 +947,7 @@ class _WalletPageState extends State<WalletPage> {
                                   ),
                                   SizedBox(height: 2),
                                   Text(
-                                    "Local Products",
+                                    product.description,
                                     style: TextStyle(
                                       color: Constants.colorWalletPrimary
                                           .withValues(alpha: 0.4),
@@ -919,7 +965,7 @@ class _WalletPageState extends State<WalletPage> {
                                         MainAxisAlignment.spaceBetween,
                                     children: [
                                       Text(
-                                        "5.4 TSW",
+                                        "${product.pricing} TSW",
                                         style: TextStyle(
                                           color: Constants.colorPrimary,
                                           fontWeight: FontWeight.w600,
@@ -934,7 +980,7 @@ class _WalletPageState extends State<WalletPage> {
                                             size: 20,
                                           ),
                                           Text(
-                                            "4.9",
+                                            "${product.rating}",
                                             style: TextStyle(
                                               color:
                                                   Constants.colorWalletPrimary,
@@ -953,7 +999,7 @@ class _WalletPageState extends State<WalletPage> {
                         )
                       ],
                     ),
-                  ),
+                  ):SizedBox(),
                   SizedBox(
                     height: 40,
                   )

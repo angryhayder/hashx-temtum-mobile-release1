@@ -174,9 +174,9 @@ class _CheckoutPageState extends State<CheckoutPage>{
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text("Items",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
-                      Text("${context.read<BasketProvider>().basketModel!.items
+                      Text("${(context.read<BasketProvider>().basketModel!.items
                           .map((item) => item.product!=null?(item.product!.pricing * item.quantity):(item.service!.base_price*item.quantity)) // get price for each
-                          .fold<double>(0, (sum, price) => sum + price)} TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
+                          .fold<double>(0, (sum, price) => sum + price)).toStringAsFixed(2)} TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
                     ],
                   ),
                   const SizedBox(height: 16,),
@@ -198,9 +198,9 @@ class _CheckoutPageState extends State<CheckoutPage>{
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text("Total",style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w700),),
-                      Text("${context.read<BasketProvider>().basketModel!.service_fees + context.read<BasketProvider>().basketModel!.items
+                      Text("${(context.read<BasketProvider>().basketModel!.service_fees + context.read<BasketProvider>().basketModel!.items
                           .map((item) => item.product!=null?(item.product!.pricing * item.quantity):(item.service!.base_price*item.quantity)) // get price for each
-                          .fold<double>(0, (sum, price) => sum + price)} TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w700),),
+                          .fold<double>(0, (sum, price) => sum + price)).toStringAsFixed(2)} TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w700),),
                     ],
                   ),
                 ],

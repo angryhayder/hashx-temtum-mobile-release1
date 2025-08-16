@@ -8,6 +8,8 @@ import 'package:tourist/screens/explore/models/explore_provider.dart';
 import 'package:tourist/screens/explore/views/service_items_screen.dart';
 import 'package:tourist/widgets/bounce.dart';
 
+import '../../../new_layout/utils/constants.dart';
+
 class ServiceCard extends StatelessWidget {
   final ExploreServiceModel exploreServiceModel;
   const ServiceCard({
@@ -71,7 +73,7 @@ class ServiceCard extends StatelessWidget {
                     children: [
                       Text("2Km",style: themeModel.theme.textTheme.bodyMedium,),
                       const SizedBox(width: 4),
-                      const Icon(Icons.directions,color: Color(0XFF347AF0),size: 32,)
+                      Icon(Icons.directions,color: Constants.colorPrimaryDark,size: 32,)
                     ],
                   ),
                 ],

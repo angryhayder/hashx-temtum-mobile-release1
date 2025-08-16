@@ -9,6 +9,8 @@ import 'package:tourist/screens/explore/models/explore_provider.dart';
 import 'package:tourist/screens/explore/widgets/service_card.dart';
 import 'package:tourist/widgets/bounce.dart';
 
+import '../../../new_layout/utils/constants.dart';
+
 class ExploreScreen extends StatefulWidget {
   static const routeName = "/explore";
 
@@ -303,7 +305,7 @@ Widget _buildServiceDetail(
           style: ElevatedButton.styleFrom(
             shape:
                 RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-            backgroundColor: const Color(0xFF347AF0),
+            backgroundColor: Constants.colorPrimaryDark,
             padding: const EdgeInsets.symmetric(vertical: 12),
           ),
           child: Text(

@@ -44,7 +44,9 @@ class BasketItemCard extends StatelessWidget{
             ),
           ),
           const SizedBox(width: 4,),
-          Text("${basket.total} TSW",style: TextStyle(color: Constants.colorBlack,fontWeight: FontWeight.w700,fontSize: 16),),
+          Text("${(basket.service_fees + basket.items
+              .map((item) => item.product!=null?(item.product!.pricing * item.quantity):(item.service!.base_price*item.quantity)) // get price for each
+              .fold<double>(0, (sum, price) => sum + price)).toStringAsFixed(2)} TSW",style: TextStyle(color: Constants.colorBlack,fontWeight: FontWeight.w700,fontSize: 16),),
           const SizedBox(width: 4,),
         ],
       ),

@@ -11,6 +11,7 @@ import 'package:provider/provider.dart';
 import 'package:tourist/common/home_notifier.dart';
 import 'package:tourist/new_layout/screens/product_detail/product_one_detail_page.dart';
 import 'package:tourist/new_layout/screens/product_one/product_one_page.dart';
+import 'package:tourist/new_layout/screens/restaurant_service_page.dart';
 import 'package:tourist/new_layout/widgets/category_store_card.dart';
 
 import '../../common/theme_model.dart';
@@ -131,7 +132,7 @@ class _CategoryProductPageState extends State<CategoryProductPage>{
                     categoryType=="national_favourite"? homeProvider.nationalFavourite: homeProvider.storesNearYou)[index];
                     return InkWell(
                         onTap: (){
-                          Navigator.of(context,rootNavigator: true).pushNamed(ProductOnePage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
+                          Navigator.of(context,rootNavigator: true).pushNamed(RestaurantServicePage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
                         },
                         child: CategoryStoreCard(
                           storeName: merchant.shop_name,

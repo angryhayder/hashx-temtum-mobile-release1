@@ -14,7 +14,7 @@ class OrderHistoryItem extends StatelessWidget{
   String name;
   String? datetime;
   int totalItem;
-  double totalPrice;
+  String totalPrice;
   BasketModel basketModel;
 
 

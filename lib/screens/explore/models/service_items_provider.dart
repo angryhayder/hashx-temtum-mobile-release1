@@ -7,6 +7,7 @@ import 'package:tourist/data/explore/category_model.dart';
 import 'package:tourist/data/explore/restaurant/booking_request_model.dart';
 import 'package:tourist/data/explore/restaurant/service_model.dart';
 import 'package:tourist/data/explore/shop/product_model.dart';
+import 'package:tourist/data/restaurant_service_model/restaurant_service_model.dart';
 import 'package:tourist/screens/home/views/home_screen.dart';
 import 'package:tourist/services/product_service.dart';
 
@@ -84,9 +85,9 @@ class ServiceItemsProvider extends ChangeNotifier {
   }
 
   List<ProductModel> _items = [];
-  List<ServiceModel> _services = [];
+  List<RestaurantServiceModel> _services = [];
 
-  List<ServiceModel> get services => _services;
+  List<RestaurantServiceModel> get services => _services;
 
   bool _isLoading = false;
 
@@ -151,12 +152,12 @@ class ServiceItemsProvider extends ChangeNotifier {
         .toList();
   }
 
-  List<ServiceModel> get filteredServices {
+  List<RestaurantServiceModel> get filteredServices {
     if (_selectedCategory.id == 0) {
       return _services;
     }
     return _services
-        .where((item) => item.category.toUpperCase() == _selectedCategory.label.toUpperCase())
+        .where((item) => item.category!.toUpperCase() == _selectedCategory.label.toUpperCase())
         .toList();
   }
 

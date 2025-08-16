@@ -24,7 +24,7 @@ class PurchasesNotifier with ChangeNotifier {
       print(amount);
       print(paymentMethodId);
 
-      final clientSecret = await _txService.purchase(amount: int.parse(amount), paymentMethodId: paymentMethodId);
+      final clientSecret = await _txService.purchase(amount: double.parse(amount), paymentMethodId: paymentMethodId);
 
       print("After purchase");
       print(clientSecret);
