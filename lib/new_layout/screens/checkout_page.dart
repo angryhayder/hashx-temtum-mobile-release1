@@ -2,6 +2,7 @@
 
 
 import 'package:flutter/material.dart';
+import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
 import 'package:tourist/new_layout/providers/basket_provider.dart';
 import 'package:tourist/new_layout/screens/order_status.dart';
@@ -96,36 +97,36 @@ class _CheckoutPageState extends State<CheckoutPage>{
                     ],
                   ),
 
-                  if(basketProvider.basketModel!.merchant.business_nature=="restaurant")
+                  if(basketProvider.basketModel!.merchant.business_nature=="restaurant" && basketProvider.basketModel!.data!=null)
                     ...[
                       const SizedBox(height: 30,),
                       HeadingWidget("Reservation Details"),
                       const SizedBox(height: 16,),
-                      const Row(
+                      Row(
                         children: [
                           Icon(Icons.date_range,color: Constants.colorBlack,size: 20,),
                           SizedBox(width: 4,),
-                          Text("Sunday 20th July",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),)
+                          Text("${formatDate(basketProvider.basketModel!.data!.from)}",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),)
                         ],
                       ),
                       const SizedBox(height: 16,),
-                      const Row(
+                      Row(
                         children: [
                           Icon(Icons.access_time_sharp,color: Constants.colorBlack,size: 20,),
                           SizedBox(width: 4,),
-                          Text("8:00 PM", style: TextStyle(color: Constants.colorBlack, fontWeight: FontWeight.w400, fontSize: 14)),
+                          Text("${formatTime(basketProvider.basketModel!.data!.from)}", style: TextStyle(color: Constants.colorBlack, fontWeight: FontWeight.w400, fontSize: 14)),
                           SizedBox(width: 4),
                           Icon(Icons.arrow_forward_outlined, color: Constants.colorGray, size: 20),
                           SizedBox(width: 4),
-                          Text("10:00 PM", style: TextStyle(color: Constants.colorBlack, fontWeight: FontWeight.w400, fontSize: 14)),
+                          Text("${formatTime(basketProvider.basketModel!.data!.to)}", style: TextStyle(color: Constants.colorBlack, fontWeight: FontWeight.w400, fontSize: 14)),
                         ],
                       ),
                       const SizedBox(height: 16,),
-                      const Row(
+                      Row(
                         children: [
                           Icon(Icons.person_outline,color: Constants.colorBlack,size: 20,),
                           SizedBox(width: 4,),
-                          Text("2 Guests",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),)
+                          Text("${basketProvider.basketModel!.data!.guests_count} Guests",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),)
                         ],
                       ),
                     ],
@@ -210,26 +211,58 @@ class _CheckoutPageState extends State<CheckoutPage>{
           Container(
             width: double.infinity,
             height: 80,
-            padding: const EdgeInsets.symmetric(vertical: 16,horizontal: 12),
-            child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Constants.colorPrimaryDark,
-                  shape: const RoundedRectangleBorder(
-                    borderRadius: BorderRadius.all(Radius.circular(10)),
+            padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Constants.colorPrimaryDark,
+                      shape: const RoundedRectangleBorder(
+                        borderRadius: BorderRadius.all(Radius.circular(10)),
+                      ),
+                    ),
+                    onPressed: context.watch<BasketProvider>().isLoading
+                        ? null
+                        : () {
+                      if (context.read<BasketProvider>().isLoading) {
+                        return;
+                      }
+                      context
+                          .read<BasketProvider>()
+                          .purchaseBasket(basketProvider.basketModel!.id)
+                          .then((value) {
+                        if (value != null) {
+                          Navigator.of(context, rootNavigator: true).pushReplacementNamed(
+                            OrderStatus.routeName,
+                            arguments: value,
+                          );
+                        }
+                      }).onError((error, stack) {
+                        // handle error if needed
+                      });
+                    },
+                    child: const Text(
+                      "Confirm and pay",
+                      style: TextStyle(color: Constants.colorWhite),
+                    ),
                   ),
                 ),
-                onPressed: (){
-                  if(context.read<BasketProvider>().isLoading){
-                    return;
-                  }
-                  context.read<BasketProvider>().purchaseBasket(basketProvider.basketModel!.id).then((value){
-                    if(value!=null){
-                      Navigator.of(context,rootNavigator: true).pushReplacementNamed(OrderStatus.routeName, arguments: value,);
-                    }
-                  }).onError((error,stack){
-
-                  });
-                }, child: const Text("Confirm and pay",style: TextStyle(color: Constants.colorWhite),)),
+                if (context.watch<BasketProvider>().isLoading) // ⬅️ show loader
+                  Positioned.fill(
+                    child: IgnorePointer(
+                      child: Center(
+                        child: Lottie.asset(
+                          "assets/images/progress.json", // same loader as ProductDetailsScreen
+                          height: 36,
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
           ),
         ],
       )),

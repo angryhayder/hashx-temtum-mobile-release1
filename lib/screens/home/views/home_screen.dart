@@ -10,6 +10,7 @@ import 'package:tourist/common/transactions_notifier.dart';
 import 'package:tourist/data/config/config.dart';
 import 'package:tourist/data/transaction/transaction.dart';
 import 'package:tourist/extensions/num_extensions.dart';
+import 'package:tourist/new_layout/screens/transaction_receipt.dart';
 import 'package:tourist/screens/deposit/deposit_bottom_sheet.dart';
 import 'package:tourist/screens/explore/views/explore_screen.dart';
 import 'package:tourist/screens/explore/views/service_items_screen.dart';
@@ -226,11 +227,15 @@ class _Header extends SliverPersistentHeaderDelegate {
 
                         if (context.mounted && data != null) {
                           final purchasesNotifier = context.read<PurchasesNotifier>();
-                          purchasesNotifier.purchase(
+                          int txnId=await purchasesNotifier.purchase(
                             context,
                             amount: data.item2,
                             paymentMethodId: data.item1.id,
                           );
+
+                          if(txnId>0){
+                            Navigator.of(context,rootNavigator: true).pushNamed(TransactionReceipt.routeName,arguments: {'txnId':txnId});
+                          }
                         }
                       },
                     ),

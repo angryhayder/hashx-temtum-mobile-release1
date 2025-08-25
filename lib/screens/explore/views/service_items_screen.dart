@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
+import 'package:shimmer/shimmer.dart';
 import 'package:tourist/common/theme_model.dart';
 import 'package:tourist/data/basket/basket_model.dart';
 import 'package:tourist/data/explore/category_model.dart';
@@ -50,9 +51,10 @@ class _ServiceItemsScreenState extends State<ServiceItemsScreen> {
     final exploreProvider = context.watch<ExploreProvider>();
     final bool isShop= exploreProvider.selectedServiceIndex==0;
     return Scaffold(
+      backgroundColor: Constants.colorWhite,
       appBar: AppBar(
         scrolledUnderElevation: 0,
-        backgroundColor: themeModel.backgroundColor,
+        backgroundColor: Constants.colorWhite,
         leading: IconButton(
             icon: const Icon(Icons.close),
             onPressed: () {
@@ -96,11 +98,124 @@ class _ServiceItemsScreenState extends State<ServiceItemsScreen> {
         ],
       ),
       body: serviceProvider.isLoading
-          ? Center(
-              child: SizedBox(
-                  height: 100,
-                  child: Lottie.asset("assets/images/progress.json")),
-            )
+          ? Expanded(child: Shimmer.fromColors(
+        baseColor: Colors.grey.shade300,
+        highlightColor: Colors.grey.shade100,
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Horizontal category tabs placeholder
+                SizedBox(
+                  height: 40,
+                  child: ListView.builder(
+                    scrollDirection: Axis.horizontal,
+                    itemCount: 5,
+                    itemBuilder: (context, index) {
+                      return Padding(
+                        padding: const EdgeInsets.only(right: 8.0),
+                        child: Container(
+                          width: 80,
+                          height: 40,
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+                const SizedBox(height: 20),
+
+                // Main content grid view placeholder
+                GridView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: 6, // Number of items in the grid
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    crossAxisSpacing: 16.0,
+                    mainAxisSpacing: 16.0,
+                    childAspectRatio: 0.6,
+                  ),
+                  itemBuilder: (context, index) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // Image placeholder
+                        Stack(
+                          children: [
+                            Container(
+                              width: double.infinity,
+                              height: 150,
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                            ),
+                            // Heart icon placeholder
+                            Positioned(
+                              top: 8,
+                              right: 8,
+                              child: Container(
+                                width: 30,
+                                height: 30,
+                                decoration: const BoxDecoration(
+                                  color: Colors.white,
+                                  shape: BoxShape.circle,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 8),
+
+                        // Title placeholder
+                        Container(
+                          width: 120,
+                          height: 16,
+                          color: Colors.white,
+                        ),
+                        const SizedBox(height: 4),
+
+                        // Subtitle placeholder
+                        Container(
+                          width: 80,
+                          height: 12,
+                          color: Colors.white,
+                        ),
+                        const SizedBox(height: 8),
+
+                        // Price and rating placeholder
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            // Price placeholder
+                            Container(
+                              width: 60,
+                              height: 16,
+                              color: Colors.white,
+                            ),
+                            // Rating placeholder
+                            Container(
+                              width: 40,
+                              height: 12,
+                              color: Colors.white,
+                            ),
+                          ],
+                        ),
+                      ],
+                    );
+                  },
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),)
           : (serviceProvider.items.isNotEmpty && isShop) || serviceProvider.services.isNotEmpty
               ? Column(
                   children: [

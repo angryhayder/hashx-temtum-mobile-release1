@@ -36,6 +36,7 @@ import 'package:tourist/new_layout/screens/restaurant_service_page.dart';
 import 'package:tourist/new_layout/screens/shop_product_details.dart';
 import 'package:tourist/new_layout/screens/shops_page.dart';
 import 'package:tourist/new_layout/screens/test_page.dart';
+import 'package:tourist/new_layout/screens/transaction_receipt.dart';
 import 'package:tourist/new_layout/screens/wallet_page.dart';
 import 'package:tourist/screens/authentication/views/email_verification_screen.dart';
 import 'package:tourist/screens/authentication/views/forgot_password_screen.dart';
@@ -193,6 +194,7 @@ class MyApp extends StatelessWidget {
             MakeReservationPage.routeName: (context) => const MakeReservationPage(),
             BasketPage.routeName: (context) => const BasketPage(),
             BasketDetailPage.routeName: (context) => const BasketDetailPage(),
+            TransactionReceipt.routeName: (context) => const TransactionReceipt(),
             CheckoutPage.routeName: (context) => const CheckoutPage(),
             OrderStatus.routeName: (context) => const OrderStatus(),
             OrdersPage.routeName: (context) => const OrdersPage(),
@@ -243,11 +245,31 @@ class MyApp extends StatelessWidget {
               );
             }
 
+
+            if(settings.name==HomePage.routeName){
+              return createRoute(HomePage());
+            }
+
             return null;
           },
           initialRoute: SplashScreen.routeName,
         );
       }),
+    );
+  }
+
+  Route createRoute(Widget page) {
+    return PageRouteBuilder(
+      pageBuilder: (context, animation, secondaryAnimation) => page,
+      transitionsBuilder: (context, animation, secondaryAnimation, child) {
+        return SlideTransition(
+          position: Tween<Offset>(
+            begin: const Offset(1, 0), // slide from right
+            end: Offset.zero,
+          ).animate(animation),
+          child: child,
+        );
+      },
     );
   }
 }

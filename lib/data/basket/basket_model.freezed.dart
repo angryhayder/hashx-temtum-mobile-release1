@@ -25,6 +25,7 @@ mixin _$BasketModel {
   double get total => throw _privateConstructorUsedError;
   double get service_fees => throw _privateConstructorUsedError;
   BasketMerchantModel get merchant => throw _privateConstructorUsedError;
+  RestaurantServiceData? get data => throw _privateConstructorUsedError;
   List<BasketItemModel> get items => throw _privateConstructorUsedError;
   String get tx_hash => throw _privateConstructorUsedError;
   double get previous_balance => throw _privateConstructorUsedError;
@@ -48,12 +49,14 @@ abstract class $BasketModelCopyWith<$Res> {
       double total,
       double service_fees,
       BasketMerchantModel merchant,
+      RestaurantServiceData? data,
       List<BasketItemModel> items,
       String tx_hash,
       double previous_balance,
       double new_balance});
 
   $BasketMerchantModelCopyWith<$Res> get merchant;
+  $RestaurantServiceDataCopyWith<$Res>? get data;
 }
 
 /// @nodoc
@@ -74,6 +77,7 @@ class _$BasketModelCopyWithImpl<$Res, $Val extends BasketModel>
     Object? total = null,
     Object? service_fees = null,
     Object? merchant = null,
+    Object? data = freezed,
     Object? items = null,
     Object? tx_hash = null,
     Object? previous_balance = null,
@@ -100,6 +104,10 @@ class _$BasketModelCopyWithImpl<$Res, $Val extends BasketModel>
           ? _value.merchant
           : merchant // ignore: cast_nullable_to_non_nullable
               as BasketMerchantModel,
+      data: freezed == data
+          ? _value.data
+          : data // ignore: cast_nullable_to_non_nullable
+              as RestaurantServiceData?,
       items: null == items
           ? _value.items
           : items // ignore: cast_nullable_to_non_nullable
@@ -126,6 +134,18 @@ class _$BasketModelCopyWithImpl<$Res, $Val extends BasketModel>
       return _then(_value.copyWith(merchant: value) as $Val);
     });
   }
+
+  @override
+  @pragma('vm:prefer-inline')
+  $RestaurantServiceDataCopyWith<$Res>? get data {
+    if (_value.data == null) {
+      return null;
+    }
+
+    return $RestaurantServiceDataCopyWith<$Res>(_value.data!, (value) {
+      return _then(_value.copyWith(data: value) as $Val);
+    });
+  }
 }
 
 /// @nodoc
@@ -142,6 +162,7 @@ abstract class _$$BasketModelImplCopyWith<$Res>
       double total,
       double service_fees,
       BasketMerchantModel merchant,
+      RestaurantServiceData? data,
       List<BasketItemModel> items,
       String tx_hash,
       double previous_balance,
@@ -149,6 +170,8 @@ abstract class _$$BasketModelImplCopyWith<$Res>
 
   @override
   $BasketMerchantModelCopyWith<$Res> get merchant;
+  @override
+  $RestaurantServiceDataCopyWith<$Res>? get data;
 }
 
 /// @nodoc
@@ -167,6 +190,7 @@ class __$$BasketModelImplCopyWithImpl<$Res>
     Object? total = null,
     Object? service_fees = null,
     Object? merchant = null,
+    Object? data = freezed,
     Object? items = null,
     Object? tx_hash = null,
     Object? previous_balance = null,
@@ -193,6 +217,10 @@ class __$$BasketModelImplCopyWithImpl<$Res>
           ? _value.merchant
           : merchant // ignore: cast_nullable_to_non_nullable
               as BasketMerchantModel,
+      data: freezed == data
+          ? _value.data
+          : data // ignore: cast_nullable_to_non_nullable
+              as RestaurantServiceData?,
       items: null == items
           ? _value._items
           : items // ignore: cast_nullable_to_non_nullable
@@ -218,10 +246,11 @@ class __$$BasketModelImplCopyWithImpl<$Res>
 class _$BasketModelImpl implements _BasketModel {
   _$BasketModelImpl(
       {required this.id,
-      required this.items_count,
-      required this.total,
-      required this.service_fees,
+      this.items_count = 0,
+      this.total = 0.0,
+      this.service_fees = 0.0,
       required this.merchant,
+      this.data,
       required final List<BasketItemModel> items,
       this.tx_hash = "",
       this.previous_balance = 0.0,
@@ -234,13 +263,18 @@ class _$BasketModelImpl implements _BasketModel {
   @override
   final int id;
   @override
+  @JsonKey()
   final int items_count;
   @override
+  @JsonKey()
   final double total;
   @override
+  @JsonKey()
   final double service_fees;
   @override
   final BasketMerchantModel merchant;
+  @override
+  final RestaurantServiceData? data;
   final List<BasketItemModel> _items;
   @override
   List<BasketItemModel> get items {
@@ -261,7 +295,7 @@ class _$BasketModelImpl implements _BasketModel {
 
   @override
   String toString() {
-    return 'BasketModel(id: $id, items_count: $items_count, total: $total, service_fees: $service_fees, merchant: $merchant, items: $items, tx_hash: $tx_hash, previous_balance: $previous_balance, new_balance: $new_balance)';
+    return 'BasketModel(id: $id, items_count: $items_count, total: $total, service_fees: $service_fees, merchant: $merchant, data: $data, items: $items, tx_hash: $tx_hash, previous_balance: $previous_balance, new_balance: $new_balance)';
   }
 
   @override
@@ -277,6 +311,7 @@ class _$BasketModelImpl implements _BasketModel {
                 other.service_fees == service_fees) &&
             (identical(other.merchant, merchant) ||
                 other.merchant == merchant) &&
+            (identical(other.data, data) || other.data == data) &&
             const DeepCollectionEquality().equals(other._items, _items) &&
             (identical(other.tx_hash, tx_hash) || other.tx_hash == tx_hash) &&
             (identical(other.previous_balance, previous_balance) ||
@@ -294,6 +329,7 @@ class _$BasketModelImpl implements _BasketModel {
       total,
       service_fees,
       merchant,
+      data,
       const DeepCollectionEquality().hash(_items),
       tx_hash,
       previous_balance,
@@ -316,10 +352,11 @@ class _$BasketModelImpl implements _BasketModel {
 abstract class _BasketModel implements BasketModel {
   factory _BasketModel(
       {required final int id,
-      required final int items_count,
-      required final double total,
-      required final double service_fees,
+      final int items_count,
+      final double total,
+      final double service_fees,
       required final BasketMerchantModel merchant,
+      final RestaurantServiceData? data,
       required final List<BasketItemModel> items,
       final String tx_hash,
       final double previous_balance,
@@ -338,6 +375,8 @@ abstract class _BasketModel implements BasketModel {
   double get service_fees;
   @override
   BasketMerchantModel get merchant;
+  @override
+  RestaurantServiceData? get data;
   @override
   List<BasketItemModel> get items;
   @override

@@ -153,9 +153,9 @@ class _MyPaymentMethodsState extends State<MyPaymentMethods> {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Text(
-                                  "Pay${widget.amount != null ? " ${widget.amount} ${configNotifier.config?.symbol}" : ""}"),
-                              SizedBox(width: 8,),
-                              Icon(Icons.arrow_forward,color: Constants.colorWhite,)
+                                  "Confirm Purchase"),
+                              // SizedBox(width: 8,),
+                              // Icon(Icons.arrow_forward,color: Constants.colorWhite,)
                             ],
                           ),
                         ),

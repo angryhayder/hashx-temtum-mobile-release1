@@ -17,7 +17,7 @@ _$BasketItemModelImpl _$$BasketItemModelImplFromJson(
           ? null
           : RestaurantServiceModel.fromJson(
               json['service'] as Map<String, dynamic>),
-      quantity: (json['quantity'] as num).toInt(),
+      quantity: (json['quantity'] as num?)?.toInt() ?? 0,
     );
 
 Map<String, dynamic> _$$BasketItemModelImplToJson(

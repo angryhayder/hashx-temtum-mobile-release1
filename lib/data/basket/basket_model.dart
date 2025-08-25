@@ -3,6 +3,7 @@
 
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:tourist/data/basket_item_model/basket_item_model.dart';
+import 'package:tourist/data/restaurant_service_data/restaurant_service_data.dart';
 
 import '../basket_merchant/basket_merchant_model.dart';
 
@@ -14,10 +15,11 @@ part 'basket_model.g.dart';
 class BasketModel with _$BasketModel{
   factory BasketModel({
     required int id,
-    required int items_count,
-    required double total,
-    required double service_fees,
+    @Default(0) int items_count,
+    @Default(0.0) double total,
+    @Default(0.0) double service_fees,
     required BasketMerchantModel merchant,
+    RestaurantServiceData? data,
     required List<BasketItemModel>items,
     @Default("") String tx_hash,
     @Default(0.0) double previous_balance,

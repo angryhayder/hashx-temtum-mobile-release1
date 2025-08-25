@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:tourist/data/basket/basket_model.dart';
 import 'package:tourist/data/basket_item_model/basket_item_model.dart';
@@ -11,7 +12,7 @@ import 'package:tourist/new_layout/widgets/basket_product_item_card.dart';
 
 import '../../screens/explore/models/explore_provider.dart';
 import '../../screens/explore/views/service_items_screen.dart';
-import 'make_reservation_page.dart';
+import 'make_reservation_page.dart' hide formatTime;
 
 class BasketDetailPage extends StatefulWidget {
   static const routeName = "basket-detail";
@@ -26,14 +27,14 @@ class _BasketDetailPageState extends State<BasketDetailPage> {
   @override
   Widget build(BuildContext context) {
     if (context.watch<BasketProvider>().basketModel == null) {
-      return const Scaffold(
-        body: Center(child: CircularProgressIndicator()),
-      );
+      WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+        Navigator.of(context).pop();
+      });
     }
     return Scaffold(
       backgroundColor: Constants.colorWhite,
       body: SafeArea(
-          child: Column(
+          child: context.watch<BasketProvider>().basketModel!=null?Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Stack(
@@ -114,7 +115,7 @@ class _BasketDetailPageState extends State<BasketDetailPage> {
 
                             });
                           },
-                          icon: SvgPicture.asset("assets/icons/ic_delete.svg"))
+                          icon: SvgPicture.asset("assets/icons/ic_delete.svg",width: 36,height: 36,))
                     ],
                   ),
                 ),
@@ -122,71 +123,73 @@ class _BasketDetailPageState extends State<BasketDetailPage> {
                   height: 16,
                 ),
 
-                if(context.watch<BasketProvider>().basketModel!.merchant.business_nature=="restaurant")
+                if(context.watch<BasketProvider>().basketModel!.merchant.business_nature=="restaurant" && context.watch<BasketProvider>().basketModel!.data!=null)
                 Container(
                   color: Constants.colorGray2,
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text(
-                                "Sunday 20th July",
-                                style: TextStyle(
-                                    color: Constants.colorBlack,
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w600),
-                              ),
-                              SizedBox(
-                                width: 8,
-                              ),
-                              Text(
-                                "8:00 PM",
-                                style: TextStyle(
-                                    color: Constants.colorGray,
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w400),
-                              ),
-                              SizedBox(
-                                width: 4,
-                              ),
-                              Icon(
-                                Icons.arrow_forward_outlined,
-                                color: Constants.colorGray,
-                                size: 20,
-                              ),
-                              SizedBox(
-                                width: 4,
-                              ),
-                              Text(
-                                "10:00 PM",
-                                style: TextStyle(
-                                    color: Constants.colorGray,
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w400),
-                              ),
-                            ],
-                          ),
-                          SizedBox(
-                            height: 6,
-                          ),
-                          Text(
-                            "2 Guests",
-                            style: TextStyle(
-                                color: Constants.colorGray,
-                                fontWeight: FontWeight.w400),
-                          )
-                        ],
-                      ),
+                       Expanded(
+                         child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  "${formatDate(context.watch<BasketProvider>().basketModel!.data!.from)}",
+                                  style: TextStyle(
+                                      color: Constants.colorBlack,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w600),
+                                ),
+                                SizedBox(
+                                  width: 8,
+                                ),
+                                Text(
+                                  "${formatTime(context.watch<BasketProvider>().basketModel!.data!.from)}",
+                                  style: TextStyle(
+                                      color: Constants.colorGray,
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w400),
+                                ),
+                                SizedBox(
+                                  width: 4,
+                                ),
+                                Icon(
+                                  Icons.arrow_forward_outlined,
+                                  color: Constants.colorGray,
+                                  size: 20,
+                                ),
+                                SizedBox(
+                                  width: 4,
+                                ),
+                                Text(
+                                  "${formatTime(context.watch<BasketProvider>().basketModel!.data!.to)}",
+                                  style: TextStyle(
+                                      color: Constants.colorGray,
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w400),
+                                ),
+                              ],
+                            ),
+                            SizedBox(
+                              height: 6,
+                            ),
+                            Text(
+                              "${context.watch<BasketProvider>().basketModel!.data!.guests_count} Guests",
+                              style: TextStyle(
+                                  color: Constants.colorGray,
+                                  fontWeight: FontWeight.w400),
+                            )
+                          ],
+                                               ),
+                       ),
                       GestureDetector(
                         onTap: (){
-                          showReservationBottomSheet(context);
+                          showReservationBottomSheet(context,context.read<BasketProvider>().basketModel!.data!.from,context.read<BasketProvider>().basketModel!.data!.to,context.read<BasketProvider>().basketModel!.data!.guests_count);
                         },
                         child: const Padding(
                           padding:
@@ -304,7 +307,7 @@ class _BasketDetailPageState extends State<BasketDetailPage> {
                         )
                       ],
                     ),
-                    Text("${(context.read<BasketProvider>().basketModel!.service_fees + context.read<BasketProvider>().basketModel!.items
+                    Text("${(context.watch<BasketProvider>().basketModel!.service_fees + context.watch<BasketProvider>().basketModel!.items
                         .map((item) => item.product!=null?((item.product!.pricing - calculateDiscount(item.product!.has_discount, item.product!.discount_type, item.product!.pricing, item.product!.discount_amount)) * item.quantity):(item.service!.base_price*item.quantity)) // get price for each
                         .fold<double>(0, (sum, price) => sum + price)).toStringAsFixed(2)} TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w700),),
                   ],
@@ -329,7 +332,7 @@ class _BasketDetailPageState extends State<BasketDetailPage> {
             ),
           )
         ],
-      )),
+      ):SizedBox()),
     );
   }
 
@@ -413,8 +416,10 @@ class _BasketDetailPageState extends State<BasketDetailPage> {
     );
   }
 
-  void showReservationBottomSheet(BuildContext context) {
-    int guestCount = 1;
+  void showReservationBottomSheet(BuildContext context, String from, String to, int guestCount) {
+    String date = DateFormat("yyyy-MM-dd").format(DateTime.parse(from));
+    String fromTime = DateFormat("hh:mm a").format(DateTime.parse(from));
+    String toTime = DateFormat("hh:mm a").format(DateTime.parse(to));
 
     showModalBottomSheet(
       context: context,
@@ -425,7 +430,6 @@ class _BasketDetailPageState extends State<BasketDetailPage> {
       builder: (context) {
         return StatefulBuilder(
           builder: (context, setState) {
-
             return Padding(
               padding: MediaQuery.of(context).viewInsets,
               child: Container(
@@ -451,8 +455,14 @@ class _BasketDetailPageState extends State<BasketDetailPage> {
                     const SizedBox(height: 8),
                     InkWell(
                       onTap: () async {
-                        DateTime? picked = await showIOSDatePickerBottomSheet(context);
+                        DateTime? picked = await showIOSDatePickerBottomSheet(
+                          context,
+                          initialDate: DateTime.parse(from),
+                        );
                         if (picked != null) {
+                          setState(() {
+                            date = DateFormat("yyyy-MM-dd").format(picked);
+                          });
                           print("Picked Date: $picked");
                         }
                       },
@@ -462,11 +472,18 @@ class _BasketDetailPageState extends State<BasketDetailPage> {
                           border: Border.all(color: Constants.colorSecondaryBackground),
                         ),
                         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                        child: const Row(
+                        child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text("Sunday 20th July", style: TextStyle(color: Constants.colorBlack, fontWeight: FontWeight.w600, fontSize: 16)),
-                            Icon(Icons.date_range, color: Constants.colorBlack, size: 20),
+                            Text(
+                              formatDate(date),
+                              style: const TextStyle(
+                                color: Constants.colorBlack,
+                                fontWeight: FontWeight.w600,
+                                fontSize: 16,
+                              ),
+                            ),
+                            const Icon(Icons.date_range, color: Constants.colorBlack, size: 20),
                           ],
                         ),
                       ),
@@ -481,7 +498,10 @@ class _BasketDetailPageState extends State<BasketDetailPage> {
                       onTap: () async {
                         final result = await showTimeRangePicker(context);
                         if (result != null) {
-                          print("Start: ${result['start']}, End: ${result['end']}");
+                          setState(() {
+                            fromTime = result['start'].toString();
+                            toTime = result['end'].toString();
+                          });
                         }
                       },
                       child: Container(
@@ -490,20 +510,20 @@ class _BasketDetailPageState extends State<BasketDetailPage> {
                           border: Border.all(color: Constants.colorSecondaryBackground),
                         ),
                         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                        child: const Row(
+                        child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                Text("8:00 PM", style: TextStyle(color: Constants.colorBlack, fontWeight: FontWeight.w600, fontSize: 16)),
-                                SizedBox(width: 4),
-                                Icon(Icons.arrow_forward_outlined, color: Constants.colorBlack, size: 20),
-                                SizedBox(width: 4),
-                                Text("10:00 PM", style: TextStyle(color: Constants.colorBlack, fontWeight: FontWeight.w600, fontSize: 16)),
+                                Text(fromTime, style: const TextStyle(color: Constants.colorBlack, fontWeight: FontWeight.w600, fontSize: 16)),
+                                const SizedBox(width: 4),
+                                const Icon(Icons.arrow_forward_outlined, color: Constants.colorBlack, size: 20),
+                                const SizedBox(width: 4),
+                                Text(toTime, style: const TextStyle(color: Constants.colorBlack, fontWeight: FontWeight.w600, fontSize: 16)),
                               ],
                             ),
-                            Icon(Icons.access_time, color: Constants.colorBlack, size: 20),
+                            const Icon(Icons.access_time, color: Constants.colorBlack, size: 20),
                           ],
                         ),
                       ),
@@ -531,7 +551,10 @@ class _BasketDetailPageState extends State<BasketDetailPage> {
                             },
                             child: const Icon(Icons.remove, color: Constants.colorBlack),
                           ),
-                          Text("$guestCount Guests", style: const TextStyle(color: Constants.colorBlack, fontWeight: FontWeight.w600, fontSize: 16)),
+                          Text(
+                            "$guestCount Guests",
+                            style: const TextStyle(color: Constants.colorBlack, fontWeight: FontWeight.w600, fontSize: 16),
+                          ),
                           GestureDetector(
                             onTap: () {
                               setState(() {
@@ -543,22 +566,29 @@ class _BasketDetailPageState extends State<BasketDetailPage> {
                         ],
                       ),
                     ),
-                    const SizedBox(height: 20,),
+                    const SizedBox(height: 20),
+
                     // Continue Button
                     Container(
                       width: double.infinity,
                       height: 80,
                       padding: const EdgeInsets.symmetric(vertical: 16),
                       child: ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Constants.colorPrimaryDark,
-                            shape: const RoundedRectangleBorder(
-                              borderRadius: BorderRadius.all(Radius.circular(10)),
-                            ),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Constants.colorPrimaryDark,
+                          shape: const RoundedRectangleBorder(
+                            borderRadius: BorderRadius.all(Radius.circular(10)),
                           ),
-                          onPressed: (){
-                            Navigator.pop(context);
-                          }, child: const Text("Save",style: TextStyle(color: Constants.colorWhite),)),
+                        ),
+                        onPressed: () {
+                          context.read<BasketProvider>().updateBasket(context.read<BasketProvider>().basketModel!.id, buildIsoDateTime(date,fromTime),buildIsoDateTime(date,toTime),guestCount).then((value){
+                            Navigator.of(context).pop();
+                          }).onError((error,stack){
+
+                          });
+                        },
+                        child: const Text("Save", style: TextStyle(color: Constants.colorWhite)),
+                      ),
                     ),
                     const SizedBox(height: 8),
                   ],
@@ -568,7 +598,11 @@ class _BasketDetailPageState extends State<BasketDetailPage> {
           },
         );
       },
-    );
+    ).whenComplete((){
+      setState(() {
+
+      });
+    });
   }
 
 

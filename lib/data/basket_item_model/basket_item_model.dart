@@ -15,7 +15,7 @@ class BasketItemModel with _$BasketItemModel{
     required int id,
     ProductModel? product,
     RestaurantServiceModel? service,
-    required int quantity
+    @Default(0) int quantity
 })=_BasketItemModel;
 
   factory BasketItemModel.fromJson(Map<String,dynamic>json)=>_$BasketItemModelFromJson(json);

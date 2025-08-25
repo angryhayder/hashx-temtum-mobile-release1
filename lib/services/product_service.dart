@@ -5,6 +5,7 @@ import 'package:tourist/data/explore/category_model.dart';
 import 'package:tourist/data/explore/restaurant/booking_request_model.dart';
 import 'package:tourist/data/explore/restaurant/service_model.dart';
 import 'package:tourist/data/explore/shop/product_model.dart';
+import 'package:tourist/data/merchant/merchant_model.dart';
 import 'package:tourist/data/restaurant_service_model/restaurant_service_model.dart';
 import 'package:tourist/utils/api_client.dart';
 import 'package:tourist/utils/endpoints.dart';
@@ -51,6 +52,21 @@ class ProductService {
 
     if (result.statusCode == 200) {
       return ProductModel.fromJson(data['result']);
+    } else {
+      throw AppException(errorCode: result.statusCode,
+          message: data['error'] ?? "Unknown Error!");
+    }
+  }
+
+
+  Future<MerchantModel> getMerchantData(String id) async {
+    final result = await ApiClient.get(
+        Endpoints.getMerchantData(id), isAuthRequired: true);
+
+    final data = json.decode(result.body);
+
+    if (result.statusCode == 200) {
+      return MerchantModel.fromJson(data['result']);
     } else {
       throw AppException(errorCode: result.statusCode,
           message: data['error'] ?? "Unknown Error!");

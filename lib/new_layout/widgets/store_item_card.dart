@@ -14,7 +14,7 @@ class StoreItemCard extends StatefulWidget{
   String itemDuration;
   String itemImage;
   int cartCount;
-  Function() onCartClicked;
+  Future<void> Function() onCartClicked;
   bool showPlus;
 
 
@@ -30,6 +30,7 @@ class StoreItemCard extends StatefulWidget{
 }
 
 class _StoreItemCardState extends State<StoreItemCard>{
+  bool _isLoading = false;
 
   @override
   Widget build(BuildContext context) {
@@ -53,7 +54,10 @@ class _StoreItemCardState extends State<StoreItemCard>{
                   bottom: 8,
                   right: 8,
                   child: GestureDetector(
-                    onTap: (){
+                    onTap: ()async{
+                      if (_isLoading) return;
+                      setState(() => _isLoading = true);
+
                       setState(() {
                         if(widget.cartCount==0){
                           widget.cartCount=1;
@@ -61,7 +65,11 @@ class _StoreItemCardState extends State<StoreItemCard>{
                           widget.cartCount=0;
                         }
                       });
-                      widget.onCartClicked();
+                      try {
+                        await widget.onCartClicked();
+                      } finally {
+                        if (mounted) setState(() => _isLoading = false);
+                      }
                     },
                     child: Center(
                       child: AnimatedSwitcher(
@@ -69,7 +77,27 @@ class _StoreItemCardState extends State<StoreItemCard>{
                         transitionBuilder: (Widget child, Animation<double> animation) {
                           return ScaleTransition(scale: animation, child: child);
                         },
-                        child: widget.cartCount==0
+                        child: _isLoading
+                            ? Container(
+                          key: const ValueKey('loader'),
+                          height: 36,
+                          width: 36,
+                          decoration: BoxDecoration(
+                            color: Constants.colorWhite,
+                            shape: BoxShape.circle
+                          ),
+                          child: Center(
+                            child: SizedBox(
+                              width: 18,
+                              height: 18,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                valueColor: AlwaysStoppedAnimation<Color>(
+                                    Constants.colorPrimary),
+                              ),
+                            ),
+                          ),
+                        ) :widget.cartCount==0
                             ? SvgPicture.asset(
                           'assets/icons/ic_add_white.svg',
                           key: const ValueKey('icon1'),

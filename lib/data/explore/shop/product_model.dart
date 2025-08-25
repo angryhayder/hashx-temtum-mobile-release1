@@ -10,6 +10,9 @@ class ProductModel {
   final double pricing;
   final bool? is_favorite;
   final double? rating;
+  final bool? has_discount;
+  final String? discount_type;
+  final double? discount_amount;
 
   ProductModel({
     required this.id,
@@ -22,7 +25,10 @@ class ProductModel {
     required this.pricing,
     required this.description,
     required this.is_favorite,
-    required this.rating
+    required this.rating,
+    required this.has_discount,
+    required this.discount_type,
+    required this.discount_amount
   });
 
   factory ProductModel.fromJson(Map<String, dynamic> json) {
@@ -37,7 +43,10 @@ class ProductModel {
       sizes: List<String>.from(json['sizes'] ?? []),
       pricing: (json['pricing'] as num).toDouble(),
       is_favorite: json['is_favorite']??false,
-      rating: double.parse((json['rating']??0.0).toString())
+      rating: double.parse((json['rating']??0.0).toString()),
+      has_discount: json['has_discount']??false,
+      discount_type: json['discount_type'],
+      discount_amount: double.parse((json['discount_amount']??0.0).toString())
     );
   }
 
@@ -53,7 +62,45 @@ class ProductModel {
       'pricing': pricing,
       'description': description,
       'is_favorite':is_favorite,
-      'rating':rating
+      'rating':rating,
+      'has_discount':has_discount,
+      'discount_type':discount_type,
+      'discount_amount':discount_amount
     };
+  }
+
+
+  ProductModel copyWith({
+    int? id,
+    int? merchantId,
+    String? name,
+    String? category,
+    String? description,
+    String? imageUrl,
+    List<String>? images,
+    List<String>? sizes,
+    double? pricing,
+    bool? is_favorite,
+    double? rating,
+    bool? has_discount,
+    String? discount_type,
+    double? discount_amount,
+  }) {
+    return ProductModel(
+      id: id ?? this.id,
+      merchantId: merchantId ?? this.merchantId,
+      name: name ?? this.name,
+      category: category ?? this.category,
+      description: description ?? this.description,
+      imageUrl: imageUrl ?? this.imageUrl,
+      images: images ?? List<String>.from(this.images),
+      sizes: sizes ?? List<String>.from(this.sizes),
+      pricing: pricing ?? this.pricing,
+      is_favorite: is_favorite ?? this.is_favorite,
+      rating: rating ?? this.rating,
+      has_discount: has_discount ?? this.has_discount,
+      discount_type: discount_type ?? this.discount_type,
+      discount_amount: discount_amount ?? this.discount_amount,
+    );
   }
 }

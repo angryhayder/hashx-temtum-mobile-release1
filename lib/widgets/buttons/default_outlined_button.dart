@@ -5,7 +5,7 @@ import 'package:provider/provider.dart';
 class DefaultOutlinedButton extends StatelessWidget {
   final bool withUnderline;
   final Widget child;
-  final void Function() onPressed;
+  final void Function()? onPressed;
   final double height;
   final Color? color;
   final double borderRadius;

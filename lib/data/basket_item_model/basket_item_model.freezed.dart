@@ -171,7 +171,7 @@ class __$$BasketItemModelImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$BasketItemModelImpl implements _BasketItemModel {
   _$BasketItemModelImpl(
-      {required this.id, this.product, this.service, required this.quantity});
+      {required this.id, this.product, this.service, this.quantity = 0});
 
   factory _$BasketItemModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$BasketItemModelImplFromJson(json);
@@ -183,6 +183,7 @@ class _$BasketItemModelImpl implements _BasketItemModel {
   @override
   final RestaurantServiceModel? service;
   @override
+  @JsonKey()
   final int quantity;
 
   @override
@@ -226,7 +227,7 @@ abstract class _BasketItemModel implements BasketItemModel {
       {required final int id,
       final ProductModel? product,
       final RestaurantServiceModel? service,
-      required final int quantity}) = _$BasketItemModelImpl;
+      final int quantity}) = _$BasketItemModelImpl;
 
   factory _BasketItemModel.fromJson(Map<String, dynamic> json) =
       _$BasketItemModelImpl.fromJson;

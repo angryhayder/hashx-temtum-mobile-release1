@@ -11,6 +11,7 @@ import 'package:tourist/data/basket/basket_model.dart';
 import 'package:tourist/data/experience/experience_model.dart';
 import 'package:tourist/data/explore/restaurant/service_model.dart';
 import 'package:tourist/data/explore/shop/product_model.dart';
+import 'package:tourist/data/favourite_model/favourite_model.dart';
 import 'package:tourist/data/merchant/merchant_model.dart';
 import 'package:tourist/data/restaurant_service_model/restaurant_service_model.dart';
 import 'package:tourist/data/shop/shop_model.dart';
@@ -358,6 +359,67 @@ class HomeNotifier with ChangeNotifier{
     } finally {
       _isLoading = false;
       notifyListeners();
+    }
+  }
+
+
+  Future<void> addToFavourite(FavouriteModel favourite)async{
+    try {
+      _hasError = false;
+      _isLoading = true;
+      notifyListeners();
+      BasketModel basket = await _homeService.addToFavourite(favourite);
+      int index=-1;
+      for (int i = 0; i < _favourites.length; i++) {
+        if(_favourites.elementAt(i).id==basket.id){
+          index=i;
+          break;
+        }
+      }
+
+      if(index>-1){
+        _favourites[index]=basket;
+      }else{
+        _favourites.add(basket);
+      }
+
+    } catch (e) {
+      _hasError = true;
+      ToastUtils.show(
+        e is SocketException
+            ? "Unable to reach the server. Check your internet connection!"
+            : e is AppException
+            ? e.message
+            : "Unknown error!",
+      );
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
+
+
+  Future<bool> removeFavourite(int id,String kind)async{
+    try {
+      _hasError = false;
+      _isLoading = true;
+      notifyListeners();
+      bool removed = await _homeService.removeFavourite(id,kind);
+      _isLoading = false;
+      notifyListeners();
+      return removed;
+    } catch (e) {
+      _hasError = true;
+      ToastUtils.show(
+        e is SocketException
+            ? "Unable to reach the server. Check your internet connection!"
+            : e is AppException
+            ? e.message
+            : "Unknown error!",
+      );
+      _isLoading = false;
+      notifyListeners();
+      return false;
     }
   }
 }

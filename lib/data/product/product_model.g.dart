@@ -20,6 +20,9 @@ _$ProductModelImpl _$$ProductModelImplFromJson(Map<String, dynamic> json) =>
           const [],
       is_favorite: json['is_favorite'] as bool? ?? false,
       rating: (json['rating'] as num?)?.toDouble() ?? 0.0,
+      has_discount: json['has_discount'] as bool? ?? false,
+      discount_type: json['discount_type'] as String? ?? "",
+      discount_amount: (json['discount_amount'] as num?)?.toDouble() ?? 0.0,
     );
 
 Map<String, dynamic> _$$ProductModelImplToJson(_$ProductModelImpl instance) =>
@@ -33,4 +36,7 @@ Map<String, dynamic> _$$ProductModelImplToJson(_$ProductModelImpl instance) =>
       'images': instance.images,
       'is_favorite': instance.is_favorite,
       'rating': instance.rating,
+      'has_discount': instance.has_discount,
+      'discount_type': instance.discount_type,
+      'discount_amount': instance.discount_amount,
     };

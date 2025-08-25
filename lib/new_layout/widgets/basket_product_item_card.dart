@@ -3,6 +3,7 @@
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
 import 'package:tourist/data/basket_item_model/basket_item_model.dart';
 import 'package:tourist/new_layout/providers/basket_provider.dart';
@@ -20,6 +21,7 @@ class BasketProductItemCard extends StatefulWidget{
 
 class _BasketProductItemCardState extends State<BasketProductItemCard>{
   int count=1;
+  bool isLoading = false;
 
   @override
   void initState() {
@@ -54,55 +56,103 @@ class _BasketProductItemCardState extends State<BasketProductItemCard>{
             ),
           ),
           const SizedBox(width: 4,),
-          Container(
-            decoration: const BoxDecoration(
-              borderRadius: BorderRadius.all(Radius.circular(40)),
-              color: Constants.colorGray2
-            ),
-            padding: const EdgeInsets.all(4),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if(count==1)
-                 InkWell(
-                   onTap: ()async{
-                     final shouldDelete = await showDeleteConfirmDialog(context, itemName: widget.type=="shop"?widget.basketItem.product!.name:widget.basketItem.service!.public_name);
-                     if (!shouldDelete) return;
+          Stack(
+            children: [
+              Container(
+                decoration: const BoxDecoration(
+                  borderRadius: BorderRadius.all(Radius.circular(40)),
+                  color: Constants.colorGray2
+                ),
+                padding: const EdgeInsets.all(4),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if(count==1)
+                     InkWell(
+                       onTap: ()async{
+                         if(isLoading)return;
+                         final shouldDelete = await showDeleteConfirmDialog(context, itemName: widget.type=="shop"?widget.basketItem.product!.name:widget.basketItem.service!.public_name);
+                         if (!shouldDelete) return;
+                         setState(() => isLoading = true);
 
-                     context.read<BasketProvider>().deleteBasketItem(widget.basketItem.id);
-                   },
-                   child: Padding(
-                      padding:EdgeInsets.all(2),
-                      child: Icon(Icons.delete_outline_rounded,color: Colors.red,)),
-                 ),
-                if(count>1)
-                InkWell(
-                  onTap: (){
-                    setState(() {
-                      if(count>1){
-                        count--;
-                      }
-                    });
-                    context.read<BasketProvider>().updateBasketItem(widget.basketItem.id, count);
-                  },
-                  child: const Padding(
-                      padding: EdgeInsets.all(2),
-                      child: Icon(Icons.remove,color: Constants.colorBlack,)),
+                         context.read<BasketProvider>().deleteBasketItem(widget.basketItem.id).then((value){
+                           setState(() => isLoading = false);
+                         }).onError((error,stack){
+                           setState(() => isLoading = false);
+                         });
+                       },
+                       child: Padding(
+                          padding:EdgeInsets.all(2),
+                          child: Icon(Icons.delete_outline_rounded,color: Colors.red,)),
+                     ),
+                    if(count>1)
+                    InkWell(
+                      onTap: (){
+                        if(isLoading)return;
+                        setState(() {
+                          isLoading=true;
+                          if(count>1){
+                            count--;
+                          }
+                        });
+                        context.read<BasketProvider>().updateBasketItem(widget.basketItem.id, count).then((value){
+                          setState(() {
+                            isLoading=false;
+                          });
+                        }).onError((error,stack){
+                          setState(() {
+                            isLoading=false;
+                          });
+                        });
+                      },
+                      child: const Padding(
+                          padding: EdgeInsets.all(2),
+                          child: Icon(Icons.remove,color: Constants.colorBlack,)),
+                    ),
+                    SizedBox(width: 20,child: Text("$count",style: const TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w600),textAlign: TextAlign.center,),),
+                    InkWell(
+                      onTap: (){
+                        if(isLoading)return;
+                        setState(() {
+                          isLoading=true;
+                          count++;
+                        });
+                        context.read<BasketProvider>().updateBasketItem(widget.basketItem.id, count).then((value){
+                          setState(() {
+                            isLoading=false;
+                          });
+                        }).onError((error,stack){
+                          setState(() {
+                            isLoading=false;
+                          });
+                        });
+                      },
+                      child: const Padding(
+                          padding: EdgeInsets.all(2),
+                          child: Icon(Icons.add,color: Constants.colorBlack,)),
+                    ),
+                  ],
                 ),
-                SizedBox(width: 20,child: Text("$count",style: const TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w600),textAlign: TextAlign.center,),),
-                InkWell(
-                  onTap: (){
-                    setState(() {
-                      count++;
-                    });
-                    context.read<BasketProvider>().updateBasketItem(widget.basketItem.id, count);
-                  },
-                  child: const Padding(
-                      padding: EdgeInsets.all(2),
-                      child: Icon(Icons.add,color: Constants.colorBlack,)),
+              ),
+
+              if (isLoading)
+                Positioned.fill(
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: Colors.white.withOpacity(0.7),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Center(
+                      child: Lottie.asset(
+                        "assets/images/progress.json",
+                        width: 40,
+                        height: 40,
+                        repeat: true,
+                      ),
+                    ),
+                  ),
                 ),
-              ],
-            ),
+            ],
           )
         ],
       ),

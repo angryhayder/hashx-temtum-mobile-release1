@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
+import 'package:shimmer/shimmer.dart';
 import 'package:tourist/data/basket/basket_model.dart';
 import 'package:tourist/new_layout/providers/basket_provider.dart';
 import 'package:tourist/new_layout/screens/basket_detail_page.dart';
@@ -67,13 +68,63 @@ class _BasketPageState extends State<BasketPage>{
           ),
 
           context.watch<BasketProvider>().isLoading
-              ? SizedBox(
-              height: MediaQuery.of(context).size.height * 0.8,
-              child:Center(
-                child: SizedBox(
-                    height: 100,
-                    child: Lottie.asset("assets/images/progress.json")),
-              ))
+              ? Expanded(child: Shimmer.fromColors(
+            baseColor: Colors.grey.shade300,
+            highlightColor: Colors.grey.shade100,
+            child: ListView.builder(
+              itemCount: 4, // Number of shimmer items to display
+              itemBuilder: (context, index) {
+                return Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Placeholder for the logo/image
+                      Container(
+                        width: 60,
+                        height: 60,
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                      const SizedBox(width: 16),
+                      // Placeholder for the title and subtitle text
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const SizedBox(height: 8),
+                            Container(
+                              width: 180, // Placeholder for the main title
+                              height: 18,
+                              color: Colors.white,
+                            ),
+                            const SizedBox(height: 8),
+                            Container(
+                              width: 100, // Placeholder for the subtitle/item count
+                              height: 14,
+                              color: Colors.white,
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 16),
+                      // Placeholder for the price
+                      Padding(
+                        padding: const EdgeInsets.only(top: 8.0),
+                        child: Container(
+                          width: 70,
+                          height: 18,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              },
+            ),
+          ),)
               : (context.watch<BasketProvider>().basketsResult.isNotEmpty)
               ?Expanded(child: Container(
             margin: const EdgeInsets.symmetric(horizontal: 12),

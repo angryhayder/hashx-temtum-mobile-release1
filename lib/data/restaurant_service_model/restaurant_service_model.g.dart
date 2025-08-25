@@ -11,13 +11,13 @@ _$RestaurantServiceModelImpl _$$RestaurantServiceModelImplFromJson(
     _$RestaurantServiceModelImpl(
       id: (json['id'] as num).toInt(),
       merchant_id: (json['merchant_id'] as num).toInt(),
-      product_type: json['product_type'] as String,
-      product_code: json['product_code'] as String,
-      public_name: json['public_name'] as String,
-      short_description: json['short_description'] as String,
-      full_description: json['full_description'] as String,
-      status: json['status'] as String,
-      hero_image: json['hero_image'] as String,
+      product_type: json['product_type'] as String? ?? "",
+      product_code: json['product_code'] as String? ?? "",
+      public_name: json['public_name'] as String? ?? "",
+      short_description: json['short_description'] as String? ?? "",
+      full_description: json['full_description'] as String? ?? "",
+      status: json['status'] as String? ?? "",
+      hero_image: json['hero_image'] as String? ?? "",
       category: json['category'] as String?,
       alt_text: json['alt_text'] as String?,
       gallery: (json['gallery'] as List<dynamic>?)
@@ -32,16 +32,16 @@ _$RestaurantServiceModelImpl _$$RestaurantServiceModelImplFromJson(
               ?.map((e) => e as String)
               .toList() ??
           const [],
-      side_origin: json['side_origin'] as String,
-      serving_size: json['serving_size'] as String,
-      garnish: json['garnish'] as String,
-      base_price: (json['base_price'] as num).toDouble(),
+      side_origin: json['side_origin'] as String? ?? "",
+      serving_size: json['serving_size'] as String? ?? "",
+      garnish: json['garnish'] as String?,
+      base_price: (json['base_price'] as num?)?.toDouble() ?? 0.0,
       price_variants: (json['price_variants'] as List<dynamic>?)
               ?.map((e) =>
                   ServiceVariantModel.fromJson(e as Map<String, dynamic>))
               .toList() ??
           const [],
-      prep_time: json['prep_time'] as String,
+      prep_time: json['prep_time'] as String? ?? "",
       suggested_addons: (json['suggested_addons'] as List<dynamic>?)
               ?.map((e) =>
                   ServiceVariantModel.fromJson(e as Map<String, dynamic>))
@@ -52,11 +52,11 @@ _$RestaurantServiceModelImpl _$$RestaurantServiceModelImplFromJson(
                   ServiceVariantModel.fromJson(e as Map<String, dynamic>))
               .toList() ??
           const [],
-      allergy_disclaimer: json['allergy_disclaimer'] as String,
-      special_order_rules: json['special_order_rules'] as String,
-      cancellation_window: json['cancellation_window'] as String,
+      allergy_disclaimer: json['allergy_disclaimer'] as String? ?? "",
+      special_order_rules: json['special_order_rules'] as String? ?? "",
+      cancellation_window: json['cancellation_window'] as String? ?? "",
       is_favorite: json['is_favorite'] as bool,
-      rating: (json['rating'] as num).toDouble(),
+      rating: (json['rating'] as num?)?.toDouble() ?? 0.0,
     );
 
 Map<String, dynamic> _$$RestaurantServiceModelImplToJson(

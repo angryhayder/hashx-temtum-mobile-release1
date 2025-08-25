@@ -2,6 +2,7 @@
 import 'dart:ui';
 
 import 'package:geolocator/geolocator.dart';
+import 'package:intl/intl.dart';
 
 class Constants{
   static const Color colorPrimary = Color(0xFF3783F5);
@@ -70,4 +71,67 @@ double calculateDiscount(bool hasDiscount,String discountType,double amount, dou
     }
   }
   return discount;
+}
+
+String formatDate(String isoString) {
+  DateTime dateTime = DateTime.parse(isoString).toLocal();
+  String day = DateFormat('EEEE').format(dateTime); // Sunday
+  String date = DateFormat('d').format(dateTime); // 24
+  String month = DateFormat('MMM').format(dateTime); // June
+
+  // Add suffix to date
+  String suffix;
+  if (date.endsWith("1") && date != "11") {
+    suffix = "st";
+  } else if (date.endsWith("2") && date != "12") {
+    suffix = "nd";
+  } else if (date.endsWith("3") && date != "13") {
+    suffix = "rd";
+  } else {
+    suffix = "th";
+  }
+
+  return "$day $date$suffix $month";
+}
+
+String formatTime(String isoString) {
+  DateTime dateTime = DateTime.parse(isoString).toLocal();
+  return DateFormat('h:mm a').format(dateTime); // 8:00 PM
+}
+
+String buildIsoDateTime(String date, String time) {
+  // Example inputs:
+  // date = "2025-10-01"
+  // time = "08:30 PM"
+
+  // Parse the date
+  DateTime parsedDate = DateTime.parse(date);
+
+  // Parse the time
+  final timeParts = time.split(" ");
+  final hourMinute = timeParts[0].split(":");
+  int hour = int.parse(hourMinute[0]);
+  int minute = int.parse(hourMinute[1]);
+
+  // Handle AM/PM
+  if (timeParts.length > 1) {
+    String period = timeParts[1].toUpperCase();
+    if (period == "PM" && hour != 12) {
+      hour += 12;
+    } else if (period == "AM" && hour == 12) {
+      hour = 0;
+    }
+  }
+
+  // Combine date & time
+  DateTime finalDateTime = DateTime.utc(
+    parsedDate.year,
+    parsedDate.month,
+    parsedDate.day,
+    hour,
+    minute,
+  );
+
+  // Return ISO8601 string
+  return finalDateTime.toIso8601String().replaceAll(".000", "");
 }

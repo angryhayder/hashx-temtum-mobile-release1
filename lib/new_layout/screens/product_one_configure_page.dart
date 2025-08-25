@@ -14,6 +14,8 @@ import 'package:tourist/new_layout/screens/make_reservation_page.dart';
 import 'package:tourist/new_layout/utils/constants.dart';
 import 'package:tourist/new_layout/widgets/product_config_feature.dart';
 
+import 'basket_page.dart';
+
 class ProductOneConfigurePage extends StatefulWidget{
   static const routeName="product_one_configure";
 
@@ -155,16 +157,69 @@ class _ProductOneConfigurePageState extends State<ProductOneConfigurePage>{
                   width: double.infinity,
                   height: 80,
                   padding: const EdgeInsets.symmetric(vertical: 16),
-                  child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Constants.colorPrimaryDark,
-                        shape: const RoundedRectangleBorder(
-                          borderRadius: BorderRadius.all(Radius.circular(10)),
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      SizedBox(
+                        width:double.infinity,
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Constants.colorPrimaryDark,
+                            shape: const RoundedRectangleBorder(
+                              borderRadius: BorderRadius.all(Radius.circular(10)),
+                            ),
+                          ),
+                          onPressed: context.watch<BasketProvider>().isLoading
+                              ? null
+                              : () {
+                            context
+                                .read<BasketProvider>()
+                                .addServiceToBasket(
+                              restaurantNotifier.restaurantServiceModel!.id,
+                              restaurantNotifier.quantity,
+                              restaurantNotifier.addOns
+                                  .map((addOn) => addOn.name)
+                                  .toList(),
+                              restaurantNotifier.beverages
+                                  .map((bev) => bev.name)
+                                  .toList(),
+                            )
+                                .then((value) {
+                              if (context
+                                  .read<BasketProvider>()
+                                  .getDataByBasketId(
+                                  restaurantNotifier.restaurantServiceModel!.id) !=
+                                  null) {
+                                Navigator.popUntil(context, (route) => route.isFirst);
+                                Navigator.of(context, rootNavigator: true)
+                                    .pushNamed(BasketPage.routeName);
+                              } else {
+                                Navigator.of(context, rootNavigator: true)
+                                    .pushNamed(MakeReservationPage.routeName);
+                              }
+                            }).onError((error, stack) {
+                              // handle error if needed
+                            });
+                          },
+                          child: Text(
+                            "Add ${restaurantNotifier.quantity} for ${(restaurantNotifier.quantity * (restaurantServiceModel!.base_price + restaurantNotifier.addOns.fold(0, (sum, item) => sum + item.price) + restaurantNotifier.beverages.fold(0, (sum, item) => sum + item.price))).toStringAsFixed(2)} TSW",
+                            style: const TextStyle(color: Constants.colorWhite),
+                          ),
                         ),
                       ),
-                      onPressed: (){
-                        Navigator.of(context,rootNavigator: true).pushNamed(MakeReservationPage.routeName);
-                      }, child: Text("Add ${restaurantNotifier.quantity} for ${(restaurantNotifier.quantity*(restaurantServiceModel!.base_price + restaurantNotifier.addOns.fold(0, (sum, item) => sum + item.price) + restaurantNotifier.beverages.fold(0, (sum, item) => sum + item.price))).toStringAsFixed(2)} TSW",style: TextStyle(color: Constants.colorWhite),)),
+                      if (context.watch<BasketProvider>().isLoading)
+                        Positioned.fill(
+                          child: IgnorePointer(
+                            child: Center(
+                              child: Lottie.asset(
+                                "assets/images/progress.json",
+                                height: 36,
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
                 )
               ],
             ),

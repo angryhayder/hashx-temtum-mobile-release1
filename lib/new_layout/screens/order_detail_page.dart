@@ -118,6 +118,75 @@ class _OrderDetailPageState extends State<OrderDetailPage> {
                       ),
                       const SizedBox(height: 10,),
                       const Divider(color: Constants.colorGray2,),
+
+                      if(basketModel!.merchant.business_nature=="restaurant" && basketModel!.data!=null)
+                        Container(
+                          color: Constants.colorGray2,
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Text(
+                                          "${formatDate(basketModel!.data!.from)}",
+                                          style: TextStyle(
+                                              color: Constants.colorBlack,
+                                              fontSize: 16,
+                                              fontWeight: FontWeight.w600),
+                                        ),
+                                        SizedBox(
+                                          width: 8,
+                                        ),
+                                        Text(
+                                          "${formatTime(basketModel!.data!.from)}",
+                                          style: TextStyle(
+                                              color: Constants.colorGray,
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.w400),
+                                        ),
+                                        SizedBox(
+                                          width: 4,
+                                        ),
+                                        Icon(
+                                          Icons.arrow_forward_outlined,
+                                          color: Constants.colorGray,
+                                          size: 20,
+                                        ),
+                                        SizedBox(
+                                          width: 4,
+                                        ),
+                                        Text(
+                                          "${formatTime(basketModel!.data!.to)}",
+                                          style: TextStyle(
+                                              color: Constants.colorGray,
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.w400),
+                                        ),
+                                      ],
+                                    ),
+                                    SizedBox(
+                                      height: 6,
+                                    ),
+                                    Text(
+                                      "${basketModel!.data!.guests_count} Guests",
+                                      style: TextStyle(
+                                          color: Constants.colorGray,
+                                          fontWeight: FontWeight.w400),
+                                    )
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+
                       const SizedBox(height: 10,),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -159,7 +228,9 @@ class _OrderDetailPageState extends State<OrderDetailPage> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text("Items",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
-                          Text("${basketModel!.total-basketModel!.service_fees} TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
+                          Text("${(basketModel!.items
+                              .map((item) => item.product!=null?((item.product!.pricing - calculateDiscount(item.product!.has_discount, item.product!.discount_type, item.product!.pricing, item.product!.discount_amount)) * item.quantity):(item.service!.base_price*item.quantity)) // get price for each
+                              .fold<double>(0, (sum, price) => sum + price)).toStringAsFixed(2)} TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
                         ],
                       ),
                       const SizedBox(height: 16,),
@@ -181,7 +252,9 @@ class _OrderDetailPageState extends State<OrderDetailPage> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text("Total",style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w700),),
-                          Text("${basketModel!.total} TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w700),),
+                          Text("${(basketModel!.service_fees + basketModel!.items
+                              .map((item) => item.product!=null?((item.product!.pricing - calculateDiscount(item.product!.has_discount, item.product!.discount_type, item.product!.pricing, item.product!.discount_amount)) * item.quantity):(item.service!.base_price*item.quantity)) // get price for each
+                              .fold<double>(0, (sum, price) => sum + price)).toStringAsFixed(2)} TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w700),),
                         ],
                       ),
                       const SizedBox(height: 40,)

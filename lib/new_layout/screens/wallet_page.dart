@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -11,6 +13,7 @@ import 'package:tourist/extensions/num_extensions.dart';
 import 'package:tourist/new_layout/screens/restaurant_service_page.dart';
 import 'package:tourist/new_layout/screens/shop_product_details.dart';
 import 'package:tourist/new_layout/screens/shops_page.dart';
+import 'package:tourist/new_layout/screens/transaction_receipt.dart';
 import 'package:tourist/new_layout/utils/constants.dart';
 import 'package:tuple/tuple.dart';
 
@@ -30,6 +33,8 @@ import '../../screens/scan/view/qr_scan_screen.dart';
 import '../../utils/toast_utils.dart';
 import '../../widgets/bounce.dart';
 import '../../widgets/error_screen.dart';
+import '../providers/basket_provider.dart';
+import '../widgets/order_history_item.dart';
 import 'orders_page.dart';
 
 class WalletPage extends StatefulWidget {
@@ -51,6 +56,7 @@ class _WalletPageState extends State<WalletPage> {
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       context.read<WalletNotifier>().getProducts("?categories=local_product");
       context.read<WalletNotifier>().getServices("?product_type=dish&side_origin=local-farm");
+      context.read<BasketProvider>().getBasketHistory();
     });
   }
 
@@ -193,12 +199,16 @@ class _WalletPageState extends State<WalletPage> {
                                                 final purchasesNotifier =
                                                     context.read<
                                                         PurchasesNotifier>();
-                                                purchasesNotifier.purchase(
+                                                int txnId=await purchasesNotifier.purchase(
                                                   context,
                                                   amount: data.item2,
                                                   paymentMethodId:
                                                       data.item1.id,
                                                 );
+
+                                                if(txnId>0){
+                                                  Navigator.of(context,rootNavigator: true).pushNamed(TransactionReceipt.routeName,arguments: {'txnId':txnId});
+                                                }
                                               }
                                             },
                                             child: Padding(
@@ -618,6 +628,33 @@ class _WalletPageState extends State<WalletPage> {
                       ],
                     ),
                   ),
+
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 16),
+                    child: Text(
+                      "Recent Orders",
+                      style: TextStyle(
+                        color: Constants.colorWalletPrimary,
+                        fontSize: 20,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 16),
+                    child: ListView.builder(
+                        itemCount: min(2,context.watch<BasketProvider>().basketHistory.length),
+                        shrinkWrap: true,
+                        physics: NeverScrollableScrollPhysics(),
+                        padding: const EdgeInsets.only(top: 10),
+                        itemBuilder: (context,index){
+                          var basket = context.watch<BasketProvider>().basketHistory.elementAt(index);
+                          return OrderHistoryItem(id: basket.id, image: basket.merchant.front_image, name: basket.merchant.first_name+" "+basket.merchant.last_name, totalItem: basket.items_count, totalPrice: (basket.service_fees + basket.items
+                              .map((item) => item.product!=null?((item.product!.pricing - calculateDiscount(item.product!.has_discount, item.product!.discount_type, item.product!.pricing, item.product!.discount_amount)) * item.quantity):(item.service!.base_price*item.quantity)) // get price for each
+                              .fold<double>(0, (sum, price) => sum + price)).toStringAsFixed(2),basketModel: basket,);
+                        }),
+                  ),
+
                   Container(
                     decoration: BoxDecoration(
                       color: Constants.colorWalletBg,

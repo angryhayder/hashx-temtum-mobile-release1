@@ -12,7 +12,7 @@ class PurchasesNotifier with ChangeNotifier {
   final _txService = GetIt.I.get<TxService>();
   final _stripe = Stripe.instance;
 
-  Future<void> purchase(
+  Future<int> purchase(
     BuildContext context, {
     required String amount,
     required String paymentMethodId,
@@ -28,16 +28,18 @@ class PurchasesNotifier with ChangeNotifier {
 
       print("After purchase");
       print(clientSecret);
-      await _stripe.confirmPayment(paymentIntentClientSecret: clientSecret);
+      await _stripe.confirmPayment(paymentIntentClientSecret: clientSecret['client_secret']);
       print("After confirmation");
 
       ToastUtils.show("Payment made successfully!");
+      return clientSecret['tx_id'];
     } on StripeException catch (e) {
       if (e.error.code == FailureCode.Failed) {
         ToastUtils.show("Card not accepted. Please verify your card!");
       } else if (e.error.code == FailureCode.Timeout) {
         ToastUtils.show("Timeout while trying to pay!");
       }
+      return -1;
     } catch (e) {
 
       print(e);
@@ -49,8 +51,8 @@ class PurchasesNotifier with ChangeNotifier {
                 ? e.message
                 : "Unknown error!",
       );
-    } finally {
       if (context.mounted) Navigator.of(context,rootNavigator: true).pop();
+      return -1;
     }
   }
 }

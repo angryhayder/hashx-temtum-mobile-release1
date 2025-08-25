@@ -29,6 +29,9 @@ mixin _$ProductModel {
   List<String> get images => throw _privateConstructorUsedError;
   bool get is_favorite => throw _privateConstructorUsedError;
   double get rating => throw _privateConstructorUsedError;
+  bool get has_discount => throw _privateConstructorUsedError;
+  String get discount_type => throw _privateConstructorUsedError;
+  double get discount_amount => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -51,7 +54,10 @@ abstract class $ProductModelCopyWith<$Res> {
       double pricing,
       List<String> images,
       bool is_favorite,
-      double rating});
+      double rating,
+      bool has_discount,
+      String discount_type,
+      double discount_amount});
 }
 
 /// @nodoc
@@ -76,6 +82,9 @@ class _$ProductModelCopyWithImpl<$Res, $Val extends ProductModel>
     Object? images = null,
     Object? is_favorite = null,
     Object? rating = null,
+    Object? has_discount = null,
+    Object? discount_type = null,
+    Object? discount_amount = null,
   }) {
     return _then(_value.copyWith(
       id: null == id
@@ -114,6 +123,18 @@ class _$ProductModelCopyWithImpl<$Res, $Val extends ProductModel>
           ? _value.rating
           : rating // ignore: cast_nullable_to_non_nullable
               as double,
+      has_discount: null == has_discount
+          ? _value.has_discount
+          : has_discount // ignore: cast_nullable_to_non_nullable
+              as bool,
+      discount_type: null == discount_type
+          ? _value.discount_type
+          : discount_type // ignore: cast_nullable_to_non_nullable
+              as String,
+      discount_amount: null == discount_amount
+          ? _value.discount_amount
+          : discount_amount // ignore: cast_nullable_to_non_nullable
+              as double,
     ) as $Val);
   }
 }
@@ -135,7 +156,10 @@ abstract class _$$ProductModelImplCopyWith<$Res>
       double pricing,
       List<String> images,
       bool is_favorite,
-      double rating});
+      double rating,
+      bool has_discount,
+      String discount_type,
+      double discount_amount});
 }
 
 /// @nodoc
@@ -158,6 +182,9 @@ class __$$ProductModelImplCopyWithImpl<$Res>
     Object? images = null,
     Object? is_favorite = null,
     Object? rating = null,
+    Object? has_discount = null,
+    Object? discount_type = null,
+    Object? discount_amount = null,
   }) {
     return _then(_$ProductModelImpl(
       id: null == id
@@ -196,6 +223,18 @@ class __$$ProductModelImplCopyWithImpl<$Res>
           ? _value.rating
           : rating // ignore: cast_nullable_to_non_nullable
               as double,
+      has_discount: null == has_discount
+          ? _value.has_discount
+          : has_discount // ignore: cast_nullable_to_non_nullable
+              as bool,
+      discount_type: null == discount_type
+          ? _value.discount_type
+          : discount_type // ignore: cast_nullable_to_non_nullable
+              as String,
+      discount_amount: null == discount_amount
+          ? _value.discount_amount
+          : discount_amount // ignore: cast_nullable_to_non_nullable
+              as double,
     ));
   }
 }
@@ -212,7 +251,10 @@ class _$ProductModelImpl implements _ProductModel {
       this.pricing = 0.0,
       final List<String> images = const [],
       this.is_favorite = false,
-      this.rating = 0.0})
+      this.rating = 0.0,
+      this.has_discount = false,
+      this.discount_type = "",
+      this.discount_amount = 0.0})
       : _images = images;
 
   factory _$ProductModelImpl.fromJson(Map<String, dynamic> json) =>
@@ -249,10 +291,19 @@ class _$ProductModelImpl implements _ProductModel {
   @override
   @JsonKey()
   final double rating;
+  @override
+  @JsonKey()
+  final bool has_discount;
+  @override
+  @JsonKey()
+  final String discount_type;
+  @override
+  @JsonKey()
+  final double discount_amount;
 
   @override
   String toString() {
-    return 'ProductModel(id: $id, merchant_id: $merchant_id, name: $name, description: $description, category: $category, pricing: $pricing, images: $images, is_favorite: $is_favorite, rating: $rating)';
+    return 'ProductModel(id: $id, merchant_id: $merchant_id, name: $name, description: $description, category: $category, pricing: $pricing, images: $images, is_favorite: $is_favorite, rating: $rating, has_discount: $has_discount, discount_type: $discount_type, discount_amount: $discount_amount)';
   }
 
   @override
@@ -272,7 +323,13 @@ class _$ProductModelImpl implements _ProductModel {
             const DeepCollectionEquality().equals(other._images, _images) &&
             (identical(other.is_favorite, is_favorite) ||
                 other.is_favorite == is_favorite) &&
-            (identical(other.rating, rating) || other.rating == rating));
+            (identical(other.rating, rating) || other.rating == rating) &&
+            (identical(other.has_discount, has_discount) ||
+                other.has_discount == has_discount) &&
+            (identical(other.discount_type, discount_type) ||
+                other.discount_type == discount_type) &&
+            (identical(other.discount_amount, discount_amount) ||
+                other.discount_amount == discount_amount));
   }
 
   @JsonKey(ignore: true)
@@ -287,7 +344,10 @@ class _$ProductModelImpl implements _ProductModel {
       pricing,
       const DeepCollectionEquality().hash(_images),
       is_favorite,
-      rating);
+      rating,
+      has_discount,
+      discount_type,
+      discount_amount);
 
   @JsonKey(ignore: true)
   @override
@@ -313,7 +373,10 @@ abstract class _ProductModel implements ProductModel {
       final double pricing,
       final List<String> images,
       final bool is_favorite,
-      final double rating}) = _$ProductModelImpl;
+      final double rating,
+      final bool has_discount,
+      final String discount_type,
+      final double discount_amount}) = _$ProductModelImpl;
 
   factory _ProductModel.fromJson(Map<String, dynamic> json) =
       _$ProductModelImpl.fromJson;
@@ -336,6 +399,12 @@ abstract class _ProductModel implements ProductModel {
   bool get is_favorite;
   @override
   double get rating;
+  @override
+  bool get has_discount;
+  @override
+  String get discount_type;
+  @override
+  double get discount_amount;
   @override
   @JsonKey(ignore: true)
   _$$ProductModelImplCopyWith<_$ProductModelImpl> get copyWith =>

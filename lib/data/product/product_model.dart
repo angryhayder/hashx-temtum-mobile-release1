@@ -16,7 +16,10 @@ class ProductModel with _$ProductModel{
     @Default(0.0)  double pricing,
     @Default([]) List<String>images,
     @Default(false) bool is_favorite,
-    @Default(0.0) double rating
+    @Default(0.0) double rating,
+    @Default(false) bool has_discount,
+    @Default("") String discount_type,
+    @Default(0.0) double discount_amount
 })=_ProductModel;
 
   factory ProductModel.fromJson(Map<String,Object?>json)=> _$ProductModelFromJson(json);

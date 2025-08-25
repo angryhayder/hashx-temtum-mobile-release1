@@ -8,6 +8,7 @@ import 'dart:math';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
 import 'package:tourist/common/restaurant_notifier.dart';
 import 'package:tourist/new_layout/providers/basket_provider.dart';
@@ -163,21 +164,61 @@ class _MakeReservationPageState extends State<MakeReservationPage>{
                   width: double.infinity,
                   height: 80,
                   padding: const EdgeInsets.symmetric(vertical: 16),
-                  child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Constants.colorPrimaryDark,
-                        shape: const RoundedRectangleBorder(
-                          borderRadius: BorderRadius.all(Radius.circular(10)),
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      SizedBox(
+                        width: double.infinity,
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Constants.colorPrimaryDark,
+                            shape: const RoundedRectangleBorder(
+                              borderRadius: BorderRadius.all(Radius.circular(10)),
+                            ),
+                          ),
+                          onPressed: context.watch<BasketProvider>().isLoading
+                              ? null
+                              : () {
+                            final basketProvider = context.read<BasketProvider>();
+                            final restaurantNotifier = context.read<RestaurantNotifier>();
+                        
+                            basketProvider
+                                .updateBasket(
+                              basketProvider.getBasketIdByService(
+                                  restaurantNotifier.restaurantServiceModel!.id),
+                              buildIsoDateTime(
+                                  restaurantNotifier.date, restaurantNotifier.fromTime),
+                              buildIsoDateTime(
+                                  restaurantNotifier.date, restaurantNotifier.toTime),
+                              restaurantNotifier.guestCount,
+                            )
+                                .then((value) {
+                              Navigator.popUntil(context, (route) => route.isFirst);
+                              Navigator.of(context, rootNavigator: true)
+                                  .pushNamed(BasketPage.routeName);
+                            }).onError((error, stack) {
+                              // handle error
+                            });
+                          },
+                          child: const Text(
+                            "Continue",
+                            style: TextStyle(color: Constants.colorWhite),
+                          ),
                         ),
                       ),
-                      onPressed: (){
-                        context.read<BasketProvider>().addServiceToBasket(restaurantNotifier.restaurantServiceModel!.id, restaurantNotifier.quantity,DateFormat("yyyy-MM-dd HH:mm").format(DateFormat("yyyy-MM-dd hh:mm a").parse(restaurantNotifier.date+" "+restaurantNotifier.fromTime)),DateFormat("yyyy-MM-dd HH:mm").format(DateFormat("yyyy-MM-dd hh:mm a").parse(restaurantNotifier.date+" "+restaurantNotifier.toTime)),restaurantNotifier.addOns.map((addOn)=>addOn.name).toList(),restaurantNotifier.beverages.map((beverage)=>beverage.name).toList(),restaurantNotifier.guestCount).then((value){
-                          Navigator.popUntil(context, (route) => route.isFirst);
-                          Navigator.of(context,rootNavigator: true).pushNamed(BasketPage.routeName);
-                        }).onError((error,stack){
-
-                        });
-                      }, child: const Text("Continue",style: TextStyle(color: Constants.colorWhite),)),
+                      if (context.watch<BasketProvider>().isLoading)
+                        Positioned.fill(
+                          child: IgnorePointer(
+                            child: Center(
+                              child: Lottie.asset(
+                                "assets/images/progress.json",
+                                height: 36,
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
                 const SizedBox(height: 16,),
               ],

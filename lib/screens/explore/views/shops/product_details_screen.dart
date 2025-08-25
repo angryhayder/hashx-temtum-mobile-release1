@@ -1,12 +1,15 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
 import 'package:tourist/common/config_notifer.dart';
+import 'package:tourist/common/home_notifier.dart';
 import 'package:tourist/common/theme_model.dart';
 import 'package:tourist/data/explore/shop/product_model.dart';
+import 'package:tourist/data/favourite_model/favourite_item_model.dart';
+import 'package:tourist/data/favourite_model/favourite_model.dart';
 import 'package:tourist/new_layout/providers/basket_provider.dart';
 import 'package:tourist/screens/explore/models/cart_provider.dart';
-import 'package:tourist/screens/explore/views/cart_screen.dart';
 import 'package:tourist/widgets/bounce.dart';
 import 'package:tourist/widgets/buttons/default_button.dart';
 import 'package:tourist/widgets/buttons/default_outlined_button.dart';
@@ -15,19 +18,34 @@ import '../../../../data/basket/basket_model.dart';
 import '../../../../new_layout/screens/basket_detail_page.dart';
 import '../../../../new_layout/utils/constants.dart';
 
-class ProductDetailsScreen extends StatelessWidget {
+class ProductDetailsScreen extends StatefulWidget {
   static const routeName = "/product-details";
   final bool fromScan;
   final ProductModel product;
 
-  const ProductDetailsScreen({super.key, required this.product,this.fromScan=false});
+  const ProductDetailsScreen({super.key, required this.product, this.fromScan = false});
+
+  @override
+  State<ProductDetailsScreen> createState() => _ProductDetailsScreenState();
+}
+
+class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
+  bool _adding = false;
+  bool _buying = false;
+  late ProductModel product;
+
+  @override
+  void initState() {
+    super.initState();
+    product=widget.product;
+  }
 
   @override
   Widget build(BuildContext context) {
     final themeModel = context.watch<ThemeModel>();
     final size = MediaQuery.of(context).size;
-    final cartProvider = context.read<CartProvider>();
     final configNotifier = context.read<ConfigNotifier>();
+
     return Scaffold(
       backgroundColor: themeModel.secondBackgroundColor,
       body: SafeArea(
@@ -43,8 +61,8 @@ class ProductDetailsScreen extends StatelessWidget {
                     imageUrl: product.imageUrl,
                     fit: BoxFit.cover,
                     width: double.maxFinite,
-                    placeholder: (context, url) => const Center(
-                        child: CircularProgressIndicator(strokeWidth: 2)),
+                    placeholder: (context, url) =>
+                    const Center(child: CircularProgressIndicator(strokeWidth: 2)),
                     errorWidget: (context, url, error) => const Icon(
                       Icons.error,
                       color: Colors.red,
@@ -55,10 +73,27 @@ class ProductDetailsScreen extends StatelessWidget {
                   right: 15,
                   top: 15,
                   child: Bounce(
-                    onPressed: () {},
-                    child: const Icon(
-                      Icons.favorite_border,
-                      color: Colors.black,
+                    onPressed: () {
+                      if(product.is_favorite!){
+                        setState(() {
+                          product=product.copyWith(
+                              is_favorite: true
+                          );
+                        });
+                        context.read<HomeNotifier>().removeFavourite(product.id, "product");
+                      }else{
+                        setState(() {
+                          product=product.copyWith(
+                              is_favorite: false
+                          );
+                        });
+                        FavouriteModel favourite=FavouriteModel(items: [FavouriteItemModel(quantity: 1,product_id: widget.product.id)]);
+                        context.read<HomeNotifier>().addToFavourite(favourite);
+                      }
+                    },
+                    child: Icon(
+                      product.is_favorite!?Icons.favorite:Icons.favorite_border,
+                      color: product.is_favorite!? Colors.red:Colors.black,
                     ),
                   ),
                 ),
@@ -69,7 +104,7 @@ class ProductDetailsScreen extends StatelessWidget {
                     onPressed: () {
                       Navigator.pop(context);
                     },
-                    icon: const Icon(
+                    icon: Icon(
                       Icons.arrow_back,
                       color: Colors.black,
                     ),
@@ -84,26 +119,24 @@ class ProductDetailsScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      product.category!,
-                      style: themeModel.theme.textTheme.bodySmall!
-                          .copyWith(fontSize: 14),
+                      product.category ?? "",
+                      style: themeModel.theme.textTheme.bodySmall!.copyWith(fontSize: 14),
                     ),
-                    const SizedBox(
-                      height: 12,
-                    ),
+                    const SizedBox(height: 12),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Expanded(
-                            flex: 2,
-                            child: Text(
-                              product.name,
-                              style: themeModel.theme.textTheme.displayMedium,
-                              maxLines: 2,
-                            )),
+                          flex: 2,
+                          child: Text(
+                            product.name,
+                            style: themeModel.theme.textTheme.displayMedium,
+                            maxLines: 2,
+                          ),
+                        ),
                         Expanded(
                           child: Text(
-                            '${product.pricing} ${configNotifier.config!.symbol}',
+                            '${(product.pricing - calculateDiscount(product.has_discount!, product.discount_type!, product.pricing, product.discount_amount!)).toStringAsFixed(2)} ${configNotifier.config!.symbol}',
                             style: themeModel.theme.textTheme.displayMedium,
                             textAlign: TextAlign.right,
                           ),
@@ -114,91 +147,131 @@ class ProductDetailsScreen extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(vertical: 24.0),
                       child: Text(
                         product.description,
-                        style: themeModel.theme.textTheme.bodySmall!
-                            .copyWith(fontSize: 14),
+                        style: themeModel.theme.textTheme.bodySmall!.copyWith(fontSize: 14),
                       ),
                     ),
-                    // Container(
-                    //   padding: const EdgeInsets.all(12),
-                    //   height: 48,
-                    //   decoration: BoxDecoration(
-                    //       borderRadius: BorderRadius.circular(12),
-                    //       color: themeModel.backgroundColor),
-                    //   child: Row(
-                    //     children: [
-                    //       const Icon(
-                    //         Icons.star_border_rounded,
-                    //         color: Colors.black87,
-                    //       ),
-                    //       const SizedBox(
-                    //         width: 4,
-                    //       ),
-                    //       Text(
-                    //         '3.1',
-                    //         style: themeModel.theme.textTheme.displayMedium!
-                    //             .copyWith(
-                    //                 fontSize: 16, fontWeight: FontWeight.bold),
-                    //       ),
-                    //       const Spacer(),
-                    //       Text(
-                    //         "21 Reviews",
-                    //         style: themeModel.theme.textTheme.bodySmall!
-                    //             .copyWith(fontSize: 14),
-                    //       ),
-                    //       const SizedBox(
-                    //         width: 4,
-                    //       ),
-                    //       const Icon(
-                    //         Icons.keyboard_arrow_down,
-                    //         color: Colors.black,
-                    //       ),
-                    //     ],
-                    //   ),
-                    // ),
                     const Spacer(),
                     Row(
                       children: [
-                        if(!fromScan)...[Expanded(
-                            child: DefaultOutlinedButton(
-                          onPressed: ()async{
-                            if(context.read<BasketProvider>().getProductBasketCount(product.id)>0){
-                              await context.read<BasketProvider>().updateBasketItem(context.read<BasketProvider>().getItemIdByProduct(product.id), context.read<BasketProvider>().getProductBasketCount(product.id)+1);
-                            }else{
-                              await context.read<BasketProvider>().addToBasket(product.id, 1);
-                            }
-                            Navigator.pop(context);
-                          },
-                          borderRadius: 24,
-                          withUnderline: false,
-                          color: Constants.colorPrimaryDark,
-                              child: Text('Add To Cart',
-                              style: themeModel.theme.textTheme.displaySmall!
-                                  .copyWith(color: Constants.colorPrimaryDark)),
-                        )),
-                        const SizedBox(
-                          width: 12,
-                        ),],
-                        Expanded(
-                            child: DefaultButton(
-                          onPressed: () async{
-                            if(context.read<BasketProvider>().getProductBasketCount(product.id)>0){
-                              await context.read<BasketProvider>().updateBasketItem(context.read<BasketProvider>().getItemIdByProduct(product.id), context.read<BasketProvider>().getProductBasketCount(product.id)+1);
-                            }else{
-                              await context.read<BasketProvider>().addToBasket(product.id, 1);
-                            }
-                            BasketModel? basket=await context.read<BasketProvider>().getBasketByProductId(product.id);
-                            if(basket!=null){
-                              context.read<BasketProvider>().basketModel=basket;
-                              Navigator.of(context,rootNavigator: true).pushNamed(BasketDetailPage.routeName);
-                            }
-                          },
-                              color: Constants.colorPrimaryDark,
-                          child: Text(
-                            'Buy Now',
-                            style: themeModel.theme.textTheme.displaySmall!
-                                .copyWith(color: Colors.white),
+                        if (!widget.fromScan) ...[
+              Expanded(
+              child: Stack(
+              alignment: Alignment.center,
+                children: [
+                  SizedBox(
+                    width: double.infinity,
+                    child: DefaultOutlinedButton(
+                      onPressed: _adding
+                          ? null
+                          : () async {
+                        if(_adding) return;
+                        if(_buying) return;
+                        setState(() => _adding = true);
+                        try {
+                          if (context.read<BasketProvider>().getProductBasketCount(product.id) > 0) {
+                            await context.read<BasketProvider>().updateBasketItem(
+                              context.read<BasketProvider>().getItemIdByProduct(product.id),
+                              context.read<BasketProvider>().getProductBasketCount(product.id) + 1,
+                            );
+                          } else {
+                            await context.read<BasketProvider>().addToBasket(product.id, 1);
+                          }
+                          if (mounted) Navigator.pop(context);
+                        } finally {
+                          if (mounted) setState(() => _adding = false);
+                        }
+                      },
+                      borderRadius: 24,
+                      withUnderline: false,
+                      color: Constants.colorPrimaryDark,
+                      child: Text(
+                        'Add To Cart',
+                        style: themeModel.theme.textTheme.displaySmall!
+                            .copyWith(color: Constants.colorPrimaryDark),
+                      ),
+                    ),
+                  ),
+                  if (_adding)
+                    Positioned.fill(
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: Colors.black.withOpacity(0.3),
+                          borderRadius: BorderRadius.circular(24),
+                        ),
+                        child: Center(
+                          child: Lottie.asset(
+                            "assets/images/progress.json",
+                            height: 36,
                           ),
-                        ))
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+                          const SizedBox(width: 12),
+                        ],
+                        Expanded(
+                          child: Stack(
+                            alignment: Alignment.center,
+                            children: [
+                              SizedBox(
+                                width: double.infinity,
+                                child: DefaultButton(
+                                  onPressed: _buying
+                                      ? null
+                                      : () async {
+                                    if(_adding) return;
+                                    if(_buying) return;
+                                    setState(() => _buying = true);
+                                    try {
+                                      if (context.read<BasketProvider>().getProductBasketCount(product.id) > 0) {
+                                        await context.read<BasketProvider>().updateBasketItem(
+                                          context.read<BasketProvider>().getItemIdByProduct(product.id),
+                                          context.read<BasketProvider>().getProductBasketCount(product.id) + 1,
+                                        );
+                                      } else {
+                                        await context.read<BasketProvider>().addToBasket(product.id, 1);
+                                      }
+                                      BasketModel? basket =
+                                      await context.read<BasketProvider>().getBasketByProductId(product.id);
+                                      if (basket != null) {
+                                        context.read<BasketProvider>().basketModel = basket;
+                                        if (mounted) {
+                                          Navigator.of(context, rootNavigator: true)
+                                              .pushNamed(BasketDetailPage.routeName);
+                                        }
+                                      }
+                                    } finally {
+                                      if (mounted) setState(() => _buying = false);
+                                    }
+                                  },
+                                  color: Constants.colorPrimaryDark,
+                                  child: Text(
+                                    'Buy Now',
+                                    style: themeModel.theme.textTheme.displaySmall!
+                                        .copyWith(color: Colors.white),
+                                  ),
+                                ),
+                              ),
+                              if (_buying)
+                                Positioned.fill(
+                                  child: Container(
+                                    decoration: BoxDecoration(
+                                      color: Colors.black.withOpacity(0.3),
+                                      borderRadius: BorderRadius.circular(24),
+                                    ),
+                                    child: Center(
+                                      child: Lottie.asset(
+                                        "assets/images/progress.json",
+                                        height: 36,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                            ],
+                          ),
+                        ),
                       ],
                     )
                   ],

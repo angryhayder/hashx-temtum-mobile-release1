@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 import 'package:tourist/data/basket/basket_model.dart';
 import 'package:tourist/data/explore/shop/product_model.dart';
+import 'package:tourist/data/restaurant_service_data/restaurant_service_data.dart';
 import 'package:tourist/data/restaurant_service_model/service_variant_model.dart';
 import 'package:tourist/services/basket_service.dart';
 import 'package:tourist/services/product_service.dart';
@@ -36,8 +37,18 @@ class BasketProvider extends ChangeNotifier {
       isLoading = true;
       notifyListeners();
       BasketModel basketModel = await _basketService.addToBasket(productId, quantity);
-      // basketsResult.add(basketModel);
-      await getTouristBasket();
+      bool foundBasket=false;
+      for(int i=0;i<basketsResult.length;i++){
+        if(basketModel.id==basketsResult.elementAt(i).id){
+          foundBasket=true;
+          basketsResult[i]=basketModel;
+          break;
+        }
+      }
+      if(!foundBasket){
+        basketsResult.add(basketModel);
+      }
+      // await getTouristBasket();
     } catch (e) {
       ToastUtils.show(
         color: Colors.red,
@@ -55,13 +66,23 @@ class BasketProvider extends ChangeNotifier {
   }
 
 
-  Future<void> addServiceToBasket(int serviceId, int quantity,String from,String to,List<String>addOns, List<String>beverages,int guestCount) async {
+  Future<void> addServiceToBasket(int serviceId, int quantity,List<String>addOns, List<String>beverages) async {
     try {
       isLoading = true;
       notifyListeners();
-      BasketModel basketModel = await _basketService.addServiceToBasket(serviceId, quantity,from,to,addOns,beverages,guestCount);
-      // basketsResult.add(basketModel);
-      await getTouristBasket();
+      BasketModel basketModel = await _basketService.addServiceToBasket(serviceId, quantity,addOns,beverages);
+      bool foundBasket=false;
+      for(int i=0;i<basketsResult.length;i++){
+        if(basketModel.id==basketsResult.elementAt(i).id){
+          foundBasket=true;
+          basketsResult[i]=basketModel;
+          break;
+        }
+      }
+      if(!foundBasket){
+        basketsResult.add(basketModel);
+      }
+      // await getTouristBasket();
     } catch (e) {
       ToastUtils.show(
         color: Colors.red,
@@ -83,26 +104,39 @@ class BasketProvider extends ChangeNotifier {
       isLoading = true;
       notifyListeners();
       bool result=await _basketService.updateBasketItemQuantity(itemId, quantity);
-      // for(int i=0;i<basketsResult.length;i++){
-      //   for(int j=0;j<basketsResult.elementAt(i).items.length;j++){
-      //     if(basketsResult.elementAt(i).items.elementAt(j).id==itemId){
-      //       if(quantity==0){
-      //         basketsResult[i].items.removeAt(j);
-      //       }else{
-      //         basketsResult[i].items[j] = basketsResult[i].items[j].copyWith(
-      //           quantity: quantity,
-      //         );
-      //       }
-      //       basketsResult[i]=basketsResult[i].copyWith(
-      //         items_count: basketsResult[i].items.length
-      //       );
-      //     }
-      //     if(basketsResult.elementAt(i).items.isEmpty){
-      //       basketsResult.removeAt(i);
-      //     }
-      //   }
-      // }
-      await getTouristBasket();
+      for (int i = basketsResult.length - 1; i >= 0; i--) {
+        final mutableItems = List.of(basketsResult[i].items);
+
+        for (int j = mutableItems.length - 1; j >= 0; j--) {
+          if (mutableItems[j].id == itemId) {
+            print("Matched item id "+itemId.toString());
+            if (quantity == 0) {
+              mutableItems.removeAt(j);
+            } else {
+              mutableItems[j] = mutableItems[j].copyWith(
+                quantity: quantity,
+              );
+            }
+
+            print("Quantity set "+quantity.toString());
+
+            basketsResult[i] = basketsResult[i].copyWith(
+              items: mutableItems,
+              items_count: mutableItems.length,
+            );
+          }
+        }
+
+        if (mutableItems.isEmpty) {
+          basketsResult.removeAt(i);
+        }
+
+        if(basketModel!=null && basketModel!.id==basketsResult.elementAt(i).id){
+          basketModel=basketsResult.elementAt(i);
+        }
+      }
+      notifyListeners();
+      // await getTouristBasket();
       return result;
     } catch (e) {
       ToastUtils.show(
@@ -122,6 +156,41 @@ class BasketProvider extends ChangeNotifier {
   }
 
 
+  Future<bool> updateBasket(int basketId,String from,String to, int guestsCount) async {
+    try {
+      isLoading = true;
+      notifyListeners();
+      bool result=await _basketService.updateBasket(basketId,from,to, guestsCount);
+      for (int i = basketsResult.length - 1; i >= 0; i--) {
+        if(basketsResult.elementAt(i).id==basketId){
+          basketsResult[i]=basketsResult[i].copyWith(
+            data: RestaurantServiceData(from: from, guests_count: guestsCount, to: to),
+          );
+        }
+
+        if(basketModel!=null && basketModel!.id==basketsResult.elementAt(i).id){
+          basketModel=basketsResult.elementAt(i);
+        }
+      }
+      notifyListeners();
+      return result;
+    } catch (e) {
+      ToastUtils.show(
+        color: Colors.red,
+        e is SocketException
+            ? "Unable to reach the server. Check your internet connection!"
+            : e is AppException
+            ? e.message
+            : "Unknown error!",
+      );
+      debugPrint(e.toString());
+      return false;
+    } finally {
+      isLoading = false;
+      notifyListeners();
+    }
+  }
+
 
   int getServiceBasketCount(int serviceId){
     int quantity=0;
@@ -135,6 +204,16 @@ class BasketProvider extends ChangeNotifier {
       }
     }
     return quantity;
+  }
+
+  RestaurantServiceData? getDataByBasketId(int basketId){
+    RestaurantServiceData? data=null;
+    for(int i=0;i<basketsResult.length;i++){
+      if(basketsResult.elementAt(i).id==basketId){
+        data=basketsResult.elementAt(i).data;
+      }
+    }
+    return data;
   }
 
   BasketModel? getBasketById(int id){
@@ -206,6 +285,21 @@ class BasketProvider extends ChangeNotifier {
     return itemId;
   }
 
+
+  int getBasketIdByService(int serviceId){
+    int basketId=-1;
+
+    for(int i=0;i<basketsResult.length;i++){
+      for(int j=0;j<basketsResult.elementAt(i).items.length;j++){
+        if(basketsResult.elementAt(i).items.elementAt(j).service!=null && basketsResult.elementAt(i).items.elementAt(j).service!.id==serviceId){
+          basketId=basketsResult.elementAt(i).id;
+          break;
+        }
+      }
+    }
+    return basketId;
+  }
+
   List<ServiceVariantModel> getServiceAddOns(int serviceId){
     List<ServiceVariantModel> variant=[];
 
@@ -239,21 +333,38 @@ class BasketProvider extends ChangeNotifier {
       isLoading = true;
       notifyListeners();
       bool result=await _basketService.deleteBasketItem(itemId);
-      // for(int i=0;i<basketsResult.length;i++){
-      //   for(int j=0;j<basketsResult.elementAt(i).items.length;j++){
-      //     if(basketsResult.elementAt(i).items.elementAt(j).id==itemId){
-      //       basketsResult[i].items.removeAt(j);
-      //
-      //       basketsResult[i]=basketsResult[i].copyWith(
-      //           items_count: basketsResult[i].items.length
-      //       );
-      //     }
-      //     if(basketsResult.elementAt(i).items.isEmpty){
-      //       basketsResult.removeAt(i);
-      //     }
-      //   }
-      // }
-      await getTouristBasket();
+      for(int i=0;i<basketsResult.length;i++){
+        final mutableItems = List.of(basketsResult[i].items);
+
+        for (int j = 0; j < mutableItems.length; j++) {
+          if (mutableItems[j].id == itemId) {
+            mutableItems.removeAt(j);
+
+            basketsResult[i] = basketsResult[i].copyWith(
+              items: mutableItems,
+              items_count: mutableItems.length,
+            );
+
+            break;
+          }
+        }
+
+
+        if (mutableItems.isEmpty) {
+          print("Basket removed");
+          if(basketModel!=null && basketModel!.id==basketsResult.elementAt(i).id){
+            basketModel=null;
+          }
+          basketsResult.removeAt(i);
+          i--;
+        }else{
+          if(basketModel!=null && basketModel!.id==basketsResult.elementAt(i).id){
+            basketModel=basketsResult.elementAt(i);
+          }
+        }
+      }
+      notifyListeners();
+      // await getTouristBasket();
       return result;
     } catch (e) {
       ToastUtils.show(
@@ -331,9 +442,21 @@ class BasketProvider extends ChangeNotifier {
       isLoading = true;
       notifyListeners();
       var basket= await _basketService.deleteBasket(basketId);
+      int foundIndex=-1;
+      for(int i=0;i<basketsResult.length;i++){
+        if(basketsResult.elementAt(i).id==basketId){
+          foundIndex=i;
+          break;
+        }
+      }
+
+      if(foundIndex>-1){
+        basketsResult.remove(foundIndex);
+      }
+
       isLoading = false;
       notifyListeners();
-      await getTouristBasket();
+      // await getTouristBasket();
       return basket;
     } catch (e) {
       ToastUtils.show(

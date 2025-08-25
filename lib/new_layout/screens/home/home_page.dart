@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
+import 'package:shimmer/shimmer.dart';
 import 'package:tourist/common/home_notifier.dart';
 import 'package:tourist/data/basket/basket_model.dart';
 import 'package:tourist/data/experience/experience_model.dart';
@@ -57,20 +58,37 @@ class _HomePageState extends State<HomePage>
   final List<String> productFilters = ['Accessories', 'Beauty', 'Food', 'Electronics','Clothing','Local Product'];
   String selectedShopCategory="";
   List<String>selectedRestaurantFilters=[];
+  bool isLoading=false;
 
   Future<void> callData()async{
-    final position = await Utils.getUserCoordinates();
-    context.read<HomeNotifier>().setPosition(position);
-    context.read<HomeNotifier>().getFastestRestaurantNearYou();
-    context.read<HomeNotifier>().getTodaysOffer();
-    context.read<HomeNotifier>().getFeaturedRestaurants();
-    context.read<HomeNotifier>().getNationalFavourites();
-    context.read<HomeNotifier>().getStoresNearYou();
-    context.read<HomeNotifier>().getFeaturedGroceryStores();
-    context.read<HomeNotifier>().getTrySomethingNew();
-    context.read<HomeNotifier>().getAllShops();
-    await context.read<HomeNotifier>().getAllExperiences();
-    context.read<BasketProvider>().getTouristBasket();
+    try {
+      setState(() {
+        isLoading=true;
+      });
+
+      final position = await Utils.getUserCoordinates();
+      context.read<HomeNotifier>().setPosition(position);
+
+      // Run multiple API calls in parallel (faster)
+      await Future.wait([
+        context.read<HomeNotifier>().getFastestRestaurantNearYou(),
+        context.read<HomeNotifier>().getTodaysOffer(),
+        context.read<HomeNotifier>().getFeaturedRestaurants(),
+        context.read<HomeNotifier>().getNationalFavourites(),
+        context.read<HomeNotifier>().getStoresNearYou(),
+        context.read<HomeNotifier>().getFeaturedGroceryStores(),
+        context.read<HomeNotifier>().getTrySomethingNew(),
+        context.read<HomeNotifier>().getAllShops(),
+        context.read<HomeNotifier>().getAllExperiences(),
+        context.read<BasketProvider>().getTouristBasket(),
+      ]);
+
+    } finally {
+      setState(() {
+        isLoading=false;
+      });
+    }
+
   }
 
   @override
@@ -158,16 +176,28 @@ class _HomePageState extends State<HomePage>
                         mainAxisSize: MainAxisSize.min,
                         children: List.generate(tabs.length, (index) {
                           return GestureDetector(
-                            onTap: () {
+                            onTap: () async{
                               setState(() {
                                 selectedIndex = index;
                               });
                               if(selectedIndex==0){
                                 callData();
                               }else if(selectedIndex==1){
-                                context.read<HomeNotifier>().getRestaurants(selectedRestaurantFilters.join(",").replaceAll(" ", "_").toLowerCase());
+                                setState(() {
+                                  isLoading=true;
+                                });
+                                await context.read<HomeNotifier>().getRestaurants(selectedRestaurantFilters.join(",").replaceAll(" ", "_").toLowerCase());
+                                setState(() {
+                                  isLoading=false;
+                                });
                               }else if(selectedIndex==2){
-                                context.read<HomeNotifier>().getShops(selectedShopCategory.toLowerCase());
+                                setState(() {
+                                  isLoading=true;
+                                });
+                                await context.read<HomeNotifier>().getShops(selectedShopCategory.toLowerCase());
+                                setState(() {
+                                  isLoading=false;
+                                });
                               }
                             },
                             child: _buildTab(tabs[index], index),
@@ -210,14 +240,187 @@ class _HomePageState extends State<HomePage>
                     ),
                   ),
 
-                context.watch<HomeNotifier>().isLoading
+                isLoading
                     ? Expanded(
-                      child: Center(
-                        child: SizedBox(
-                            height: 100,
-                            child: Lottie.asset("assets/images/progress.json")),
-                      ),
-                    )
+                  child: Shimmer.fromColors(
+                    baseColor: Colors.grey.shade300!,
+                    highlightColor: Colors.grey.shade100!,
+                    child: ListView(
+                      children: [
+                        // This part is for the "Fastest near you" section which is the first list.
+                        SizedBox(height: 20,),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Container(
+                              width: 150,
+                              height: 24,
+                              color: Colors.white,
+                            ),
+                            Container(
+                              width: 24,
+                              height: 24,
+                              color: Colors.white,
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 16),
+                        // Horizontal scrollable list for Fastest near you
+                        SizedBox(
+                          height: 250,
+                          child: ListView.builder(
+                            scrollDirection: Axis.horizontal,
+                            itemCount: 2,
+                            itemBuilder: (context, index) {
+                              return Padding(
+                                padding: const EdgeInsets.only(right: 16.0),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Container(
+                                      width: 200,
+                                      height: 150,
+                                      decoration: BoxDecoration(
+                                        color: Colors.white,
+                                        borderRadius: BorderRadius.circular(8.0),
+                                      ),
+                                    ),
+                                    const SizedBox(height: 8),
+                                    Container(
+                                      width: 150,
+                                      height: 16,
+                                      color: Colors.white,
+                                    ),
+                                    const SizedBox(height: 4),
+                                    Container(
+                                      width: 100,
+                                      height: 12,
+                                      color: Colors.white,
+                                    ),
+                                    const SizedBox(height: 4),
+                                    Container(
+                                      width: 180,
+                                      height: 12,
+                                      color: Colors.white,
+                                    ),
+                                  ],
+                                ),
+                              );
+                            },
+                          ),
+                        ),
+                        const SizedBox(height: 24),
+                        // This part is for the "Today's offers" section, or the second list.
+                        // Header section: Restaurant name, rating, and arrow
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            // Circular placeholder for the restaurant logo
+                            Container(
+                              width: 48,
+                              height: 48,
+                              decoration: const BoxDecoration(
+                                color: Colors.white,
+                                shape: BoxShape.circle,
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            // Restaurant name and details
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Container(
+                                    width: 180,
+                                    height: 18,
+                                    color: Colors.white,
+                                  ),
+                                  const SizedBox(height: 8),
+                                  Container(
+                                    width: 120,
+                                    height: 12,
+                                    color: Colors.white,
+                                  ),
+                                ],
+                              ),
+                            ),
+                            // Arrow icon placeholder
+                            Container(
+                              width: 24,
+                              height: 24,
+                              color: Colors.white,
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 16),
+                        // Horizontal list of food items
+                        SizedBox(
+                          height: 250,
+                          child: ListView.builder(
+                            scrollDirection: Axis.horizontal,
+                            itemCount: 3,
+                            itemBuilder: (context, index) {
+                              return Padding(
+                                padding: const EdgeInsets.only(right: 16.0),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    // Food image placeholder with rounded corners
+                                    Stack(
+                                      children: [
+                                        Container(
+                                          width: 150,
+                                          height: 150,
+                                          decoration: BoxDecoration(
+                                            color: Colors.white,
+                                            borderRadius: BorderRadius.circular(8.0),
+                                          ),
+                                        ),
+                                        // Plus icon placeholder
+                                        Positioned(
+                                          bottom: 8,
+                                          right: 8,
+                                          child: Container(
+                                            width: 30,
+                                            height: 30,
+                                            decoration: const BoxDecoration(
+                                              color: Colors.white,
+                                              shape: BoxShape.circle,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    const SizedBox(height: 8),
+                                    // Food item title
+                                    Container(
+                                      width: 120,
+                                      height: 16,
+                                      color: Colors.white,
+                                    ),
+                                    const SizedBox(height: 4),
+                                    // Details like price, rating, and time
+                                    Container(
+                                      width: 100,
+                                      height: 12,
+                                      color: Colors.white,
+                                    ),
+                                    const SizedBox(height: 4),
+                                    Container(
+                                      width: 140,
+                                      height: 12,
+                                      color: Colors.white,
+                                    ),
+                                  ],
+                                ),
+                              );
+                            },
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                )
                     : (selectedIndex==0 || (selectedIndex==1 && context.watch<HomeNotifier>().restaurants.isNotEmpty) || (selectedIndex==2 && context.watch<HomeNotifier>().shops.isNotEmpty))?
                 Expanded(
                     child: RefreshIndicator(
@@ -236,50 +439,54 @@ class _HomePageState extends State<HomePage>
                           const SizedBox(
                             height: 20,
                           ),
-                          CustomHeading("Fastest near you",(){
-                            Navigator.of(context,rootNavigator: true).pushNamed(CategoryProductPage.routeName, arguments: {'categoryType': "fastest_near_you",'categoryName': "Fastest near you"},);
-                          }),
-                          const SizedBox(
-                            height: 20,
-                          ),
-                          SizedBox(
-                            height: 200,
-                            child: ListView.builder(
-                                scrollDirection: Axis.horizontal,
-                                shrinkWrap: true,
-                                itemCount: context.watch<HomeNotifier>().fastestRestaurantNearYou.length,
-                                itemBuilder: (context, index) {
-                                  MerchantModel merchant=context.watch<HomeNotifier>().fastestRestaurantNearYou.elementAt(index);
 
-                                  return  InkWell(
-                                      onTap: (){
-                                        if(merchant.business_nature=="shop"){
-                                          context.read<ExploreProvider>().showServiceDetails(0);
-                                          Navigator.of(context,rootNavigator: true).pushNamed(ServiceItemsScreen.routeName,arguments: {
-                                            'serviceId': merchant.id,
-                                            'shopName': merchant.shop_name,
-                                          });
-                                        }else{
-                                          Navigator.of(context,rootNavigator: true).pushNamed(RestaurantServicePage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
-                                        }
-                                      },
-                                      child:StoreCard(
-                                        storeName: merchant.shop_name,
-                                        priceStartingAt: "2.30 TSW",
-                                        storeTag: "Delivery Fee",
-                                        storeRating: "4.5",
-                                        storeDuration: "20 - 30 min",
-                                        storeImage: merchant.shop_front_image,
-                                        showSubheading: true,
-                                      ));
-                                }),
-                          ),
-                          const SizedBox(
-                            height: 10,
-                          ),
-                          Divider(
-                            color: Constants.colorGray.withValues(alpha: 0.3),
-                          ),
+                          if(context.watch<HomeNotifier>().fastestRestaurantNearYou.isNotEmpty)
+                          ...[
+                            CustomHeading("Fastest near you",(){
+                              Navigator.of(context,rootNavigator: true).pushNamed(CategoryProductPage.routeName, arguments: {'categoryType': "fastest_near_you",'categoryName': "Fastest near you"},);
+                            }),
+                            const SizedBox(
+                              height: 20,
+                            ),
+                            SizedBox(
+                              height: 200,
+                              child: ListView.builder(
+                                  scrollDirection: Axis.horizontal,
+                                  shrinkWrap: true,
+                                  itemCount: context.watch<HomeNotifier>().fastestRestaurantNearYou.length,
+                                  itemBuilder: (context, index) {
+                                    MerchantModel merchant=context.watch<HomeNotifier>().fastestRestaurantNearYou.elementAt(index);
+
+                                    return  InkWell(
+                                        onTap: (){
+                                          if(merchant.business_nature=="shop"){
+                                            context.read<ExploreProvider>().showServiceDetails(0);
+                                            Navigator.of(context,rootNavigator: true).pushNamed(ServiceItemsScreen.routeName,arguments: {
+                                              'serviceId': merchant.id,
+                                              'shopName': merchant.shop_name,
+                                            });
+                                          }else{
+                                            Navigator.of(context,rootNavigator: true).pushNamed(RestaurantServicePage.routeName, arguments: {'merchantId': merchant.id,'merchantName': merchant.shop_name},);
+                                          }
+                                        },
+                                        child:StoreCard(
+                                          storeName: merchant.shop_name,
+                                          priceStartingAt: "2.30 TSW",
+                                          storeTag: "Delivery Fee",
+                                          storeRating: "4.5",
+                                          storeDuration: "20 - 30 min",
+                                          storeImage: merchant.shop_front_image,
+                                          showSubheading: true,
+                                        ));
+                                  }),
+                            ),
+                            const SizedBox(
+                              height: 10,
+                            ),
+                            Divider(
+                              color: Constants.colorGray.withValues(alpha: 0.3),
+                            ),
+                          ],
                           const SizedBox(
                             height: 10,
                           ),
@@ -392,6 +599,7 @@ class _HomePageState extends State<HomePage>
                                                   itemRating: "${service.rating}",
                                                   itemDuration: "${service.prep_time} min",
                                                   itemImage: service.hero_image,
+                                                  showPlus: false,
                                                   cartCount: context.watch<BasketProvider>().getServiceBasketCount(service.id),
                                                   onCartClicked: ()async{
                                                     if(context.read<BasketProvider>().getServiceBasketCount(service.id)>0){
@@ -573,7 +781,7 @@ class _HomePageState extends State<HomePage>
                                             itemBuilder: (context, index) {
                                               ProductModel product=merchant.products.elementAt(index);
 
-                                              return InkWell(
+                                              return GestureDetector(
                                                 onTap: (){
                                                   if(merchant.business_nature=="shop"){
                                                     Navigator.of(context,rootNavigator: true).pushNamed(ProductDetailsScreen.routeName,
@@ -593,6 +801,7 @@ class _HomePageState extends State<HomePage>
                                                   itemImage: product.imageUrl,onCartClicked: ()async{
                                                   if(context.read<BasketProvider>().getProductBasketCount(product.id)>0){
                                                     int itemId=context.read<BasketProvider>().getItemIdByProduct(product.id);
+                                                    print("Item id "+itemId.toString());
                                                     await context.read<BasketProvider>().deleteBasketItem(itemId);
                                                   }else{
                                                     await context.read<BasketProvider>().addToBasket(product.id, 1);
@@ -850,7 +1059,7 @@ class _HomePageState extends State<HomePage>
                                               itemBuilder: (context, index) {
                                                 ProductModel product=merchant.products.elementAt(index);
 
-                                                return InkWell(
+                                                return GestureDetector(
                                                   onTap: (){
                                                     if(merchant.business_nature=="shop"){
                                                       Navigator.of(context,rootNavigator: true).pushNamed(ProductDetailsScreen.routeName,
@@ -1084,7 +1293,7 @@ class _BasketShakeWidgetState extends State<BasketShakeWidget>
     if (basketsResult.isEmpty) return const SizedBox();
 
     return Positioned(
-      bottom: 12,
+      bottom: 8,
       left: 0,
       right: 0,
       child: Center(
@@ -1106,7 +1315,7 @@ class _BasketShakeWidgetState extends State<BasketShakeWidget>
                     .pushNamed(BasketPage.routeName);
               },
               child: Container(
-                height: 36,
+                height: 32,
                 decoration: BoxDecoration(
                   color: Constants.colorBlack,
                   borderRadius: const BorderRadius.all(Radius.circular(80)),

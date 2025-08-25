@@ -33,15 +33,12 @@ class BasketService {
     }
   }
 
-  Future<BasketModel> addServiceToBasket(int serviceId, int quantity,String from,String to, List<String>addOns, List<String>beverages,int guestCount) async {
+  Future<BasketModel> addServiceToBasket(int serviceId, int quantity, List<String>addOns, List<String>beverages) async {
     final body = {
       "items": [
         {"service_id": serviceId, "quantity": quantity,"data":{
-          "from":from,
-          "to":to,
           "add_ons":addOns,
           "beverage_pairings":beverages,
-          "guests_count":guestCount
         }}
       ]
     };
@@ -83,11 +80,34 @@ class BasketService {
   }
 
 
+  Future<bool> updateBasket(int basketId, String from,String to, int guestsCount) async {
+    final body = {
+      "data":{"from": from,"to":to,"guests_count":guestsCount}
+    };
+
+    print(body);
+
+    final result = await ApiClient.put(Endpoints.updateBasket(basketId),
+        isAuthRequired: true, body: body);
+    final data = json.decode(result.body);
+
+    print(data);
+    if (result.statusCode == 200) {
+      return true;
+    } else {
+      throw AppException(
+          errorCode: result.statusCode,
+          message: data['error'] ?? "Unknown Error!");
+    }
+  }
+
+
   Future<bool> deleteBasketItem(int itemId) async {
     final result = await ApiClient.delete(Endpoints.deleteBasketItem(itemId),
         isAuthRequired: true);
     final data = json.decode(result.body);
 
+    print(data);
     if (result.statusCode == 200) {
       return true;
     } else {

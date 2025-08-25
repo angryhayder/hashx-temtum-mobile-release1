@@ -37,7 +37,7 @@ mixin _$RestaurantServiceModel {
   List<String> get dietary_tags => throw _privateConstructorUsedError;
   String get side_origin => throw _privateConstructorUsedError;
   String get serving_size => throw _privateConstructorUsedError;
-  String get garnish => throw _privateConstructorUsedError;
+  String? get garnish => throw _privateConstructorUsedError;
   double get base_price => throw _privateConstructorUsedError;
   List<ServiceVariantModel> get price_variants =>
       throw _privateConstructorUsedError;
@@ -81,7 +81,7 @@ abstract class $RestaurantServiceModelCopyWith<$Res> {
       List<String> dietary_tags,
       String side_origin,
       String serving_size,
-      String garnish,
+      String? garnish,
       double base_price,
       List<ServiceVariantModel> price_variants,
       String prep_time,
@@ -124,7 +124,7 @@ class _$RestaurantServiceModelCopyWithImpl<$Res,
     Object? dietary_tags = null,
     Object? side_origin = null,
     Object? serving_size = null,
-    Object? garnish = null,
+    Object? garnish = freezed,
     Object? base_price = null,
     Object? price_variants = null,
     Object? prep_time = null,
@@ -201,10 +201,10 @@ class _$RestaurantServiceModelCopyWithImpl<$Res,
           ? _value.serving_size
           : serving_size // ignore: cast_nullable_to_non_nullable
               as String,
-      garnish: null == garnish
+      garnish: freezed == garnish
           ? _value.garnish
           : garnish // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
       base_price: null == base_price
           ? _value.base_price
           : base_price // ignore: cast_nullable_to_non_nullable
@@ -275,7 +275,7 @@ abstract class _$$RestaurantServiceModelImplCopyWith<$Res>
       List<String> dietary_tags,
       String side_origin,
       String serving_size,
-      String garnish,
+      String? garnish,
       double base_price,
       List<ServiceVariantModel> price_variants,
       String prep_time,
@@ -317,7 +317,7 @@ class __$$RestaurantServiceModelImplCopyWithImpl<$Res>
     Object? dietary_tags = null,
     Object? side_origin = null,
     Object? serving_size = null,
-    Object? garnish = null,
+    Object? garnish = freezed,
     Object? base_price = null,
     Object? price_variants = null,
     Object? prep_time = null,
@@ -394,10 +394,10 @@ class __$$RestaurantServiceModelImplCopyWithImpl<$Res>
           ? _value.serving_size
           : serving_size // ignore: cast_nullable_to_non_nullable
               as String,
-      garnish: null == garnish
+      garnish: freezed == garnish
           ? _value.garnish
           : garnish // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
       base_price: null == base_price
           ? _value.base_price
           : base_price // ignore: cast_nullable_to_non_nullable
@@ -448,31 +448,31 @@ class _$RestaurantServiceModelImpl implements _RestaurantServiceModel {
   _$RestaurantServiceModelImpl(
       {required this.id,
       required this.merchant_id,
-      required this.product_type,
-      required this.product_code,
-      required this.public_name,
-      required this.short_description,
-      required this.full_description,
-      required this.status,
-      required this.hero_image,
+      this.product_type = "",
+      this.product_code = "",
+      this.public_name = "",
+      this.short_description = "",
+      this.full_description = "",
+      this.status = "",
+      this.hero_image = "",
       this.category,
       this.alt_text,
       final List<String> gallery = const [],
       final List<String> ingredient_list = const [],
       final List<String> dietary_tags = const [],
-      required this.side_origin,
-      required this.serving_size,
-      required this.garnish,
-      required this.base_price,
+      this.side_origin = "",
+      this.serving_size = "",
+      this.garnish,
+      this.base_price = 0.0,
       final List<ServiceVariantModel> price_variants = const [],
-      required this.prep_time,
+      this.prep_time = "",
       final List<ServiceVariantModel> suggested_addons = const [],
       final List<ServiceVariantModel> beverage_pairings = const [],
-      required this.allergy_disclaimer,
-      required this.special_order_rules,
-      required this.cancellation_window,
+      this.allergy_disclaimer = "",
+      this.special_order_rules = "",
+      this.cancellation_window = "",
       required this.is_favorite,
-      required this.rating})
+      this.rating = 0.0})
       : _gallery = gallery,
         _ingredient_list = ingredient_list,
         _dietary_tags = dietary_tags,
@@ -488,18 +488,25 @@ class _$RestaurantServiceModelImpl implements _RestaurantServiceModel {
   @override
   final int merchant_id;
   @override
+  @JsonKey()
   final String product_type;
   @override
+  @JsonKey()
   final String product_code;
   @override
+  @JsonKey()
   final String public_name;
   @override
+  @JsonKey()
   final String short_description;
   @override
+  @JsonKey()
   final String full_description;
   @override
+  @JsonKey()
   final String status;
   @override
+  @JsonKey()
   final String hero_image;
   @override
   final String? category;
@@ -533,12 +540,15 @@ class _$RestaurantServiceModelImpl implements _RestaurantServiceModel {
   }
 
   @override
+  @JsonKey()
   final String side_origin;
   @override
+  @JsonKey()
   final String serving_size;
   @override
-  final String garnish;
+  final String? garnish;
   @override
+  @JsonKey()
   final double base_price;
   final List<ServiceVariantModel> _price_variants;
   @override
@@ -550,6 +560,7 @@ class _$RestaurantServiceModelImpl implements _RestaurantServiceModel {
   }
 
   @override
+  @JsonKey()
   final String prep_time;
   final List<ServiceVariantModel> _suggested_addons;
   @override
@@ -572,14 +583,18 @@ class _$RestaurantServiceModelImpl implements _RestaurantServiceModel {
   }
 
   @override
+  @JsonKey()
   final String allergy_disclaimer;
   @override
+  @JsonKey()
   final String special_order_rules;
   @override
+  @JsonKey()
   final String cancellation_window;
   @override
   final bool is_favorite;
   @override
+  @JsonKey()
   final double rating;
 
   @override
@@ -695,31 +710,31 @@ abstract class _RestaurantServiceModel implements RestaurantServiceModel {
   factory _RestaurantServiceModel(
       {required final int id,
       required final int merchant_id,
-      required final String product_type,
-      required final String product_code,
-      required final String public_name,
-      required final String short_description,
-      required final String full_description,
-      required final String status,
-      required final String hero_image,
+      final String product_type,
+      final String product_code,
+      final String public_name,
+      final String short_description,
+      final String full_description,
+      final String status,
+      final String hero_image,
       final String? category,
       final String? alt_text,
       final List<String> gallery,
       final List<String> ingredient_list,
       final List<String> dietary_tags,
-      required final String side_origin,
-      required final String serving_size,
-      required final String garnish,
-      required final double base_price,
+      final String side_origin,
+      final String serving_size,
+      final String? garnish,
+      final double base_price,
       final List<ServiceVariantModel> price_variants,
-      required final String prep_time,
+      final String prep_time,
       final List<ServiceVariantModel> suggested_addons,
       final List<ServiceVariantModel> beverage_pairings,
-      required final String allergy_disclaimer,
-      required final String special_order_rules,
-      required final String cancellation_window,
+      final String allergy_disclaimer,
+      final String special_order_rules,
+      final String cancellation_window,
       required final bool is_favorite,
-      required final double rating}) = _$RestaurantServiceModelImpl;
+      final double rating}) = _$RestaurantServiceModelImpl;
 
   factory _RestaurantServiceModel.fromJson(Map<String, dynamic> json) =
       _$RestaurantServiceModelImpl.fromJson;
@@ -757,7 +772,7 @@ abstract class _RestaurantServiceModel implements RestaurantServiceModel {
   @override
   String get serving_size;
   @override
-  String get garnish;
+  String? get garnish;
   @override
   double get base_price;
   @override

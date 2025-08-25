@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:tourist/common/config_notifer.dart';
 import 'package:tourist/common/theme_model.dart';
 import 'package:tourist/extensions/time_extensions.dart';
+import 'package:tourist/new_layout/utils/constants.dart';
 import 'package:tourist/screens/explore/models/explore_provider.dart';
 import 'package:tourist/screens/explore/views/restaurant/service_details_screen.dart';
 import 'package:tourist/screens/explore/views/shops/product_details_screen.dart';
@@ -38,7 +39,7 @@ class ServiceItemCard extends StatelessWidget {
         width: double.infinity,
         margin: const EdgeInsets.only(bottom: 12),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: themeModel.backgroundColor.withValues(alpha: 0.4),
           borderRadius: BorderRadius.circular(20),
         ),
         padding: const EdgeInsets.all(8),
@@ -148,7 +149,7 @@ class ServiceItemCard extends StatelessWidget {
                 ),
               ),
             TextSpan(
-              text: '${item.pricing} ${configNotifier.config!.symbol}',
+              text: '${(item.pricing - calculateDiscount(item.has_discount, item.discount_type, item.pricing, item.discount_amount)).toStringAsFixed(2)} ${configNotifier.config!.symbol}',
               style: themeModel.theme.textTheme.displaySmall!.copyWith(
                 fontSize: 14,
                 fontWeight: FontWeight.w700, // bolder for price

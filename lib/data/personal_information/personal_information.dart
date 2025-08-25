@@ -5,9 +5,9 @@ part 'personal_information.g.dart';
 
 enum Gender {
   @JsonValue("male")
-  male("Male"),
+  male("Man"),
   @JsonValue("female")
-  female("Female");
+  female("Woman");
 
   final String title;
 
