@@ -305,7 +305,7 @@ class _BasketDetailPageState extends State<BasketDetailPage> {
                       ],
                     ),
                     Text("${(context.read<BasketProvider>().basketModel!.service_fees + context.read<BasketProvider>().basketModel!.items
-                        .map((item) => item.product!=null?(item.product!.pricing * item.quantity):(item.service!.base_price*item.quantity)) // get price for each
+                        .map((item) => item.product!=null?((item.product!.pricing - calculateDiscount(item.product!.has_discount, item.product!.discount_type, item.product!.pricing, item.product!.discount_amount)) * item.quantity):(item.service!.base_price*item.quantity)) // get price for each
                         .fold<double>(0, (sum, price) => sum + price)).toStringAsFixed(2)} TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w700),),
                   ],
                 ),

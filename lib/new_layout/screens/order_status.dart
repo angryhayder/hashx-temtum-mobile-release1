@@ -97,7 +97,7 @@ class _OrderStatusState extends State<OrderStatus>{
                     children: [
                       Text("Amount",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
                       Text("${(basketModel!.service_fees + basketModel!.items
-                          .map((item) => item.product!=null?(item.product!.pricing * item.quantity):(item.service!.base_price*item.quantity)) // get price for each
+                          .map((item) => item.product!=null?((item.product!.pricing - calculateDiscount(item.product!.has_discount, item.product!.discount_type, item.product!.pricing, item.product!.discount_amount)) * item.quantity):(item.service!.base_price*item.quantity)) // get price for each
                           .fold<double>(0, (sum, price) => sum + price)).toStringAsFixed(2)} TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
                     ],
                   ),

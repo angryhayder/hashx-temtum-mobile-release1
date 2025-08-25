@@ -14,6 +14,7 @@ class Endpoints {
   static String restaurantServicesByMerchant(int id)=>'/restaurant-service/merchant/$id';
   static String restaurantServicesByMerchantFilter(int id,String filter)=>'/restaurant-service/merchant/$id';
   static String productById(String id)=>'/products/$id';
+  static String getMerchantData(String id)=>'/tourist/get-merchant-data/$id';
   static String purchaseProducts ='/tx/purchase-product';
   static String bookService ='/restaurant-reservation';
   static String shopCategories ='/tourist/shop-categories';

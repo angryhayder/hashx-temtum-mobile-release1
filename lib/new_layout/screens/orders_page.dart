@@ -86,7 +86,7 @@ class _OrdersPageState extends State<OrdersPage>{
                   itemBuilder: (context,index){
                     var basket = context.watch<BasketProvider>().basketHistory.elementAt(index);
                     return OrderHistoryItem(id: basket.id, image: basket.merchant.front_image, name: basket.merchant.first_name+" "+basket.merchant.last_name, totalItem: basket.items_count, totalPrice: (basket.service_fees + basket.items
-                        .map((item) => item.product!=null?(item.product!.pricing * item.quantity):(item.service!.base_price*item.quantity)) // get price for each
+                        .map((item) => item.product!=null?((item.product!.pricing - calculateDiscount(item.product!.has_discount, item.product!.discount_type, item.product!.pricing, item.product!.discount_amount)) * item.quantity):(item.service!.base_price*item.quantity)) // get price for each
                         .fold<double>(0, (sum, price) => sum + price)).toStringAsFixed(2),basketModel: basket,);
               }),
             ),

@@ -59,3 +59,15 @@ class Utils{
     return position;
   }
 }
+
+double calculateDiscount(bool hasDiscount,String discountType,double amount, double value){
+  double discount=0.0;
+  if(!hasDiscount){
+    if(discountType=="percentage"){
+      discount=double.parse((amount*value/100).toStringAsFixed(2));
+    }else{
+      discount=double.parse(value.toStringAsFixed(2));
+    }
+  }
+  return discount;
+}

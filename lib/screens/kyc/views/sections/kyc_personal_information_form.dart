@@ -46,10 +46,13 @@ class _KycPersonalInformationFormState extends State<KycPersonalInformationForm>
 
   Future<void> selectBirthday() async {
     FocusScope.of(context).unfocus();
+    final today = DateTime.now();
+    final eighteenYearsAgo = DateTime(today.year - 18, today.month, today.day);
+
     final date = await showDatePicker(
       context: context,
       firstDate: DateTime(1900),
-      lastDate: DateTime.now(),
+      lastDate: eighteenYearsAgo,
     );
 
     if (date != null) setState(() => birthDay = date);

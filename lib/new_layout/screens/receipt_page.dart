@@ -1,7 +1,4 @@
 
-
-
-
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -98,9 +95,9 @@ class _ReceiptPageState extends State<ReceiptPage>{
                           itemBuilder: (context,index){
                             var basketItem=basketModel!.items.elementAt(index);
                             if(basketModel!.merchant.business_nature=="shop"){
-                              return _buildProductItem(basketItem.quantity,basketItem.product!.name,basketItem.product!.description,basketItem.product!.pricing);
+                              return _buildProductItem(basketItem.quantity,basketItem.product!.name,basketItem.product!.description,(basketItem.product!.pricing - calculateDiscount(basketItem.product!.has_discount, basketItem.product!.discount_type, basketItem.product!.pricing, basketItem.product!.discount_amount)).toStringAsFixed(2));
                             }else{
-                              return _buildProductItem(basketItem.quantity,basketItem.service!.public_name,basketItem.service!.short_description,basketItem.service!.base_price);
+                              return _buildProductItem(basketItem.quantity,basketItem.service!.public_name,basketItem.service!.short_description,basketItem.service!.base_price.toString());
                             }
                           }),
                       const SizedBox(height: 10,),
@@ -129,7 +126,7 @@ class _ReceiptPageState extends State<ReceiptPage>{
                         children: [
                           Text("Items",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
                           Text("${(basketModel!.items
-                              .map((item) => item.product!=null?(item.product!.pricing * item.quantity):(item.service!.base_price*item.quantity)) // get price for each
+                              .map((item) => item.product!=null?((item.product!.pricing - calculateDiscount(item.product!.has_discount, item.product!.discount_type, item.product!.pricing, item.product!.discount_amount)) * item.quantity):(item.service!.base_price*item.quantity)) // get price for each
                               .fold<double>(0, (sum, price) => sum + price)).toStringAsFixed(2)} TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
                         ],
                       ),
@@ -153,7 +150,7 @@ class _ReceiptPageState extends State<ReceiptPage>{
                         children: [
                           Text("Total",style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w700),),
                           Text("${(basketModel!.service_fees + basketModel!.items
-                              .map((item) => item.product!=null?(item.product!.pricing * item.quantity):(item.service!.base_price*item.quantity)) // get price for each
+                              .map((item) => item.product!=null?((item.product!.pricing - calculateDiscount(item.product!.has_discount, item.product!.discount_type, item.product!.pricing, item.product!.discount_amount)) * item.quantity):(item.service!.base_price*item.quantity)) // get price for each
                               .fold<double>(0, (sum, price) => sum + price)).toStringAsFixed(2)} TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w700),),
                         ],
                       ),
@@ -187,7 +184,7 @@ class _ReceiptPageState extends State<ReceiptPage>{
     );
   }
 
-  Widget _buildProductItem(int quantity,String name,String description,double price){
+  Widget _buildProductItem(int quantity,String name,String description,String price){
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 4,vertical: 4),
       margin: const EdgeInsets.symmetric(vertical: 4),

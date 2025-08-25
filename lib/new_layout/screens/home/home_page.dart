@@ -4,6 +4,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
 import 'package:tourist/common/home_notifier.dart';
+import 'package:tourist/data/basket/basket_model.dart';
 import 'package:tourist/data/experience/experience_model.dart';
 import 'package:tourist/data/explore/shop/product_model.dart';
 import 'package:tourist/data/merchant/merchant_model.dart';
@@ -36,6 +37,7 @@ import '../../widgets/full_store_card.dart';
 import '../../widgets/store_item_card.dart';
 import '../product_detail/product_one_detail_page.dart';
 import '../product_one/product_one_page.dart';
+import 'package:vibration/vibration.dart';
 
 class HomePage extends StatefulWidget {
   static const routeName = "/home_page";
@@ -118,7 +120,7 @@ class _HomePageState extends State<HomePage>
                             onPressed: () {
                               Navigator.of(context,rootNavigator: true).pushNamed(BasketPage.routeName);
                             }),
-                        if (context.read<BasketProvider>().basketsResult.isNotEmpty)
+                        if (context.watch<BasketProvider>().basketsResult.isNotEmpty)
                           Positioned(
                             right: 5,
                             child: CircleAvatar(
@@ -126,7 +128,7 @@ class _HomePageState extends State<HomePage>
                               backgroundColor: themeModel.secondaryColor.withOpacity(.8),
                               child: Transform.translate(
                                 offset: const Offset(0, -1.0),
-                                child: Text(context.read<BasketProvider>().basketsResult.length.toString()),
+                                child: Text(context.watch<BasketProvider>().basketsResult.length.toString()),
                               ),
                             ),
                           )
@@ -922,67 +924,57 @@ class _HomePageState extends State<HomePage>
             ),
 
             if(context.read<BasketProvider>().basketsResult.isNotEmpty)
-              Positioned(
-                bottom: 16,
-                left: 0,
-                right: 0,
-                child: Center(
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(
-                      maxWidth: MediaQuery.of(context).size.width * 0.6,
-                    ),
-                    child: InkWell(
-                      onTap: (){
-                        Navigator.of(context,rootNavigator: true).pushNamed(BasketPage.routeName);
-                      },
-                      child: Container(
-                        height: 52,
-                        decoration: BoxDecoration(
-                          color: Constants.colorBlack,
-                          borderRadius: const BorderRadius.all(Radius.circular(80)),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withOpacity(0.3), // soft black shadow
-                              blurRadius: 8, // how soft
-                              offset: const Offset(0, 4), // downward shadow
-                            ),
-                          ],
-                        ),
-                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min, // wrap content
-                          children: [
-                            const Icon(Icons.shopping_cart_outlined, color: Constants.colorWhite),
-                            const SizedBox(width: 4),
-                            Flexible(
-                              child: Text(
-                                "${context.read<BasketProvider>().basketsResult.first.merchant!.shopname}",
-                                style: const TextStyle(
-                                  color: Constants.colorWhite,
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                                overflow: TextOverflow.ellipsis, // truncates if too long
-                              ),
-                            ),
-                            if (context.read<BasketProvider>().basketsResult.length > 1) ...[
-                              const SizedBox(width: 4),
-                              Text(
-                                ". ${context.read<BasketProvider>().basketsResult.length - 1}",
-                                style: const TextStyle(
-                                  color: Constants.colorWhite,
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                            ],
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              )
+              BasketShakeWidget()
+              // Positioned(
+              //   bottom: 16,
+              //   left: 0,
+              //   right: 0,
+              //   child: Center(
+              //     child: ConstrainedBox(
+              //       constraints: BoxConstraints(
+              //         maxWidth: MediaQuery.of(context).size.width * 0.6,
+              //       ),
+              //       child: InkWell(
+              //         onTap: (){
+              //           Navigator.of(context,rootNavigator: true).pushNamed(BasketPage.routeName);
+              //         },
+              //         child: Container(
+              //           height: 52,
+              //           decoration: BoxDecoration(
+              //             color: Constants.colorBlack,
+              //             borderRadius: const BorderRadius.all(Radius.circular(80)),
+              //             boxShadow: [
+              //               BoxShadow(
+              //                 color: Colors.black.withOpacity(0.3), // soft black shadow
+              //                 blurRadius: 8, // how soft
+              //                 offset: const Offset(0, 4), // downward shadow
+              //               ),
+              //             ],
+              //           ),
+              //           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+              //           child: Row(
+              //             mainAxisSize: MainAxisSize.min, // wrap content
+              //             children: [
+              //               const Icon(Icons.shopping_cart_outlined, color: Constants.colorWhite),
+              //               const SizedBox(width: 4),
+              //               Flexible(
+              //                 child: Text(
+              //                   "${context.read<BasketProvider>().basketsResult.length} Open Baskets",
+              //                   style: const TextStyle(
+              //                     color: Constants.colorWhite,
+              //                     fontSize: 16,
+              //                     fontWeight: FontWeight.w600,
+              //                   ),
+              //                   overflow: TextOverflow.ellipsis, // truncates if too long
+              //                 ),
+              //               ),
+              //             ],
+              //           ),
+              //         ),
+              //       ),
+              //     ),
+              //   ),
+              // )
           ],
         ),
       )),
@@ -1026,3 +1018,132 @@ class _HomePageState extends State<HomePage>
     }
   }
 }
+
+
+
+class BasketShakeWidget extends StatefulWidget {
+  const BasketShakeWidget({super.key});
+
+  @override
+  _BasketShakeWidgetState createState() => _BasketShakeWidgetState();
+}
+
+class _BasketShakeWidgetState extends State<BasketShakeWidget>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _animation;
+  int _prevLength = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 600), // longer for bigger shake
+    );
+
+    // More intense shake
+    _animation = TweenSequence<double>([
+      TweenSequenceItem(tween: Tween(begin: 0, end: -16), weight: 1),
+      TweenSequenceItem(tween: Tween(begin: -16, end: 16), weight: 2),
+      TweenSequenceItem(tween: Tween(begin: 16, end: -16), weight: 2),
+      TweenSequenceItem(tween: Tween(begin: -16, end: 8), weight: 1),
+      TweenSequenceItem(tween: Tween(begin: 8, end: 0), weight: 1),
+    ]).animate(_controller);
+
+
+    _controller.addStatusListener((status) async {
+      if (status == AnimationStatus.forward) {
+        if (await Vibration.hasVibrator() ?? false) {
+          Vibration.vibrate(duration: 100); // short vibration
+        }
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  int _getTotalItems(List<BasketModel> baskets) {
+    return baskets.fold(0, (sum, basket) => sum + basket.items.length);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final basketsResult = context.watch<BasketProvider>().basketsResult;
+    final totalItems = _getTotalItems(basketsResult);
+
+    if (_prevLength != totalItems) {
+      _prevLength = totalItems;
+      _controller.forward(from: 0.0);
+    }
+
+    if (basketsResult.isEmpty) return const SizedBox();
+
+    return Positioned(
+      bottom: 12,
+      left: 0,
+      right: 0,
+      child: Center(
+        child: AnimatedBuilder(
+          animation: _animation,
+          builder: (context, child) {
+            return Transform.translate(
+              offset: Offset(_animation.value, 0),
+              child: child,
+            );
+          },
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              maxWidth: MediaQuery.of(context).size.width * 0.6,
+            ),
+            child: InkWell(
+              onTap: () {
+                Navigator.of(context, rootNavigator: true)
+                    .pushNamed(BasketPage.routeName);
+              },
+              child: Container(
+                height: 36,
+                decoration: BoxDecoration(
+                  color: Constants.colorBlack,
+                  borderRadius: const BorderRadius.all(Radius.circular(80)),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.3),
+                      blurRadius: 8,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
+                ),
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.shopping_cart_outlined,
+                        color: Constants.colorWhite,size: 20,),
+                    const SizedBox(width: 4),
+                    Flexible(
+                      child: Text(
+                        "${basketsResult.length} Open Baskets",
+                        style: const TextStyle(
+                          color: Constants.colorWhite,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+

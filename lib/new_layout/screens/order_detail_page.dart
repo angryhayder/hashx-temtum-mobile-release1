@@ -145,9 +145,9 @@ class _OrderDetailPageState extends State<OrderDetailPage> {
                           itemBuilder: (context,index){
                             var basketItem=basketModel!.items.elementAt(index);
                             if(basketModel!.merchant.business_nature=="shop"){
-                              return _buildProductItem(basketItem.quantity,basketItem.product!.name,basketItem.product!.description,basketItem.product!.pricing);
+                              return _buildProductItem(basketItem.quantity,basketItem.product!.name,basketItem.product!.description,(basketItem.product!.pricing - calculateDiscount(basketItem.product!.has_discount, basketItem.product!.discount_type, basketItem.product!.pricing, basketItem.product!.discount_amount)).toStringAsFixed(2));
                             }else{
-                              return _buildProductItem(basketItem.quantity,basketItem.service!.public_name,basketItem.service!.short_description,basketItem.service!.base_price);
+                              return _buildProductItem(basketItem.quantity,basketItem.service!.public_name,basketItem.service!.short_description,basketItem.service!.base_price.toString());
                             }
                           }),
                       const SizedBox(height: 20,),
@@ -211,7 +211,7 @@ class _OrderDetailPageState extends State<OrderDetailPage> {
     );
   }
 
-  Widget _buildProductItem(int quantity,String name,String description,double price){
+  Widget _buildProductItem(int quantity,String name,String description,String price){
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 4,vertical: 4),
       margin: const EdgeInsets.symmetric(vertical: 4),

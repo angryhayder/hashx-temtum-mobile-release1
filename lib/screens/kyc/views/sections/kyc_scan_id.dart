@@ -6,6 +6,7 @@ import 'package:image_cropper/image_cropper.dart';
 import 'package:provider/provider.dart';
 import 'package:tourist/common/theme_model.dart';
 import 'package:tourist/data/document.dart';
+import 'package:tourist/new_layout/utils/constants.dart';
 import 'package:tourist/screens/kyc/models/kyc_notifier.dart';
 import 'package:tourist/screens/kyc/views/document_scan_screen.dart';
 import 'package:tourist/widgets/bounce.dart';
@@ -69,11 +70,12 @@ class KycScanIdState extends State<KycScanId>  with AutomaticKeepAliveClientMixi
               style: themeModel.theme.textTheme.bodyMedium?.copyWith(color: themeModel.thirdTextColor),
               textAlign: TextAlign.center,
             ),
-            const SizedBox(height: 40),
+            const SizedBox(height: 20),
             if (document is NationalId) ...[
               _FileCard(
                 title: "Front Side",
                 asset: "assets/images/national_id_front.svg",
+                hint: "Tap to capture Front Side",
                 file: (document as NationalId).frontSide,
                 onPressed: () async {
                   final file = await Navigator.of(context,rootNavigator: true).pushNamed(DocumentScanScreen.routeName) as CroppedFile?;
@@ -85,10 +87,11 @@ class KycScanIdState extends State<KycScanId>  with AutomaticKeepAliveClientMixi
                   }
                 },
               ),
-              const SizedBox(height: 30),
+              const SizedBox(height: 20),
               _FileCard(
                 title: "Back Side",
                 asset: "assets/images/national_id_back.svg",
+                hint: "Tap to capture Back Side",
                 file: (document as NationalId).backSide,
                 onPressed: () async {
                   final file = await Navigator.of(context,rootNavigator: true).pushNamed(DocumentScanScreen.routeName) as CroppedFile?;
@@ -104,6 +107,7 @@ class KycScanIdState extends State<KycScanId>  with AutomaticKeepAliveClientMixi
               _FileCard(
                 title: "Passport",
                 asset: "assets/images/national_id_front.svg",
+                hint: "Tap to capture Passport",
                 file: (document as Passport).image,
                 onPressed: () async {
                   final file = await Navigator.of(context,rootNavigator: true).pushNamed(DocumentScanScreen.routeName) as CroppedFile?;
@@ -119,6 +123,7 @@ class KycScanIdState extends State<KycScanId>  with AutomaticKeepAliveClientMixi
               _FileCard(
                 title: "Front Side",
                 asset: "assets/images/national_id_front.svg",
+                hint: "Tap to capture Front Side",
                 file: (document as DriverLicence).frontSide,
                 onPressed: () async {
                   final file = await Navigator.of(context,rootNavigator: true).pushNamed(DocumentScanScreen.routeName) as CroppedFile?;
@@ -130,10 +135,11 @@ class KycScanIdState extends State<KycScanId>  with AutomaticKeepAliveClientMixi
                   }
                 },
               ),
-              const SizedBox(height: 30),
+              const SizedBox(height: 20),
               _FileCard(
                 title: "Back Side",
                 asset: "assets/images/national_id_back.svg",
+                hint: "Tap to capture Back Side",
                 file: (document as DriverLicence).backSide,
                 onPressed: () async {
                   final file = await Navigator.of(context,rootNavigator: true).pushNamed(DocumentScanScreen.routeName) as CroppedFile?;
@@ -146,7 +152,7 @@ class KycScanIdState extends State<KycScanId>  with AutomaticKeepAliveClientMixi
                 },
               ),
             ],
-            const SizedBox(height: 40),
+            const SizedBox(height: 20),
             DefaultButton(
               onPressed: isValid ? submit : null,
               color: isValid ? null : themeModel.thirdTextColor,
@@ -169,27 +175,53 @@ class _FileCard extends StatelessWidget {
   final String asset;
   final File? file;
   final void Function() onPressed;
+  final String hint;
   const _FileCard({
     required this.title,
     required this.asset,
     required this.file,
     required this.onPressed,
+    required this.hint
   });
 
   @override
   Widget build(BuildContext context) {
     final themeModel = context.watch<ThemeModel>();
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          title,
-          style: themeModel.theme.textTheme.displayMedium?.copyWith(color: themeModel.thirdTextColor),
-          textAlign: TextAlign.center,
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Text(
+              title,
+              style: themeModel.theme.textTheme.displayMedium?.copyWith(color: themeModel.thirdTextColor),
+              textAlign: TextAlign.center,
+            ),
+
+            if(file!=null)
+            SizedBox(
+              height: 32,
+              child: ElevatedButton(
+                onPressed: onPressed,
+                style: ElevatedButton.styleFrom(
+                  padding: EdgeInsets.symmetric(horizontal: 16,),
+                  backgroundColor: Constants.colorPrimaryDark
+                ),
+                child: Text(
+                  "Scan again",
+                  style: themeModel.theme.textTheme.bodySmall?.copyWith(color: Constants.colorWhite,fontWeight: FontWeight.w700),
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            ),
+
+          ],
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 10),
         SizedBox(
-          height: 250,
+          height: 200,
           width: double.infinity,
           child: file != null
               ? ClipRRect(
@@ -201,21 +233,35 @@ class _FileCard extends StatelessWidget {
                     fit: BoxFit.cover,
                   ),
                 )
-              : SvgPicture.asset(
-                  asset,
-                  width: double.infinity,
-                  height: double.infinity,
-                  fit: BoxFit.fitWidth,
+              : InkWell(
+                onTap: onPressed,
+                child: Stack(
+                  children: [
+                    SvgPicture.asset(
+                        asset,
+                        width: double.infinity,
+                        height: double.infinity,
+                        fit: BoxFit.fitWidth,
+                      ),
+                    Container(
+                      height: double.infinity,
+                      width: double.infinity,
+                      decoration: BoxDecoration(
+                        color: Constants.colorWhite.withValues(alpha: 0.6),
+                      ),
+                      child: Center(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(Icons.camera_alt_outlined,size: 48,color: Constants.colorPrimary,),
+                            Text(hint,style: TextStyle(color: Constants.colorPrimary,fontWeight: FontWeight.w600),),
+                          ],
+                        ),
+                      ),
+                    )
+                  ],
                 ),
-        ),
-        const SizedBox(height: 20),
-        Bounce(
-          onPressed: onPressed,
-          child: Text(
-            "Scan again",
-            style: themeModel.theme.textTheme.displayMedium?.copyWith(color: themeModel.secondaryColor),
-            textAlign: TextAlign.center,
-          ),
+              ),
         ),
       ],
     );
