@@ -121,7 +121,7 @@ class _ProductCardOneState extends State<ProductCardOne>{
                   style: const TextStyle(color: Constants.colorGray),
                   children: [
                     TextSpan(
-                        text: widget.priceStartingAt,
+                        text: formatter.format(widget.priceStartingAt),
                         style: const TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w600)
                     )
                   ]

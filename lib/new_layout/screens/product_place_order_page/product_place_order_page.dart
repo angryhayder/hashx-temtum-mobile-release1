@@ -144,7 +144,7 @@ class _ProductPlaceOrderPageState extends State<ProductPlaceOrderPage>{
                           children: [
                             TextSpan(
                                 text:
-                                "TSW ${productDetailProvider.productModel!.pricing}",
+                                "TSW ${formatter.format(productDetailProvider.productModel!.pricing)}",
                                 style: const TextStyle(
                                     color: Constants.colorPrimary,
                                     fontWeight: FontWeight.w600))
@@ -421,7 +421,7 @@ class _ProductPlaceOrderPageState extends State<ProductPlaceOrderPage>{
                       ),
                       onPressed: (){
                         Navigator.of(context,rootNavigator: true).pushNamed(MakeReservationPage.routeName);
-                      }, child: Text("Add ${quantity} for ${productDetailProvider.productModel!.pricing * quantity} TSW",style: TextStyle(color: Constants.colorWhite),)),
+                      }, child: Text("Add ${quantity} for ${formatter.format(productDetailProvider.productModel!.pricing * quantity)} TSW",style: TextStyle(color: Constants.colorWhite),)),
                 )
               ],
             ),

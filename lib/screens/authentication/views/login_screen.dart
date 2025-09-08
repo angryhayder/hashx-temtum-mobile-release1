@@ -90,7 +90,7 @@ class _LoginScreenState extends State<_LoginScreen> {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 20),
+                  padding: const EdgeInsets.symmetric(vertical: 10),
                   child: Text(
                     "Welcome Back!",
                     style: themeModel.theme.textTheme.displayLarge?.copyWith(color: themeModel.accentColor),
@@ -100,21 +100,36 @@ class _LoginScreenState extends State<_LoginScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const SizedBox(height: 20),
+                      const SizedBox(height: 10),
                       AnimatedSize(
                         duration: const Duration(milliseconds: 300),
                         child: hasFocus
                             ? const SizedBox()
                             : SizedBox(
-                                height: height / 4,
-                                width: double.infinity,
-                                child: SvgPicture.asset(
-                                  "assets/images/login.svg",
-                                  width: double.infinity,
-                                  height: double.infinity,
-                                  fit: BoxFit.fitHeight,
+                          height: MediaQuery.of(context).size.height*0.4,
+                          child: Stack(
+                            children: [
+                              Positioned.fill( // fills entire parent SizedBox
+                                child: Container(
+                                  decoration: const BoxDecoration(
+                                    image: DecorationImage(
+                                      image: AssetImage("assets/images/pattern_lagoon_blue.png"),
+                                      repeat: ImageRepeat.repeat,
+                                    ),
+                                  ),
                                 ),
                               ),
+                              Align(
+                                alignment: Alignment.center,
+                                child: Image.asset(
+                                  "assets/images/login.png",
+                                  fit: BoxFit.cover,
+                                  height: MediaQuery.of(context).size.height * 0.45 + 1, // add 1px
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
                       ),
                       Expanded(
                         child: Container(

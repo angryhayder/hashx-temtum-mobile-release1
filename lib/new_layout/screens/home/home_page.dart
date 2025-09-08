@@ -118,13 +118,14 @@ class _HomePageState extends State<HomePage>
                       onTap: (){
                         Navigator.of(context,rootNavigator: true).pushNamed(OrdersPage.routeName);
                       },
-                      child: const Text(
-                        "Welcome Back",
-                        style: TextStyle(
-                            color: Constants.colorBlack,
-                            fontSize: 20,
-                            fontWeight: FontWeight.w600),
-                      ),
+                      child: Image.asset("assets/images/logoa.png",height: 40,)
+                      // const Text(
+                      //   "Welcome Back",
+                      //   style: TextStyle(
+                      //       color: Constants.colorBlack,
+                      //       fontSize: 20,
+                      //       fontWeight: FontWeight.w600),
+                      // ),
                     ),
                     const Spacer(),
                     IconButton(
@@ -905,11 +906,11 @@ class _HomePageState extends State<HomePage>
                                       context.read<ExploreProvider>().showServiceDetails(0);
                                       Navigator.of(context,rootNavigator: true).pushNamed(ServiceItemsScreen.routeName,arguments: {
                                         'serviceId': shop.id,
-                                        'shopName': shop.firstname+" "+shop.lastname,
+                                        'shopName': shop.shop_name,
                                       });
                                       // Navigator.of(context,rootNavigator: true).pushNamed(ProductTwoPage.routeName, arguments: {'merchantId': shop.id,'merchantName': shop.firstname+" "+shop.lastname},);
                                     },
-                                    child: FullStoreCard(storeName: "${shop.firstname} ${shop.lastname}", storeRating: '4.5', storeDuration: '20 - 30 min', storeImage: shop.shop_front_image,));
+                                    child: FullStoreCard(storeName: "${shop.shop_name}", storeRating: '4.5', storeDuration: '20 - 30 min', storeImage: shop.shop_front_image,));
                               })
                         ],
 

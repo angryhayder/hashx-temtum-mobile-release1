@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 import 'package:tourist/common/config_notifer.dart';
 import 'package:tourist/common/theme_model.dart';
+import 'package:tourist/new_layout/utils/constants.dart';
 import 'package:tourist/screens/explore/models/cart_provider.dart';
 import 'package:tourist/screens/explore/views/checkout/checkout_screen.dart';
 import 'package:tourist/screens/explore/widgets/cart_item.dart';
@@ -61,13 +62,13 @@ class CartScreen extends StatelessWidget {
             child: Column(
               children: [
                 const SizedBox(height: 32,),
-                _buildRow("Sub Total:", "${cartProvider.subtotal.toStringAsFixed(1)} ${configNotifier.config!.symbol}",themeModel),
+                _buildRow("Sub Total:", "${formatter.format(cartProvider.subtotal)} ${configNotifier.config!.symbol}",themeModel),
                 const SizedBox(height: 12,),
-                _buildRow("Platform Fees:", "${cartProvider.platformFees.toStringAsFixed(1)} ${configNotifier.config!.symbol}",themeModel),
+                _buildRow("Platform Fees:", "${formatter.format(cartProvider.platformFees)} ${configNotifier.config!.symbol}",themeModel),
                 const SizedBox(height: 12,),
                 Divider(color: themeModel.backgroundColor,),
                 const SizedBox(height: 12,),
-                _buildRow("Total:", "${cartProvider.total.toStringAsFixed(1)} ${configNotifier.config!.symbol}", themeModel),
+                _buildRow("Total:", "${formatter.format(cartProvider.total)} ${configNotifier.config!.symbol}", themeModel),
                 const SizedBox(height: 32),
                 DefaultButton(
                   color: themeModel.secondaryColor.withOpacity(items.isNotEmpty?1:.5),

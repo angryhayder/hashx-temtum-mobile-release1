@@ -5,8 +5,8 @@ import 'package:geolocator/geolocator.dart';
 import 'package:intl/intl.dart';
 
 class Constants{
-  static const Color colorPrimary = Color(0xFF3783F5);
-  static const Color colorPrimaryDark = Color(0xFF0A1938);
+  static const Color colorPrimary = Color(0xFF34469A);
+  static const Color colorPrimaryDark = Color(0xFF232F63);
   static const Color colorSecondary = Color(0xFFF56060);
   static const Color colorWhite = Color(0xFFFFFFFF);
   static const Color colorBlack = Color(0xFF000000);
@@ -17,7 +17,7 @@ class Constants{
   static const Color colorPrimaryBackground = colorWhite;
   static const Color colorSecondaryBackground = Color(0xFFF3F0F3);
   static const Color colorPrimaryText = Color(0xFF688295);
-  static const Color colorWalletPrimary = Color(0xFF09409D);
+  static const Color colorWalletPrimary = Color(0xFF34469A);
   static const Color colorWalletBg = Color(0xFFEDF3FD);
 
 }
@@ -99,6 +99,7 @@ String formatTime(String isoString) {
   return DateFormat('h:mm a').format(dateTime); // 8:00 PM
 }
 
+
 String buildIsoDateTime(String date, String time) {
   // Example inputs:
   // date = "2025-10-01"
@@ -135,3 +136,9 @@ String buildIsoDateTime(String date, String time) {
   // Return ISO8601 string
   return finalDateTime.toIso8601String().replaceAll(".000", "");
 }
+
+final formatter = NumberFormat.currency(
+  locale: 'en_US', // you can change locale e.g. 'hi_IN', 'de_DE'
+  symbol: '',      // empty symbol to avoid $ or other signs
+  decimalDigits: 2,
+);

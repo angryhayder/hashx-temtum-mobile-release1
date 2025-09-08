@@ -67,14 +67,22 @@ class PaymentMethodsNotifier with ChangeNotifier {
 
       final clientSecret = await _paymentMethodsService.addPaymentMethod();
 
-      await _stripe.initPaymentSheet(
+      print("Client secret");
+      print(clientSecret);
+      var ss=await _stripe.initPaymentSheet(
         paymentSheetParameters: SetupPaymentSheetParameters(
           setupIntentClientSecret: clientSecret,
           merchantDisplayName: configNotifier.config!.tokenName,
         ),
       );
 
-      await _stripe.presentPaymentSheet();
+      print("SSSSS");
+      print(ss);
+
+      var se =await _stripe.presentPaymentSheet();
+
+      print("SERRRR");
+      print(se);
 
       ToastUtils.show("Card added successfully!");
     } on StripeException catch (e) {

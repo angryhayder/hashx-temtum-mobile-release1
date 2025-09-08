@@ -202,7 +202,7 @@ class _ProductOneConfigurePageState extends State<ProductOneConfigurePage>{
                             });
                           },
                           child: Text(
-                            "Add ${restaurantNotifier.quantity} for ${(restaurantNotifier.quantity * (restaurantServiceModel!.base_price + restaurantNotifier.addOns.fold(0, (sum, item) => sum + item.price) + restaurantNotifier.beverages.fold(0, (sum, item) => sum + item.price))).toStringAsFixed(2)} TSW",
+                            "Add ${restaurantNotifier.quantity} for ${formatter.format(restaurantNotifier.quantity * (restaurantServiceModel!.base_price + restaurantNotifier.addOns.fold(0, (sum, item) => sum + item.price) + restaurantNotifier.beverages.fold(0, (sum, item) => sum + item.price)))} TSW",
                             style: const TextStyle(color: Constants.colorWhite),
                           ),
                         ),

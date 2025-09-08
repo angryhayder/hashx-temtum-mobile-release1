@@ -149,7 +149,7 @@ class ServiceItemCard extends StatelessWidget {
                 ),
               ),
             TextSpan(
-              text: '${(item.pricing - calculateDiscount(item.has_discount, item.discount_type, item.pricing, item.discount_amount)).toStringAsFixed(2)} ${configNotifier.config!.symbol}',
+              text: '${formatter.format(item.pricing - calculateDiscount(item.has_discount, item.discount_type, item.pricing, item.discount_amount))} ${configNotifier.config!.symbol}',
               style: themeModel.theme.textTheme.displaySmall!.copyWith(
                 fontSize: 14,
                 fontWeight: FontWeight.w700, // bolder for price

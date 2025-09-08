@@ -4,6 +4,7 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:logging/logging.dart';
 import 'package:provider/provider.dart';
+import 'package:showcaseview/showcaseview.dart';
 import 'package:tourist/common/auth.dart';
 import 'package:tourist/common/config_notifer.dart';
 import 'package:tourist/common/home_notifier.dart';
@@ -38,6 +39,7 @@ import 'package:tourist/new_layout/screens/shops_page.dart';
 import 'package:tourist/new_layout/screens/test_page.dart';
 import 'package:tourist/new_layout/screens/transaction_receipt.dart';
 import 'package:tourist/new_layout/screens/wallet_page.dart';
+import 'package:tourist/new_layout/screens/welcome_page.dart';
 import 'package:tourist/screens/authentication/views/email_verification_screen.dart';
 import 'package:tourist/screens/authentication/views/forgot_password_screen.dart';
 import 'package:tourist/screens/authentication/views/login_screen.dart';
@@ -63,6 +65,7 @@ import 'package:tourist/screens/my_profile/models/history_provider.dart';
 import 'package:tourist/screens/my_profile/views/my_profile_screen.dart';
 import 'package:tourist/screens/my_profile/views/order_history_screen.dart';
 import 'package:tourist/screens/my_profile/views/personal_information_screen.dart';
+import 'package:tourist/screens/my_profile/views/profile_page.dart';
 import 'package:tourist/screens/my_profile/views/reservation_history_screen.dart';
 import 'package:tourist/screens/scan/model/scan_provider.dart';
 import 'package:tourist/screens/scan/view/qr_scan_screen.dart';
@@ -201,12 +204,14 @@ class MyApp extends StatelessWidget {
             OrderDetailPage.routeName: (context) => const OrderDetailPage(),
             HomePage.routeName: (context) => const HomePage(),
             CategoryProductPage.routeName: (context) => const CategoryProductPage(),
-            MainContainer.routeName: (context) => const MainContainer(),
+            MainContainer.routeName: (context) => ShowCaseWidget(builder: (context)=> const MainContainer()),
             TestPage.routeName: (context) => const TestPage(),
             Favourites.routeName: (context) => const Favourites() ,
-            WalletPage.routeName: (context) => const WalletPage() ,
+            ProfilePage.routeName: (context) => const ProfilePage() ,
+            WalletPage.routeName: (context) => ShowCaseWidget(builder: (context)=> const WalletPage()) ,
             ShopsPage.routeName: (context) => const ShopsPage() ,
             ShopProductDetails.routeName: (context) => const ShopProductDetails() ,
+            WelcomePage.routeName: (context) => const WelcomePage() ,
             RestaurantServicePage.routeName: (context) => const RestaurantServicePage() ,
             ReceiptPage.routeName: (context) => const ReceiptPage() ,
             SplashScreen.routeName: (context) => const SplashScreen(),

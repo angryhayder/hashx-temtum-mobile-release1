@@ -111,7 +111,7 @@ class _ProductTwoDetailPageState extends State<ProductTwoDetailPage>{
                       style: TextStyle(color: Constants.colorBlack,fontWeight: FontWeight.w500),
                       children: [
                         TextSpan(
-                            text: "TSW ${productDetailProvider.productModel!.pricing}",
+                            text: "TSW ${formatter.format(productDetailProvider.productModel!.pricing)}",
                             style: TextStyle(color: Constants.colorPrimary,fontWeight: FontWeight.w600)
                         )
                       ]
@@ -203,7 +203,7 @@ class _ProductTwoDetailPageState extends State<ProductTwoDetailPage>{
                           await context.read<BasketProvider>().addToBasket(productDetailProvider.productModel!.id, productDetailProvider.quantity);
                         }
                         Navigator.of(context).pop();
-                      }, child: Text("Add ${productDetailProvider.quantity} for ${productDetailProvider.quantity * productDetailProvider.productModel!.pricing} TSW",style: TextStyle(color: Constants.colorWhite),)),
+                      }, child: Text("Add ${productDetailProvider.quantity} for ${formatter.format(productDetailProvider.quantity * productDetailProvider.productModel!.pricing)} TSW",style: TextStyle(color: Constants.colorWhite),)),
                 )
               ],
             ),

@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:showcaseview/showcaseview.dart';
 import 'package:tourist/common/wallet_notifier.dart';
 import 'package:tourist/data/product/product_model.dart';
 import 'package:tourist/data/restaurant_service_model/restaurant_service_model.dart';
@@ -48,6 +50,22 @@ class WalletPage extends StatefulWidget {
 
 class _WalletPageState extends State<WalletPage> {
   final _scrollController = ScrollController();
+  final GlobalKey _one = GlobalKey();
+  final GlobalKey _two = GlobalKey();
+  final GlobalKey _three = GlobalKey();
+
+
+  Future<void> _showShowcase() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    bool firstTime = prefs.getBool('first_time_wallet') ?? true;
+
+    if (firstTime) {
+      WidgetsBinding.instance.addPostFrameCallback(
+            (_) => ShowCaseWidget.of(context).startShowCase([_one, _two,_three]),
+      );
+      await prefs.setBool('first_time_wallet', false);
+    }
+  }
 
 
   @override
@@ -58,6 +76,8 @@ class _WalletPageState extends State<WalletPage> {
       context.read<WalletNotifier>().getServices("?product_type=dish&side_origin=local-farm");
       context.read<BasketProvider>().getBasketHistory();
     });
+
+    _showShowcase();
   }
 
   @override
@@ -109,16 +129,35 @@ class _WalletPageState extends State<WalletPage> {
                       surfaceTintColor: Colors.transparent,
                       backgroundColor: Colors.white,
                       centerTitle: true,
-                      collapsedHeight: 200 + MediaQuery.of(context).padding.top,
-                      expandedHeight: 200 + MediaQuery.of(context).padding.top,
+                      collapsedHeight: 240 + MediaQuery.of(context).padding.top,
+                      expandedHeight: 240 + MediaQuery.of(context).padding.top,
                       flexibleSpace: FlexibleSpaceBar(
                         collapseMode: CollapseMode.parallax,
                         background: Stack(
                           fit: StackFit.expand,
                           children: [
-                            Image.asset(
-                              'assets/images/img_wallet.png', // Your image path
-                              fit: BoxFit.cover,
+                            Stack(
+                              children: [
+                                Image.asset(
+                                  'assets/images/img_wallet.png', // Your image path
+                                  fit: BoxFit.cover,
+                                ),
+
+                                Positioned.fill(
+                                  child: Container(
+                                    decoration:  BoxDecoration(
+                                      image: DecorationImage(
+                                        image: AssetImage("assets/images/pattern_white.png"),
+                                        repeat: ImageRepeat.repeat,
+                                        colorFilter: ColorFilter.mode(
+                                          Colors.white.withOpacity(0.2), // adjust opacity here
+                                          BlendMode.dstIn, // keeps original image with opacity
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
                             // Optional: Add a dark overlay for readability
 
@@ -136,15 +175,17 @@ class _WalletPageState extends State<WalletPage> {
                                     style: TextStyle(
                                         color: Constants.colorWalletPrimary),
                                   ),
+                                  SizedBox(height: 10,),
                                   Text(
-                                    "$balance",
+                                    "${formatter.format(balance)}",
                                     style: TextStyle(
                                         color: Constants.colorWalletPrimary,
                                         fontSize: 40,
                                         fontWeight: FontWeight.w700),
                                   ),
+                                  SizedBox(height: 10,),
                                   Text(
-                                    "${(balance * config.conversionRate).removeDecimalZeroFormat} \$",
+                                    "${formatter.format(balance * config.conversionRate)} \$",
                                     style: TextStyle(
                                         color: Constants.colorWalletPrimary
                                             .withValues(alpha: 0.46),
@@ -176,8 +217,8 @@ class _WalletPageState extends State<WalletPage> {
                                             padding: const EdgeInsets.symmetric(
                                                 horizontal: 4),
                                             child: Container(
-                                              width: 54,
-                                              height: 54,
+                                              width: 48,
+                                              height: 48,
                                               decoration: BoxDecoration(
                                                 shape: BoxShape.circle,
                                                 color: Constants.colorWhite,
@@ -188,6 +229,7 @@ class _WalletPageState extends State<WalletPage> {
                                               ),
                                             ),
                                           ),
+                                          SizedBox(width: 8,),
                                           InkWell(
                                             onTap: () async {
                                               final data =
@@ -213,22 +255,77 @@ class _WalletPageState extends State<WalletPage> {
                                             },
                                             child: Padding(
                                               padding:
-                                                  const EdgeInsets.symmetric(
+                                              EdgeInsets.symmetric(
                                                       horizontal: 4),
-                                              child: Container(
-                                                width: 54,
-                                                height: 54,
-                                                decoration: BoxDecoration(
-                                                  shape: BoxShape.circle,
-                                                  color: Constants.colorWhite,
+                                              child: Showcase.withWidget(
+                                                key: _one,
+                                                height: 120,
+                                                width: 260,
+                                                targetPadding: EdgeInsets.only(bottom: 4,top: 4,left: 4,right: 4),
+                                                targetShapeBorder: const CircleBorder(
                                                 ),
-                                                child: Center(
-                                                  child: SvgPicture.asset(
-                                                      "assets/icons/ic_add.svg"),
+                                                container: Container(
+                                                  decoration: BoxDecoration(
+                                                      color: Constants.colorWhite,
+                                                      borderRadius: BorderRadius.all(Radius.circular(10)),
+                                                      border: Border.all(color: Constants.colorPrimary,width: 2)
+                                                  ),
+                                                  padding: EdgeInsets.symmetric(horizontal: 10,vertical: 8),
+                                                  child: Column(
+                                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                                    children: <Widget>[
+                                                      const Text(
+                                                        'Wallet',
+                                                        style: TextStyle(
+                                                          color: Colors.black,
+                                                          fontWeight: FontWeight.bold,
+                                                          fontSize: 16,
+                                                        ),
+                                                      ),
+                                                      const SizedBox(height: 6),
+                                                      const Text(
+                                                        'Manage your funds, top up tokens, and make the most of our ecosystem',
+                                                        style: TextStyle(
+                                                            color: Colors.black87,
+                                                            fontSize: 14,
+                                                            fontWeight: FontWeight.w400
+                                                        ),
+                                                      ),
+                                                      const SizedBox(height: 8),
+                                                      Align(
+                                                        alignment: Alignment.centerRight,
+                                                        child: SizedBox(
+                                                          height: 28,
+                                                          child: ElevatedButton(
+                                                            style: ElevatedButton.styleFrom(
+                                                              backgroundColor: Colors.blue,
+                                                              foregroundColor: Colors.white,
+                                                            ),
+                                                            onPressed: () {
+                                                              ShowCaseWidget.of(context).next(); // move to next showcase
+                                                            },
+                                                            child: const Text('Next'),
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),),
+                                                child: Container(
+                                                  width: 48,
+                                                  height: 48,
+                                                  decoration: BoxDecoration(
+                                                    shape: BoxShape.circle,
+                                                    color: Constants.colorWhite,
+                                                  ),
+                                                  child: Center(
+                                                    child: SvgPicture.asset(
+                                                        "assets/icons/ic_add.svg"),
+                                                  ),
                                                 ),
                                               ),
                                             ),
                                           ),
+                                          SizedBox(width: 8,),
                                           InkWell(
                                             onTap: () {
                                               Navigator.of(context,
@@ -240,20 +337,75 @@ class _WalletPageState extends State<WalletPage> {
                                               padding:
                                                   const EdgeInsets.symmetric(
                                                       horizontal: 4),
-                                              child: Container(
-                                                width: 54,
-                                                height: 54,
-                                                decoration: BoxDecoration(
-                                                  shape: BoxShape.circle,
-                                                  color: Constants.colorWhite,
+                                              child: Showcase.withWidget(
+                                                key: _two,
+                                                height: 120,
+                                                width: 260,
+                                                targetPadding: EdgeInsets.only(bottom: 4,top: 4,left: 4,right: 4),
+                                                targetShapeBorder: const CircleBorder(
                                                 ),
-                                                child: Center(
-                                                  child: SvgPicture.asset(
-                                                      "assets/icons/ic_orders.svg"),
+                                                container: Container(
+                                                  decoration: BoxDecoration(
+                                                      color: Constants.colorWhite,
+                                                      borderRadius: BorderRadius.all(Radius.circular(10)),
+                                                      border: Border.all(color: Constants.colorPrimary,width: 2)
+                                                  ),
+                                                  padding: EdgeInsets.symmetric(horizontal: 10,vertical: 8),
+                                                  child: Column(
+                                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                                    children: <Widget>[
+                                                      const Text(
+                                                        'Wallet',
+                                                        style: TextStyle(
+                                                          color: Colors.black,
+                                                          fontWeight: FontWeight.bold,
+                                                          fontSize: 16,
+                                                        ),
+                                                      ),
+                                                      const SizedBox(height: 6),
+                                                      const Text(
+                                                        'Manage your funds, top up tokens, and make the most of our ecosystem',
+                                                        style: TextStyle(
+                                                            color: Colors.black87,
+                                                            fontSize: 14,
+                                                            fontWeight: FontWeight.w400
+                                                        ),
+                                                      ),
+                                                      const SizedBox(height: 8),
+                                                      Align(
+                                                        alignment: Alignment.centerRight,
+                                                        child: SizedBox(
+                                                          height: 28,
+                                                          child: ElevatedButton(
+                                                            style: ElevatedButton.styleFrom(
+                                                              backgroundColor: Colors.blue,
+                                                              foregroundColor: Colors.white,
+                                                            ),
+                                                            onPressed: () {
+                                                              ShowCaseWidget.of(context).next(); // move to next showcase
+                                                            },
+                                                            child: const Text('Next'),
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),),
+                                                child: Container(
+                                                  width: 48,
+                                                  height: 48,
+                                                  decoration: BoxDecoration(
+                                                    shape: BoxShape.circle,
+                                                    color: Constants.colorWhite,
+                                                  ),
+                                                  child: Center(
+                                                    child: SvgPicture.asset(
+                                                        "assets/icons/ic_orders.svg"),
+                                                  ),
                                                 ),
                                               ),
                                             ),
                                           ),
+                                          SizedBox(width: 8,),
                                           InkWell(
                                             onTapDown: (TapDownDetails details) {
                                               final RenderBox overlay = Overlay.of(context).context.findRenderObject() as RenderBox;
@@ -304,16 +456,70 @@ class _WalletPageState extends State<WalletPage> {
                                             child: Padding(
                                               padding: const EdgeInsets.symmetric(
                                                   horizontal: 4),
-                                              child: Container(
-                                                width: 54,
-                                                height: 54,
-                                                decoration: BoxDecoration(
-                                                  shape: BoxShape.circle,
-                                                  color: Constants.colorWhite,
+                                              child: Showcase.withWidget(
+                                                key: _three,
+                                                height: 120,
+                                                width: 260,
+                                                targetPadding: EdgeInsets.only(bottom: 4,top: 4,left: 4,right: 4),
+                                                targetShapeBorder: const CircleBorder(
                                                 ),
-                                                child: Center(
-                                                  child: SvgPicture.asset(
-                                                      "assets/icons/ic_more.svg"),
+                                                container: Container(
+                                                  decoration: BoxDecoration(
+                                                      color: Constants.colorWhite,
+                                                      borderRadius: BorderRadius.all(Radius.circular(10)),
+                                                      border: Border.all(color: Constants.colorPrimary,width: 2)
+                                                  ),
+                                                  padding: EdgeInsets.symmetric(horizontal: 10,vertical: 8),
+                                                  child: Column(
+                                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                                    children: <Widget>[
+                                                      const Text(
+                                                        'Wallet',
+                                                        style: TextStyle(
+                                                          color: Colors.black,
+                                                          fontWeight: FontWeight.bold,
+                                                          fontSize: 16,
+                                                        ),
+                                                      ),
+                                                      const SizedBox(height: 6),
+                                                      const Text(
+                                                        'Manage your funds, top up tokens, and make the most of our ecosystem',
+                                                        style: TextStyle(
+                                                            color: Colors.black87,
+                                                            fontSize: 14,
+                                                            fontWeight: FontWeight.w400
+                                                        ),
+                                                      ),
+                                                      const SizedBox(height: 8),
+                                                      Align(
+                                                        alignment: Alignment.centerRight,
+                                                        child: SizedBox(
+                                                          height: 28,
+                                                          child: ElevatedButton(
+                                                            style: ElevatedButton.styleFrom(
+                                                              backgroundColor: Colors.blue,
+                                                              foregroundColor: Colors.white,
+                                                            ),
+                                                            onPressed: () {
+                                                              ShowCaseWidget.of(context).next(); // move to next showcase
+                                                            },
+                                                            child: const Text('Next'),
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),),
+                                                child: Container(
+                                                  width: 48,
+                                                  height: 48,
+                                                  decoration: BoxDecoration(
+                                                    shape: BoxShape.circle,
+                                                    color: Constants.colorWhite,
+                                                  ),
+                                                  child: Center(
+                                                    child: SvgPicture.asset(
+                                                        "assets/icons/ic_more.svg"),
+                                                  ),
                                                 ),
                                               ),
                                             ),
@@ -453,11 +659,12 @@ class _WalletPageState extends State<WalletPage> {
                           height: 10,
                         ),
                         SizedBox(
-                          height: 220,
+                          height: 200,
                           child: GridView.count(
                             crossAxisCount: 3, // 3 columns
-                            crossAxisSpacing: 12,
-                            mainAxisSpacing: 12,
+                            crossAxisSpacing: 16,
+                            mainAxisSpacing: 16,
+                            childAspectRatio: 1.1,
                             physics: NeverScrollableScrollPhysics(),
                             padding: const EdgeInsets.all(8),
                             children: [
@@ -475,7 +682,7 @@ class _WalletPageState extends State<WalletPage> {
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
                                       SvgPicture.asset(
-                                          "assets/icons/ic_shops.svg"),
+                                          "assets/icons/ic_shops.svg",height: 20,width: 20,),
                                       SizedBox(
                                         height: 2,
                                       ),
@@ -483,7 +690,7 @@ class _WalletPageState extends State<WalletPage> {
                                         "Shops",
                                         style: TextStyle(
                                             color: Constants.colorPrimary,
-                                            fontSize: 14,
+                                            fontSize: 12,
                                             fontWeight: FontWeight.w500),
                                       )
                                     ],
@@ -503,7 +710,7 @@ class _WalletPageState extends State<WalletPage> {
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
                                       SvgPicture.asset(
-                                          "assets/icons/ic_hotels.svg"),
+                                          "assets/icons/ic_hotels.svg",height: 20,width: 20,),
                                       SizedBox(
                                         height: 2,
                                       ),
@@ -511,7 +718,7 @@ class _WalletPageState extends State<WalletPage> {
                                         "Hotels",
                                         style: TextStyle(
                                             color: Constants.colorPrimary,
-                                            fontSize: 14,
+                                            fontSize: 12,
                                             fontWeight: FontWeight.w500),
                                       )
                                     ],
@@ -532,7 +739,7 @@ class _WalletPageState extends State<WalletPage> {
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
                                       SvgPicture.asset(
-                                          "assets/icons/ic_transport.svg"),
+                                          "assets/icons/ic_transport.svg",height: 20,width: 20,),
                                       SizedBox(
                                         height: 2,
                                       ),
@@ -540,7 +747,7 @@ class _WalletPageState extends State<WalletPage> {
                                         "Transport",
                                         style: TextStyle(
                                             color: Constants.colorPrimary,
-                                            fontSize: 14,
+                                            fontSize: 12,
                                             fontWeight: FontWeight.w500),
                                       )
                                     ],
@@ -561,7 +768,7 @@ class _WalletPageState extends State<WalletPage> {
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
                                       SvgPicture.asset(
-                                          "assets/icons/ic_restaurants.svg"),
+                                          "assets/icons/ic_restaurants.svg",height: 20,width: 20,),
                                       SizedBox(
                                         height: 2,
                                       ),
@@ -569,7 +776,7 @@ class _WalletPageState extends State<WalletPage> {
                                         "Restaurants",
                                         style: TextStyle(
                                             color: Constants.colorPrimary,
-                                            fontSize: 14,
+                                            fontSize: 12,
                                             fontWeight: FontWeight.w500),
                                       )
                                     ],
@@ -585,7 +792,7 @@ class _WalletPageState extends State<WalletPage> {
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     SvgPicture.asset(
-                                        "assets/icons/ic_safari.svg"),
+                                        "assets/icons/ic_safari.svg",height: 20,width: 20,),
                                     SizedBox(
                                       height: 2,
                                     ),
@@ -593,7 +800,7 @@ class _WalletPageState extends State<WalletPage> {
                                       "Safari",
                                       style: TextStyle(
                                           color: Constants.colorPrimary,
-                                          fontSize: 14,
+                                          fontSize: 12,
                                           fontWeight: FontWeight.w500),
                                     )
                                   ],
@@ -608,7 +815,7 @@ class _WalletPageState extends State<WalletPage> {
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     SvgPicture.asset(
-                                        "assets/icons/ic_others.svg"),
+                                        "assets/icons/ic_others.svg",height: 20,width: 20,),
                                     SizedBox(
                                       height: 2,
                                     ),
@@ -616,7 +823,7 @@ class _WalletPageState extends State<WalletPage> {
                                       "Others",
                                       style: TextStyle(
                                           color: Constants.colorPrimary,
-                                          fontSize: 14,
+                                          fontSize: 12,
                                           fontWeight: FontWeight.w500),
                                     )
                                   ],
@@ -649,9 +856,9 @@ class _WalletPageState extends State<WalletPage> {
                         padding: const EdgeInsets.only(top: 10),
                         itemBuilder: (context,index){
                           var basket = context.watch<BasketProvider>().basketHistory.elementAt(index);
-                          return OrderHistoryItem(id: basket.id, image: basket.merchant.front_image, name: basket.merchant.first_name+" "+basket.merchant.last_name, totalItem: basket.items_count, totalPrice: (basket.service_fees + basket.items
+                          return OrderHistoryItem(id: basket.id, image: basket.merchant.front_image, name: basket.merchant.first_name+" "+basket.merchant.last_name, totalItem: basket.items_count, totalPrice: formatter.format(basket.service_fees + basket.items
                               .map((item) => item.product!=null?((item.product!.pricing - calculateDiscount(item.product!.has_discount, item.product!.discount_type, item.product!.pricing, item.product!.discount_amount)) * item.quantity):(item.service!.base_price*item.quantity)) // get price for each
-                              .fold<double>(0, (sum, price) => sum + price)).toStringAsFixed(2),basketModel: basket,);
+                              .fold<double>(0, (sum, price) => sum + price)),basketModel: basket,);
                         }),
                   ),
 
@@ -1002,7 +1209,7 @@ class _WalletPageState extends State<WalletPage> {
                                         MainAxisAlignment.spaceBetween,
                                     children: [
                                       Text(
-                                        "${product.pricing} TSW",
+                                        "${formatter.format(product.pricing)} TSW",
                                         style: TextStyle(
                                           color: Constants.colorPrimary,
                                           fontWeight: FontWeight.w600,

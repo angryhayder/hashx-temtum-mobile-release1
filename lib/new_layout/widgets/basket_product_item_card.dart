@@ -51,7 +51,7 @@ class _BasketProductItemCardState extends State<BasketProductItemCard>{
                 SizedBox(height: 4,),
                 Text(widget.type=="shop"?widget.basketItem.product!.description:widget.basketItem.service!.short_description,style: TextStyle(color: Constants.colorGray,fontSize: 12,fontWeight: FontWeight.w400),),
                 SizedBox(height: 2,),
-                Text("${widget.type=="shop"?((widget.basketItem.product!.pricing - calculateDiscount(widget.basketItem.product!.has_discount, widget.basketItem.product!.discount_type, widget.basketItem.product!.pricing, widget.basketItem.product!.discount_amount))).toStringAsFixed(2):(widget.basketItem.service!.base_price +widget.basketItem.service!.suggested_addons.fold(0, (sum, item) => sum + item.price)+widget.basketItem.service!.beverage_pairings.fold(0, (sum, item) => sum + item.price))} TSW",style: TextStyle(color: Constants.colorBlack,fontWeight: FontWeight.w600,fontSize: 14),),
+                Text("${widget.type=="shop"?formatter.format((widget.basketItem.product!.pricing - calculateDiscount(widget.basketItem.product!.has_discount, widget.basketItem.product!.discount_type, widget.basketItem.product!.pricing, widget.basketItem.product!.discount_amount))):formatter.format(widget.basketItem.service!.base_price +widget.basketItem.service!.suggested_addons.fold(0, (sum, item) => sum + item.price)+widget.basketItem.service!.beverage_pairings.fold(0, (sum, item) => sum + item.price))} TSW",style: TextStyle(color: Constants.colorBlack,fontWeight: FontWeight.w600,fontSize: 14),),
               ],
             ),
           ),

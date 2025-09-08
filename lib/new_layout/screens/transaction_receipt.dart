@@ -125,7 +125,7 @@ class _TransactionReceiptState extends State<TransactionReceipt>{
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text("Amount",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
-                      Text("${(context.read<WalletNotifier>().transactionReceipt!.amount).toStringAsFixed(2)} ${context.read<WalletNotifier>().transactionReceipt!.currency}",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
+                      Text("${formatter.format(context.read<WalletNotifier>().transactionReceipt!.amount)} ${context.read<WalletNotifier>().transactionReceipt!.currency}",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
                     ],
                   ),
                   SizedBox(height: 4,),
@@ -133,7 +133,7 @@ class _TransactionReceiptState extends State<TransactionReceipt>{
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text("Conversion Rate",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
-                      Text("${context.read<WalletNotifier>().transactionReceipt!.rate}",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
+                      Text("${formatter.format(context.read<WalletNotifier>().transactionReceipt!.rate)}",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
                     ],
                   ),
                   SizedBox(height: 4,),
@@ -141,7 +141,7 @@ class _TransactionReceiptState extends State<TransactionReceipt>{
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text("Amount (in TSW)",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
-                      Text("${(context.read<WalletNotifier>().transactionReceipt!.amount* context.read<WalletNotifier>().transactionReceipt!.rate).toStringAsFixed(2)} TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
+                      Text("${formatter.format(context.read<WalletNotifier>().transactionReceipt!.amount* context.read<WalletNotifier>().transactionReceipt!.rate)} TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
                     ],
                   ),
                   SizedBox(height: 4,),

@@ -12,6 +12,7 @@ import 'package:tourist/common/payment_methods_notifer.dart';
 import 'package:tourist/new_layout/screens/home/home_page.dart';
 import 'package:tourist/new_layout/screens/main_container/main_container.dart';
 import 'package:tourist/new_layout/screens/wallet_page.dart';
+import 'package:tourist/new_layout/screens/welcome_page.dart';
 import 'package:tourist/screens/authentication/views/login_screen.dart';
 import 'package:tourist/services/auth_service.dart';
 import 'package:tourist/services/basket_service.dart';
@@ -87,7 +88,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
         Navigator.of(context,rootNavigator: true).pushReplacementNamed(MainContainer.routeName);
       } else {
-        Navigator.of(context,rootNavigator: true).pushReplacementNamed(LoginScreen.routeName);
+        Navigator.of(context,rootNavigator: true).pushReplacementNamed(WelcomePage.routeName);
       }
     });
   }

@@ -23,7 +23,7 @@
     </queries>
 
     <application
-        android:label="tourist"
+        android:label="Tswana"
         android:name="${applicationName}"
         android:theme="@style/NormalTheme"
         android:icon="@mipmap/ic_launcher">

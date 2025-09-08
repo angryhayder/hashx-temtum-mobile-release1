@@ -41,6 +41,21 @@ class _MyPaymentMethodsState extends State<MyPaymentMethods> {
         backgroundColor: themeModel.secondaryColor,
         title: const Text("My cards"),
         centerTitle: true,
+        leadingWidth: 100,
+        leading: GestureDetector(
+          onTap: (){
+            Navigator.of(context).pop();
+          },
+          child: Container(
+            padding: EdgeInsets.symmetric(horizontal: 8,vertical: 6),
+            child: Row(
+              children: [
+                Icon(Icons.keyboard_arrow_left_outlined,color: Constants.colorWhite,),
+                Text("Back",style: TextStyle(color: Constants.colorWhite),)
+              ],
+            ),
+          ),
+        ),
         actions: [
           IconButton(
             icon: const Icon(Icons.add, size: 22, color: Colors.white),
@@ -95,7 +110,9 @@ class _MyPaymentMethodsState extends State<MyPaymentMethods> {
               ),
             ],
           ),
-          Positioned(
+
+          if (widget.action == MyPaymentMethodsAction.pay)
+            Positioned(
             bottom: 0,
             left: 0,
             right: 0,
@@ -114,13 +131,13 @@ class _MyPaymentMethodsState extends State<MyPaymentMethods> {
                 ),
                 child: Row(
                   children: [
-                    DefaultButton(
-                      width: 80,
-                      height: 45,
-                      color: themeModel.backgroundColor,
-                      onPressed:  () => Navigator.pop(context),
-                      child: Text("Back",style: TextStyle(color: themeModel.accentColor),),
-                    ),
+                    // DefaultButton(
+                    //   width: 80,
+                    //   height: 45,
+                    //   color: themeModel.backgroundColor,
+                    //   onPressed:  () => Navigator.pop(context),
+                    //   child: Text("Back",style: TextStyle(color: themeModel.accentColor),),
+                    // ),
                     // TextButton(
                     //   style: TextButton.styleFrom(
                     //     backgroundColor: themeModel.backgroundColor,

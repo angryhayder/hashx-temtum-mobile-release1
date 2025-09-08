@@ -157,7 +157,7 @@ class _ProductOneDetailPageState extends State<ProductOneDetailPage> {
                                         children: [
                                       TextSpan(
                                           text:
-                                              "TSW ${restaurantServiceNotifier.restaurantServiceModel!.base_price}",
+                                              "TSW ${formatter.format(restaurantServiceNotifier.restaurantServiceModel!.base_price)}",
                                           style: const TextStyle(
                                               color: Constants.colorPrimary,
                                               fontWeight: FontWeight.w600))

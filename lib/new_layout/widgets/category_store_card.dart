@@ -52,7 +52,7 @@ class CategoryStoreCard extends StatelessWidget{
           if(showSubheading)
           Row(
             children: [
-              Text(priceStartingAt),
+              Text(formatter.format(priceStartingAt)),
               const SizedBox(width: 4,),
               Container(
                 width: 4,

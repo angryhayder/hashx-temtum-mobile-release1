@@ -119,7 +119,7 @@ class _StoreItemCardState extends State<StoreItemCard>{
           ),
           const SizedBox(height: 8,),
           Text(widget.itemName,maxLines: 2,overflow: TextOverflow.ellipsis,style: const TextStyle(color: Constants.colorBlack,fontWeight: FontWeight.w700,fontSize: 16),),
-          Text(widget.itemPrice),
+          Text(formatter.format(widget.itemPrice)),
           Row(
             children: [
               Row(

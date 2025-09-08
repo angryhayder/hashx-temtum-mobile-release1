@@ -11,8 +11,8 @@ class ThemeModel {
   final Color shadowColor = Colors.black.withOpacity(0.07);
   final Color shimmerColor = Colors.black.withOpacity(0.03);
 
-  final Color accentColor = const Color(0xFF0D1F3C);
-  final Color secondaryColor = const Color(0xFF347AF0);
+  final Color accentColor = const Color(0xFF34469A);
+  final Color secondaryColor = const Color(0xFF34469A);
 
   final MaterialColor swatch = const MaterialColor(0xFF0A1943, {
     50: Color(0xFFe2e2e8),
@@ -81,7 +81,7 @@ class ThemeModel {
             shape: WidgetStateProperty.all<RoundedRectangleBorder>(RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(50),
             )),
-            backgroundColor: WidgetStateProperty.all(const Color(0xFF347AF0))),
+            backgroundColor: WidgetStateProperty.all(const Color(0xFF34469A))),
       ),
       iconTheme: IconThemeData(
         color: secondTextColor,

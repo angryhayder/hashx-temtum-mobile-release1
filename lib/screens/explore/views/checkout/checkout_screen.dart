@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:tourist/common/auth.dart';
 import 'package:tourist/common/config_notifer.dart';
 import 'package:tourist/common/theme_model.dart';
+import 'package:tourist/new_layout/utils/constants.dart';
 import 'package:tourist/screens/explore/models/cart_provider.dart';
 import 'package:tourist/screens/explore/models/explore_provider.dart';
 import 'package:tourist/screens/explore/models/service_items_provider.dart';
@@ -64,7 +65,7 @@ class CheckoutScreen extends StatelessWidget {
                             padding: const EdgeInsets.only(bottom: 12.0),
                             child: _buildRow(
                                 '${items[index].title} - ${items[index].quantity}',
-                                "${cartProvider.getPriceByItem(items[index]).toStringAsFixed(1)} ${configNotifier.config!.symbol}",
+                                "${formatter.format(cartProvider.getPriceByItem(items[index]))} ${configNotifier.config!.symbol}",
                                 themeModel),
                           ))
                 else ...[
@@ -84,14 +85,14 @@ class CheckoutScreen extends StatelessWidget {
                 ],
                 _buildRow(
                     "Sub Total:",
-                    "${isShop? cartProvider.subtotal.toStringAsFixed(1):serviceItemsProvider.calculatePrice()} ${configNotifier.config!.symbol}",
+                    "${isShop? formatter.format(cartProvider.subtotal):formatter.format(serviceItemsProvider.calculatePrice())} ${configNotifier.config!.symbol}",
                     themeModel),
                 const SizedBox(
                   height: 12,
                 ),
                 _buildRow(
                     "Platform Fees:",
-                    "${isShop ? cartProvider.platformFees.toStringAsFixed(1) : 0.0} ${configNotifier.config!.symbol}",
+                    "${isShop ? formatter.format(cartProvider.platformFees) : 0.0} ${configNotifier.config!.symbol}",
                     themeModel),
                 const SizedBox(
                   height: 12,
@@ -104,7 +105,7 @@ class CheckoutScreen extends StatelessWidget {
                 ),
                 _buildRow(
                     "Total:",
-                    "${isShop ? cartProvider.total.toStringAsFixed(1) : serviceItemsProvider.calculatePrice()} ${configNotifier.config!.symbol}",
+                    "${isShop ? formatter.format(cartProvider.total) : formatter.format(serviceItemsProvider.calculatePrice())} ${configNotifier.config!.symbol}",
                     themeModel),
                 const SizedBox(
                   height: 12,
@@ -124,7 +125,7 @@ class CheckoutScreen extends StatelessWidget {
                 ),
                 _buildRow(
                     "Balance after purchase",
-                    "${isShop ? cartProvider.getBalanceAfterPurchase(auth.user!.balance).toStringAsFixed(1) : serviceItemsProvider.getBalanceAfterPurchase(auth.user!.balance).toStringAsFixed(1)} ${configNotifier.config!.symbol}",
+                    "${isShop ? formatter.format(cartProvider.getBalanceAfterPurchase(auth.user!.balance)) : formatter.format(serviceItemsProvider.getBalanceAfterPurchase(auth.user!.balance))} ${configNotifier.config!.symbol}",
                     themeModel),
                 const SizedBox(height: 32),
                 DefaultButton(

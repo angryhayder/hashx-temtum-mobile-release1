@@ -89,7 +89,7 @@ class _ProductCardTwoState extends State<ProductCardTwo>{
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(widget.priceStartingAt,style: const TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w600),),
+                        Text(formatter.format(widget.priceStartingAt),style: const TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w600),),
                         Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [

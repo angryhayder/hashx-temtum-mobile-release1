@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:lottie/lottie.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:tourist/common/theme_model.dart';
+import 'package:tourist/new_layout/utils/constants.dart';
 import 'package:tourist/screens/my_profile/models/history_provider.dart';
 
 class ReservationHistoryScreen extends StatefulWidget {
@@ -77,7 +78,7 @@ class _ReservationHistoryScreenState extends State<ReservationHistoryScreen> {
                             title: Text(item.item.publicName),
                             subtitle: Text("Qty: ${item.count}"),
                             trailing: Text(
-                                "${(item.item.basePrice * item.count).toStringAsFixed(2)} TSW"),
+                                "${formatter.format(item.item.basePrice * item.count)} TSW"),
                           );
                         }).toList(),
                       );

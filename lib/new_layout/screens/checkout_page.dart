@@ -162,7 +162,7 @@ class _CheckoutPageState extends State<CheckoutPage>{
                           if(basketProvider.basketModel!.merchant.business_nature=="restaurant"){
                             return _buildProductItem(basketProvider.basketModel!.items.elementAt(index).quantity,basketProvider.basketModel!.items.elementAt(index).service!.public_name,basketProvider.basketModel!.items.elementAt(index).service!.short_description,basketProvider.basketModel!.items.elementAt(index).service!.base_price.toString());
                           }else{
-                            return _buildProductItem(basketProvider.basketModel!.items.elementAt(index).quantity,basketProvider.basketModel!.items.elementAt(index).product!.name,basketProvider.basketModel!.items.elementAt(index).product!.description,(basketProvider.basketModel!.items.elementAt(index).product!.pricing - calculateDiscount(basketProvider.basketModel!.items.elementAt(index).product!.has_discount, basketProvider.basketModel!.items.elementAt(index).product!.discount_type, basketProvider.basketModel!.items.elementAt(index).product!.pricing, basketProvider.basketModel!.items.elementAt(index).product!.discount_amount)).toStringAsFixed(2));
+                            return _buildProductItem(basketProvider.basketModel!.items.elementAt(index).quantity,basketProvider.basketModel!.items.elementAt(index).product!.name,basketProvider.basketModel!.items.elementAt(index).product!.description,formatter.format(basketProvider.basketModel!.items.elementAt(index).product!.pricing - calculateDiscount(basketProvider.basketModel!.items.elementAt(index).product!.has_discount, basketProvider.basketModel!.items.elementAt(index).product!.discount_type, basketProvider.basketModel!.items.elementAt(index).product!.pricing, basketProvider.basketModel!.items.elementAt(index).product!.discount_amount)));
                           }
                         }),
                     const SizedBox(height: 20,),
@@ -175,9 +175,9 @@ class _CheckoutPageState extends State<CheckoutPage>{
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text("Items",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
-                      Text("${(context.read<BasketProvider>().basketModel!.items
+                      Text("${formatter.format(context.read<BasketProvider>().basketModel!.items
                           .map((item) => item.product!=null?((item.product!.pricing - calculateDiscount(item.product!.has_discount, item.product!.discount_type, item.product!.pricing, item.product!.discount_amount)) * item.quantity):(item.service!.base_price*item.quantity)) // get price for each
-                          .fold<double>(0, (sum, price) => sum + price)).toStringAsFixed(2)} TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
+                          .fold<double>(0, (sum, price) => sum + price))} TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
                     ],
                   ),
                   const SizedBox(height: 16,),
@@ -191,7 +191,7 @@ class _CheckoutPageState extends State<CheckoutPage>{
                           Icon(Icons.info_outline,color: Constants.colorBlack,size: 14,),
                         ],
                       ),
-                      Text("${basketProvider.basketModel!.service_fees} TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
+                      Text("${formatter.format(basketProvider.basketModel!.service_fees)} TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
                     ],
                   ),
                   const SizedBox(height: 16,),
@@ -199,9 +199,9 @@ class _CheckoutPageState extends State<CheckoutPage>{
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text("Total",style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w700),),
-                      Text("${(context.read<BasketProvider>().basketModel!.service_fees + context.read<BasketProvider>().basketModel!.items
+                      Text("${formatter.format(context.read<BasketProvider>().basketModel!.service_fees + context.read<BasketProvider>().basketModel!.items
                           .map((item) => item.product!=null?((item.product!.pricing - calculateDiscount(item.product!.has_discount, item.product!.discount_type, item.product!.pricing, item.product!.discount_amount)) * item.quantity):(item.service!.base_price*item.quantity)) // get price for each
-                          .fold<double>(0, (sum, price) => sum + price)).toStringAsFixed(2)} TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w700),),
+                          .fold<double>(0, (sum, price) => sum + price))} TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w700),),
                     ],
                   ),
                 ],

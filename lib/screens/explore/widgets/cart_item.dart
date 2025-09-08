@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:tourist/common/config_notifer.dart';
 import 'package:tourist/common/theme_model.dart';
 import 'package:tourist/data/cart/cart_model.dart';
+import 'package:tourist/new_layout/utils/constants.dart';
 import 'package:tourist/screens/explore/models/cart_provider.dart';
 import 'package:tourist/widgets/bounce.dart';
 
@@ -60,7 +61,7 @@ class CartItemWidget extends StatelessWidget {
                 const Spacer(),
                 Row(
                   children: [
-                    Text("${item.price.toStringAsFixed(1)} ${configNotifier.config!.symbol}", style: themeModel.theme.textTheme.displaySmall!.copyWith(fontSize: 14)),
+                    Text("${formatter.format(item.price)} ${configNotifier.config!.symbol}", style: themeModel.theme.textTheme.displaySmall!.copyWith(fontSize: 14)),
                     const Spacer(),
                     Bounce(
                       onPressed: () => cartProvider.increment(item.id),

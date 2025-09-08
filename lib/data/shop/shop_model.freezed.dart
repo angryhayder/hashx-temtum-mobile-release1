@@ -24,6 +24,7 @@ mixin _$ShopModel {
   String get firstname => throw _privateConstructorUsedError;
   String get lastname => throw _privateConstructorUsedError;
   String get shop_front_image => throw _privateConstructorUsedError;
+  String get shop_name => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -37,7 +38,11 @@ abstract class $ShopModelCopyWith<$Res> {
       _$ShopModelCopyWithImpl<$Res, ShopModel>;
   @useResult
   $Res call(
-      {int id, String firstname, String lastname, String shop_front_image});
+      {int id,
+      String firstname,
+      String lastname,
+      String shop_front_image,
+      String shop_name});
 }
 
 /// @nodoc
@@ -57,6 +62,7 @@ class _$ShopModelCopyWithImpl<$Res, $Val extends ShopModel>
     Object? firstname = null,
     Object? lastname = null,
     Object? shop_front_image = null,
+    Object? shop_name = null,
   }) {
     return _then(_value.copyWith(
       id: null == id
@@ -75,6 +81,10 @@ class _$ShopModelCopyWithImpl<$Res, $Val extends ShopModel>
           ? _value.shop_front_image
           : shop_front_image // ignore: cast_nullable_to_non_nullable
               as String,
+      shop_name: null == shop_name
+          ? _value.shop_name
+          : shop_name // ignore: cast_nullable_to_non_nullable
+              as String,
     ) as $Val);
   }
 }
@@ -88,7 +98,11 @@ abstract class _$$ShopModelImplCopyWith<$Res>
   @override
   @useResult
   $Res call(
-      {int id, String firstname, String lastname, String shop_front_image});
+      {int id,
+      String firstname,
+      String lastname,
+      String shop_front_image,
+      String shop_name});
 }
 
 /// @nodoc
@@ -106,6 +120,7 @@ class __$$ShopModelImplCopyWithImpl<$Res>
     Object? firstname = null,
     Object? lastname = null,
     Object? shop_front_image = null,
+    Object? shop_name = null,
   }) {
     return _then(_$ShopModelImpl(
       id: null == id
@@ -124,6 +139,10 @@ class __$$ShopModelImplCopyWithImpl<$Res>
           ? _value.shop_front_image
           : shop_front_image // ignore: cast_nullable_to_non_nullable
               as String,
+      shop_name: null == shop_name
+          ? _value.shop_name
+          : shop_name // ignore: cast_nullable_to_non_nullable
+              as String,
     ));
   }
 }
@@ -135,7 +154,8 @@ class _$ShopModelImpl implements _ShopModel {
       {required this.id,
       required this.firstname,
       required this.lastname,
-      required this.shop_front_image});
+      required this.shop_front_image,
+      required this.shop_name});
 
   factory _$ShopModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$ShopModelImplFromJson(json);
@@ -148,10 +168,12 @@ class _$ShopModelImpl implements _ShopModel {
   final String lastname;
   @override
   final String shop_front_image;
+  @override
+  final String shop_name;
 
   @override
   String toString() {
-    return 'ShopModel(id: $id, firstname: $firstname, lastname: $lastname, shop_front_image: $shop_front_image)';
+    return 'ShopModel(id: $id, firstname: $firstname, lastname: $lastname, shop_front_image: $shop_front_image, shop_name: $shop_name)';
   }
 
   @override
@@ -165,13 +187,15 @@ class _$ShopModelImpl implements _ShopModel {
             (identical(other.lastname, lastname) ||
                 other.lastname == lastname) &&
             (identical(other.shop_front_image, shop_front_image) ||
-                other.shop_front_image == shop_front_image));
+                other.shop_front_image == shop_front_image) &&
+            (identical(other.shop_name, shop_name) ||
+                other.shop_name == shop_name));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, id, firstname, lastname, shop_front_image);
+  int get hashCode => Object.hash(
+      runtimeType, id, firstname, lastname, shop_front_image, shop_name);
 
   @JsonKey(ignore: true)
   @override
@@ -192,7 +216,8 @@ abstract class _ShopModel implements ShopModel {
       {required final int id,
       required final String firstname,
       required final String lastname,
-      required final String shop_front_image}) = _$ShopModelImpl;
+      required final String shop_front_image,
+      required final String shop_name}) = _$ShopModelImpl;
 
   factory _ShopModel.fromJson(Map<String, dynamic> json) =
       _$ShopModelImpl.fromJson;
@@ -205,6 +230,8 @@ abstract class _ShopModel implements ShopModel {
   String get lastname;
   @override
   String get shop_front_image;
+  @override
+  String get shop_name;
   @override
   @JsonKey(ignore: true)
   _$$ShopModelImplCopyWith<_$ShopModelImpl> get copyWith =>

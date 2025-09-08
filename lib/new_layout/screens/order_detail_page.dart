@@ -98,7 +98,7 @@ class _OrderDetailPageState extends State<OrderDetailPage> {
                               const Text("Purchase",style: TextStyle(color: Constants.colorBlack,fontSize: 20,fontWeight: FontWeight.w700),),
                               const SizedBox(height: 2,),
                               RichText(text:  TextSpan(text: "From ",style: TextStyle(color: Constants.colorGray,fontSize: 14,fontWeight: FontWeight.w400),children: [
-                                TextSpan(text: basketModel!.merchant.first_name+" "+basketModel!.merchant.last_name,style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400,decoration: TextDecoration.underline))
+                                TextSpan(text: basketModel!.merchant.shopname,style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400,decoration: TextDecoration.underline))
                               ]))
                             ],
                           ),
@@ -214,7 +214,7 @@ class _OrderDetailPageState extends State<OrderDetailPage> {
                           itemBuilder: (context,index){
                             var basketItem=basketModel!.items.elementAt(index);
                             if(basketModel!.merchant.business_nature=="shop"){
-                              return _buildProductItem(basketItem.quantity,basketItem.product!.name,basketItem.product!.description,(basketItem.product!.pricing - calculateDiscount(basketItem.product!.has_discount, basketItem.product!.discount_type, basketItem.product!.pricing, basketItem.product!.discount_amount)).toStringAsFixed(2));
+                              return _buildProductItem(basketItem.quantity,basketItem.product!.name,basketItem.product!.description,formatter.format(basketItem.product!.pricing - calculateDiscount(basketItem.product!.has_discount, basketItem.product!.discount_type, basketItem.product!.pricing, basketItem.product!.discount_amount)));
                             }else{
                               return _buildProductItem(basketItem.quantity,basketItem.service!.public_name,basketItem.service!.short_description,basketItem.service!.base_price.toString());
                             }
@@ -228,9 +228,9 @@ class _OrderDetailPageState extends State<OrderDetailPage> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text("Items",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
-                          Text("${(basketModel!.items
+                          Text("${formatter.format(basketModel!.items
                               .map((item) => item.product!=null?((item.product!.pricing - calculateDiscount(item.product!.has_discount, item.product!.discount_type, item.product!.pricing, item.product!.discount_amount)) * item.quantity):(item.service!.base_price*item.quantity)) // get price for each
-                              .fold<double>(0, (sum, price) => sum + price)).toStringAsFixed(2)} TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
+                              .fold<double>(0, (sum, price) => sum + price))} TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
                         ],
                       ),
                       const SizedBox(height: 16,),
@@ -244,7 +244,7 @@ class _OrderDetailPageState extends State<OrderDetailPage> {
                               Icon(Icons.info_outline,color: Constants.colorBlack,size: 14,),
                             ],
                           ),
-                          Text("${basketModel!.service_fees} TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
+                          Text("${formatter.format(basketModel!.service_fees)} TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400),),
                         ],
                       ),
                       const SizedBox(height: 16,),
@@ -252,9 +252,9 @@ class _OrderDetailPageState extends State<OrderDetailPage> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text("Total",style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w700),),
-                          Text("${(basketModel!.service_fees + basketModel!.items
+                          Text("${formatter.format(basketModel!.service_fees + basketModel!.items
                               .map((item) => item.product!=null?((item.product!.pricing - calculateDiscount(item.product!.has_discount, item.product!.discount_type, item.product!.pricing, item.product!.discount_amount)) * item.quantity):(item.service!.base_price*item.quantity)) // get price for each
-                              .fold<double>(0, (sum, price) => sum + price)).toStringAsFixed(2)} TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w700),),
+                              .fold<double>(0, (sum, price) => sum + price))} TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w700),),
                         ],
                       ),
                       const SizedBox(height: 40,)

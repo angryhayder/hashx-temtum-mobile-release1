@@ -136,7 +136,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                         ),
                         Expanded(
                           child: Text(
-                            '${(product.pricing - calculateDiscount(product.has_discount!, product.discount_type!, product.pricing, product.discount_amount!)).toStringAsFixed(2)} ${configNotifier.config!.symbol}',
+                            '${formatter.format(product.pricing - calculateDiscount(product.has_discount!, product.discount_type!, product.pricing, product.discount_amount!))} ${configNotifier.config!.symbol}',
                             style: themeModel.theme.textTheme.displayMedium,
                             textAlign: TextAlign.right,
                           ),

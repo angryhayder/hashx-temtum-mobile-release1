@@ -82,7 +82,7 @@ class _ProductConfigFeatureState extends State<ProductConfigFeature>{
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(variant.name,style: const TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w500),),
-                Text("${variant.price}",style: const TextStyle(color: Constants.colorBlack,fontWeight: FontWeight.w400,fontSize: 14),),
+                Text("${formatter.format(variant.price)}",style: const TextStyle(color: Constants.colorBlack,fontWeight: FontWeight.w400,fontSize: 14),),
               ],
             ),
             GestureDetector(

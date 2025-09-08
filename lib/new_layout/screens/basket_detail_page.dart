@@ -307,9 +307,9 @@ class _BasketDetailPageState extends State<BasketDetailPage> {
                         )
                       ],
                     ),
-                    Text("${(context.watch<BasketProvider>().basketModel!.service_fees + context.watch<BasketProvider>().basketModel!.items
+                    Text("${formatter.format(context.watch<BasketProvider>().basketModel!.service_fees + context.watch<BasketProvider>().basketModel!.items
                         .map((item) => item.product!=null?((item.product!.pricing - calculateDiscount(item.product!.has_discount, item.product!.discount_type, item.product!.pricing, item.product!.discount_amount)) * item.quantity):(item.service!.base_price*item.quantity)) // get price for each
-                        .fold<double>(0, (sum, price) => sum + price)).toStringAsFixed(2)} TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w700),),
+                        .fold<double>(0, (sum, price) => sum + price))} TSW",style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w700),),
                   ],
                 ),
                 const SizedBox(height: 4,),
@@ -378,7 +378,7 @@ class _BasketDetailPageState extends State<BasketDetailPage> {
                             children: [
                               Text("Platform fess",style: TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w400),),
                               SizedBox(height: 4,),
-                              Text("This helps us run our app, operations, and support teams. It’s a flat fee of ${rootContext.read<BasketProvider>().basketModel!.service_fees} TSW",style: TextStyle(
+                              Text("This helps us run our app, operations, and support teams. It’s a flat fee of ${formatter.format(rootContext.read<BasketProvider>().basketModel!.service_fees)} TSW",style: TextStyle(
                                 color: Constants.colorGray,
                                 fontSize: 14,
                                 fontWeight: FontWeight.w400
