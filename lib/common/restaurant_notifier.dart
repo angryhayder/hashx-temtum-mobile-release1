@@ -7,11 +7,11 @@ import 'dart:io';
 import 'package:flutter/cupertino.dart';
 import 'package:get_it/get_it.dart';
 import 'package:intl/intl.dart';
-import 'package:tourist/data/restaurant_service_model/restaurant_service_model.dart';
-import 'package:tourist/data/restaurant_service_model/service_variant_model.dart';
+import 'package:tourist/models/restaurant_service_model/restaurant_service_model.dart';
+import 'package:tourist/models/restaurant_service_model/service_variant_model.dart';
 import 'package:tourist/services/restaurant_service.dart';
 
-import '../data/app_exception.dart';
+import '../models/app_exception.dart';
 import '../utils/toast_utils.dart';
 
 class RestaurantNotifier with ChangeNotifier{

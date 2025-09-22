@@ -5,13 +5,35 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:provider/provider.dart';
 import 'package:qr_scanner_overlay/qr_scanner_overlay.dart';
 import 'package:tourist/common/theme_model.dart';
-import 'package:tourist/screens/scan/model/scan_provider.dart';
+import 'package:tourist/screens/scan/providers/scan_provider.dart';
 import 'package:tourist/widgets/buttons/default_button.dart';
 
-class QRScanScreen extends StatelessWidget {
+
+class QRScanScreen extends StatefulWidget{
   static const routeName = "/scan";
 
   const QRScanScreen({super.key});
+
+  @override
+  State<StatefulWidget> createState() =>_QRScanScreenState();
+}
+
+class _QRScanScreenState extends State<QRScanScreen> {
+
+
+  @override
+  void initState() {
+    super.initState();
+
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+      context.read<ScanProvider>().isScanning=true;
+      context.read<ScanProvider>().qrController = MobileScannerController(
+        detectionSpeed: DetectionSpeed.normal,
+        formats: [BarcodeFormat.qrCode],
+      );
+    });
+
+  }
 
   @override
   Widget build(BuildContext context) {

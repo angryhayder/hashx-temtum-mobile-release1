@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:get_it/get_it.dart';
-import 'package:tourist/data/app_exception.dart';
+import 'package:tourist/models/app_exception.dart';
 import 'package:tourist/services/tx_service.dart';
 import 'package:tourist/utils/toast_utils.dart';
 import 'package:tourist/widgets/dialogs/loading_dialog.dart';

@@ -3,9 +3,9 @@
 
 import 'dart:convert';
 
-import 'package:tourist/data/restaurant_service_model/restaurant_service_model.dart';
+import 'package:tourist/models/restaurant_service_model/restaurant_service_model.dart';
 
-import '../data/app_exception.dart';
+import '../models/app_exception.dart';
 import '../utils/api_client.dart';
 import '../utils/endpoints.dart';
 

@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:tourist/data/ws_response/ws_response.dart';
+import 'package:tourist/models/ws_response/ws_response.dart';
 import 'package:web_socket_channel/io.dart';
 
 class WsConnection {

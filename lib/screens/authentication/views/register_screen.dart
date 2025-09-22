@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 import 'package:tourist/common/theme_model.dart';
-import 'package:tourist/screens/authentication/models/register_notifier.dart';
+import 'package:tourist/screens/authentication/providers/register_notifier.dart';
 import 'package:tourist/screens/authentication/views/login_screen.dart';
 import 'package:tourist/utils/validators.dart';
 import 'package:tourist/widgets/buttons/default_button.dart';

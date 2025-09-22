@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:tourist/common/auth.dart';
+import 'package:tourist/screens/authentication/providers/auth_notifier.dart';
 import 'package:tourist/common/theme_model.dart';
 import 'package:tourist/screens/authentication/views/login_screen.dart';
 import 'package:tourist/screens/my_payment_methods/views/my_payment_methods.dart';
-import 'package:tourist/screens/my_profile/views/order_history_screen.dart';
 import 'package:tourist/screens/my_profile/views/personal_information_screen.dart';
 import 'package:tourist/screens/my_profile/views/reservation_history_screen.dart';
 import 'package:tourist/widgets/bounce.dart';
+
+import '../../basket_history/views/orders_screen.dart';
 
 class MyProfileScreen extends StatelessWidget {
   static const routeName = "/my-profile";
@@ -21,7 +22,7 @@ class MyProfileScreen extends StatelessWidget {
       body: Column(
         children: [
           // const _AppBar(),
-          SizedBox(height: 20,),
+          const SizedBox(height: 20,),
           Expanded(
             child: GestureDetector(
               onTap: FocusScope.of(context).unfocus,
@@ -45,7 +46,7 @@ class MyProfileScreen extends StatelessWidget {
                           title: "My cards",
                           onPressed: () => Navigator.of(context,rootNavigator: true).pushNamed(MyPaymentMethods.routeName),
                         ),
-                        _MyProfileCard(title: "Order history", onPressed: () => Navigator.of(context,rootNavigator: true).pushNamed(OrderHistoryScreen.routeName)),
+                        _MyProfileCard(title: "Order history", onPressed: () => Navigator.of(context,rootNavigator: true).pushNamed(OrdersScreen.routeName)),
                         _MyProfileCard(title: "Reservation history", onPressed: () => Navigator.of(context,rootNavigator: true).pushNamed(ReservationHistoryScreen.routeName)),
                         _MyProfileCard(
                           title: "Logout",

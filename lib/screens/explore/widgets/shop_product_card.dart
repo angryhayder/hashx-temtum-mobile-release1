@@ -1,13 +1,12 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:tourist/common/config_notifer.dart';
+import 'package:tourist/common/config_notifier.dart';
 import 'package:tourist/common/theme_model.dart';
-import 'package:tourist/extensions/time_extensions.dart';
-import 'package:tourist/new_layout/utils/constants.dart';
-import 'package:tourist/screens/explore/models/explore_provider.dart';
-import 'package:tourist/screens/explore/views/restaurant/service_details_screen.dart';
-import 'package:tourist/screens/explore/views/shops/product_details_screen.dart';
+import 'package:tourist/utils/constants.dart';
+import 'package:tourist/screens/explore/providers/explore_provider.dart';
+import 'package:tourist/screens/shop/views/product_details_screen.dart';
+import 'package:tourist/utils/time_extensions.dart';
 import 'package:tourist/widgets/bounce.dart';
 
 class ServiceItemCard extends StatelessWidget {
@@ -23,17 +22,10 @@ class ServiceItemCard extends StatelessWidget {
     final isShop = context.read<ExploreProvider>().selectedServiceIndex == 0;
     return Bounce(
       onPressed: () {
-        if (isShop) {
           Navigator.of(context,rootNavigator: true).pushNamed(ProductDetailsScreen.routeName,
               arguments: {
                 'product': item,
               });
-        } else {
-          Navigator.of(context,rootNavigator: true).pushNamed(ServiceDetailsScreen.routeName,
-              arguments: {
-                'serviceModel': item,
-              });
-        }
       },
       child: Container(
         width: double.infinity,

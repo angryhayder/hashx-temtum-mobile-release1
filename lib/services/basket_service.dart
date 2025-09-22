@@ -1,12 +1,12 @@
 import 'dart:convert';
-import 'package:tourist/data/app_exception.dart';
-import 'package:tourist/data/basket/basket_model.dart';
-import 'package:tourist/data/cart/cart_model.dart';
-import 'package:tourist/data/explore/category_model.dart';
-import 'package:tourist/data/explore/restaurant/booking_request_model.dart';
-import 'package:tourist/data/explore/restaurant/service_model.dart';
-import 'package:tourist/data/explore/shop/product_model.dart';
-import 'package:tourist/data/restaurant_service_model/service_variant_model.dart';
+import 'package:tourist/models/app_exception.dart';
+import 'package:tourist/models/basket/basket_model.dart';
+import 'package:tourist/models/cart/cart_model.dart';
+import 'package:tourist/models/explore/category_model.dart';
+import 'package:tourist/models/explore/restaurant/booking_request_model.dart';
+import 'package:tourist/models/explore/restaurant/service_model.dart';
+import 'package:tourist/models/explore/shop/product_model.dart';
+import 'package:tourist/models/restaurant_service_model/service_variant_model.dart';
 import 'package:tourist/utils/api_client.dart';
 import 'package:tourist/utils/endpoints.dart';
 
@@ -36,7 +36,7 @@ class BasketService {
   Future<BasketModel> addServiceToBasket(int serviceId, int quantity, List<String>addOns, List<String>beverages) async {
     final body = {
       "items": [
-        {"service_id": serviceId, "quantity": quantity,"data":{
+        {"service_id": serviceId, "quantity": quantity,"models":{
           "add_ons":addOns,
           "beverage_pairings":beverages,
         }}
@@ -82,7 +82,7 @@ class BasketService {
 
   Future<bool> updateBasket(int basketId, String from,String to, int guestsCount) async {
     final body = {
-      "data":{"from": from,"to":to,"guests_count":guestsCount}
+      "models":{"from": from,"to":to,"guests_count":guestsCount}
     };
 
     print(body);

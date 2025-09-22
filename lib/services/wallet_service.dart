@@ -3,11 +3,11 @@
 
 import 'dart:convert';
 
-import 'package:tourist/data/restaurant_service_model/restaurant_service_model.dart';
-import 'package:tourist/data/transaction_receipt/transaction_receipt.dart';
+import 'package:tourist/models/restaurant_service_model/restaurant_service_model.dart';
+import 'package:tourist/models/transaction_receipt/transaction_receipt.dart';
 
-import '../data/app_exception.dart';
-import '../data/product/product_model.dart';
+import '../models/app_exception.dart';
+import '../models/product/product_model.dart';
 import '../utils/api_client.dart';
 import '../utils/endpoints.dart';
 

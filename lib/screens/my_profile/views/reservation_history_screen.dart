@@ -3,8 +3,8 @@ import 'package:provider/provider.dart';
 import 'package:lottie/lottie.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:tourist/common/theme_model.dart';
-import 'package:tourist/new_layout/utils/constants.dart';
-import 'package:tourist/screens/my_profile/models/history_provider.dart';
+import 'package:tourist/utils/constants.dart';
+import 'package:tourist/screens/my_profile/providers/history_provider.dart';
 
 class ReservationHistoryScreen extends StatefulWidget {
   static const routeName = "/reservations-history";

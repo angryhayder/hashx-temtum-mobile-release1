@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:tourist/common/theme_model.dart';
-import 'package:tourist/data/address_information/address_information.dart';
-import 'package:tourist/screens/kyc/models/kyc_notifier.dart';
+import 'package:tourist/models/address_information/address_information.dart';
+import 'package:tourist/screens/kyc/providers/kyc_notifier.dart';
 import 'package:tourist/widgets/buttons/default_button.dart';
 import 'package:tourist/widgets/text_fields/default_text_field.dart';
 

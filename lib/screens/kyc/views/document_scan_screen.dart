@@ -107,7 +107,7 @@ class _DocumentScanScreenState extends State<DocumentScanScreen> {
           child: Column(
             children: [
               Text(
-                "Position your document inside the frame. Make sure that all the data is clearly visible.",
+                "Position your document inside the frame. Make sure that all the models is clearly visible.",
                 style: themeModel.theme.textTheme.bodyMedium?.copyWith(color: Colors.white),
                 textAlign: TextAlign.center,
               ),

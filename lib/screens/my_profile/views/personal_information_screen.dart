@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
-import 'package:tourist/common/auth.dart';
+import 'package:tourist/screens/authentication/providers/auth_notifier.dart';
 import 'package:tourist/common/theme_model.dart';
-import 'package:tourist/data/personal_information/personal_information.dart';
+import 'package:tourist/models/personal_information/personal_information.dart';
 import 'package:tourist/widgets/text_fields/default_text_field.dart';
 
 class PersonalInformationScreen extends StatefulWidget {

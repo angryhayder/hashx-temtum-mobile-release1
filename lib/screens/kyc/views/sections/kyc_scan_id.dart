@@ -5,9 +5,9 @@ import 'package:flutter_svg/svg.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:provider/provider.dart';
 import 'package:tourist/common/theme_model.dart';
-import 'package:tourist/data/document.dart';
-import 'package:tourist/new_layout/utils/constants.dart';
-import 'package:tourist/screens/kyc/models/kyc_notifier.dart';
+import 'package:tourist/models/document.dart';
+import 'package:tourist/utils/constants.dart';
+import 'package:tourist/screens/kyc/providers/kyc_notifier.dart';
 import 'package:tourist/screens/kyc/views/document_scan_screen.dart';
 import 'package:tourist/widgets/bounce.dart';
 import 'package:tourist/widgets/buttons/default_button.dart';
@@ -66,7 +66,7 @@ class KycScanIdState extends State<KycScanId>  with AutomaticKeepAliveClientMixi
         child: Column(
           children: [
             Text(
-              "Have a final check if all data is clearly visible and that it matches the information you have  entered in previous steps.",
+              "Have a final check if all models is clearly visible and that it matches the information you have  entered in previous steps.",
               style: themeModel.theme.textTheme.bodyMedium?.copyWith(color: themeModel.thirdTextColor),
               textAlign: TextAlign.center,
             ),

@@ -1,7 +1,7 @@
 import 'dart:convert';
-import 'package:tourist/data/app_exception.dart';
-import 'package:tourist/data/history/reservation_history_model.dart';
-import 'package:tourist/data/order/order_model.dart';
+import 'package:tourist/models/app_exception.dart';
+import 'package:tourist/models/history/reservation_history_model.dart';
+import 'package:tourist/models/order/order_model.dart';
 import 'package:tourist/utils/api_client.dart';
 import 'package:tourist/utils/endpoints.dart';
 

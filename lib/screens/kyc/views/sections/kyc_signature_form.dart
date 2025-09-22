@@ -5,15 +5,15 @@ import 'package:get_it/get_it.dart';
 import 'package:provider/provider.dart';
 import 'package:signature/signature.dart';
 import 'package:tourist/common/theme_model.dart';
-import 'package:tourist/data/signature_information/signature_information.dart';
-import 'package:tourist/screens/kyc/models/kyc_notifier.dart';
+import 'package:tourist/models/signature_information/signature_information.dart';
+import 'package:tourist/screens/kyc/providers/kyc_notifier.dart';
 import 'package:tourist/screens/kyc/views/kyc_success_screen.dart';
 import 'package:tourist/services/auth_service.dart';
 import 'package:tourist/utils/toast_utils.dart';
 import 'package:tourist/widgets/buttons/default_button.dart';
 import 'package:tourist/widgets/dialogs/loading_dialog.dart';
 import 'package:tourist/widgets/text_fields/default_text_field.dart';
-import 'package:tourist/data/app_exception.dart';
+import 'package:tourist/models/app_exception.dart';
 
 class KycSignatureForm extends StatefulWidget {
   const KycSignatureForm({super.key});

@@ -7,18 +7,18 @@ import 'dart:io';
 import 'package:flutter/cupertino.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get_it/get_it.dart';
-import 'package:tourist/data/basket/basket_model.dart';
-import 'package:tourist/data/experience/experience_model.dart';
-import 'package:tourist/data/explore/restaurant/service_model.dart';
-import 'package:tourist/data/explore/shop/product_model.dart';
-import 'package:tourist/data/favourite_model/favourite_model.dart';
-import 'package:tourist/data/merchant/merchant_model.dart';
-import 'package:tourist/data/restaurant_service_model/restaurant_service_model.dart';
-import 'package:tourist/data/shop/shop_model.dart';
+import 'package:tourist/models/basket/basket_model.dart';
+import 'package:tourist/models/experience/experience_model.dart';
+import 'package:tourist/models/explore/restaurant/service_model.dart';
+import 'package:tourist/models/explore/shop/product_model.dart';
+import 'package:tourist/models/favourite_model/favourite_model.dart';
+import 'package:tourist/models/merchant/merchant_model.dart';
+import 'package:tourist/models/restaurant_service_model/restaurant_service_model.dart';
+import 'package:tourist/models/shop/shop_model.dart';
 import 'package:tourist/services/home_service.dart';
 import 'package:tourist/services/product_service.dart';
 
-import '../data/app_exception.dart';
+import '../models/app_exception.dart';
 import '../utils/toast_utils.dart';
 
 class HomeNotifier with ChangeNotifier{

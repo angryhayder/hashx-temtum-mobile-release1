@@ -1,6 +1,6 @@
 import 'dart:convert';
-import 'package:tourist/data/app_exception.dart';
-import 'package:tourist/data/transaction/transaction.dart';
+import 'package:tourist/models/app_exception.dart';
+import 'package:tourist/models/transaction/transaction.dart';
 import 'package:tourist/utils/api_client.dart';
 import 'package:tourist/utils/endpoints.dart';
 

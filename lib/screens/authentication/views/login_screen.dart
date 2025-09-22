@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 import 'package:tourist/common/theme_model.dart';
-import 'package:tourist/screens/authentication/models/login_notifier.dart';
+import 'package:tourist/screens/authentication/providers/login_notifier.dart';
 import 'package:tourist/screens/authentication/views/forgot_password_screen.dart';
 import 'package:tourist/screens/authentication/views/register_screen.dart';
 import 'package:tourist/utils/validators.dart';

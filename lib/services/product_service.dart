@@ -1,12 +1,12 @@
 import 'dart:convert';
-import 'package:tourist/data/app_exception.dart';
-import 'package:tourist/data/cart/cart_model.dart';
-import 'package:tourist/data/explore/category_model.dart';
-import 'package:tourist/data/explore/restaurant/booking_request_model.dart';
-import 'package:tourist/data/explore/restaurant/service_model.dart';
-import 'package:tourist/data/explore/shop/product_model.dart';
-import 'package:tourist/data/merchant/merchant_model.dart';
-import 'package:tourist/data/restaurant_service_model/restaurant_service_model.dart';
+import 'package:tourist/models/app_exception.dart';
+import 'package:tourist/models/cart/cart_model.dart';
+import 'package:tourist/models/explore/category_model.dart';
+import 'package:tourist/models/explore/restaurant/booking_request_model.dart';
+import 'package:tourist/models/explore/restaurant/service_model.dart';
+import 'package:tourist/models/explore/shop/product_model.dart';
+import 'package:tourist/models/merchant/merchant_model.dart';
+import 'package:tourist/models/restaurant_service_model/restaurant_service_model.dart';
 import 'package:tourist/utils/api_client.dart';
 import 'package:tourist/utils/endpoints.dart';
 

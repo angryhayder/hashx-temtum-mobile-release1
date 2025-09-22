@@ -4,7 +4,7 @@ class Bounce extends StatefulWidget {
   final VoidCallback onPressed;
   final Widget child;
   final Duration duration;
-  // This will get the data from the pages
+  // This will get the models from the pages
   // Makes sure child won't be passed as null
   const Bounce(
       {Key? key,

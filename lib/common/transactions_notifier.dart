@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
-import 'package:tourist/data/transaction/transaction.dart';
+import 'package:tourist/models/transaction/transaction.dart';
 import 'package:tourist/services/transactions_service.dart';
 
 class TransactionsNotifier with ChangeNotifier {

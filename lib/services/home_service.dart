@@ -4,13 +4,13 @@
 
 import 'dart:convert';
 
-import 'package:tourist/data/basket/basket_model.dart';
-import 'package:tourist/data/experience/experience_model.dart';
-import 'package:tourist/data/favourite_model/favourite_model.dart';
-import 'package:tourist/data/merchant/merchant_model.dart';
-import 'package:tourist/data/shop/shop_model.dart';
+import 'package:tourist/models/basket/basket_model.dart';
+import 'package:tourist/models/experience/experience_model.dart';
+import 'package:tourist/models/favourite_model/favourite_model.dart';
+import 'package:tourist/models/merchant/merchant_model.dart';
+import 'package:tourist/models/shop/shop_model.dart';
 
-import '../data/app_exception.dart';
+import '../models/app_exception.dart';
 import '../utils/api_client.dart';
 import '../utils/endpoints.dart';
 

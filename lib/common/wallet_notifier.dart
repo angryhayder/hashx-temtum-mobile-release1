@@ -5,12 +5,12 @@ import 'dart:io';
 
 import 'package:flutter/cupertino.dart';
 import 'package:get_it/get_it.dart';
-import 'package:tourist/data/product/product_model.dart';
-import 'package:tourist/data/restaurant_service_model/restaurant_service_model.dart';
-import 'package:tourist/data/transaction_receipt/transaction_receipt.dart';
+import 'package:tourist/models/product/product_model.dart';
+import 'package:tourist/models/restaurant_service_model/restaurant_service_model.dart';
+import 'package:tourist/models/transaction_receipt/transaction_receipt.dart';
 import 'package:tourist/services/wallet_service.dart';
 
-import '../data/app_exception.dart';
+import '../models/app_exception.dart';
 import '../utils/toast_utils.dart';
 
 class WalletNotifier extends ChangeNotifier{

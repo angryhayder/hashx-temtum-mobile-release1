@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tourist/common/theme_model.dart';
-import 'package:tourist/screens/kyc/models/kyc_notifier.dart';
+import 'package:tourist/screens/kyc/providers/kyc_notifier.dart';
 import 'package:tourist/widgets/bounce.dart';
 
 class KycDocumentTypeSelection extends StatelessWidget {
