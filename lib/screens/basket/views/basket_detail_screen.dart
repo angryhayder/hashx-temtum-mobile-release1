@@ -10,6 +10,7 @@ import 'package:tourist/utils/constants.dart';
 import 'package:tourist/screens/basket/widgets/basket_product_item_card.dart';
 
 import '../../../../screens/explore/providers/explore_provider.dart';
+import '../../restaurant/views/restaurant_service_screen.dart';
 import '../../shop/views/products_screen.dart';
 import '../../restaurant/views/make_reservation_screen.dart' hide formatTime;
 import '../../checkout/views/checkout_screen.dart';
@@ -87,21 +88,33 @@ class _BasketDetailScreenState extends State<BasketDetailScreen> {
                           const SizedBox(
                             height: 8,
                           ),
-                          RichText(
-                              text: TextSpan(
-                                  text: context.watch<BasketNotifier>().basketModel!.merchant.business_nature=="restaurant"?"Reservation at ":"Purchase from ",
-                                  style: const TextStyle(
-                                      color: Constants.colorGray,
-                                      fontWeight: FontWeight.w400),
-                                  children: [
-                                TextSpan(
-                                    text: "${context.watch<BasketNotifier>().basketModel!.merchant.shopname}",
+                          InkWell(
+                            onTap: (){
+                              if(context.watch<BasketNotifier>().basketModel!.merchant.business_nature=="restaurant"){
+                                Navigator.of(context,rootNavigator: true).pushNamed(RestaurantServiceScreen.routeName, arguments: {'merchantId': context.watch<BasketNotifier>().basketModel!.merchant.id,'merchantName': context.watch<BasketNotifier>().basketModel!.merchant.first_name +" "+ context.watch<BasketNotifier>().basketModel!.merchant.last_name},);
+                              }else{
+                                Navigator.of(context,rootNavigator: true).pushNamed(ProductsScreen.routeName,arguments: {
+                                  'serviceId': context.watch<BasketNotifier>().basketModel!.merchant.id,
+                                  'shopName': context.watch<BasketNotifier>().basketModel!.merchant.first_name+" "+context.watch<BasketNotifier>().basketModel!.merchant.last_name,
+                                });
+                              }
+                            },
+                            child: RichText(
+                                text: TextSpan(
+                                    text: context.watch<BasketNotifier>().basketModel!.merchant.business_nature=="restaurant"?"Reservation at ":"Purchase from ",
                                     style: const TextStyle(
-                                        color: Constants.colorBlack,
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w400,
-                                        decoration: TextDecoration.underline))
-                              ]))
+                                        color: Constants.colorGray,
+                                        fontWeight: FontWeight.w400),
+                                    children: [
+                                  TextSpan(
+                                      text: "${context.watch<BasketNotifier>().basketModel!.merchant.shopname}",
+                                      style: const TextStyle(
+                                          color: Constants.colorBlack,
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w400,
+                                          decoration: TextDecoration.underline))
+                                ])),
+                          )
                         ],
                       ),
                       IconButton(

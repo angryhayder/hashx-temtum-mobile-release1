@@ -383,34 +383,38 @@ class _RestaurantDetailScreenState extends State<RestaurantDetailScreen> {
                           ),
                         ),
                       )
-                    : Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 30.0),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            const SizedBox(
-                              width: double.maxFinite,
+                    : Expanded(
+                      child: Center(
+                        child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 30.0),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                const SizedBox(
+                                  width: double.maxFinite,
+                                ),
+                                SvgPicture.asset(
+                                  Assets.kNoItemImage,
+                                  height: MediaQuery.of(context).size.height / 3,
+                                ),
+                                const SizedBox(
+                                  height: 20,
+                                ),
+                                Text(
+                                  'No products details !',
+                                  style: themeModel
+                                      .theme.appBarTheme.titleTextStyle!
+                                      .copyWith(color: Colors.black87),
+                                ),
+                                // SizedBox(
+                                //   height: MediaQuery.of(context).size.height / 5,
+                                // ),
+                              ],
                             ),
-                            SvgPicture.asset(
-                              Assets.kNoItemImage,
-                              height: MediaQuery.of(context).size.height / 3,
-                            ),
-                            const SizedBox(
-                              height: 20,
-                            ),
-                            Text(
-                              'No products details !',
-                              style: themeModel
-                                  .theme.appBarTheme.titleTextStyle!
-                                  .copyWith(color: Colors.black87),
-                            ),
-                            SizedBox(
-                              height: MediaQuery.of(context).size.height / 5,
-                            ),
-                          ],
-                        ),
+                          ),
                       ),
+                    ),
 
             restaurantServiceNotifier.restaurantServiceModel == null
                 ? const SizedBox.shrink()

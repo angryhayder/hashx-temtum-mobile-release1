@@ -17,13 +17,11 @@ class BasketService {
         {"product_id": productId, "quantity": quantity}
       ]
     };
-    print(body);
 
     final result = await ApiClient.post(Endpoints.addToBasket,
         isAuthRequired: true, body: body);
     final data = json.decode(result.body);
 
-    print(data);
     if (result.statusCode == 201) {
       return BasketModel.fromJson(data['result']);
     } else {
@@ -33,22 +31,25 @@ class BasketService {
     }
   }
 
-  Future<BasketModel> addServiceToBasket(int serviceId, int quantity, List<String>addOns, List<String>beverages) async {
+  Future<BasketModel> addServiceToBasket(int serviceId, int quantity,
+      List<String> addOns, List<String> beverages) async {
     final body = {
       "items": [
-        {"service_id": serviceId, "quantity": quantity,"models":{
-          "add_ons":addOns,
-          "beverage_pairings":beverages,
-        }}
+        {
+          "service_id": serviceId,
+          "quantity": quantity,
+          "models": {
+            "add_ons": addOns,
+            "beverage_pairings": beverages,
+          }
+        }
       ]
     };
-    print(body);
 
     final result = await ApiClient.post(Endpoints.addToBasket,
         isAuthRequired: true, body: body);
     final data = json.decode(result.body);
 
-    print(data);
     if (result.statusCode == 201) {
       return BasketModel.fromJson(data['result']);
     } else {
@@ -57,19 +58,16 @@ class BasketService {
           message: data['error'] ?? "Unknown Error!");
     }
   }
-
 
   Future<bool> updateBasketItemQuantity(int itemId, int quantity) async {
     final body = {"quantity": quantity};
 
-    print(body);
-    print("Item id "+itemId.toString());
-    
-    final result = await ApiClient.put(Endpoints.updateBasketItemQuantity(itemId),
-        isAuthRequired: true, body: body);
+    final result = await ApiClient.put(
+        Endpoints.updateBasketItemQuantity(itemId),
+        isAuthRequired: true,
+        body: body);
     final data = json.decode(result.body);
 
-    print(data);
     if (result.statusCode == 200) {
       return true;
     } else {
@@ -79,19 +77,16 @@ class BasketService {
     }
   }
 
-
-  Future<bool> updateBasket(int basketId, String from,String to, int guestsCount) async {
+  Future<bool> updateBasket(
+      int basketId, String from, String to, int guestsCount) async {
     final body = {
-      "models":{"from": from,"to":to,"guests_count":guestsCount}
+      "models": {"from": from, "to": to, "guests_count": guestsCount}
     };
-
-    print(body);
 
     final result = await ApiClient.put(Endpoints.updateBasket(basketId),
         isAuthRequired: true, body: body);
     final data = json.decode(result.body);
 
-    print(data);
     if (result.statusCode == 200) {
       return true;
     } else {
@@ -100,14 +95,12 @@ class BasketService {
           message: data['error'] ?? "Unknown Error!");
     }
   }
-
 
   Future<bool> deleteBasketItem(int itemId) async {
     final result = await ApiClient.delete(Endpoints.deleteBasketItem(itemId),
         isAuthRequired: true);
     final data = json.decode(result.body);
 
-    print(data);
     if (result.statusCode == 200) {
       return true;
     } else {
@@ -118,57 +111,56 @@ class BasketService {
   }
 
   Future<List<BasketModel>> getTouristBasket() async {
-    final result = await ApiClient.get(
-        Endpoints.touristBasket, isAuthRequired: true);
-
+    final result =
+        await ApiClient.get(Endpoints.touristBasket, isAuthRequired: true);
+    print("🟢 Response status: ${result.statusCode}");
+    print("📦 Response body: ${result.body}");
     final data = json.decode(result.body);
 
-    print(data);
     if (result.statusCode == 200) {
       return List.from(data['result'])
           .map((e) => BasketModel.fromJson(e))
           .toList();
     } else {
-      throw AppException(errorCode: result.statusCode,
-          message: data['error'] ?? "Unknown Error!");
+      throw AppException(
+          errorCode: result.statusCode,
+          message: data['error'] ?? "Unknown Error from getTouristBasket!");
     }
   }
 
-
   Future<BasketModel> purchaseBasket(int basketId) async {
-    final result = await ApiClient.post(
-        Endpoints.purchaseBasket(basketId), isAuthRequired: true);
+    final result = await ApiClient.post(Endpoints.purchaseBasket(basketId),
+        isAuthRequired: true);
 
     final data = json.decode(result.body);
 
     if (result.statusCode == 200) {
       return BasketModel.fromJson(data['result']);
     } else {
-      throw AppException(errorCode: result.statusCode,
+      throw AppException(
+          errorCode: result.statusCode,
           message: data['error'] ?? "Unknown Error!");
     }
   }
 
-
-
   Future<bool> deleteBasket(int basketId) async {
-    final result = await ApiClient.delete(
-        Endpoints.deleteBasket(basketId), isAuthRequired: true);
+    final result = await ApiClient.delete(Endpoints.deleteBasket(basketId),
+        isAuthRequired: true);
 
     final data = json.decode(result.body);
 
     if (result.statusCode == 200) {
       return true;
     } else {
-      throw AppException(errorCode: result.statusCode,
+      throw AppException(
+          errorCode: result.statusCode,
           message: data['error'] ?? "Unknown Error!");
     }
   }
 
-
   Future<List<BasketModel>> getBasketHistory() async {
-    final result = await ApiClient.get(
-        Endpoints.basketHistory, isAuthRequired: true);
+    final result =
+        await ApiClient.get(Endpoints.basketHistory, isAuthRequired: true);
 
     final data = json.decode(result.body);
 
@@ -177,7 +169,8 @@ class BasketService {
           .map((e) => BasketModel.fromJson(e))
           .toList();
     } else {
-      throw AppException(errorCode: result.statusCode,
+      throw AppException(
+          errorCode: result.statusCode,
           message: data['error'] ?? "Unknown Error!");
     }
   }

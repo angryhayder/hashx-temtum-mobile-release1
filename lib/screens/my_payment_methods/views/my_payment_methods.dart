@@ -111,22 +111,8 @@ class _MyPaymentMethodsState extends State<MyPaymentMethods> {
                                       ? selectedCard == paymentMethods[position]
                                       : null,
                                 );
-                                // return PaymentMethodCard(
-                                //   onPressed: () {
-                                //     if (widget.action ==
-                                //         MyPaymentMethodsAction.pay) {
-                                //       setState(() {
-                                //         selectedCard = paymentMethods[position];
-                                //       });
-                                //     }
-                                //   },
-                                //   isSelected: widget.action ==
-                                //           MyPaymentMethodsAction.pay
-                                //       ? selectedCard == paymentMethods[position]
-                                //       : null,
-                                //   paymentMethod: paymentMethods[position],
-                                // );
                               },
+                              // itemCount: 3,
                               itemCount: paymentMethods.length,
                             ),
                           ),

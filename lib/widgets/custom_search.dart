@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:tourist/utils/constants.dart';
 
 class CustomSearchBar extends StatelessWidget {
+
   final String hintText;
   final ValueChanged<String>? onChanged;
   final ValueChanged<String>? onSubmitted;

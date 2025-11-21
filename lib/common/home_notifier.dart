@@ -12,6 +12,7 @@ import 'package:tourist/models/experience/experience_model.dart';
 import 'package:tourist/models/explore/restaurant/service_model.dart';
 import 'package:tourist/models/explore/shop/product_model.dart';
 import 'package:tourist/models/favourite_model/favourite_model.dart';
+import 'package:tourist/models/home_data/home_data.dart';
 import 'package:tourist/models/merchant/merchant_model.dart';
 import 'package:tourist/models/restaurant_service_model/restaurant_service_model.dart';
 import 'package:tourist/models/shop/shop_model.dart';
@@ -94,8 +95,8 @@ class HomeNotifier with ChangeNotifier{
       notifyListeners();
     }
   }
-
-
+  //
+  //
   Future<void> getTodaysOffer() async {
     try {
       _hasError = false;
@@ -117,30 +118,30 @@ class HomeNotifier with ChangeNotifier{
     }
   }
 
-  Future<void> getFeaturedRestaurants() async {
-    try {
-      _hasError = false;
-      _isLoading = true;
-      notifyListeners();
-      _featuredRestaurants = await _homeService.getFeaturedRestaurants();
-      for (int i = 0; i < _featuredRestaurants.length; i++) {
-        List<RestaurantServiceModel>services=await _productService.getServicesByMerchant(_featuredRestaurants[i].id);
-        _featuredRestaurants[i] = _featuredRestaurants[i].copyWith(services: services);
-      }
-    } catch (e) {
-      _hasError = true;
-      ToastUtils.show(
-        e is SocketException
-            ? "Unable to reach the server. Check your internet connection!"
-            : e is AppException
-            ? e.message
-            : "Unknown error!",
-      );
-    } finally {
-      _isLoading = false;
-      notifyListeners();
-    }
-  }
+  // Future<void> getFeaturedRestaurants() async {
+  //   try {
+  //     _hasError = false;
+  //     _isLoading = true;
+  //     notifyListeners();
+  //     _featuredRestaurants = await _homeService.getFeaturedRestaurants();
+  //     for (int i = 0; i < _featuredRestaurants.length; i++) {
+  //       List<RestaurantServiceModel>services=await _productService.getServicesByMerchant(_featuredRestaurants[i].id);
+  //       _featuredRestaurants[i] = _featuredRestaurants[i].copyWith(services: services);
+  //     }
+  //   } catch (e) {
+  //     _hasError = true;
+  //     ToastUtils.show(
+  //       e is SocketException
+  //           ? "Unable to reach the server. Check your internet connection!"
+  //           : e is AppException
+  //           ? e.message
+  //           : "Unknown error!",
+  //     );
+  //   } finally {
+  //     _isLoading = false;
+  //     notifyListeners();
+  //   }
+  // }
 
 
   Future<void> getNationalFavourites() async {
@@ -163,7 +164,7 @@ class HomeNotifier with ChangeNotifier{
       notifyListeners();
     }
   }
-
+  //
   Future<void> getStoresNearYou() async {
 
     try {
@@ -191,30 +192,30 @@ class HomeNotifier with ChangeNotifier{
   }
 
 
-  Future<void> getFeaturedGroceryStores() async {
-    try {
-      _hasError = false;
-      _isLoading = true;
-      notifyListeners();
-      _featuredGroceryStores = await _homeService.getFeaturedGroceryStores();
-      // for (int i = 0; i < _featuredGroceryStores.length; i++) {
-      //   List<ProductModel>products=await _productService.getProductsByMerchant(_featuredGroceryStores[i].id);
-      //   _featuredGroceryStores[i] = _featuredGroceryStores[i].copyWith(products: products);
-      // }
-    } catch (e) {
-      _hasError = true;
-      ToastUtils.show(
-        e is SocketException
-            ? "Unable to reach the server. Check your internet connection!"
-            : e is AppException
-            ? e.message
-            : "Unknown error!",
-      );
-    } finally {
-      _isLoading = false;
-      notifyListeners();
-    }
-  }
+  // Future<void> getFeaturedGroceryStores() async {
+  //   try {
+  //     _hasError = false;
+  //     _isLoading = true;
+  //     notifyListeners();
+  //     _featuredGroceryStores = await _homeService.getFeaturedGroceryStores();
+  //     // for (int i = 0; i < _featuredGroceryStores.length; i++) {
+  //     //   List<ProductModel>products=await _productService.getProductsByMerchant(_featuredGroceryStores[i].id);
+  //     //   _featuredGroceryStores[i] = _featuredGroceryStores[i].copyWith(products: products);
+  //     // }
+  //   } catch (e) {
+  //     _hasError = true;
+  //     ToastUtils.show(
+  //       e is SocketException
+  //           ? "Unable to reach the server. Check your internet connection!"
+  //           : e is AppException
+  //           ? e.message
+  //           : "Unknown error!",
+  //     );
+  //   } finally {
+  //     _isLoading = false;
+  //     notifyListeners();
+  //   }
+  // }
 
 
   Future<void> getTrySomethingNew() async {
@@ -261,26 +262,26 @@ class HomeNotifier with ChangeNotifier{
   }
 
 
-  Future<void> getAllExperiences() async {
-    try {
-      _hasError = false;
-      _isLoading = true;
-      notifyListeners();
-      _experiences = await _homeService.getAllExperiences();
-    } catch (e) {
-      _hasError = true;
-      ToastUtils.show(
-        e is SocketException
-            ? "Unable to reach the server. Check your internet connection!"
-            : e is AppException
-            ? e.message
-            : "Unknown error!",
-      );
-    } finally {
-      _isLoading = false;
-      notifyListeners();
-    }
-  }
+  // Future<void> getAllExperiences() async {
+  //   try {
+  //     _hasError = false;
+  //     _isLoading = true;
+  //     notifyListeners();
+  //     _experiences = await _homeService.getAllExperiences();
+  //   } catch (e) {
+  //     _hasError = true;
+  //     ToastUtils.show(
+  //       e is SocketException
+  //           ? "Unable to reach the server. Check your internet connection!"
+  //           : e is AppException
+  //           ? e.message
+  //           : "Unknown error!",
+  //     );
+  //   } finally {
+  //     _isLoading = false;
+  //     notifyListeners();
+  //   }
+  // }
 
 
   Future<void> getAllFavourites() async {
@@ -420,6 +421,47 @@ class HomeNotifier with ChangeNotifier{
       _isLoading = false;
       notifyListeners();
       return false;
+    }
+  }
+
+
+  Future<HomeData?> getHomeData()async{
+    try {
+      _hasError = false;
+      _isLoading = true;
+      notifyListeners();
+      HomeData? homeData=null;
+      if(position!=null){
+        print("Position not null");
+        homeData = await _homeService.getHomData(position!.latitude,position!.longitude);
+      }else{
+        print("Position null");
+        homeData = await _homeService.getHomData(0,0);
+      }
+      _fastestRestaurantNearYou=homeData.fastestRestaurantNearYou.restaurants;
+      _todaysOffer=homeData.todaysOffer;
+      _featuredRestaurants=homeData.featuredRestaurants;
+      _nationalFavourite=homeData.nationalFavourites;
+      _storesNearYou=homeData.storesNearYou.stores;
+      _featuredGroceryStores=homeData.featuredGroceryStores;
+      _trySomethingNew=homeData.trySomethingNew;
+      _allShops=homeData.allShops;
+      _experiences=homeData.allExperiences;
+      _isLoading = false;
+      notifyListeners();
+      return homeData;
+    } catch (e) {
+      _hasError = true;
+      ToastUtils.show(
+        e is SocketException
+            ? "Unable to reach the server. Check your internet connection!"
+            : e is AppException
+            ? e.message
+            : "Unknown error!",
+      );
+      _isLoading = false;
+      notifyListeners();
+      return null;
     }
   }
 }

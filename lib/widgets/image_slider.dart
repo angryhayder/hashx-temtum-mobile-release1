@@ -2,6 +2,7 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:tourist/utils/constants.dart';
+import 'package:tourist/utils/safe_net_image.dart';
 import 'package:tourist/widgets/rounded_icon_button.dart';
 
 class CustomImageCarousel extends StatefulWidget {
@@ -15,6 +16,13 @@ class CustomImageCarousel extends StatefulWidget {
 class _CustomImageCarouselState extends State<CustomImageCarousel> {
   int _current = 0;
   final CarouselSliderController _controller = CarouselSliderController();
+
+  @override
+  void initState() {
+    super.initState();
+    print("Size "+widget.imageUrls.length.toString());
+    print(widget.imageUrls.toString());
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -37,12 +45,11 @@ class _CustomImageCarouselState extends State<CustomImageCarousel> {
           itemBuilder: (context, index, realIndex) {
             return ClipRRect(
               borderRadius: const BorderRadius.all(Radius.circular(12)),
-              child: CachedNetworkImage(
-                imageUrl: widget.imageUrls[index],
+              child: SafeNetImage(widget.imageUrls[index],
                 fit: BoxFit.cover,
                 width: double.infinity,
-                placeholder: (context, url) => const Center(child: CircularProgressIndicator()),
-                errorWidget: (context, url, error) => const Icon(Icons.error),
+                placeholder:  const Center(child: CircularProgressIndicator()),
+                error:  const Icon(Icons.error),
               ),
             );
           },

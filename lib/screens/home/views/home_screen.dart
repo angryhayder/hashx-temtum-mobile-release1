@@ -69,16 +69,7 @@ class _HomeScreenState extends State<HomeScreen>
 
       // Run multiple API calls in parallel (faster)
       await Future.wait([
-        context.read<HomeNotifier>().getFastestRestaurantNearYou(),
-        context.read<HomeNotifier>().getTodaysOffer(),
-        context.read<HomeNotifier>().getFeaturedRestaurants(),
-        context.read<HomeNotifier>().getNationalFavourites(),
-        context.read<HomeNotifier>().getStoresNearYou(),
-        context.read<HomeNotifier>().getFeaturedGroceryStores(),
-        context.read<HomeNotifier>().getTrySomethingNew(),
-        context.read<HomeNotifier>().getAllShops(),
-        context.read<HomeNotifier>().getAllExperiences(),
-        context.read<BasketNotifier>().getTouristBasket(),
+        context.read<HomeNotifier>().getHomeData(),
       ]);
 
     } finally {
@@ -526,7 +517,7 @@ class _HomeScreenState extends State<HomeScreen>
                                         },
                                         child:StoreCard(
                                           storeName: merchant.shop_name,
-                                          priceStartingAt: "2.30 TSW",
+                                          priceStartingAt: "2.30",
                                           storeTag: "Delivery Fee",
                                           storeRating: "4.5",
                                           storeDuration: "20 - 30 min",
@@ -674,7 +665,7 @@ class _HomeScreenState extends State<HomeScreen>
                                         },
                                         child:StoreCard(
                                           storeName: merchant.shop_name,
-                                          priceStartingAt: "2.30 TSW",
+                                          priceStartingAt: "2.30",
                                           storeTag: "Delivery Fee",
                                           storeRating: "4.5",
                                           storeDuration: "20 - 30 min",
@@ -879,7 +870,7 @@ class _HomeScreenState extends State<HomeScreen>
 
                                     return StoreCard(
                                       storeName: merchant.shop_name,
-                                      priceStartingAt: "2.30 TSW",
+                                      priceStartingAt: "2.30",
                                       storeTag: "Delivery Fee",
                                       storeRating: "4.5",
                                       storeDuration: "20 - 30 min",
@@ -1148,29 +1139,33 @@ class _HomeScreenState extends State<HomeScreen>
                       ],
                                     ),
                                   ),
-                    )): (selectedIndex==0 || selectedIndex==1|| selectedIndex==2)?Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 30.0),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      const SizedBox(width: double.maxFinite,),
-                      SvgPicture.asset(
-                        Assets.kNoItemImage,
-                        height: MediaQuery.of(context).size.height / 3,
+                    )): (selectedIndex==0 || selectedIndex==1|| selectedIndex==2)?Expanded(
+                      child: Center(
+                        child: Padding(
+                                          padding: const EdgeInsets.symmetric(horizontal: 30.0),
+                                          child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          const SizedBox(width: double.maxFinite,),
+                          SvgPicture.asset(
+                            Assets.kNoItemImage,
+                            height: MediaQuery.of(context).size.height / 3,
+                          ),
+                          const SizedBox(
+                            height: 20,
+                          ),
+                          Text(
+                            'No models available yet !',
+                            style: themeModel.theme.appBarTheme.titleTextStyle!
+                                .copyWith(color: Colors.black87),
+                          ),
+                          // SizedBox(height: MediaQuery.of(context).size.height/5,),
+                        ],
+                                          ),
+                                        ),
                       ),
-                      const SizedBox(
-                        height: 20,
-                      ),
-                      Text(
-                        'No models available yet !',
-                        style: themeModel.theme.appBarTheme.titleTextStyle!
-                            .copyWith(color: Colors.black87),
-                      ),
-                      SizedBox(height: MediaQuery.of(context).size.height/5,),
-                    ],
-                  ),
-                ):SizedBox.shrink(),
+                    ):SizedBox.shrink(),
 
                 if(selectedIndex>2)
                 Expanded(child: Center(child: Text("Coming Soon",style: TextStyle(color: Constants.colorPrimary,fontSize: 24,fontWeight: FontWeight.w700),),))

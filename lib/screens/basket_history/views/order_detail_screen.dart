@@ -7,6 +7,8 @@ import 'package:tourist/screens/basket_history/views/receipt_screen.dart';
 import 'package:tourist/utils/constants.dart';
 
 import '../../home/widgets/heading_widget.dart';
+import '../../restaurant/views/restaurant_service_screen.dart';
+import '../../shop/views/products_screen.dart';
 
 class OrderDetailScreen extends StatefulWidget {
   static const routeName="order_detail";
@@ -98,9 +100,21 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                             children: [
                               const Text("Purchase",style: TextStyle(color: Constants.colorBlack,fontSize: 20,fontWeight: FontWeight.w700),),
                               const SizedBox(height: 2,),
-                              RichText(text:  TextSpan(text: "From ",style: TextStyle(color: Constants.colorGray,fontSize: 14,fontWeight: FontWeight.w400),children: [
-                                TextSpan(text: basketModel!.merchant.shopname,style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400,decoration: TextDecoration.underline))
-                              ]))
+                              InkWell(
+                                onTap: (){
+                                  if(basketModel!.merchant.business_nature=="restaurant"){
+                                    Navigator.of(context,rootNavigator: true).pushNamed(RestaurantServiceScreen.routeName, arguments: {'merchantId': basketModel!.merchant.id,'merchantName': basketModel!.merchant.first_name +" "+ basketModel!.merchant.last_name},);
+                                  }else{
+                                    Navigator.of(context,rootNavigator: true).pushNamed(ProductsScreen.routeName,arguments: {
+                                      'serviceId': basketModel!.merchant.id,
+                                      'shopName': basketModel!.merchant.first_name+" "+basketModel!.merchant.last_name,
+                                    });
+                                  }
+                                },
+                                child: RichText(text:  TextSpan(text: "From ",style: TextStyle(color: Constants.colorGray,fontSize: 14,fontWeight: FontWeight.w400),children: [
+                                  TextSpan(text: basketModel!.merchant.shopname,style: TextStyle(color: Constants.colorBlack,fontSize: 14,fontWeight: FontWeight.w400,decoration: TextDecoration.underline))
+                                ])),
+                              )
                             ],
                           ),
                           ClipRRect(

@@ -137,6 +137,40 @@ String buildIsoDateTime(String date, String time) {
   return finalDateTime.toIso8601String().replaceAll(".000", "");
 }
 
+
+String buildIsoDateTime2(String date, String time) {
+  // Parse the date
+  DateTime parsedDate = DateTime.parse(date);
+
+  // Parse the time
+  final timeParts = time.split(" ");
+  final hourMinute = timeParts[0].split(":");
+  int hour = int.parse(hourMinute[0]);
+  int minute = int.parse(hourMinute[1]);
+
+  // Handle AM/PM
+  if (timeParts.length > 1) {
+    String period = timeParts[1].toUpperCase();
+    if (period == "PM" && hour != 12) {
+      hour += 12;
+    } else if (period == "AM" && hour == 12) {
+      hour = 0;
+    }
+  }
+
+  // Combine date & time in local time
+  DateTime finalDateTime = DateTime(
+    parsedDate.year,
+    parsedDate.month,
+    parsedDate.day,
+    hour,
+    minute,
+  );
+
+  // Format: yyyy-MM-dd HH:mm
+  return DateFormat('yyyy-MM-dd HH:mm').format(finalDateTime);
+}
+
 final formatter = NumberFormat.currency(
   locale: 'en_US', // you can change locale e.g. 'hi_IN', 'de_DE'
   symbol: '',      // empty symbol to avoid $ or other signs

@@ -4,6 +4,14 @@ A cross-platform Flutter application that helps users **discover restaurants, sh
 
 ---
 
+## Android release AAB
+
+storePassword=tswana123
+keyPassword=tswana123
+keyAlias=tswana
+storeFile=upload-keystore.jks
+---
+
 ## Table of Contents
 - [Project Structure](#project-structure)
 - [Features](#features)

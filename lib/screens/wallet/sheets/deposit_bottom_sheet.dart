@@ -57,7 +57,7 @@ class _DepositBottomSheetState extends State<DepositBottomSheet> {
     }else if(selectedCurrency=="ZAR"){
       rate=context.read<ConfigNotifier>().getConversionRate("ZAR");
     }else if(selectedCurrency=="EUR"){
-      context.read<ConfigNotifier>().getConversionRate("EUR");
+      rate=context.read<ConfigNotifier>().getConversionRate("EUR");
     }
 
     final converted =

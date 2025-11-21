@@ -12,7 +12,7 @@ part of 'basket_model.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-providers');
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 BasketModel _$BasketModelFromJson(Map<String, dynamic> json) {
   return _BasketModel.fromJson(json);
@@ -295,7 +295,7 @@ class _$BasketModelImpl implements _BasketModel {
 
   @override
   String toString() {
-    return 'BasketModel(id: $id, items_count: $items_count, total: $total, service_fees: $service_fees, merchant: $merchant, models: $data, items: $items, tx_hash: $tx_hash, previous_balance: $previous_balance, new_balance: $new_balance)';
+    return 'BasketModel(id: $id, items_count: $items_count, total: $total, service_fees: $service_fees, merchant: $merchant, data: $data, items: $items, tx_hash: $tx_hash, previous_balance: $previous_balance, new_balance: $new_balance)';
   }
 
   @override

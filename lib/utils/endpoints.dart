@@ -28,17 +28,21 @@ class Endpoints {
   static String storesNearYou(double lat, double lng) => '/merchant/near-you?lat=$lat&lng=$lng';
   static String todaysOffer ='/merchant/todays-offer';
   static String featuredRestaurant ='/merchant/featured';
-  static String restaurants ='/merchant/featured';
+  static String restaurants ='/tourist/restaurants';
   static String nationalFavourite ='/merchant/national-favourite';
   static String featuredGroceryStore ='/products/grouped/merchant';
-  static String stores(String filter) =>'/products/grouped/merchant$filter';
+  static String stores(String filter) =>'/tourist/shops$filter';
   static String trySomethingNew ='/merchant/try-something-new';
+
+  static String homeData(double lat, double lng) => '/merchant/home-data?lat=$lat&lng=$lng';
+  static String search(String query) => '/merchant/search?query=$query';
 
   static String products(String filter) => '/products$filter';
   static String services(String filter) => '/restaurant-service$filter';
 
   static String allShops ='/tourist/shops';
   static String experiences ='/experiences';
+  static String merchantCount ='/tourist/merchants/count';
 
   static String favourites ='/favorites';
   static String removeFavourite(int id,String kind) => '/favorites/items/$id?kind=$kind';

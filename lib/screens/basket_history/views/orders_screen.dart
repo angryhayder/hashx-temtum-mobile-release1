@@ -141,32 +141,36 @@ class _OrdersScreenState extends State<OrdersScreen>{
                         .fold<double>(0, (sum, price) => sum + price)),basketModel: basket,);
               }),
             ),
-          ):Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 30.0),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                const SizedBox(
-                  width: double.maxFinite,
+          ):Expanded(
+            child: Center(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 30.0),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    const SizedBox(
+                      width: double.maxFinite,
+                    ),
+                    SvgPicture.asset(
+                      Assets.kNoItemImage,
+                      height: MediaQuery.of(context).size.height / 3,
+                    ),
+                    const SizedBox(
+                      height: 20,
+                    ),
+                    Text(
+                      'No orders !',
+                      style: themeModel
+                          .theme.appBarTheme.titleTextStyle!
+                          .copyWith(color: Colors.black87),
+                    ),
+                    // SizedBox(
+                      // height: MediaQuery.of(context).size.height / 5,
+                    // ),
+                  ],
                 ),
-                SvgPicture.asset(
-                  Assets.kNoItemImage,
-                  height: MediaQuery.of(context).size.height / 3,
-                ),
-                const SizedBox(
-                  height: 20,
-                ),
-                Text(
-                  'No orders !',
-                  style: themeModel
-                      .theme.appBarTheme.titleTextStyle!
-                      .copyWith(color: Colors.black87),
-                ),
-                SizedBox(
-                  height: MediaQuery.of(context).size.height / 5,
-                ),
-              ],
+              ),
             ),
           ),
         ],

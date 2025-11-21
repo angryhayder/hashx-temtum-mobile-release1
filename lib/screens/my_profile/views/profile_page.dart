@@ -1,10 +1,10 @@
-
-
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tourist/screens/basket_history/views/orders_screen.dart';
+import 'package:tourist/screens/my_profile/views/legal_privacy_screen.dart';
+import 'package:tourist/screens/my_profile/views/legal_terms_screen.dart';
+import 'package:tourist/screens/my_profile/views/legal_wallet_terms_screen.dart';
 import 'package:tourist/utils/constants.dart';
 import 'package:tourist/screens/my_profile/views/personal_information_screen.dart';
 import 'package:tourist/screens/my_profile/views/reservation_history_screen.dart';
@@ -14,16 +14,17 @@ import '../../../utils/toast_utils.dart';
 import '../../authentication/views/login_screen.dart';
 import '../../my_payment_methods/views/my_payment_methods.dart';
 
-class ProfilePage extends StatefulWidget{
-  static const routeName="profile_page";
+class ProfilePage extends StatefulWidget {
+  static const routeName = "profile_page";
 
   const ProfilePage();
 
   @override
-  State<StatefulWidget> createState() =>_ProfilePageState();
+  State<StatefulWidget> createState() => _ProfilePageState();
 }
+
 class _ProfilePageState extends State<ProfilePage> {
-  String initial = "",username="",email="";
+  String initial = "", username = "", email = "";
   int _pressedIndex = -1; // Track pressed item for animation
 
   @override
@@ -33,9 +34,15 @@ class _ProfilePageState extends State<ProfilePage> {
       final auth = context.read<Auth>();
       final user = auth.user!;
       setState(() {
-        initial = ((user.firstname!=null && user.firstname!.isNotEmpty?user.firstname!.characters.first:"") + (user.lastname!=null && user.lastname!.isNotEmpty?user.lastname!.characters.first:"")).toUpperCase();
-        username=(user.firstname??"") +" "+(user.lastname??"");
-        email=user.email;
+        initial = ((user.firstname != null && user.firstname!.isNotEmpty
+                    ? user.firstname!.characters.first
+                    : "") +
+                (user.lastname != null && user.lastname!.isNotEmpty
+                    ? user.lastname!.characters.first
+                    : ""))
+            .toUpperCase();
+        username = (user.firstname ?? "") + " " + (user.lastname ?? "");
+        email = user.email;
       });
     });
   }
@@ -68,34 +75,63 @@ class _ProfilePageState extends State<ProfilePage> {
                     children: [
                       Container(
                         decoration: const BoxDecoration(
-                          color: Constants.colorGray4,
-                          borderRadius: BorderRadius.all(Radius.circular(20))
-                        ),
-                        padding: const EdgeInsets.symmetric(horizontal: 12,vertical: 12),
+                            color: Constants.colorGray4,
+                            borderRadius:
+                                BorderRadius.all(Radius.circular(20))),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 12, vertical: 12),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text("Account",style: TextStyle(color: Constants.colorGray,fontSize: 16,fontWeight: FontWeight.w800),),
-                            const SizedBox(height: 10,),
+                            const Text(
+                              "Account",
+                              style: TextStyle(
+                                  color: Constants.colorGray,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w800),
+                            ),
+                            const SizedBox(
+                              height: 10,
+                            ),
                             Row(
                               children: [
                                 Container(
                                   decoration: const BoxDecoration(
-                                    color: Constants.colorPrimary,
-                                    shape: BoxShape.circle
-                                  ),
+                                      color: Constants.colorPrimary,
+                                      shape: BoxShape.circle),
                                   width: 60,
                                   height: 60,
                                   child: Center(
-                                    child: Text(initial,style: const TextStyle(color: Constants.colorWhite,fontSize: 24,fontWeight: FontWeight.w700),),
+                                    child: Text(
+                                      initial,
+                                      style: const TextStyle(
+                                          color: Constants.colorWhite,
+                                          fontSize: 24,
+                                          fontWeight: FontWeight.w700),
+                                    ),
                                   ),
                                 ),
-                                const SizedBox(width: 10,),
-                                Expanded(child: Column(
+                                const SizedBox(
+                                  width: 10,
+                                ),
+                                Expanded(
+                                    child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text(username,style: const TextStyle(color: Constants.colorBlack,fontSize: 16,fontWeight: FontWeight.w600),),
-                                    Text(email,style: const TextStyle(color: Constants.colorGray,fontSize: 14,fontWeight: FontWeight.w400),)
+                                    Text(
+                                      username,
+                                      style: const TextStyle(
+                                          color: Constants.colorBlack,
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w600),
+                                    ),
+                                    Text(
+                                      email,
+                                      style: const TextStyle(
+                                          color: Constants.colorGray,
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w400),
+                                    )
                                   ],
                                 ))
                               ],
@@ -103,46 +139,96 @@ class _ProfilePageState extends State<ProfilePage> {
                           ],
                         ),
                       ),
-                      const SizedBox(height: 16,),
+                      const SizedBox(
+                        height: 16,
+                      ),
                       Container(
                         decoration: const BoxDecoration(
                             color: Constants.colorGray4,
-                            borderRadius: BorderRadius.all(Radius.circular(20))
-                        ),
-                        padding: const EdgeInsets.symmetric(horizontal: 12,vertical: 12),
+                            borderRadius:
+                                BorderRadius.all(Radius.circular(20))),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 12, vertical: 12),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text("Preferences",style: TextStyle(color: Constants.colorGray,fontSize: 16,fontWeight: FontWeight.w800),),
-                            const SizedBox(height: 10,),
-                            _listOptions("assets/images/profile.png","Personal information", 0, () {
+                            const Text(
+                              "Preferences",
+                              style: TextStyle(
+                                  color: Constants.colorGray,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w800),
+                            ),
+                            const SizedBox(
+                              height: 10,
+                            ),
+                            _listOptions("assets/images/profile.png",
+                                "Personal information", 0, () {
                               Navigator.of(context, rootNavigator: true)
-                                  .pushNamed(PersonalInformationScreen.routeName);
+                                  .pushNamed(
+                                      PersonalInformationScreen.routeName);
                             }),
-
-                            _listOptions("assets/images/credit-card.png","My cards", 1, () {
+                            _listOptions(
+                                "assets/images/credit-card.png", "My cards", 1,
+                                () {
                               Navigator.of(context, rootNavigator: true)
                                   .pushNamed(MyPaymentMethods.routeName);
                             }),
-                            _listOptions("assets/images/shopping-bag.png","Order history", 2, () {
+                            _listOptions("assets/images/shopping-bag.png",
+                                "Order history", 2, () {
                               Navigator.of(context, rootNavigator: true)
                                   .pushNamed(OrdersScreen.routeName);
                             }),
-                            _listOptions("assets/images/choose.png","Reservation history", 3, () {
+                            _listOptions("assets/images/choose.png",
+                                "Reservation history", 3, () {
                               Navigator.of(context, rootNavigator: true)
-                                  .pushNamed(ReservationHistoryScreen.routeName);
+                                  .pushNamed(
+                                      ReservationHistoryScreen.routeName);
                             }),
-                            _listOptions("assets/images/logout.png","Logout", 4, () async {
-                              final auth = context.read<Auth>();
-                              try {
-                                await auth.logout();
-                              } catch (e, s) {
-                                print('Logout failed: $e');
-                                print('$s');
-                              }
-                              Navigator.of(context, rootNavigator: true)
-                                  .pushNamed(LoginScreen.routeName);
-                            }),
+                            _listOptions(
+                              "assets/images/logout.png",
+                              "Logout",
+                              4,
+                              () async {
+                                showDialog(
+                                  context: context,
+                                  builder: (BuildContext context) {
+                                    return AlertDialog(
+                                      title: const Text('Confirm Logout'),
+                                      content: const Text(
+                                          'Are you sure you want to log out?'),
+                                      actions: [
+                                        TextButton(
+                                          child: const Text('Cancel'),
+                                          onPressed: () {
+                                            Navigator.of(context)
+                                                .pop(); // close dialog
+                                          },
+                                        ),
+                                        TextButton(
+                                          child: const Text('OK'),
+                                          onPressed: () async {
+                                            Navigator.of(context)
+                                                .pop(); // close dialog first
+                                            final auth = context.read<Auth>();
+                                            try {
+                                              await auth.logout();
+                                            } catch (e, s) {
+                                              print('Logout failed: $e');
+                                              print('$s');
+                                            }
+                                            Navigator.of(context,
+                                                    rootNavigator: true)
+                                                .pushReplacementNamed(
+                                                    LoginScreen.routeName);
+                                          },
+                                        ),
+                                      ],
+                                    );
+                                  },
+                                );
+                              },
+                            )
                           ],
                         ),
                       ),
@@ -150,33 +236,47 @@ class _ProfilePageState extends State<ProfilePage> {
                       Container(
                         decoration: const BoxDecoration(
                             color: Constants.colorGray4,
-                            borderRadius: BorderRadius.all(Radius.circular(20))
-                        ),
-                        padding: const EdgeInsets.symmetric(horizontal: 12,vertical: 12),
+                            borderRadius:
+                                BorderRadius.all(Radius.circular(20))),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 12, vertical: 12),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text("Privacy & Security",style: TextStyle(color: Constants.colorGray,fontSize: 16,fontWeight: FontWeight.w800),),
-                            const SizedBox(height: 10,),
-                            _listOptions("assets/images/insurance.png","Security", 5, () {
-                              ToastUtils.show(
-                                color: Colors.green,"Feature is not implemented yet.",
-                              );
+                            const Text(
+                              "Privacy & Security",
+                              style: TextStyle(
+                                  color: Constants.colorGray,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w800),
+                            ),
+                            const SizedBox(
+                              height: 10,
+                            ),
+                            _listOptions(
+                                "assets/images/insurance.png", "Privacy", 5,
+                                () {
+                              Navigator.of(context, rootNavigator: true)
+                                  .pushNamed(LegalPrivacyScreen.routeName);
                             }),
-                            _listOptions("assets/images/user.png","Help & Support", 6, () {
-                              ToastUtils.show(
-                                color: Colors.green,"Feature is not implemented yet.",
-                              );
+                            _listOptions(
+                                "assets/images/user.png", "Wallet Terms", 6,
+                                () {
+                              Navigator.of(context, rootNavigator: true)
+                                  .pushNamed(LegalWalletTermsScreen.routeName);
                             }),
-                            _listOptions("assets/images/compliant.png","Legal", 7, () {
-                              ToastUtils.show(
-                                color: Colors.green,"Feature is not implemented yet.",
-                              );
+                            _listOptions(
+                                "assets/images/compliant.png", "Legal", 7, () {
+                              // terms of use
+                              Navigator.of(context, rootNavigator: true)
+                                  .pushNamed(TermsScreen.routeName);
                             }),
                           ],
                         ),
                       ),
-                      const SizedBox(height: 40,)
+                      const SizedBox(
+                        height: 40,
+                      )
                     ],
                   ),
                 ),
@@ -188,13 +288,15 @@ class _ProfilePageState extends State<ProfilePage> {
     );
   }
 
-  Widget _listOptions(String icon,String title, int index, Function() onClicked) {
+  Widget _listOptions(
+      String icon, String title, int index, Function() onClicked) {
     return GestureDetector(
       onTapDown: (_) {
         setState(() => _pressedIndex = index);
       },
       onTapUp: (_) async {
-        await Future.delayed(const Duration(milliseconds: 100)); // smooth bounce
+        await Future.delayed(
+            const Duration(milliseconds: 100)); // smooth bounce
         setState(() => _pressedIndex = -1);
         onClicked();
       },
@@ -212,8 +314,14 @@ class _ProfilePageState extends State<ProfilePage> {
             children: [
               Row(
                 children: [
-                  Image.asset(icon,height: 24,width: 24,),
-                  const SizedBox(width: 12,),
+                  Image.asset(
+                    icon,
+                    height: 24,
+                    width: 24,
+                  ),
+                  const SizedBox(
+                    width: 12,
+                  ),
                   Text(
                     title,
                     style: const TextStyle(
@@ -224,7 +332,6 @@ class _ProfilePageState extends State<ProfilePage> {
                   ),
                 ],
               ),
-
               const Icon(Icons.arrow_right, color: Constants.colorBlack),
             ],
           ),

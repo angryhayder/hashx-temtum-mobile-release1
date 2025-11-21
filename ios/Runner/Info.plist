@@ -49,5 +49,12 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
+	<key>NSLocationWhenInUseUsageDescription</key>
+    <string>This app requires your location to provide nearby features.</string>
+    <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+    <string>This app requires access to your location even when running in the background.</string>
+    <key>NSLocationAlwaysUsageDescription</key>
+    <string>This app needs your location to function properly.</string>
+
 </dict>
 </plist>

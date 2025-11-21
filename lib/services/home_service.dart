@@ -7,6 +7,7 @@ import 'dart:convert';
 import 'package:tourist/models/basket/basket_model.dart';
 import 'package:tourist/models/experience/experience_model.dart';
 import 'package:tourist/models/favourite_model/favourite_model.dart';
+import 'package:tourist/models/home_data/home_data.dart';
 import 'package:tourist/models/merchant/merchant_model.dart';
 import 'package:tourist/models/shop/shop_model.dart';
 
@@ -192,6 +193,21 @@ class HomeService{
 
     if (result.statusCode == 200) {
       return true;
+    } else {
+      throw AppException(errorCode: result.statusCode, message: data['error'] ?? "Unknown Error!");
+    }
+  }
+
+
+  Future<HomeData> getHomData(double lat,double lng) async {
+    final result = await ApiClient.get(Endpoints.homeData(lat,lng), isAuthRequired: true);
+
+    print(Endpoints.fastestNearYou(lat,lng));
+    final data = json.decode(result.body);
+
+    print(data);
+    if (result.statusCode == 200) {
+      return HomeData.fromJson(data['result']);
     } else {
       throw AppException(errorCode: result.statusCode, message: data['error'] ?? "Unknown Error!");
     }

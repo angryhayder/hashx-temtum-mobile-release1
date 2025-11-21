@@ -39,6 +39,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
         // Assuming index 0 == "shop" (adjust to your mapping if different)
         p.getShops("shop");
       }
+      p.getMerchantCount();
 
       // Also keep the "all" prefetch if you still need it elsewhere
       // p.getShops("all");
@@ -180,9 +181,9 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                               color: Constants.colorPrimary,
                                               shape: BoxShape.circle,
                                             ),
-                                            child: const Text(
-                                              "20",
-                                              style: TextStyle(
+                                            child: Text(
+                                              "${item['count']}",
+                                              style: const TextStyle(
                                                 color: Constants.colorWhite,
                                                 fontSize: 10,
                                                 fontWeight: FontWeight.w800,
@@ -277,46 +278,6 @@ class _FixedServiceDetail extends StatelessWidget {
           //   style: themeModel.theme.textTheme.bodyLarge,
           // ),
 
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text("${provider.services.length} available"),
-              Row(
-                children: [
-                  Bounce(
-                    onPressed: () {
-                      if (!isFirst) provider.goToPreviousPage();
-                    },
-                    child: CircleAvatar(
-                      radius: 20,
-                      backgroundColor: const Color(0XFFFAFAF9),
-                      child: Icon(
-                        Icons.arrow_back_rounded,
-                        size: 20,
-                        color: isFirst ? Colors.grey : Colors.black87,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Bounce(
-                    onPressed: () {
-                      if (!isLast) provider.goToNextPage();
-                    },
-                    child: CircleAvatar(
-                      radius: 20,
-                      backgroundColor: const Color(0XFFFAFAF9),
-                      child: Icon(
-                        Icons.arrow_forward_rounded,
-                        size: 20,
-                        color: isLast ? Colors.grey : Colors.black87,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-
           const SizedBox(height: 8),
 
 
@@ -357,6 +318,43 @@ class _FixedServiceDetail extends StatelessWidget {
             ),
           ),
 
+          SizedBox(height: 10),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Bounce(
+                onPressed: () {
+                  if (!isFirst) provider.goToPreviousPage();
+                },
+                child: CircleAvatar(
+                  radius: 20,
+                  backgroundColor: const Color(0XFFFAFAF9),
+                  child: Icon(
+                    Icons.arrow_back_rounded,
+                    size: 20,
+                    color: isFirst ? Colors.grey : Colors.black87,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Text("${provider.services.length} available"),
+              const SizedBox(width: 8),
+              Bounce(
+                onPressed: () {
+                  if (!isLast) provider.goToNextPage();
+                },
+                child: CircleAvatar(
+                  radius: 20,
+                  backgroundColor: const Color(0XFFFAFAF9),
+                  child: Icon(
+                    Icons.arrow_forward_rounded,
+                    size: 20,
+                    color: isLast ? Colors.grey : Colors.black87,
+                  ),
+                ),
+              ),
+            ],
+          ),
         ],
       ),
     );

@@ -14,10 +14,10 @@ _$BasketModelImpl _$$BasketModelImplFromJson(Map<String, dynamic> json) =>
       service_fees: (json['service_fees'] as num?)?.toDouble() ?? 0.0,
       merchant: BasketMerchantModel.fromJson(
           json['merchant'] as Map<String, dynamic>),
-      data: json['models'] == null
+      data: json['data'] == null
           ? null
           : RestaurantServiceData.fromJson(
-              json['models'] as Map<String, dynamic>),
+              json['data'] as Map<String, dynamic>),
       items: (json['items'] as List<dynamic>)
           .map((e) => BasketItemModel.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -33,7 +33,7 @@ Map<String, dynamic> _$$BasketModelImplToJson(_$BasketModelImpl instance) =>
       'total': instance.total,
       'service_fees': instance.service_fees,
       'merchant': instance.merchant,
-      'models': instance.data,
+      'data': instance.data,
       'items': instance.items,
       'tx_hash': instance.tx_hash,
       'previous_balance': instance.previous_balance,

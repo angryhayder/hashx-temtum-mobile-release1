@@ -78,163 +78,224 @@ class _PersonalInformationScreenState extends State<PersonalInformationScreen> {
     final themeModel = context.watch<ThemeModel>();
 
     return Scaffold(
-      body: Column(
-        children: [
-          const _AppBar(),
-          Expanded(
-            child: GestureDetector(
-              onTap: FocusScope.of(context).unfocus,
-              child: Container(
-                decoration: BoxDecoration(
-                  borderRadius:
-                      const BorderRadius.vertical(top: Radius.circular(20)),
-                  color: themeModel.secondBackgroundColor,
+      body: NestedScrollView(
+        headerSliverBuilder: (context, innerBoxIsScrolled) {
+          return [
+            SliverAppBar(
+              elevation: 0,
+              backgroundColor: themeModel.backgroundColor,
+              pinned: true,
+              floating: false,
+              snap: false,
+              centerTitle: true,
+              // Height when expanded
+              expandedHeight: 220,
+              // Back button
+              leading: IconButton(
+                onPressed: () => Navigator.of(context).pop(),
+                icon: Icon(Icons.arrow_back_ios, color: themeModel.accentColor, size: 20),
+              ),
+              // Collapsed title (appears automatically when collapsed)
+              title: Text(
+                "Personal information",
+                style: themeModel.theme.textTheme.titleMedium?.copyWith(
+                  color: themeModel.accentColor,
+                  fontWeight: FontWeight.w700,
                 ),
-                child: SingleChildScrollView(
-                  physics: const ClampingScrollPhysics(),
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 20, vertical: 30),
-                  child: SafeArea(
-                    top: false,
+              ),
+              // Pretty collapse/expand header
+              flexibleSpace: FlexibleSpaceBar(
+                collapseMode: CollapseMode.parallax,
+                background: SafeArea(
+                  bottom: false,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 56, 16, 16),
                     child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        Align(
-                          alignment: Alignment.centerLeft,
-                          child: Text(
-                            "Personal information",
-                            style: themeModel.theme.textTheme.bodyMedium
-                                ?.copyWith(fontWeight: FontWeight.w600),
+                        // Big title (visible when expanded)
+                        Text(
+                          "Personal information",
+                          textAlign: TextAlign.center,
+                          style: themeModel.theme.textTheme.displayLarge?.copyWith(
+                            color: themeModel.accentColor,
                           ),
                         ),
-                        DefaultTextField(
-                          enabled: false,
-                          controller: firstNameController,
-                          textCapitalization: TextCapitalization.words,
-                          textInputAction: TextInputAction.next,
-                          keyboardType: TextInputType.name,
-                          labelText: "First Name",
-                        ),
-                        const SizedBox(height: 20),
-                        DefaultTextField(
-                          enabled: false,
-                          controller: lastNameController,
-                          textCapitalization: TextCapitalization.words,
-                          textInputAction: TextInputAction.next,
-                          keyboardType: TextInputType.name,
-                          labelText: "Last Name",
-                        ),
-                        const SizedBox(height: 30),
-                        _InputCard(
-                          title: "Birth date",
-                          value: birthDay != null
-                              ? DateFormat("yyyy-MM- dd").format(birthDay!)
-                              : null,
-                          hint: "Not provided",
-                          iconData: Icons.calendar_month,
-                        ),
-                        const SizedBox(height: 30),
-                        _InputCard(
-                          title: "Nationality",
-                          value: nationality,
-                          hint: "Not provided",
-                          iconData: Icons.public_outlined,
-                        ),
-                        const SizedBox(height: 30),
-                        _InputCard(
-                          title: "Gender",
-                          value: gender?.title,
-                          hint: "Not provided",
-                          iconData:
-                              gender == Gender.female ? Icons.woman : Icons.man,
-                        ),
-                        Container(
-                          padding: const EdgeInsets.only(top: 30),
-                          alignment: Alignment.centerLeft,
+                        const SizedBox(height: 12),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
                           child: Text(
-                            "Address information",
-                            style: themeModel.theme.textTheme.bodyMedium
-                                ?.copyWith(fontWeight: FontWeight.w600),
+                            "We get your personal information from the verification process. If you want to make changes on your personal information, contact our support.",
+                            textAlign: TextAlign.center,
+                            style: themeModel.theme.textTheme.bodyMedium?.copyWith(
+                              color: const Color(0xFF485068),
+                            ),
                           ),
-                        ),
-                        DefaultTextField(
-                          enabled: false,
-                          controller: streetNameController,
-                          textCapitalization: TextCapitalization.words,
-                          textInputAction: TextInputAction.next,
-                          keyboardType: TextInputType.name,
-                          labelText: "Street name",
-                        ),
-                        const SizedBox(height: 20),
-                        DefaultTextField(
-                          enabled: false,
-                          controller: cityController,
-                          textCapitalization: TextCapitalization.words,
-                          textInputAction: TextInputAction.next,
-                          keyboardType: TextInputType.name,
-                          labelText: "City",
-                        ),
-                        const SizedBox(height: 20),
-                        DefaultTextField(
-                          enabled: false,
-                          controller: stateController,
-                          textCapitalization: TextCapitalization.words,
-                          textInputAction: TextInputAction.next,
-                          keyboardType: TextInputType.name,
-                          labelText: "State",
-                        ),
-                        const SizedBox(height: 20),
-                        DefaultTextField(
-                          enabled: false,
-                          controller: postalCodeController,
-                          textCapitalization: TextCapitalization.words,
-                          textInputAction: TextInputAction.next,
-                          keyboardType: TextInputType.text,
-                          inputFormatters: [
-                            FilteringTextInputFormatter.digitsOnly
-                          ],
-                          labelText: "Postal Code",
-                        ),
-                        const SizedBox(height: 30),
-                        _InputCard(
-                          title: "Country",
-                          value: country,
-                          hint: "Not provided",
-                          iconData: Icons.public_outlined,
-                        ),
-                        Container(
-                          padding: const EdgeInsets.only(top: 30),
-                          alignment: Alignment.centerLeft,
-                          child: Text(
-                            "Financial information",
-                            style: themeModel.theme.textTheme.bodyMedium
-                                ?.copyWith(fontWeight: FontWeight.w600),
-                          ),
-                        ),
-                        const SizedBox(height: 20),
-                        _InputCard(
-                          title: "Estimated annual income",
-                          value: estimatedAnnualIncome,
-                          hint: "Not provided",
-                          iconData: Icons.attach_money,
-                        ),
-                        const SizedBox(height: 30),
-                        _InputCard(
-                          title: "Source of funds",
-                          value: sourceOfFunds,
-                          hint: "Not provided",
-                          iconData: Icons.payments_outlined,
                         ),
                       ],
                     ),
                   ),
                 ),
               ),
+              // Nice rounded top edge for the scrollable body
+              shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.vertical(bottom: Radius.circular(16)),
+              ),
+              systemOverlayStyle: SystemUiOverlayStyle(
+                statusBarIconBrightness:Brightness.light,
+                statusBarBrightness: Brightness.light,
+              ),
+            ),
+          ];
+        },
+
+        body: GestureDetector(
+          onTap: FocusScope.of(context).unfocus,
+          child: Container(
+            decoration: BoxDecoration(
+              borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+              color: themeModel.secondBackgroundColor,
+            ),
+            child: SingleChildScrollView(
+              physics: const ClampingScrollPhysics(),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 30),
+              child: SafeArea(
+                top: false,
+                child: Column(
+                  children: [
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        "Personal information",
+                        style: themeModel.theme.textTheme.bodyMedium
+                            ?.copyWith(fontWeight: FontWeight.w600),
+                      ),
+                    ),
+                    DefaultTextField(
+                      enabled: false,
+                      controller: firstNameController,
+                      textCapitalization: TextCapitalization.words,
+                      textInputAction: TextInputAction.next,
+                      keyboardType: TextInputType.name,
+                      labelText: "First Name",
+                    ),
+                    const SizedBox(height: 20),
+                    DefaultTextField(
+                      enabled: false,
+                      controller: lastNameController,
+                      textCapitalization: TextCapitalization.words,
+                      textInputAction: TextInputAction.next,
+                      keyboardType: TextInputType.name,
+                      labelText: "Last Name",
+                    ),
+                    const SizedBox(height: 30),
+                    _InputCard(
+                      title: "Birth date",
+                      value: birthDay != null
+                          ? DateFormat("yyyy-MM-dd").format(birthDay!)
+                          : null,
+                      hint: "Not provided",
+                      iconData: Icons.calendar_month,
+                    ),
+                    const SizedBox(height: 30),
+                    _InputCard(
+                      title: "Nationality",
+                      value: nationality,
+                      hint: "Not provided",
+                      iconData: Icons.public_outlined,
+                    ),
+                    const SizedBox(height: 30),
+                    _InputCard(
+                      title: "Gender",
+                      value: gender?.title,
+                      hint: "Not provided",
+                      iconData: gender == Gender.female ? Icons.woman : Icons.man,
+                    ),
+                    Container(
+                      padding: const EdgeInsets.only(top: 30),
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        "Address information",
+                        style: themeModel.theme.textTheme.bodyMedium
+                            ?.copyWith(fontWeight: FontWeight.w600),
+                      ),
+                    ),
+                    DefaultTextField(
+                      enabled: false,
+                      controller: streetNameController,
+                      textCapitalization: TextCapitalization.words,
+                      textInputAction: TextInputAction.next,
+                      keyboardType: TextInputType.name,
+                      labelText: "Street name",
+                    ),
+                    const SizedBox(height: 20),
+                    DefaultTextField(
+                      enabled: false,
+                      controller: cityController,
+                      textCapitalization: TextCapitalization.words,
+                      textInputAction: TextInputAction.next,
+                      keyboardType: TextInputType.name,
+                      labelText: "City",
+                    ),
+                    const SizedBox(height: 20),
+                    DefaultTextField(
+                      enabled: false,
+                      controller: stateController,
+                      textCapitalization: TextCapitalization.words,
+                      textInputAction: TextInputAction.next,
+                      keyboardType: TextInputType.name,
+                      labelText: "State",
+                    ),
+                    const SizedBox(height: 20),
+                    DefaultTextField(
+                      enabled: false,
+                      controller: postalCodeController,
+                      textCapitalization: TextCapitalization.words,
+                      textInputAction: TextInputAction.next,
+                      keyboardType: TextInputType.text,
+                      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                      labelText: "Postal Code",
+                    ),
+                    const SizedBox(height: 30),
+                    _InputCard(
+                      title: "Country",
+                      value: country,
+                      hint: "Not provided",
+                      iconData: Icons.public_outlined,
+                    ),
+                    Container(
+                      padding: const EdgeInsets.only(top: 30),
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        "Financial information",
+                        style: themeModel.theme.textTheme.bodyMedium
+                            ?.copyWith(fontWeight: FontWeight.w600),
+                      ),
+                    ),
+                    const SizedBox(height: 20),
+                    _InputCard(
+                      title: "Estimated annual income",
+                      value: estimatedAnnualIncome,
+                      hint: "Not provided",
+                      iconData: Icons.attach_money,
+                    ),
+                    const SizedBox(height: 30),
+                    _InputCard(
+                      title: "Source of funds",
+                      value: sourceOfFunds,
+                      hint: "Not provided",
+                      iconData: Icons.payments_outlined,
+                    ),
+                  ],
+                ),
+              ),
             ),
           ),
-        ],
+        ),
       ),
     );
   }
+
 }
 
 class _AppBar extends StatelessWidget {

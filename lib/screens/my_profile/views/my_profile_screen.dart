@@ -71,9 +71,9 @@ class MyProfileScreen extends StatelessWidget {
                             style: themeModel.theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
                           ),
                         ),
-                        _MyProfileCard(title: "Security", onPressed: () {}),
-                        _MyProfileCard(title: "Help & Support", onPressed: () {}),
-                        _MyProfileCard(title: "Legal", onPressed: () {}),
+                        _MyProfileCard(title: "Privacy", onPressed: () => Navigator.of(context,rootNavigator: true).pushNamed(OrdersScreen.routeName)),
+                        _MyProfileCard(title: "Legal", onPressed: () {}), // terms
+                        _MyProfileCard(title: "Wallet Terms", onPressed: () {}),
                       ],
                     ),
                   ),

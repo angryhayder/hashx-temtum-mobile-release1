@@ -12,7 +12,6 @@ part 'merchant_model.g.dart';
 class MerchantModel with _$MerchantModel{
   const factory MerchantModel({
     required int id,
-
     required String shop_front_image,
     required String shop_name,
     @Default([])List<ProductModel> products,

@@ -155,27 +155,31 @@ class _TransactionReceiptScreenState extends State<TransactionReceiptScreen>{
                 ],
               ),
             ),
-          )):Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 30.0),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                const SizedBox(width: double.maxFinite,),
-                SvgPicture.asset(
-                  Assets.kNoItemImage,
-                  height: MediaQuery.of(context).size.height / 3,
+          )):Expanded(
+            child: Center(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 30.0),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    const SizedBox(width: double.maxFinite,),
+                    SvgPicture.asset(
+                      Assets.kNoItemImage,
+                      height: MediaQuery.of(context).size.height / 3,
+                    ),
+                    const SizedBox(
+                      height: 20,
+                    ),
+                    Text(
+                      'No receipt available yet !',
+                      style: themeModel.theme.appBarTheme.titleTextStyle!
+                          .copyWith(color: Colors.black87),
+                    ),
+                    // SizedBox(height: MediaQuery.of(context).size.height/5,),
+                  ],
                 ),
-                const SizedBox(
-                  height: 20,
-                ),
-                Text(
-                  'No receipt available yet !',
-                  style: themeModel.theme.appBarTheme.titleTextStyle!
-                      .copyWith(color: Colors.black87),
-                ),
-                SizedBox(height: MediaQuery.of(context).size.height/5,),
-              ],
+              ),
             ),
           ),
 
