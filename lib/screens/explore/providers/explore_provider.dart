@@ -12,10 +12,7 @@ import '../../../models/merchant_count/merchant_count.dart';
 import '../../../utils/assets.dart';
 import '../../../utils/toast_utils.dart';
 
-enum ExploreSection {
-  servicesList,
-  serviceDetails,
-}
+enum ExploreSection { servicesList, serviceDetails }
 
 enum ServiceType {
   shops,
@@ -28,7 +25,7 @@ enum ServiceType {
 
 class ExploreProvider extends ChangeNotifier {
   final _shopService = GetIt.I.get<ExploreService>();
-  bool _isLoading=false;
+  bool _isLoading = false;
   GoogleMapController? mapController;
 
   bool get isLoading => _isLoading;
@@ -38,23 +35,25 @@ class ExploreProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  List<ExploreServiceModel> services=[];
-  final CarouselSliderController carouselController = CarouselSliderController();
+  List<ExploreServiceModel> services = [];
+  final CarouselSliderController carouselController =
+      CarouselSliderController();
   int _currentCarouselIndex = 0;
   int get currentCarouselIndex => _currentCarouselIndex;
   void setCurrentCarouselIndex(int index) {
     _currentCarouselIndex = index;
     mapController?.animateCamera(
-        CameraUpdate.newCameraPosition(
-          CameraPosition(
-            target: LatLng(services[index].latitude, services[index].longitude,),
-            zoom: 5,
-          ),
-        )
+      CameraUpdate.newCameraPosition(
+        CameraPosition(
+          target: LatLng(services[index].latitude, services[index].longitude),
+          zoom: 5,
+        ),
+      ),
     );
 
     notifyListeners();
   }
+
   void goToPreviousPage() {
     if (_currentCarouselIndex > 0) {
       _currentCarouselIndex--;
@@ -70,63 +69,63 @@ class ExploreProvider extends ChangeNotifier {
       notifyListeners();
     }
   }
+
   final List<Map<String, dynamic>> serviceItems = [
     {
       "icon": Assets.kShopsIcon,
       "label": "Shops",
       "color": const Color.fromRGBO(52, 122, 240, 0.24),
       "type": ServiceType.shops,
-      "count":0
+      "count": 0,
     },
     {
       "icon": Assets.kRestaurantIcon,
       "label": "Restaurants",
       "color": const Color.fromRGBO(52, 240, 162, 0.24),
       "type": ServiceType.restaurant,
-      "count":0
+      "count": 0,
     },
     {
       "icon": Assets.kHotelsIcon,
       "label": "Hotels",
       "color": const Color.fromRGBO(140, 52, 240, 0.24),
       "type": ServiceType.hotels,
-      "count":0
+      "count": 0,
     },
     {
       "icon": Assets.kTransportationIcon,
       "label": "Transportation",
       "color": const Color.fromRGBO(209, 240, 52, 0.24),
       "type": ServiceType.transportation,
-      "count":0
+      "count": 0,
     },
     {
       "icon": Assets.kSafariIcon,
       "label": "Safari Guide",
       "color": const Color.fromRGBO(240, 152, 52, 0.24),
       "type": ServiceType.safariGuide,
-      "count":0
+      "count": 0,
     },
     {
       "icon": Assets.kServicesIcon,
       "label": "Various Services",
       "color": const Color.fromRGBO(240, 52, 55, 0.24),
       "type": ServiceType.variousServices,
-      "count":0
+      "count": 0,
     },
   ];
   ExploreSection _currentSection = ExploreSection.servicesList;
 
   ExploreSection get currentSection => _currentSection;
 
-
   int? _selectedServiceIndex;
   int? get selectedServiceIndex => _selectedServiceIndex;
 
-  int _currentPage=1;
-  int get currentPage=>_currentPage;
+  int _currentPage = 1;
+  int get currentPage => _currentPage;
 
-  void setCurrentPage(int page){
-    _currentPage=page;
+  void setCurrentPage(int page) {
+    _currentPage = page;
     notifyListeners();
   }
 
@@ -142,33 +141,32 @@ class ExploreProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> getShops(String type)async{
-    try{
-
-      if(currentPage==1){
-        isLoading=true;
-        services=[];
+  Future<void> getShops(String type) async {
+    try {
+      if (currentPage == 1) {
+        isLoading = true;
+        services = [];
         services = await _shopService.getShops(type);
-      }else{
+      } else {
         services.addAll(await _shopService.getShops(type));
       }
 
-      if(services.isNotEmpty) {
+      if (services.isNotEmpty) {
         print(services[0].latitude);
         print(services[0].longitude);
         mapController?.animateCamera(
-        CameraUpdate.newCameraPosition(
-          CameraPosition(
-            target: LatLng(services[0].latitude, services[0].longitude,),
-            zoom: 5,
+          CameraUpdate.newCameraPosition(
+            CameraPosition(
+              target: LatLng(services[0].latitude, services[0].longitude),
+              zoom: 5,
+            ),
           ),
-        ),
-      );
+        );
       }
-    }catch(e){
+    } catch (e) {
       debugPrint(e.toString());
-    }finally{
-      isLoading=false;
+    } finally {
+      isLoading = false;
       notifyListeners();
     }
   }
@@ -177,7 +175,9 @@ class ExploreProvider extends ChangeNotifier {
     return services.map((service) {
       return Marker(
         onTap: () {
-          int index= services.indexWhere((element) => element.id==service.id);
+          int index = services.indexWhere(
+            (element) => element.id == service.id,
+          );
           setCurrentCarouselIndex(index);
           carouselController.animateToPage(index);
         },
@@ -188,19 +188,17 @@ class ExploreProvider extends ChangeNotifier {
     }).toSet();
   }
 
-
-  MerchantCount? _merchantCount=null;
-  MerchantCount? get merchantCount=>_merchantCount;
+  MerchantCount? _merchantCount = null;
+  MerchantCount? get merchantCount => _merchantCount;
 
   Future<void> getMerchantCount() async {
-
     try {
       _isLoading = true;
       notifyListeners();
       _merchantCount = await _shopService.getMerchantCount();
-      if(_merchantCount!=null){
-        serviceItems[0]["count"]=_merchantCount!.shops;
-        serviceItems[1]["count"]=_merchantCount!.restaurants;
+      if (_merchantCount != null) {
+        serviceItems[0]["count"] = _merchantCount!.shops;
+        serviceItems[1]["count"] = _merchantCount!.restaurants;
       }
     } catch (e) {
       ToastUtils.show(

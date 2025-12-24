@@ -29,31 +29,32 @@ class DefaultTextField extends StatelessWidget {
   final void Function()? onTap;
   final String? Function(String?)? validator;
 
-  const DefaultTextField(
-      {super.key,
-      this.autoFocus = false,
-      required this.controller,
-      this.focusNode,
-      this.isLoading = false,
-      required this.textCapitalization,
-      required this.textInputAction,
-      this.labelText,
-      required this.keyboardType,
-      this.obscureText = false,
-      this.inputFormatters,
-      this.validator,
-      this.maxLines = 1,
-      this.minLines,
-      this.suffixIcon,
-      this.onSubmitted,
-      this.onChanged,
-      this.onTap,
-      this.hintText,
-      this.icon,
-      this.enabled,
-      this.border,
-      this.textAlign,
-      this.contentPadding});
+  const DefaultTextField({
+    super.key,
+    this.autoFocus = false,
+    required this.controller,
+    this.focusNode,
+    this.isLoading = false,
+    required this.textCapitalization,
+    required this.textInputAction,
+    this.labelText,
+    required this.keyboardType,
+    this.obscureText = false,
+    this.inputFormatters,
+    this.validator,
+    this.maxLines = 1,
+    this.minLines,
+    this.suffixIcon,
+    this.onSubmitted,
+    this.onChanged,
+    this.onTap,
+    this.hintText,
+    this.icon,
+    this.enabled,
+    this.border,
+    this.textAlign,
+    this.contentPadding,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -78,16 +79,19 @@ class DefaultTextField extends StatelessWidget {
       onFieldSubmitted: onSubmitted,
       textAlignVertical: TextAlignVertical.center,
       decoration: InputDecoration(
-          enabledBorder: border,
-          contentPadding: contentPadding,
-          focusedBorder: border,
-          filled: (focusNode?.hasFocus ?? false) ? true : false,
-          prefixIcon: icon,
-          hintStyle: themeModel.theme.textTheme.titleLarge!.apply(color: themeModel.secondTextColor),
-          labelStyle: themeModel.theme.textTheme.titleLarge,
-          labelText: labelText,
-          hintText: hintText,
-          suffixIcon: suffixIcon),
+        enabledBorder: border,
+        contentPadding: contentPadding,
+        focusedBorder: border,
+        filled: (focusNode?.hasFocus ?? false) ? true : false,
+        prefixIcon: icon,
+        hintStyle: themeModel.theme.textTheme.titleLarge!.apply(
+          color: themeModel.secondTextColor,
+        ),
+        labelStyle: themeModel.theme.textTheme.titleLarge,
+        labelText: labelText,
+        hintText: hintText,
+        suffixIcon: suffixIcon,
+      ),
     );
   }
 }

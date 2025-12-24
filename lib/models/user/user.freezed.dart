@@ -12,7 +12,8 @@ part of 'user.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
 
 User _$UserFromJson(Map<String, dynamic> json) {
   return _User.fromJson(json);
@@ -56,27 +57,28 @@ abstract class $UserCopyWith<$Res> {
   factory $UserCopyWith(User value, $Res Function(User) then) =
       _$UserCopyWithImpl<$Res, User>;
   @useResult
-  $Res call(
-      {int id,
-      String email,
-      String phone,
-      String? firstname,
-      String? lastname,
-      String? birthdate,
-      String? nationality,
-      Gender? gender,
-      String? address1,
-      String? city,
-      String? state,
-      String? country,
-      int? zipcode,
-      int balance,
-      @JsonKey(name: "source_of_funds") String? sourceOfFunds,
-      @JsonKey(name: "estimated_annual_income") String? estimatedAnnualIncome,
-      @JsonKey(name: "id_document") String? idDocument,
-      @JsonKey(name: "id_document_type") String? idDocumentType,
-      String? signature,
-      @JsonKey(name: "proof_of_address") String? proofOfAddress});
+  $Res call({
+    int id,
+    String email,
+    String phone,
+    String? firstname,
+    String? lastname,
+    String? birthdate,
+    String? nationality,
+    Gender? gender,
+    String? address1,
+    String? city,
+    String? state,
+    String? country,
+    int? zipcode,
+    int balance,
+    @JsonKey(name: "source_of_funds") String? sourceOfFunds,
+    @JsonKey(name: "estimated_annual_income") String? estimatedAnnualIncome,
+    @JsonKey(name: "id_document") String? idDocument,
+    @JsonKey(name: "id_document_type") String? idDocumentType,
+    String? signature,
+    @JsonKey(name: "proof_of_address") String? proofOfAddress,
+  });
 }
 
 /// @nodoc
@@ -113,119 +115,124 @@ class _$UserCopyWithImpl<$Res, $Val extends User>
     Object? signature = freezed,
     Object? proofOfAddress = freezed,
   }) {
-    return _then(_value.copyWith(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as int,
-      email: null == email
-          ? _value.email
-          : email // ignore: cast_nullable_to_non_nullable
-              as String,
-      phone: null == phone
-          ? _value.phone
-          : phone // ignore: cast_nullable_to_non_nullable
-              as String,
-      firstname: freezed == firstname
-          ? _value.firstname
-          : firstname // ignore: cast_nullable_to_non_nullable
-              as String?,
-      lastname: freezed == lastname
-          ? _value.lastname
-          : lastname // ignore: cast_nullable_to_non_nullable
-              as String?,
-      birthdate: freezed == birthdate
-          ? _value.birthdate
-          : birthdate // ignore: cast_nullable_to_non_nullable
-              as String?,
-      nationality: freezed == nationality
-          ? _value.nationality
-          : nationality // ignore: cast_nullable_to_non_nullable
-              as String?,
-      gender: freezed == gender
-          ? _value.gender
-          : gender // ignore: cast_nullable_to_non_nullable
-              as Gender?,
-      address1: freezed == address1
-          ? _value.address1
-          : address1 // ignore: cast_nullable_to_non_nullable
-              as String?,
-      city: freezed == city
-          ? _value.city
-          : city // ignore: cast_nullable_to_non_nullable
-              as String?,
-      state: freezed == state
-          ? _value.state
-          : state // ignore: cast_nullable_to_non_nullable
-              as String?,
-      country: freezed == country
-          ? _value.country
-          : country // ignore: cast_nullable_to_non_nullable
-              as String?,
-      zipcode: freezed == zipcode
-          ? _value.zipcode
-          : zipcode // ignore: cast_nullable_to_non_nullable
-              as int?,
-      balance: null == balance
-          ? _value.balance
-          : balance // ignore: cast_nullable_to_non_nullable
-              as int,
-      sourceOfFunds: freezed == sourceOfFunds
-          ? _value.sourceOfFunds
-          : sourceOfFunds // ignore: cast_nullable_to_non_nullable
-              as String?,
-      estimatedAnnualIncome: freezed == estimatedAnnualIncome
-          ? _value.estimatedAnnualIncome
-          : estimatedAnnualIncome // ignore: cast_nullable_to_non_nullable
-              as String?,
-      idDocument: freezed == idDocument
-          ? _value.idDocument
-          : idDocument // ignore: cast_nullable_to_non_nullable
-              as String?,
-      idDocumentType: freezed == idDocumentType
-          ? _value.idDocumentType
-          : idDocumentType // ignore: cast_nullable_to_non_nullable
-              as String?,
-      signature: freezed == signature
-          ? _value.signature
-          : signature // ignore: cast_nullable_to_non_nullable
-              as String?,
-      proofOfAddress: freezed == proofOfAddress
-          ? _value.proofOfAddress
-          : proofOfAddress // ignore: cast_nullable_to_non_nullable
-              as String?,
-    ) as $Val);
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as int,
+            email: null == email
+                ? _value.email
+                : email // ignore: cast_nullable_to_non_nullable
+                      as String,
+            phone: null == phone
+                ? _value.phone
+                : phone // ignore: cast_nullable_to_non_nullable
+                      as String,
+            firstname: freezed == firstname
+                ? _value.firstname
+                : firstname // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            lastname: freezed == lastname
+                ? _value.lastname
+                : lastname // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            birthdate: freezed == birthdate
+                ? _value.birthdate
+                : birthdate // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            nationality: freezed == nationality
+                ? _value.nationality
+                : nationality // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            gender: freezed == gender
+                ? _value.gender
+                : gender // ignore: cast_nullable_to_non_nullable
+                      as Gender?,
+            address1: freezed == address1
+                ? _value.address1
+                : address1 // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            city: freezed == city
+                ? _value.city
+                : city // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            state: freezed == state
+                ? _value.state
+                : state // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            country: freezed == country
+                ? _value.country
+                : country // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            zipcode: freezed == zipcode
+                ? _value.zipcode
+                : zipcode // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            balance: null == balance
+                ? _value.balance
+                : balance // ignore: cast_nullable_to_non_nullable
+                      as int,
+            sourceOfFunds: freezed == sourceOfFunds
+                ? _value.sourceOfFunds
+                : sourceOfFunds // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            estimatedAnnualIncome: freezed == estimatedAnnualIncome
+                ? _value.estimatedAnnualIncome
+                : estimatedAnnualIncome // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            idDocument: freezed == idDocument
+                ? _value.idDocument
+                : idDocument // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            idDocumentType: freezed == idDocumentType
+                ? _value.idDocumentType
+                : idDocumentType // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            signature: freezed == signature
+                ? _value.signature
+                : signature // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            proofOfAddress: freezed == proofOfAddress
+                ? _value.proofOfAddress
+                : proofOfAddress // ignore: cast_nullable_to_non_nullable
+                      as String?,
+          )
+          as $Val,
+    );
   }
 }
 
 /// @nodoc
 abstract class _$$UserImplCopyWith<$Res> implements $UserCopyWith<$Res> {
   factory _$$UserImplCopyWith(
-          _$UserImpl value, $Res Function(_$UserImpl) then) =
-      __$$UserImplCopyWithImpl<$Res>;
+    _$UserImpl value,
+    $Res Function(_$UserImpl) then,
+  ) = __$$UserImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call(
-      {int id,
-      String email,
-      String phone,
-      String? firstname,
-      String? lastname,
-      String? birthdate,
-      String? nationality,
-      Gender? gender,
-      String? address1,
-      String? city,
-      String? state,
-      String? country,
-      int? zipcode,
-      int balance,
-      @JsonKey(name: "source_of_funds") String? sourceOfFunds,
-      @JsonKey(name: "estimated_annual_income") String? estimatedAnnualIncome,
-      @JsonKey(name: "id_document") String? idDocument,
-      @JsonKey(name: "id_document_type") String? idDocumentType,
-      String? signature,
-      @JsonKey(name: "proof_of_address") String? proofOfAddress});
+  $Res call({
+    int id,
+    String email,
+    String phone,
+    String? firstname,
+    String? lastname,
+    String? birthdate,
+    String? nationality,
+    Gender? gender,
+    String? address1,
+    String? city,
+    String? state,
+    String? country,
+    int? zipcode,
+    int balance,
+    @JsonKey(name: "source_of_funds") String? sourceOfFunds,
+    @JsonKey(name: "estimated_annual_income") String? estimatedAnnualIncome,
+    @JsonKey(name: "id_document") String? idDocument,
+    @JsonKey(name: "id_document_type") String? idDocumentType,
+    String? signature,
+    @JsonKey(name: "proof_of_address") String? proofOfAddress,
+  });
 }
 
 /// @nodoc
@@ -233,7 +240,7 @@ class __$$UserImplCopyWithImpl<$Res>
     extends _$UserCopyWithImpl<$Res, _$UserImpl>
     implements _$$UserImplCopyWith<$Res> {
   __$$UserImplCopyWithImpl(_$UserImpl _value, $Res Function(_$UserImpl) _then)
-      : super(_value, _then);
+    : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
@@ -259,115 +266,118 @@ class __$$UserImplCopyWithImpl<$Res>
     Object? signature = freezed,
     Object? proofOfAddress = freezed,
   }) {
-    return _then(_$UserImpl(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as int,
-      email: null == email
-          ? _value.email
-          : email // ignore: cast_nullable_to_non_nullable
-              as String,
-      phone: null == phone
-          ? _value.phone
-          : phone // ignore: cast_nullable_to_non_nullable
-              as String,
-      firstname: freezed == firstname
-          ? _value.firstname
-          : firstname // ignore: cast_nullable_to_non_nullable
-              as String?,
-      lastname: freezed == lastname
-          ? _value.lastname
-          : lastname // ignore: cast_nullable_to_non_nullable
-              as String?,
-      birthdate: freezed == birthdate
-          ? _value.birthdate
-          : birthdate // ignore: cast_nullable_to_non_nullable
-              as String?,
-      nationality: freezed == nationality
-          ? _value.nationality
-          : nationality // ignore: cast_nullable_to_non_nullable
-              as String?,
-      gender: freezed == gender
-          ? _value.gender
-          : gender // ignore: cast_nullable_to_non_nullable
-              as Gender?,
-      address1: freezed == address1
-          ? _value.address1
-          : address1 // ignore: cast_nullable_to_non_nullable
-              as String?,
-      city: freezed == city
-          ? _value.city
-          : city // ignore: cast_nullable_to_non_nullable
-              as String?,
-      state: freezed == state
-          ? _value.state
-          : state // ignore: cast_nullable_to_non_nullable
-              as String?,
-      country: freezed == country
-          ? _value.country
-          : country // ignore: cast_nullable_to_non_nullable
-              as String?,
-      zipcode: freezed == zipcode
-          ? _value.zipcode
-          : zipcode // ignore: cast_nullable_to_non_nullable
-              as int?,
-      balance: null == balance
-          ? _value.balance
-          : balance // ignore: cast_nullable_to_non_nullable
-              as int,
-      sourceOfFunds: freezed == sourceOfFunds
-          ? _value.sourceOfFunds
-          : sourceOfFunds // ignore: cast_nullable_to_non_nullable
-              as String?,
-      estimatedAnnualIncome: freezed == estimatedAnnualIncome
-          ? _value.estimatedAnnualIncome
-          : estimatedAnnualIncome // ignore: cast_nullable_to_non_nullable
-              as String?,
-      idDocument: freezed == idDocument
-          ? _value.idDocument
-          : idDocument // ignore: cast_nullable_to_non_nullable
-              as String?,
-      idDocumentType: freezed == idDocumentType
-          ? _value.idDocumentType
-          : idDocumentType // ignore: cast_nullable_to_non_nullable
-              as String?,
-      signature: freezed == signature
-          ? _value.signature
-          : signature // ignore: cast_nullable_to_non_nullable
-              as String?,
-      proofOfAddress: freezed == proofOfAddress
-          ? _value.proofOfAddress
-          : proofOfAddress // ignore: cast_nullable_to_non_nullable
-              as String?,
-    ));
+    return _then(
+      _$UserImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as int,
+        email: null == email
+            ? _value.email
+            : email // ignore: cast_nullable_to_non_nullable
+                  as String,
+        phone: null == phone
+            ? _value.phone
+            : phone // ignore: cast_nullable_to_non_nullable
+                  as String,
+        firstname: freezed == firstname
+            ? _value.firstname
+            : firstname // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        lastname: freezed == lastname
+            ? _value.lastname
+            : lastname // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        birthdate: freezed == birthdate
+            ? _value.birthdate
+            : birthdate // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        nationality: freezed == nationality
+            ? _value.nationality
+            : nationality // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        gender: freezed == gender
+            ? _value.gender
+            : gender // ignore: cast_nullable_to_non_nullable
+                  as Gender?,
+        address1: freezed == address1
+            ? _value.address1
+            : address1 // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        city: freezed == city
+            ? _value.city
+            : city // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        state: freezed == state
+            ? _value.state
+            : state // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        country: freezed == country
+            ? _value.country
+            : country // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        zipcode: freezed == zipcode
+            ? _value.zipcode
+            : zipcode // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        balance: null == balance
+            ? _value.balance
+            : balance // ignore: cast_nullable_to_non_nullable
+                  as int,
+        sourceOfFunds: freezed == sourceOfFunds
+            ? _value.sourceOfFunds
+            : sourceOfFunds // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        estimatedAnnualIncome: freezed == estimatedAnnualIncome
+            ? _value.estimatedAnnualIncome
+            : estimatedAnnualIncome // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        idDocument: freezed == idDocument
+            ? _value.idDocument
+            : idDocument // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        idDocumentType: freezed == idDocumentType
+            ? _value.idDocumentType
+            : idDocumentType // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        signature: freezed == signature
+            ? _value.signature
+            : signature // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        proofOfAddress: freezed == proofOfAddress
+            ? _value.proofOfAddress
+            : proofOfAddress // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$UserImpl implements _User {
-  const _$UserImpl(
-      {required this.id,
-      required this.email,
-      required this.phone,
-      this.firstname,
-      this.lastname,
-      this.birthdate,
-      this.nationality,
-      this.gender,
-      this.address1,
-      this.city,
-      this.state,
-      this.country,
-      this.zipcode,
-      this.balance = 0,
-      @JsonKey(name: "source_of_funds") this.sourceOfFunds,
-      @JsonKey(name: "estimated_annual_income") this.estimatedAnnualIncome,
-      @JsonKey(name: "id_document") this.idDocument,
-      @JsonKey(name: "id_document_type") this.idDocumentType,
-      this.signature,
-      @JsonKey(name: "proof_of_address") this.proofOfAddress});
+  const _$UserImpl({
+    required this.id,
+    required this.email,
+    required this.phone,
+    this.firstname,
+    this.lastname,
+    this.birthdate,
+    this.nationality,
+    this.gender,
+    this.address1,
+    this.city,
+    this.state,
+    this.country,
+    this.zipcode,
+    this.balance = 0,
+    @JsonKey(name: "source_of_funds") this.sourceOfFunds,
+    @JsonKey(name: "estimated_annual_income") this.estimatedAnnualIncome,
+    @JsonKey(name: "id_document") this.idDocument,
+    @JsonKey(name: "id_document_type") this.idDocumentType,
+    this.signature,
+    @JsonKey(name: "proof_of_address") this.proofOfAddress,
+  });
 
   factory _$UserImpl.fromJson(Map<String, dynamic> json) =>
       _$$UserImplFromJson(json);
@@ -465,28 +475,28 @@ class _$UserImpl implements _User {
   @JsonKey(ignore: true)
   @override
   int get hashCode => Object.hashAll([
-        runtimeType,
-        id,
-        email,
-        phone,
-        firstname,
-        lastname,
-        birthdate,
-        nationality,
-        gender,
-        address1,
-        city,
-        state,
-        country,
-        zipcode,
-        balance,
-        sourceOfFunds,
-        estimatedAnnualIncome,
-        idDocument,
-        idDocumentType,
-        signature,
-        proofOfAddress
-      ]);
+    runtimeType,
+    id,
+    email,
+    phone,
+    firstname,
+    lastname,
+    birthdate,
+    nationality,
+    gender,
+    address1,
+    city,
+    state,
+    country,
+    zipcode,
+    balance,
+    sourceOfFunds,
+    estimatedAnnualIncome,
+    idDocument,
+    idDocumentType,
+    signature,
+    proofOfAddress,
+  ]);
 
   @JsonKey(ignore: true)
   @override
@@ -496,36 +506,34 @@ class _$UserImpl implements _User {
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$UserImplToJson(
-      this,
-    );
+    return _$$UserImplToJson(this);
   }
 }
 
 abstract class _User implements User {
-  const factory _User(
-          {required final int id,
-          required final String email,
-          required final String phone,
-          final String? firstname,
-          final String? lastname,
-          final String? birthdate,
-          final String? nationality,
-          final Gender? gender,
-          final String? address1,
-          final String? city,
-          final String? state,
-          final String? country,
-          final int? zipcode,
-          final int balance,
-          @JsonKey(name: "source_of_funds") final String? sourceOfFunds,
-          @JsonKey(name: "estimated_annual_income")
-          final String? estimatedAnnualIncome,
-          @JsonKey(name: "id_document") final String? idDocument,
-          @JsonKey(name: "id_document_type") final String? idDocumentType,
-          final String? signature,
-          @JsonKey(name: "proof_of_address") final String? proofOfAddress}) =
-      _$UserImpl;
+  const factory _User({
+    required final int id,
+    required final String email,
+    required final String phone,
+    final String? firstname,
+    final String? lastname,
+    final String? birthdate,
+    final String? nationality,
+    final Gender? gender,
+    final String? address1,
+    final String? city,
+    final String? state,
+    final String? country,
+    final int? zipcode,
+    final int balance,
+    @JsonKey(name: "source_of_funds") final String? sourceOfFunds,
+    @JsonKey(name: "estimated_annual_income")
+    final String? estimatedAnnualIncome,
+    @JsonKey(name: "id_document") final String? idDocument,
+    @JsonKey(name: "id_document_type") final String? idDocumentType,
+    final String? signature,
+    @JsonKey(name: "proof_of_address") final String? proofOfAddress,
+  }) = _$UserImpl;
 
   factory _User.fromJson(Map<String, dynamic> json) = _$UserImpl.fromJson;
 

@@ -1,6 +1,3 @@
-
-
-
 import 'dart:io';
 
 import 'package:flutter/cupertino.dart';
@@ -13,21 +10,20 @@ import 'package:tourist/services/wallet_service.dart';
 import '../models/app_exception.dart';
 import '../utils/toast_utils.dart';
 
-class WalletNotifier extends ChangeNotifier{
+class WalletNotifier extends ChangeNotifier {
   final _walletService = GetIt.I.get<WalletService>();
 
   bool _hasError = false;
   bool _isLoading = false;
   List<ProductModel> _products = [];
   List<RestaurantServiceModel> _services = [];
-  TransactionReceipt? _transactionReceipt=null;
+  TransactionReceipt? _transactionReceipt = null;
 
   bool get hasError => _hasError;
   bool get isLoading => _isLoading;
   List<ProductModel> get products => _products;
   List<RestaurantServiceModel> get services => _services;
-  TransactionReceipt? get transactionReceipt=>_transactionReceipt;
-
+  TransactionReceipt? get transactionReceipt => _transactionReceipt;
 
   Future<void> getProducts(String filter) async {
     try {
@@ -50,7 +46,6 @@ class WalletNotifier extends ChangeNotifier{
     }
   }
 
-
   Future<void> getServices(String filter) async {
     try {
       _hasError = false;
@@ -72,7 +67,6 @@ class WalletNotifier extends ChangeNotifier{
     }
   }
 
-
   Future<void> getTransactionReceipt(int txnId) async {
     try {
       _hasError = false;
@@ -80,8 +74,6 @@ class WalletNotifier extends ChangeNotifier{
       notifyListeners();
       _transactionReceipt = await _walletService.getTransactionReceipt(txnId);
     } catch (e) {
-      print("Error in parsing");
-      print(e.toString());
       _hasError = true;
       ToastUtils.show(
         e is SocketException

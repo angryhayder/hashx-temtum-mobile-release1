@@ -28,7 +28,10 @@ class CustomSearchBarWithBack extends StatelessWidget {
       child: Row(
         children: [
           IconButton(
-            icon: const Icon(Icons.arrow_back_rounded, color: Constants.colorBlack),
+            icon: const Icon(
+              Icons.arrow_back_rounded,
+              color: Constants.colorBlack,
+            ),
             onPressed: onBack ?? () => Navigator.pop(context),
             splashRadius: 24,
           ),

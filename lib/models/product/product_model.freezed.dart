@@ -12,7 +12,8 @@ part of 'product_model.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
 
 ProductModel _$ProductModelFromJson(Map<String, dynamic> json) {
   return _ProductModel.fromJson(json);
@@ -42,22 +43,24 @@ mixin _$ProductModel {
 /// @nodoc
 abstract class $ProductModelCopyWith<$Res> {
   factory $ProductModelCopyWith(
-          ProductModel value, $Res Function(ProductModel) then) =
-      _$ProductModelCopyWithImpl<$Res, ProductModel>;
+    ProductModel value,
+    $Res Function(ProductModel) then,
+  ) = _$ProductModelCopyWithImpl<$Res, ProductModel>;
   @useResult
-  $Res call(
-      {int id,
-      int? merchant_id,
-      String name,
-      String description,
-      String category,
-      double pricing,
-      List<String> images,
-      bool is_favorite,
-      double rating,
-      bool has_discount,
-      String discount_type,
-      double discount_amount});
+  $Res call({
+    int id,
+    int? merchant_id,
+    String name,
+    String description,
+    String category,
+    double pricing,
+    List<String> images,
+    bool is_favorite,
+    double rating,
+    bool has_discount,
+    String discount_type,
+    double discount_amount,
+  });
 }
 
 /// @nodoc
@@ -86,56 +89,59 @@ class _$ProductModelCopyWithImpl<$Res, $Val extends ProductModel>
     Object? discount_type = null,
     Object? discount_amount = null,
   }) {
-    return _then(_value.copyWith(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as int,
-      merchant_id: freezed == merchant_id
-          ? _value.merchant_id
-          : merchant_id // ignore: cast_nullable_to_non_nullable
-              as int?,
-      name: null == name
-          ? _value.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String,
-      description: null == description
-          ? _value.description
-          : description // ignore: cast_nullable_to_non_nullable
-              as String,
-      category: null == category
-          ? _value.category
-          : category // ignore: cast_nullable_to_non_nullable
-              as String,
-      pricing: null == pricing
-          ? _value.pricing
-          : pricing // ignore: cast_nullable_to_non_nullable
-              as double,
-      images: null == images
-          ? _value.images
-          : images // ignore: cast_nullable_to_non_nullable
-              as List<String>,
-      is_favorite: null == is_favorite
-          ? _value.is_favorite
-          : is_favorite // ignore: cast_nullable_to_non_nullable
-              as bool,
-      rating: null == rating
-          ? _value.rating
-          : rating // ignore: cast_nullable_to_non_nullable
-              as double,
-      has_discount: null == has_discount
-          ? _value.has_discount
-          : has_discount // ignore: cast_nullable_to_non_nullable
-              as bool,
-      discount_type: null == discount_type
-          ? _value.discount_type
-          : discount_type // ignore: cast_nullable_to_non_nullable
-              as String,
-      discount_amount: null == discount_amount
-          ? _value.discount_amount
-          : discount_amount // ignore: cast_nullable_to_non_nullable
-              as double,
-    ) as $Val);
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as int,
+            merchant_id: freezed == merchant_id
+                ? _value.merchant_id
+                : merchant_id // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            description: null == description
+                ? _value.description
+                : description // ignore: cast_nullable_to_non_nullable
+                      as String,
+            category: null == category
+                ? _value.category
+                : category // ignore: cast_nullable_to_non_nullable
+                      as String,
+            pricing: null == pricing
+                ? _value.pricing
+                : pricing // ignore: cast_nullable_to_non_nullable
+                      as double,
+            images: null == images
+                ? _value.images
+                : images // ignore: cast_nullable_to_non_nullable
+                      as List<String>,
+            is_favorite: null == is_favorite
+                ? _value.is_favorite
+                : is_favorite // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            rating: null == rating
+                ? _value.rating
+                : rating // ignore: cast_nullable_to_non_nullable
+                      as double,
+            has_discount: null == has_discount
+                ? _value.has_discount
+                : has_discount // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            discount_type: null == discount_type
+                ? _value.discount_type
+                : discount_type // ignore: cast_nullable_to_non_nullable
+                      as String,
+            discount_amount: null == discount_amount
+                ? _value.discount_amount
+                : discount_amount // ignore: cast_nullable_to_non_nullable
+                      as double,
+          )
+          as $Val,
+    );
   }
 }
 
@@ -143,23 +149,25 @@ class _$ProductModelCopyWithImpl<$Res, $Val extends ProductModel>
 abstract class _$$ProductModelImplCopyWith<$Res>
     implements $ProductModelCopyWith<$Res> {
   factory _$$ProductModelImplCopyWith(
-          _$ProductModelImpl value, $Res Function(_$ProductModelImpl) then) =
-      __$$ProductModelImplCopyWithImpl<$Res>;
+    _$ProductModelImpl value,
+    $Res Function(_$ProductModelImpl) then,
+  ) = __$$ProductModelImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call(
-      {int id,
-      int? merchant_id,
-      String name,
-      String description,
-      String category,
-      double pricing,
-      List<String> images,
-      bool is_favorite,
-      double rating,
-      bool has_discount,
-      String discount_type,
-      double discount_amount});
+  $Res call({
+    int id,
+    int? merchant_id,
+    String name,
+    String description,
+    String category,
+    double pricing,
+    List<String> images,
+    bool is_favorite,
+    double rating,
+    bool has_discount,
+    String discount_type,
+    double discount_amount,
+  });
 }
 
 /// @nodoc
@@ -167,8 +175,9 @@ class __$$ProductModelImplCopyWithImpl<$Res>
     extends _$ProductModelCopyWithImpl<$Res, _$ProductModelImpl>
     implements _$$ProductModelImplCopyWith<$Res> {
   __$$ProductModelImplCopyWithImpl(
-      _$ProductModelImpl _value, $Res Function(_$ProductModelImpl) _then)
-      : super(_value, _then);
+    _$ProductModelImpl _value,
+    $Res Function(_$ProductModelImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
@@ -186,76 +195,78 @@ class __$$ProductModelImplCopyWithImpl<$Res>
     Object? discount_type = null,
     Object? discount_amount = null,
   }) {
-    return _then(_$ProductModelImpl(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as int,
-      merchant_id: freezed == merchant_id
-          ? _value.merchant_id
-          : merchant_id // ignore: cast_nullable_to_non_nullable
-              as int?,
-      name: null == name
-          ? _value.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String,
-      description: null == description
-          ? _value.description
-          : description // ignore: cast_nullable_to_non_nullable
-              as String,
-      category: null == category
-          ? _value.category
-          : category // ignore: cast_nullable_to_non_nullable
-              as String,
-      pricing: null == pricing
-          ? _value.pricing
-          : pricing // ignore: cast_nullable_to_non_nullable
-              as double,
-      images: null == images
-          ? _value._images
-          : images // ignore: cast_nullable_to_non_nullable
-              as List<String>,
-      is_favorite: null == is_favorite
-          ? _value.is_favorite
-          : is_favorite // ignore: cast_nullable_to_non_nullable
-              as bool,
-      rating: null == rating
-          ? _value.rating
-          : rating // ignore: cast_nullable_to_non_nullable
-              as double,
-      has_discount: null == has_discount
-          ? _value.has_discount
-          : has_discount // ignore: cast_nullable_to_non_nullable
-              as bool,
-      discount_type: null == discount_type
-          ? _value.discount_type
-          : discount_type // ignore: cast_nullable_to_non_nullable
-              as String,
-      discount_amount: null == discount_amount
-          ? _value.discount_amount
-          : discount_amount // ignore: cast_nullable_to_non_nullable
-              as double,
-    ));
+    return _then(
+      _$ProductModelImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as int,
+        merchant_id: freezed == merchant_id
+            ? _value.merchant_id
+            : merchant_id // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        description: null == description
+            ? _value.description
+            : description // ignore: cast_nullable_to_non_nullable
+                  as String,
+        category: null == category
+            ? _value.category
+            : category // ignore: cast_nullable_to_non_nullable
+                  as String,
+        pricing: null == pricing
+            ? _value.pricing
+            : pricing // ignore: cast_nullable_to_non_nullable
+                  as double,
+        images: null == images
+            ? _value._images
+            : images // ignore: cast_nullable_to_non_nullable
+                  as List<String>,
+        is_favorite: null == is_favorite
+            ? _value.is_favorite
+            : is_favorite // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        rating: null == rating
+            ? _value.rating
+            : rating // ignore: cast_nullable_to_non_nullable
+                  as double,
+        has_discount: null == has_discount
+            ? _value.has_discount
+            : has_discount // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        discount_type: null == discount_type
+            ? _value.discount_type
+            : discount_type // ignore: cast_nullable_to_non_nullable
+                  as String,
+        discount_amount: null == discount_amount
+            ? _value.discount_amount
+            : discount_amount // ignore: cast_nullable_to_non_nullable
+                  as double,
+      ),
+    );
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$ProductModelImpl implements _ProductModel {
-  const _$ProductModelImpl(
-      {required this.id,
-      this.merchant_id,
-      this.name = "",
-      this.description = "",
-      this.category = "",
-      this.pricing = 0.0,
-      final List<String> images = const [],
-      this.is_favorite = false,
-      this.rating = 0.0,
-      this.has_discount = false,
-      this.discount_type = "",
-      this.discount_amount = 0.0})
-      : _images = images;
+  const _$ProductModelImpl({
+    required this.id,
+    this.merchant_id,
+    this.name = "",
+    this.description = "",
+    this.category = "",
+    this.pricing = 0.0,
+    final List<String> images = const [],
+    this.is_favorite = false,
+    this.rating = 0.0,
+    this.has_discount = false,
+    this.discount_type = "",
+    this.discount_amount = 0.0,
+  }) : _images = images;
 
   factory _$ProductModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$ProductModelImplFromJson(json);
@@ -335,19 +346,20 @@ class _$ProductModelImpl implements _ProductModel {
   @JsonKey(ignore: true)
   @override
   int get hashCode => Object.hash(
-      runtimeType,
-      id,
-      merchant_id,
-      name,
-      description,
-      category,
-      pricing,
-      const DeepCollectionEquality().hash(_images),
-      is_favorite,
-      rating,
-      has_discount,
-      discount_type,
-      discount_amount);
+    runtimeType,
+    id,
+    merchant_id,
+    name,
+    description,
+    category,
+    pricing,
+    const DeepCollectionEquality().hash(_images),
+    is_favorite,
+    rating,
+    has_discount,
+    discount_type,
+    discount_amount,
+  );
 
   @JsonKey(ignore: true)
   @override
@@ -357,26 +369,25 @@ class _$ProductModelImpl implements _ProductModel {
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$ProductModelImplToJson(
-      this,
-    );
+    return _$$ProductModelImplToJson(this);
   }
 }
 
 abstract class _ProductModel implements ProductModel {
-  const factory _ProductModel(
-      {required final int id,
-      final int? merchant_id,
-      final String name,
-      final String description,
-      final String category,
-      final double pricing,
-      final List<String> images,
-      final bool is_favorite,
-      final double rating,
-      final bool has_discount,
-      final String discount_type,
-      final double discount_amount}) = _$ProductModelImpl;
+  const factory _ProductModel({
+    required final int id,
+    final int? merchant_id,
+    final String name,
+    final String description,
+    final String category,
+    final double pricing,
+    final List<String> images,
+    final bool is_favorite,
+    final double rating,
+    final bool has_discount,
+    final String discount_type,
+    final double discount_amount,
+  }) = _$ProductModelImpl;
 
   factory _ProductModel.fromJson(Map<String, dynamic> json) =
       _$ProductModelImpl.fromJson;

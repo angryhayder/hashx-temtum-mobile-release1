@@ -1,6 +1,3 @@
-
-
-
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:tourist/models/restaurant_service_model/restaurant_service_model.dart';
 

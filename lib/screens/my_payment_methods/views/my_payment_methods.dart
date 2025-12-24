@@ -15,8 +15,11 @@ class MyPaymentMethods extends StatefulWidget {
 
   final MyPaymentMethodsAction action;
   final String? amount;
-  const MyPaymentMethods(
-      {super.key, this.action = MyPaymentMethodsAction.pay, this.amount});
+  const MyPaymentMethods({
+    super.key,
+    this.action = MyPaymentMethodsAction.pay,
+    this.amount,
+  });
 
   @override
   State<MyPaymentMethods> createState() => _MyPaymentMethodsState();
@@ -54,10 +57,7 @@ class _MyPaymentMethodsState extends State<MyPaymentMethods> {
                   Icons.keyboard_arrow_left_outlined,
                   color: Constants.colorWhite,
                 ),
-                Text(
-                  "Back",
-                  style: TextStyle(color: Constants.colorWhite),
-                )
+                Text("Back", style: TextStyle(color: Constants.colorWhite)),
               ],
             ),
           ),
@@ -67,7 +67,7 @@ class _MyPaymentMethodsState extends State<MyPaymentMethods> {
             icon: const Icon(Icons.add, size: 22, color: Colors.white),
             onPressed: () =>
                 context.read<PaymentMethodsNotifier>().addCard(context),
-          )
+          ),
         ],
       ),
       body: Stack(
@@ -78,44 +78,43 @@ class _MyPaymentMethodsState extends State<MyPaymentMethods> {
                 child: paymentMethodsNotifier.hasError
                     ? ErrorScreen(onReload: () => paymentMethodsNotifier.load())
                     : paymentMethodsNotifier.isLoading
-                        ? Center(
-                            child: SizedBox(
-                                height: 100,
-                                child: Lottie.asset(
-                                    "assets/images/progress.json")),
-                          )
-                        : RefreshIndicator(
-                            onRefresh: paymentMethodsNotifier.load,
-                            child: ListView.builder(
-                              physics: const AlwaysScrollableScrollPhysics(),
-                              padding: EdgeInsets.only(
-                                  top: 20,
-                                  bottom:
-                                      MediaQuery.of(context).padding.bottom +
-                                          100),
-                              itemBuilder: (context, position) {
-                                return DebitCard(
-                                  index: position,
-                                  id: paymentMethods[position].id,
-                                  lastDigit: paymentMethods[position].last4,
-                                  onPressed: () {
-                                    if (widget.action ==
-                                        MyPaymentMethodsAction.pay) {
-                                      setState(() {
-                                        selectedCard = paymentMethods[position];
-                                      });
-                                    }
-                                  },
-                                  isSelected: widget.action ==
-                                          MyPaymentMethodsAction.pay
-                                      ? selectedCard == paymentMethods[position]
-                                      : null,
-                                );
-                              },
-                              // itemCount: 3,
-                              itemCount: paymentMethods.length,
-                            ),
+                    ? Center(
+                        child: SizedBox(
+                          height: 100,
+                          child: Lottie.asset("assets/images/progress.json"),
+                        ),
+                      )
+                    : RefreshIndicator(
+                        onRefresh: paymentMethodsNotifier.load,
+                        child: ListView.builder(
+                          physics: const AlwaysScrollableScrollPhysics(),
+                          padding: EdgeInsets.only(
+                            top: 20,
+                            bottom: MediaQuery.of(context).padding.bottom + 100,
                           ),
+                          itemBuilder: (context, position) {
+                            return DebitCard(
+                              index: position,
+                              id: paymentMethods[position].id,
+                              lastDigit: paymentMethods[position].last4,
+                              onPressed: () {
+                                if (widget.action ==
+                                    MyPaymentMethodsAction.pay) {
+                                  setState(() {
+                                    selectedCard = paymentMethods[position];
+                                  });
+                                }
+                              },
+                              isSelected:
+                                  widget.action == MyPaymentMethodsAction.pay
+                                  ? selectedCard == paymentMethods[position]
+                                  : null,
+                            );
+                          },
+                          // itemCount: 3,
+                          itemCount: paymentMethods.length,
+                        ),
+                      ),
               ),
             ],
           ),
@@ -127,14 +126,16 @@ class _MyPaymentMethodsState extends State<MyPaymentMethods> {
               child: SafeArea(
                 top: false,
                 child: Container(
-                  margin:
-                      const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                  margin: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 10,
+                  ),
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(15),
                     color: themeModel.secondaryColor,
                     boxShadow: [
-                      BoxShadow(color: themeModel.shadowColor, blurRadius: 10)
+                      BoxShadow(color: themeModel.shadowColor, blurRadius: 10),
                     ],
                   ),
                   child: Row(

@@ -12,24 +12,32 @@ import '../../restaurant/views/restaurant_service_screen.dart';
 
 class ServiceCard extends StatelessWidget {
   final ExploreServiceModel exploreServiceModel;
-  const ServiceCard({
-    super.key,
-    required this.exploreServiceModel
-  });
+  const ServiceCard({super.key, required this.exploreServiceModel});
 
   @override
   Widget build(BuildContext context) {
     final themeModel = context.watch<ThemeModel>();
     final exploreProvider = context.watch<ExploreProvider>();
     return Bounce(
-      onPressed: (){
-        if(exploreServiceModel.businessNature=="shop"){
-          Navigator.of(context,rootNavigator: true).pushNamed(ProductsScreen.routeName,arguments: {
-            'serviceId': exploreServiceModel.id,
-            'shopName': exploreProvider.selectedServiceIndex==0? exploreServiceModel.shopName:exploreServiceModel.shopName,
-          });
-        }else{
-          Navigator.of(context,rootNavigator: true).pushNamed(RestaurantServiceScreen.routeName, arguments: {'merchantId': exploreServiceModel.id,'merchantName': exploreServiceModel.shopName},);
+      onPressed: () {
+        if (exploreServiceModel.businessNature == "shop") {
+          Navigator.of(context, rootNavigator: true).pushNamed(
+            ProductsScreen.routeName,
+            arguments: {
+              'serviceId': exploreServiceModel.id,
+              'shopName': exploreProvider.selectedServiceIndex == 0
+                  ? exploreServiceModel.shopName
+                  : exploreServiceModel.shopName,
+            },
+          );
+        } else {
+          Navigator.of(context, rootNavigator: true).pushNamed(
+            RestaurantServiceScreen.routeName,
+            arguments: {
+              'merchantId': exploreServiceModel.id,
+              'merchantName': exploreServiceModel.shopName,
+            },
+          );
         }
       },
       child: Container(
@@ -49,12 +57,14 @@ class ServiceCard extends StatelessWidget {
                   imageUrl: exploreServiceModel.shopImage,
                   fit: BoxFit.cover,
                   width: double.maxFinite,
-                  placeholder: (context, url) => const Center(child: CircularProgressIndicator(strokeWidth: 2)),
+                  placeholder: (context, url) => const Center(
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  ),
                   errorWidget: (context, url, error) => const Icon(Icons.error),
                 ),
               ),
             ),
-            const SizedBox(height: 24,),
+            const SizedBox(height: 24),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12.0),
               child: Row(
@@ -63,17 +73,27 @@ class ServiceCard extends StatelessWidget {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(exploreServiceModel.shopName, style: themeModel.theme.textTheme.displaySmall),
+                      Text(
+                        exploreServiceModel.shopName,
+                        style: themeModel.theme.textTheme.displaySmall,
+                      ),
                       const SizedBox(height: 4),
-                      Text(exploreServiceModel.businessNature,style: themeModel.theme.textTheme.bodySmall,),
+                      Text(
+                        exploreServiceModel.businessNature,
+                        style: themeModel.theme.textTheme.bodySmall,
+                      ),
                     ],
                   ),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
-                      Text("2Km",style: themeModel.theme.textTheme.bodyMedium,),
+                      Text("2Km", style: themeModel.theme.textTheme.bodyMedium),
                       const SizedBox(width: 4),
-                      Icon(Icons.directions,color: Constants.colorPrimaryDark,size: 32,)
+                      Icon(
+                        Icons.directions,
+                        color: Constants.colorPrimaryDark,
+                        size: 32,
+                      ),
                     ],
                   ),
                 ],

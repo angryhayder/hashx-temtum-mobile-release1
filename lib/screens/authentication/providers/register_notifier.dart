@@ -27,7 +27,10 @@ class RegisterNotifier with ChangeNotifier {
       await auth.register(email: email, phone: phone, password: password);
       ToastUtils.show("User registered successfully!");
       if (context.mounted) {
-        Navigator.of(context,rootNavigator: true).pushReplacementNamed(KycScreen.routeName);
+        Navigator.of(
+          context,
+          rootNavigator: true,
+        ).pushReplacementNamed(KycScreen.routeName);
       }
     } catch (e) {
       print(e.toString());
@@ -35,8 +38,8 @@ class RegisterNotifier with ChangeNotifier {
         e is SocketException
             ? "Unable to reach the server. Check your internet connection!"
             : e is AppException
-                ? e.message
-                : "Unknown error!",
+            ? e.message
+            : "Unknown error!",
       );
     } finally {
       _isLoading = false;

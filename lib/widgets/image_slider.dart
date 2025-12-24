@@ -1,5 +1,4 @@
 import 'package:carousel_slider/carousel_slider.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:tourist/utils/constants.dart';
 import 'package:tourist/utils/safe_net_image.dart';
@@ -20,8 +19,6 @@ class _CustomImageCarouselState extends State<CustomImageCarousel> {
   @override
   void initState() {
     super.initState();
-    print("Size "+widget.imageUrls.length.toString());
-    print(widget.imageUrls.toString());
   }
 
   @override
@@ -45,11 +42,12 @@ class _CustomImageCarouselState extends State<CustomImageCarousel> {
           itemBuilder: (context, index, realIndex) {
             return ClipRRect(
               borderRadius: const BorderRadius.all(Radius.circular(12)),
-              child: SafeNetImage(widget.imageUrls[index],
+              child: SafeNetImage(
+                widget.imageUrls[index],
                 fit: BoxFit.cover,
                 width: double.infinity,
-                placeholder:  const Center(child: CircularProgressIndicator()),
-                error:  const Icon(Icons.error),
+                placeholder: const Center(child: CircularProgressIndicator()),
+                error: const Icon(Icons.error),
               ),
             );
           },
@@ -59,8 +57,11 @@ class _CustomImageCarouselState extends State<CustomImageCarousel> {
           bottom: 0,
           left: 8,
           child: RoundedIconButton(
-            const Icon(Icons.arrow_back_ios_outlined, color: Constants.colorBlack),
-                () => _controller.previousPage(),
+            const Icon(
+              Icons.arrow_back_ios_outlined,
+              color: Constants.colorBlack,
+            ),
+            () => _controller.previousPage(),
           ),
         ),
         Positioned(
@@ -68,8 +69,11 @@ class _CustomImageCarouselState extends State<CustomImageCarousel> {
           bottom: 0,
           right: 8,
           child: RoundedIconButton(
-            const Icon(Icons.arrow_forward_ios_outlined, color: Constants.colorBlack),
-                () => _controller.nextPage(),
+            const Icon(
+              Icons.arrow_forward_ios_outlined,
+              color: Constants.colorBlack,
+            ),
+            () => _controller.nextPage(),
           ),
         ),
       ],

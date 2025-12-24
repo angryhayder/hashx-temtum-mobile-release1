@@ -11,13 +11,17 @@ _$MerchantModelImpl _$$MerchantModelImplFromJson(Map<String, dynamic> json) =>
       id: (json['id'] as num).toInt(),
       shop_front_image: json['shop_front_image'] as String,
       shop_name: json['shop_name'] as String,
-      products: (json['products'] as List<dynamic>?)
+      products:
+          (json['products'] as List<dynamic>?)
               ?.map((e) => ProductModel.fromJson(e as Map<String, dynamic>))
               .toList() ??
           const [],
-      services: (json['services'] as List<dynamic>?)
-              ?.map((e) =>
-                  RestaurantServiceModel.fromJson(e as Map<String, dynamic>))
+      services:
+          (json['services'] as List<dynamic>?)
+              ?.map(
+                (e) =>
+                    RestaurantServiceModel.fromJson(e as Map<String, dynamic>),
+              )
               .toList() ??
           const [],
       business_nature: json['business_nature'] as String,

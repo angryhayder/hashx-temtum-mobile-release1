@@ -55,16 +55,25 @@ class KycNotifier with ChangeNotifier {
     super.dispose();
   }
 
-  void goToNextPage() => controller.nextPage(duration: const Duration(milliseconds: 200), curve: Curves.ease);
+  void goToNextPage() => controller.nextPage(
+    duration: const Duration(milliseconds: 200),
+    curve: Curves.ease,
+  );
 
-  void goToPreviousPage() => controller.previousPage(duration: const Duration(milliseconds: 200), curve: Curves.ease);
+  void goToPreviousPage() => controller.previousPage(
+    duration: const Duration(milliseconds: 200),
+    curve: Curves.ease,
+  );
 
   void setPersonalInformation(PersonalInformation personalInformation) {
     this.personalInformation = personalInformation;
     goToNextPage();
   }
 
-  void setAddressInformation(AddressInformation addressInformation, PlatformFile? proofOfAddress) {
+  void setAddressInformation(
+    AddressInformation addressInformation,
+    PlatformFile? proofOfAddress,
+  ) {
     this.addressInformation = addressInformation;
     this.proofOfAddress = proofOfAddress;
     goToNextPage();
@@ -85,7 +94,10 @@ class KycNotifier with ChangeNotifier {
     goToNextPage();
   }
 
-  void setSignatureInformation(SignatureInformation signatureInformation, Uint8List signature) {
+  void setSignatureInformation(
+    SignatureInformation signatureInformation,
+    Uint8List signature,
+  ) {
     this.signatureInformation = signatureInformation;
     this.signature = signature;
   }

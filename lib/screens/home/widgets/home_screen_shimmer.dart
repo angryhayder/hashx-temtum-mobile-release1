@@ -30,16 +30,8 @@ class HomeScreenShimmer extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Container(
-          width: 150,
-          height: 24,
-          color: Colors.white,
-        ),
-        Container(
-          width: 24,
-          height: 24,
-          color: Colors.white,
-        ),
+        Container(width: 150, height: 24, color: Colors.white),
+        Container(width: 24, height: 24, color: Colors.white),
       ],
     );
   }
@@ -65,23 +57,11 @@ class HomeScreenShimmer extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 8),
-                Container(
-                  width: 150,
-                  height: 16,
-                  color: Colors.white,
-                ),
+                Container(width: 150, height: 16, color: Colors.white),
                 const SizedBox(height: 4),
-                Container(
-                  width: 100,
-                  height: 12,
-                  color: Colors.white,
-                ),
+                Container(width: 100, height: 12, color: Colors.white),
                 const SizedBox(height: 4),
-                Container(
-                  width: 180,
-                  height: 12,
-                  color: Colors.white,
-                ),
+                Container(width: 180, height: 12, color: Colors.white),
               ],
             ),
           );
@@ -107,25 +87,13 @@ class HomeScreenShimmer extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
-                width: 180,
-                height: 18,
-                color: Colors.white,
-              ),
+              Container(width: 180, height: 18, color: Colors.white),
               const SizedBox(height: 8),
-              Container(
-                width: 120,
-                height: 12,
-                color: Colors.white,
-              ),
+              Container(width: 120, height: 12, color: Colors.white),
             ],
           ),
         ),
-        Container(
-          width: 24,
-          height: 24,
-          color: Colors.white,
-        ),
+        Container(width: 24, height: 24, color: Colors.white),
       ],
     );
   }
@@ -167,23 +135,11 @@ class HomeScreenShimmer extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 8),
-                Container(
-                  width: 120,
-                  height: 16,
-                  color: Colors.white,
-                ),
+                Container(width: 120, height: 16, color: Colors.white),
                 const SizedBox(height: 4),
-                Container(
-                  width: 100,
-                  height: 12,
-                  color: Colors.white,
-                ),
+                Container(width: 100, height: 12, color: Colors.white),
                 const SizedBox(height: 4),
-                Container(
-                  width: 140,
-                  height: 12,
-                  color: Colors.white,
-                ),
+                Container(width: 140, height: 12, color: Colors.white),
               ],
             ),
           );

@@ -1,6 +1,3 @@
-
-
-
 import 'package:tourist/models/variant_model.dart';
 
 class VariantTypeModel{

@@ -1,7 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 import 'package:tourist/common/theme_model.dart';
 import 'package:tourist/screens/authentication/providers/register_notifier.dart';
@@ -18,9 +17,9 @@ class RegisterScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ChangeNotifierProvider(
-        create: (context) => RegisterNotifier(),
-        child: const _RegisterScreen(),
-      );
+    create: (context) => RegisterNotifier(),
+    child: const _RegisterScreen(),
+  );
 }
 
 class _RegisterScreen extends StatefulWidget {
@@ -83,7 +82,8 @@ class _RegisterScreenState extends State<_RegisterScreen> {
 
     final bool isLoading = registerNotifier.isLoading;
 
-    final bool hasFocus = phoneFocus.hasFocus || emailFocus.hasFocus || passwordFocus.hasFocus;
+    final bool hasFocus =
+        phoneFocus.hasFocus || emailFocus.hasFocus || passwordFocus.hasFocus;
 
     final height = MediaQuery.of(context).size.height;
 
@@ -100,7 +100,9 @@ class _RegisterScreenState extends State<_RegisterScreen> {
                   padding: const EdgeInsets.symmetric(vertical: 10),
                   child: Text(
                     "Create Account!",
-                    style: themeModel.theme.textTheme.displayLarge?.copyWith(color: themeModel.accentColor),
+                    style: themeModel.theme.textTheme.displayLarge?.copyWith(
+                      color: themeModel.accentColor,
+                    ),
                   ),
                 ),
                 Expanded(
@@ -113,36 +115,45 @@ class _RegisterScreenState extends State<_RegisterScreen> {
                         child: hasFocus
                             ? const SizedBox()
                             : SizedBox(
-                              height: MediaQuery.of(context).size.height*0.4,
-                              child: Stack(
-                                                        children: [
-                              Positioned.fill( // fills entire parent SizedBox
-                                child: Container(
-                                  decoration: const BoxDecoration(
-                                    image: DecorationImage(
-                                      image: AssetImage("assets/images/pattern_lagoon_blue.png"),
-                                      repeat: ImageRepeat.repeat,
+                                height:
+                                    MediaQuery.of(context).size.height * 0.4,
+                                child: Stack(
+                                  children: [
+                                    Positioned.fill(
+                                      // fills entire parent SizedBox
+                                      child: Container(
+                                        decoration: const BoxDecoration(
+                                          image: DecorationImage(
+                                            image: AssetImage(
+                                              "assets/images/pattern_lagoon_blue.png",
+                                            ),
+                                            repeat: ImageRepeat.repeat,
+                                          ),
+                                        ),
+                                      ),
                                     ),
-                                  ),
+                                    Align(
+                                      alignment: Alignment.center,
+                                      child: Image.asset(
+                                        "assets/images/register.png",
+                                        fit: BoxFit.cover,
+                                        height:
+                                            MediaQuery.of(context).size.height *
+                                                0.45 +
+                                            1, // add 1px
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ),
-                              Align(
-                                alignment: Alignment.center,
-                                child: Image.asset(
-                                  "assets/images/register.png",
-                                  fit: BoxFit.cover,
-                                  height: MediaQuery.of(context).size.height * 0.45 + 1, // add 1px
-                                ),
-                              ),
-                                                        ],
-                                                      ),
-                            ),
                       ),
                       Expanded(
                         child: Container(
                           decoration: BoxDecoration(
                             color: themeModel.secondBackgroundColor,
-                            borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+                            borderRadius: const BorderRadius.vertical(
+                              top: Radius.circular(20),
+                            ),
                           ),
                           child: SingleChildScrollView(
                             physics: const BouncingScrollPhysics(),
@@ -155,40 +166,46 @@ class _RegisterScreenState extends State<_RegisterScreen> {
                                   controller: phoneController,
                                   textCapitalization: TextCapitalization.words,
                                   textInputAction: TextInputAction.next,
-                                  keyboardType: const TextInputType.numberWithOptions(),
+                                  keyboardType:
+                                      const TextInputType.numberWithOptions(),
                                   labelText: "Phone number",
                                   inputFormatters: [
-                                    TextInputFormatter.withFunction(
-                                      (oldValue, newValue) {
-                                        final newText = newValue.text;
+                                    TextInputFormatter.withFunction((
+                                      oldValue,
+                                      newValue,
+                                    ) {
+                                      final newText = newValue.text;
 
-                                        if (newText.isEmpty) {
-                                          return newValue;
-                                        } else if (newText[0] != "+") {
-                                          if (int.tryParse(newText[0]) != null) {
-                                            return TextEditingValue(
-                                              text: "+${int.parse(newText[0])}",
-                                              
-                                            );
-                                          }
-
-                                          return oldValue;
-                                        } else if (int.tryParse(newText.replaceFirst("+", "0")) != null) {
-                                          return newValue;
-                                        } else {
-                                          return oldValue;
+                                      if (newText.isEmpty) {
+                                        return newValue;
+                                      } else if (newText[0] != "+") {
+                                        if (int.tryParse(newText[0]) != null) {
+                                          return TextEditingValue(
+                                            text: "+${int.parse(newText[0])}",
+                                          );
                                         }
-                                      },
-                                    ),
+
+                                        return oldValue;
+                                      } else if (int.tryParse(
+                                            newText.replaceFirst("+", "0"),
+                                          ) !=
+                                          null) {
+                                        return newValue;
+                                      } else {
+                                        return oldValue;
+                                      }
+                                    }),
                                   ],
                                   validator: (name) {
-                                    if (name != null && name.length >= 2 && name[0] == "+") {
+                                    if (name != null &&
+                                        name.length >= 2 &&
+                                        name[0] == "+") {
                                       return null;
                                     }
                                     return "Enter a valid phone number, starting with the + sign.";
                                   },
                                 ),
-                                
+
                                 const SizedBox(height: 20),
                                 DefaultTextField(
                                   enabled: !isLoading,
@@ -217,10 +234,17 @@ class _RegisterScreenState extends State<_RegisterScreen> {
                                   obscureText: !isPasswordVisible,
                                   labelText: "Password",
                                   suffixIcon: IconButton(
-                                    onPressed: () => setState(() => isPasswordVisible = !isPasswordVisible),
+                                    onPressed: () => setState(
+                                      () => isPasswordVisible =
+                                          !isPasswordVisible,
+                                    ),
                                     icon: Icon(
-                                      isPasswordVisible ? Icons.visibility_outlined : Icons.visibility_off,
-                                      color: isPasswordVisible ? themeModel.accentColor : themeModel.secondTextColor,
+                                      isPasswordVisible
+                                          ? Icons.visibility_outlined
+                                          : Icons.visibility_off,
+                                      color: isPasswordVisible
+                                          ? themeModel.accentColor
+                                          : themeModel.secondTextColor,
                                     ),
                                   ),
                                   validator: (password) {
@@ -236,23 +260,36 @@ class _RegisterScreenState extends State<_RegisterScreen> {
                                   width: 250,
                                   height: 45,
                                   onPressed: isLoading ? null : submit,
-                                  child: isLoading ? const LoadingIndicator() : const Text("Let’s Get Started"),
+                                  child: isLoading
+                                      ? const LoadingIndicator()
+                                      : const Text("Let’s Get Started"),
                                 ),
                                 const SizedBox(height: 10),
                                 RichText(
                                   text: TextSpan(
-                                      text: 'Already have an account?',
-                                      style: themeModel.theme.textTheme.bodyMedium,
-                                      children: <TextSpan>[
-                                        TextSpan(
-                                          text: ' Login',
-                                          style: TextStyle(color: themeModel.accentColor, fontWeight: FontWeight.w600),
-                                          recognizer: TapGestureRecognizer()
-                                            ..onTap = isLoading
-                                                ? null
-                                                : () => Navigator.of(context,rootNavigator: true).pushReplacementNamed(LoginScreen.routeName),
-                                        )
-                                      ]),
+                                    text: 'Already have an account?',
+                                    style:
+                                        themeModel.theme.textTheme.bodyMedium,
+                                    children: <TextSpan>[
+                                      TextSpan(
+                                        text: ' Login',
+                                        style: TextStyle(
+                                          color: themeModel.accentColor,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                        recognizer: TapGestureRecognizer()
+                                          ..onTap = isLoading
+                                              ? null
+                                              : () =>
+                                                    Navigator.of(
+                                                      context,
+                                                      rootNavigator: true,
+                                                    ).pushReplacementNamed(
+                                                      LoginScreen.routeName,
+                                                    ),
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ],
                             ),

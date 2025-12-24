@@ -27,16 +27,23 @@ class AuthService {
     required String password,
   }) async {
     final body = {"email": email, "phone": phone, "password": password};
-    final result = await ApiClient.post(Endpoints.register, body: body, isAuthRequired: false);
+    final result = await ApiClient.post(
+      Endpoints.register,
+      body: body,
+      isAuthRequired: false,
+    );
 
     if (result.statusCode == 200) {
       final data = result.headers;
 
-      return data['set-cookie'] ;
+      return data['set-cookie'];
     } else {
       final data = json.decode(result.body) as Map<String, dynamic>;
 
-      throw AppException(errorCode: result.statusCode, message: data['error'] ?? "Unknown Error!");
+      throw AppException(
+        errorCode: result.statusCode,
+        message: data['error'] ?? "Unknown Error!",
+      );
     }
   }
 
@@ -46,17 +53,20 @@ class AuthService {
   }) async {
     final body = {"email": email, "password": password};
 
-    final result = await ApiClient.post(Endpoints.login, body: body, isAuthRequired: false);
-    
-    
-    
+    final result = await ApiClient.post(
+      Endpoints.login,
+      body: body,
+      isAuthRequired: false,
+    );
     final data = json.decode(result.body) as Map<String, dynamic>;
 
-    print(data);
     if (result.statusCode == 200) {
       return data['result']['access_token'];
     } else {
-      throw AppException(errorCode: result.statusCode, message: data['error'] ?? "Unknown Error!");
+      throw AppException(
+        errorCode: result.statusCode,
+        message: data['error'] ?? "Unknown Error!",
+      );
     }
   }
 
@@ -66,7 +76,10 @@ class AuthService {
     if (result.statusCode == 200) {
       return User.fromJson(data['result']);
     } else {
-      throw AppException(errorCode: result.statusCode, message: data['error'] ?? "Unknown Error!");
+      throw AppException(
+        errorCode: result.statusCode,
+        message: data['error'] ?? "Unknown Error!",
+      );
     }
   }
 
@@ -103,7 +116,8 @@ class AuthService {
     request.fields['country'] = addressInformation.country;
     request.fields['zipcode'] = addressInformation.postalCode;
     request.fields['source_of_funds'] = financialInformation.sourceOfFunds.name;
-    request.fields['estimated_annual_income'] = financialInformation.estimatedAnnualIncome;
+    request.fields['estimated_annual_income'] =
+        financialInformation.estimatedAnnualIncome;
     request.fields['document_type'] = "national_id";
 
     //TODO:REPLACE
@@ -112,14 +126,14 @@ class AuthService {
     final bytes = await (document is Passport
         ? document.image!.readAsBytes()
         : document is NationalId
-            ? document.frontSide!.readAsBytes()
-            : (document as DriverLicence).frontSide!.readAsBytes());
+        ? document.frontSide!.readAsBytes()
+        : (document as DriverLicence).frontSide!.readAsBytes());
 
     final filePath = document is Passport
         ? document.image!.path
         : document is NationalId
-            ? document.frontSide!.path
-            : (document as DriverLicence).frontSide!.path;
+        ? document.frontSide!.path
+        : (document as DriverLicence).frontSide!.path;
 
     final fileType = filePath.split('.').last;
     request.files.add(
@@ -151,13 +165,15 @@ class AuthService {
     );
 
     final response = await request.send();
-
     final statusCode = response.statusCode;
 
     final data = json.decode((await http.Response.fromStream(response)).body);
 
     if (statusCode != 200) {
-      throw AppException(errorCode: statusCode, message: data['error'] ?? "Unknown Error!");
+      throw AppException(
+        errorCode: statusCode,
+        message: data['error'] ?? "Unknown Error!",
+      );
     }
   }
 }

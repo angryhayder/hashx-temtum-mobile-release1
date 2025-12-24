@@ -1,7 +1,3 @@
-
-
-
-
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'basket_merchant_model.freezed.dart';

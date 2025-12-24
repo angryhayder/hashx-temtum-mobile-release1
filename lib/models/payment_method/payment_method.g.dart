@@ -13,7 +13,4 @@ _$PaymentMethodImpl _$$PaymentMethodImplFromJson(Map<String, dynamic> json) =>
     );
 
 Map<String, dynamic> _$$PaymentMethodImplToJson(_$PaymentMethodImpl instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'last_four': instance.last4,
-    };
+    <String, dynamic>{'id': instance.id, 'last_four': instance.last4};

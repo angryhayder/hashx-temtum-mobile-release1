@@ -11,14 +11,15 @@ class RestaurantCard extends StatefulWidget {
   String priceStartingAt;
   bool isFav;
 
-  RestaurantCard(
-      {super.key,
-      required this.itemImage,
-      required this.itemName,
-      required this.itemTag,
-      required this.itemRating,
-      required this.priceStartingAt,
-      required this.isFav});
+  RestaurantCard({
+    super.key,
+    required this.itemImage,
+    required this.itemName,
+    required this.itemTag,
+    required this.itemRating,
+    required this.priceStartingAt,
+    required this.isFav,
+  });
 
   @override
   State<StatefulWidget> createState() => _RestaurantCardState();
@@ -29,8 +30,9 @@ class _RestaurantCardState extends State<RestaurantCard> {
   Widget build(BuildContext context) {
     return Container(
       decoration: const BoxDecoration(
-          borderRadius: BorderRadius.all(Radius.circular(10)),
-          color: Constants.colorWhite),
+        borderRadius: BorderRadius.all(Radius.circular(10)),
+        color: Constants.colorWhite,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -39,44 +41,51 @@ class _RestaurantCardState extends State<RestaurantCard> {
             child: Stack(
               children: [
                 Positioned.fill(
-                    child: ClipRRect(
-                  borderRadius: const BorderRadius.all(Radius.circular(8)),
-                  child: CachedNetworkImage(
-                    imageUrl: widget.itemImage,
-                    fit: BoxFit.cover,
-                    height: 120,
-                    width: double.infinity,
-                    errorWidget: (error, stack, obj) {
-                      return Image.asset("assets/images/sample_restaurant.png",
+                  child: ClipRRect(
+                    borderRadius: const BorderRadius.all(Radius.circular(8)),
+                    child: CachedNetworkImage(
+                      imageUrl: widget.itemImage,
+                      fit: BoxFit.cover,
+                      height: 120,
+                      width: double.infinity,
+                      errorWidget: (error, stack, obj) {
+                        return Image.asset(
+                          "assets/images/sample_restaurant.png",
                           fit: BoxFit.cover,
                           height: 120,
-                          width: double.infinity);
-                    },
+                          width: double.infinity,
+                        );
+                      },
+                    ),
                   ),
-                )),
+                ),
                 Positioned(
                   top: 8,
                   right: 8,
                   child: AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 100),
-                      transitionBuilder:
-                          (Widget child, Animation<double> animation) {
-                        return ScaleTransition(scale: animation, child: child);
-                      },
-                      child: widget.isFav
-                          ? const Icon(
-                              Icons.favorite,
-                              color: Constants.colorSecondary,
-                              key: ValueKey('icon1'),
-                              size: 24,
-                            )
-                          : const Icon(
-                              Icons.favorite_outline,
-                              color: Constants.colorBlack,
-                              key: ValueKey('icon1'),
-                              size: 24,
-                            )),
-                )
+                    duration: const Duration(milliseconds: 100),
+                    transitionBuilder:
+                        (Widget child, Animation<double> animation) {
+                          return ScaleTransition(
+                            scale: animation,
+                            child: child,
+                          );
+                        },
+                    child: widget.isFav
+                        ? const Icon(
+                            Icons.favorite,
+                            color: Constants.colorSecondary,
+                            key: ValueKey('icon1'),
+                            size: 24,
+                          )
+                        : const Icon(
+                            Icons.favorite_outline,
+                            color: Constants.colorBlack,
+                            key: ValueKey('icon1'),
+                            size: 24,
+                          ),
+                  ),
+                ),
               ],
             ),
           ),
@@ -86,24 +95,25 @@ class _RestaurantCardState extends State<RestaurantCard> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const SizedBox(
-                    height: 4,
-                  ),
+                  const SizedBox(height: 4),
                   Text(
                     widget.itemName,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                        color: Constants.colorBlack,
-                        fontWeight: FontWeight.w700,
-                        fontSize: 14),
+                      color: Constants.colorBlack,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 14,
+                    ),
                   ),
                   Text(
                     widget.itemTag,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                        color: Constants.colorGray, fontSize: 10),
+                      color: Constants.colorGray,
+                      fontSize: 10,
+                    ),
                   ),
                   const Spacer(),
                   Expanded(
@@ -114,9 +124,10 @@ class _RestaurantCardState extends State<RestaurantCard> {
                         Text(
                           widget.priceStartingAt,
                           style: const TextStyle(
-                              color: Constants.colorBlack,
-                              fontSize: 14,
-                              fontWeight: FontWeight.w600),
+                            color: Constants.colorBlack,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                         Row(
                           mainAxisSize: MainAxisSize.min,
@@ -126,28 +137,25 @@ class _RestaurantCardState extends State<RestaurantCard> {
                               color: Constants.colorBlack,
                               size: 16,
                             ),
-                            const SizedBox(
-                              width: 2,
-                            ),
+                            const SizedBox(width: 2),
                             Text(
                               widget.itemRating,
                               style: const TextStyle(
-                                  color: Constants.colorBlack,
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w600),
-                            )
+                                color: Constants.colorBlack,
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
                           ],
                         ),
                       ],
                     ),
                   ),
-                  const SizedBox(
-                    height: 6,
-                  )
+                  const SizedBox(height: 6),
                 ],
               ),
             ),
-          )
+          ),
         ],
       ),
     );

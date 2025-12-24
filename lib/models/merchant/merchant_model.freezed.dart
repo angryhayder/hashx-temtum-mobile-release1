@@ -12,7 +12,8 @@ part of 'merchant_model.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
 
 MerchantModel _$MerchantModelFromJson(Map<String, dynamic> json) {
   return _MerchantModel.fromJson(json);
@@ -37,16 +38,18 @@ mixin _$MerchantModel {
 /// @nodoc
 abstract class $MerchantModelCopyWith<$Res> {
   factory $MerchantModelCopyWith(
-          MerchantModel value, $Res Function(MerchantModel) then) =
-      _$MerchantModelCopyWithImpl<$Res, MerchantModel>;
+    MerchantModel value,
+    $Res Function(MerchantModel) then,
+  ) = _$MerchantModelCopyWithImpl<$Res, MerchantModel>;
   @useResult
-  $Res call(
-      {int id,
-      String shop_front_image,
-      String shop_name,
-      List<ProductModel> products,
-      List<RestaurantServiceModel> services,
-      String business_nature});
+  $Res call({
+    int id,
+    String shop_front_image,
+    String shop_name,
+    List<ProductModel> products,
+    List<RestaurantServiceModel> services,
+    String business_nature,
+  });
 }
 
 /// @nodoc
@@ -69,32 +72,35 @@ class _$MerchantModelCopyWithImpl<$Res, $Val extends MerchantModel>
     Object? services = null,
     Object? business_nature = null,
   }) {
-    return _then(_value.copyWith(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as int,
-      shop_front_image: null == shop_front_image
-          ? _value.shop_front_image
-          : shop_front_image // ignore: cast_nullable_to_non_nullable
-              as String,
-      shop_name: null == shop_name
-          ? _value.shop_name
-          : shop_name // ignore: cast_nullable_to_non_nullable
-              as String,
-      products: null == products
-          ? _value.products
-          : products // ignore: cast_nullable_to_non_nullable
-              as List<ProductModel>,
-      services: null == services
-          ? _value.services
-          : services // ignore: cast_nullable_to_non_nullable
-              as List<RestaurantServiceModel>,
-      business_nature: null == business_nature
-          ? _value.business_nature
-          : business_nature // ignore: cast_nullable_to_non_nullable
-              as String,
-    ) as $Val);
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as int,
+            shop_front_image: null == shop_front_image
+                ? _value.shop_front_image
+                : shop_front_image // ignore: cast_nullable_to_non_nullable
+                      as String,
+            shop_name: null == shop_name
+                ? _value.shop_name
+                : shop_name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            products: null == products
+                ? _value.products
+                : products // ignore: cast_nullable_to_non_nullable
+                      as List<ProductModel>,
+            services: null == services
+                ? _value.services
+                : services // ignore: cast_nullable_to_non_nullable
+                      as List<RestaurantServiceModel>,
+            business_nature: null == business_nature
+                ? _value.business_nature
+                : business_nature // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
   }
 }
 
@@ -102,17 +108,19 @@ class _$MerchantModelCopyWithImpl<$Res, $Val extends MerchantModel>
 abstract class _$$MerchantModelImplCopyWith<$Res>
     implements $MerchantModelCopyWith<$Res> {
   factory _$$MerchantModelImplCopyWith(
-          _$MerchantModelImpl value, $Res Function(_$MerchantModelImpl) then) =
-      __$$MerchantModelImplCopyWithImpl<$Res>;
+    _$MerchantModelImpl value,
+    $Res Function(_$MerchantModelImpl) then,
+  ) = __$$MerchantModelImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call(
-      {int id,
-      String shop_front_image,
-      String shop_name,
-      List<ProductModel> products,
-      List<RestaurantServiceModel> services,
-      String business_nature});
+  $Res call({
+    int id,
+    String shop_front_image,
+    String shop_name,
+    List<ProductModel> products,
+    List<RestaurantServiceModel> services,
+    String business_nature,
+  });
 }
 
 /// @nodoc
@@ -120,8 +128,9 @@ class __$$MerchantModelImplCopyWithImpl<$Res>
     extends _$MerchantModelCopyWithImpl<$Res, _$MerchantModelImpl>
     implements _$$MerchantModelImplCopyWith<$Res> {
   __$$MerchantModelImplCopyWithImpl(
-      _$MerchantModelImpl _value, $Res Function(_$MerchantModelImpl) _then)
-      : super(_value, _then);
+    _$MerchantModelImpl _value,
+    $Res Function(_$MerchantModelImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
@@ -133,47 +142,49 @@ class __$$MerchantModelImplCopyWithImpl<$Res>
     Object? services = null,
     Object? business_nature = null,
   }) {
-    return _then(_$MerchantModelImpl(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as int,
-      shop_front_image: null == shop_front_image
-          ? _value.shop_front_image
-          : shop_front_image // ignore: cast_nullable_to_non_nullable
-              as String,
-      shop_name: null == shop_name
-          ? _value.shop_name
-          : shop_name // ignore: cast_nullable_to_non_nullable
-              as String,
-      products: null == products
-          ? _value._products
-          : products // ignore: cast_nullable_to_non_nullable
-              as List<ProductModel>,
-      services: null == services
-          ? _value._services
-          : services // ignore: cast_nullable_to_non_nullable
-              as List<RestaurantServiceModel>,
-      business_nature: null == business_nature
-          ? _value.business_nature
-          : business_nature // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
+    return _then(
+      _$MerchantModelImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as int,
+        shop_front_image: null == shop_front_image
+            ? _value.shop_front_image
+            : shop_front_image // ignore: cast_nullable_to_non_nullable
+                  as String,
+        shop_name: null == shop_name
+            ? _value.shop_name
+            : shop_name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        products: null == products
+            ? _value._products
+            : products // ignore: cast_nullable_to_non_nullable
+                  as List<ProductModel>,
+        services: null == services
+            ? _value._services
+            : services // ignore: cast_nullable_to_non_nullable
+                  as List<RestaurantServiceModel>,
+        business_nature: null == business_nature
+            ? _value.business_nature
+            : business_nature // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$MerchantModelImpl implements _MerchantModel {
-  const _$MerchantModelImpl(
-      {required this.id,
-      required this.shop_front_image,
-      required this.shop_name,
-      final List<ProductModel> products = const [],
-      final List<RestaurantServiceModel> services = const [],
-      required this.business_nature})
-      : _products = products,
-        _services = services;
+  const _$MerchantModelImpl({
+    required this.id,
+    required this.shop_front_image,
+    required this.shop_name,
+    final List<ProductModel> products = const [],
+    final List<RestaurantServiceModel> services = const [],
+    required this.business_nature,
+  }) : _products = products,
+       _services = services;
 
   factory _$MerchantModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$MerchantModelImplFromJson(json);
@@ -229,13 +240,14 @@ class _$MerchantModelImpl implements _MerchantModel {
   @JsonKey(ignore: true)
   @override
   int get hashCode => Object.hash(
-      runtimeType,
-      id,
-      shop_front_image,
-      shop_name,
-      const DeepCollectionEquality().hash(_products),
-      const DeepCollectionEquality().hash(_services),
-      business_nature);
+    runtimeType,
+    id,
+    shop_front_image,
+    shop_name,
+    const DeepCollectionEquality().hash(_products),
+    const DeepCollectionEquality().hash(_services),
+    business_nature,
+  );
 
   @JsonKey(ignore: true)
   @override
@@ -245,20 +257,19 @@ class _$MerchantModelImpl implements _MerchantModel {
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$MerchantModelImplToJson(
-      this,
-    );
+    return _$$MerchantModelImplToJson(this);
   }
 }
 
 abstract class _MerchantModel implements MerchantModel {
-  const factory _MerchantModel(
-      {required final int id,
-      required final String shop_front_image,
-      required final String shop_name,
-      final List<ProductModel> products,
-      final List<RestaurantServiceModel> services,
-      required final String business_nature}) = _$MerchantModelImpl;
+  const factory _MerchantModel({
+    required final int id,
+    required final String shop_front_image,
+    required final String shop_name,
+    final List<ProductModel> products,
+    final List<RestaurantServiceModel> services,
+    required final String business_nature,
+  }) = _$MerchantModelImpl;
 
   factory _MerchantModel.fromJson(Map<String, dynamic> json) =
       _$MerchantModelImpl.fromJson;

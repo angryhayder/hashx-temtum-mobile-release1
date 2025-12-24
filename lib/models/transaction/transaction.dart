@@ -40,7 +40,6 @@ class Transaction with _$Transaction {
       _$TransactionFromJson(json);
 }
 
-
 /*
    {
             "id": 108,

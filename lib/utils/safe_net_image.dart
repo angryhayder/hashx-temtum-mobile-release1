@@ -5,11 +5,13 @@ import 'package:flutter/material.dart';
 class AppImageCache extends CacheManager {
   static const key = 'app_image_cache';
   AppImageCache()
-      : super(Config(
-    key,
-    stalePeriod: const Duration(days: 14),
-    maxNrOfCacheObjects: 500,
-  ));
+    : super(
+        Config(
+          key,
+          stalePeriod: const Duration(days: 14),
+          maxNrOfCacheObjects: 500,
+        ),
+      );
 }
 
 class SafeNetImage extends StatelessWidget {
@@ -25,18 +27,18 @@ class SafeNetImage extends StatelessWidget {
   final Widget? error;
 
   const SafeNetImage(
-      this.url, {
-        super.key,
-        this.width,
-        this.height,
-        this.fit = BoxFit.cover,
-        this.borderRadius,
-        this.extraHeaders,
-        this.memWidth,
-        this.memHeight,
-        this.placeholder,
-        this.error,
-      });
+    this.url, {
+    super.key,
+    this.width,
+    this.height,
+    this.fit = BoxFit.cover,
+    this.borderRadius,
+    this.extraHeaders,
+    this.memWidth,
+    this.memHeight,
+    this.placeholder,
+    this.error,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -53,16 +55,14 @@ class SafeNetImage extends StatelessWidget {
         if (extraHeaders != null) ...extraHeaders!,
       },
       placeholder: (_, __) =>
-      placeholder ??
+          placeholder ??
           const Center(
             child: SizedBox.square(
               dimension: 20,
               child: CircularProgressIndicator(strokeWidth: 2),
             ),
           ),
-      errorWidget: (_, __, ___) =>
-      error ??
-          const Icon(Icons.broken_image),
+      errorWidget: (_, __, ___) => error ?? const Icon(Icons.broken_image),
     );
 
     if (borderRadius != null) {
@@ -78,5 +78,4 @@ class SafeNetImage extends StatelessWidget {
     if (scaled.isNaN || scaled.isInfinite) return null;
     return scaled.round().clamp(64, 1024);
   }
-
 }

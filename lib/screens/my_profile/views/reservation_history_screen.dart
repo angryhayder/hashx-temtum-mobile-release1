@@ -41,8 +41,9 @@ class _ReservationHistoryScreenState extends State<ReservationHistoryScreen> {
       body: provider.isLoading
           ? Center(
               child: SizedBox(
-                  height: 100,
-                  child: Lottie.asset("assets/images/progress.json")),
+                height: 100,
+                child: Lottie.asset("assets/images/progress.json"),
+              ),
             )
           : ListView.builder(
               itemCount: provider.reservations.length,
@@ -53,11 +54,14 @@ class _ReservationHistoryScreenState extends State<ReservationHistoryScreen> {
                     : ExpansionTile(
                         collapsedIconColor: themeModel.secondaryColor,
                         iconColor: themeModel.secondaryColor,
-                        leading:
-                            Icon(Icons.event, color: themeModel.secondaryColor),
+                        leading: Icon(
+                          Icons.event,
+                          color: themeModel.secondaryColor,
+                        ),
                         title: Text("Reservation #${reservation.id}"),
                         subtitle: Text(
-                            "From ${reservation.from.toLocal().toString().split(' ')[0]}"),
+                          "From ${reservation.from.toLocal().toString().split(' ')[0]}",
+                        ),
                         children: reservation.serviceItems.map((item) {
                           return ListTile(
                             leading: CachedNetworkImage(
@@ -69,7 +73,8 @@ class _ReservationHistoryScreenState extends State<ReservationHistoryScreen> {
                                 child: SizedBox(
                                   height: 30,
                                   child: Lottie.asset(
-                                      "assets/images/progress.json"),
+                                    "assets/images/progress.json",
+                                  ),
                                 ),
                               ),
                               errorWidget: (context, url, error) =>
@@ -78,7 +83,8 @@ class _ReservationHistoryScreenState extends State<ReservationHistoryScreen> {
                             title: Text(item.item.publicName),
                             subtitle: Text("Qty: ${item.count}"),
                             trailing: Text(
-                                "${formatter.format(item.item.basePrice * item.count)} TSW"),
+                              "${formatter.format(item.item.basePrice * item.count)} TSW",
+                            ),
                           );
                         }).toList(),
                       );

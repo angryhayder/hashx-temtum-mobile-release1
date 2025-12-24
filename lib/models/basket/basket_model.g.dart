@@ -13,11 +13,13 @@ _$BasketModelImpl _$$BasketModelImplFromJson(Map<String, dynamic> json) =>
       total: (json['total'] as num?)?.toDouble() ?? 0.0,
       service_fees: (json['service_fees'] as num?)?.toDouble() ?? 0.0,
       merchant: BasketMerchantModel.fromJson(
-          json['merchant'] as Map<String, dynamic>),
+        json['merchant'] as Map<String, dynamic>,
+      ),
       data: json['data'] == null
           ? null
           : RestaurantServiceData.fromJson(
-              json['data'] as Map<String, dynamic>),
+              json['data'] as Map<String, dynamic>,
+            ),
       items: (json['items'] as List<dynamic>)
           .map((e) => BasketItemModel.fromJson(e as Map<String, dynamic>))
           .toList(),

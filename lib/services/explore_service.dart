@@ -10,23 +10,21 @@ class ExploreService {
     final result = await ApiClient.get(
       Endpoints.shopNature,
       isAuthRequired: true,
-      queryParams: {
-        "business_nature": type,
-      },
+      queryParams: {"business_nature": type},
     );
     final data = json.decode(result.body);
 
     if (result.statusCode == 200) {
-      return List.from(data['result'])
-          .map((e) => ExploreServiceModel.fromJson(e))
-          .toList();
+      return List.from(
+        data['result'],
+      ).map((e) => ExploreServiceModel.fromJson(e)).toList();
     } else {
       throw AppException(
-          errorCode: result.statusCode,
-          message: data['error'] ?? "Unknown Error!");
+        errorCode: result.statusCode,
+        message: data['error'] ?? "Unknown Error!",
+      );
     }
   }
-
 
   Future<MerchantCount> getMerchantCount() async {
     final result = await ApiClient.get(
@@ -39,8 +37,9 @@ class ExploreService {
       return MerchantCount.fromJson(data['result']);
     } else {
       throw AppException(
-          errorCode: result.statusCode,
-          message: data['error'] ?? "Unknown Error!");
+        errorCode: result.statusCode,
+        message: data['error'] ?? "Unknown Error!",
+      );
     }
   }
 }

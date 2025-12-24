@@ -1,10 +1,9 @@
-
 import 'dart:ui';
 
 import 'package:geolocator/geolocator.dart';
 import 'package:intl/intl.dart';
 
-class Constants{
+class Constants {
   static const Color colorPrimary = Color(0xFF34469A);
   static const Color colorPrimaryDark = Color(0xFF232F63);
   static const Color colorSecondary = Color(0xFFF56060);
@@ -19,11 +18,9 @@ class Constants{
   static const Color colorPrimaryText = Color(0xFF688295);
   static const Color colorWalletPrimary = Color(0xFF34469A);
   static const Color colorWalletBg = Color(0xFFEDF3FD);
-
 }
 
-
-class Utils{
+class Utils {
   static Future<Position?> getUserCoordinates() async {
     bool serviceEnabled;
     LocationPermission permission;
@@ -32,7 +29,6 @@ class Utils{
     serviceEnabled = await Geolocator.isLocationServiceEnabled();
     if (!serviceEnabled) {
       // Location services are not enabled, cannot get location
-      print('Location services are disabled.');
       return null;
     }
 
@@ -41,13 +37,11 @@ class Utils{
     if (permission == LocationPermission.denied) {
       permission = await Geolocator.requestPermission();
       if (permission == LocationPermission.denied) {
-        print('Location permission denied');
         return null;
       }
     }
 
     if (permission == LocationPermission.deniedForever) {
-      print('Location permission permanently denied');
       return null;
     }
 
@@ -55,19 +49,22 @@ class Utils{
     Position position = await Geolocator.getCurrentPosition(
       desiredAccuracy: LocationAccuracy.high,
     );
-
-    print('Latitude: ${position.latitude}, Longitude: ${position.longitude}');
     return position;
   }
 }
 
-double calculateDiscount(bool hasDiscount,String discountType,double amount, double value){
-  double discount=0.0;
-  if(!hasDiscount){
-    if(discountType=="percentage"){
-      discount=double.parse((amount*value/100).toStringAsFixed(2));
-    }else{
-      discount=double.parse(value.toStringAsFixed(2));
+double calculateDiscount(
+  bool hasDiscount,
+  String discountType,
+  double amount,
+  double value,
+) {
+  double discount = 0.0;
+  if (!hasDiscount) {
+    if (discountType == "percentage") {
+      discount = double.parse((amount * value / 100).toStringAsFixed(2));
+    } else {
+      discount = double.parse(value.toStringAsFixed(2));
     }
   }
   return discount;
@@ -98,7 +95,6 @@ String formatTime(String isoString) {
   DateTime dateTime = DateTime.parse(isoString).toLocal();
   return DateFormat('h:mm a').format(dateTime); // 8:00 PM
 }
-
 
 String buildIsoDateTime(String date, String time) {
   // Example inputs:
@@ -137,7 +133,6 @@ String buildIsoDateTime(String date, String time) {
   return finalDateTime.toIso8601String().replaceAll(".000", "");
 }
 
-
 String buildIsoDateTime2(String date, String time) {
   // Parse the date
   DateTime parsedDate = DateTime.parse(date);
@@ -173,6 +168,6 @@ String buildIsoDateTime2(String date, String time) {
 
 final formatter = NumberFormat.currency(
   locale: 'en_US', // you can change locale e.g. 'hi_IN', 'de_DE'
-  symbol: '',      // empty symbol to avoid $ or other signs
+  symbol: '', // empty symbol to avoid $ or other signs
   decimalDigits: 2,
 );

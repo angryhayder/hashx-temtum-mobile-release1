@@ -11,7 +11,6 @@ class MerchantProductsNotifier extends ChangeNotifier {
   List<ProductModel> _items = [];
   final List<ServiceModel> _services = [];
 
-
   bool _isLoading = false;
 
   bool get isLoading => _isLoading;
@@ -21,7 +20,7 @@ class MerchantProductsNotifier extends ChangeNotifier {
     notifyListeners();
   }
 
-  List<CategoryModel> _categories=[];
+  List<CategoryModel> _categories = [];
 
   CategoryModel _selectedCategory = CategoryModel(id: 0, label: "All");
 
@@ -29,11 +28,10 @@ class MerchantProductsNotifier extends ChangeNotifier {
 
   List<ProductModel> get items => _items;
 
-
   CategoryModel get selectedCategory => _selectedCategory;
 
   void selectCategory(int id) {
-    _selectedCategory = _categories.firstWhere((element) => element.id==id);
+    _selectedCategory = _categories.firstWhere((element) => element.id == id);
     notifyListeners();
   }
 
@@ -43,7 +41,7 @@ class MerchantProductsNotifier extends ChangeNotifier {
     try {
       isLoading = true;
       _items = await _productService.getProductsByMerchant(id);
-      _categories= await _productService.getShopCategories();
+      _categories = await _productService.getShopCategories();
     } catch (e) {
       debugPrint(e.toString());
     } finally {
@@ -56,8 +54,11 @@ class MerchantProductsNotifier extends ChangeNotifier {
       return _items;
     }
     return _items
-        .where((item) => item.category!.toUpperCase() == _selectedCategory.label.toUpperCase())
+        .where(
+          (item) =>
+              item.category!.toUpperCase() ==
+              _selectedCategory.label.toUpperCase(),
+        )
         .toList();
   }
-
 }

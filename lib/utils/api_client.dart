@@ -12,18 +12,23 @@ class ApiClient {
   ApiClient._();
 
   static Future<http.Response> get(
-      String endpoint, {
-        required bool isAuthRequired,
-        Map<String, String>? headers,
-        Map<String, String>? queryParams,
-      }) async {
-    final uri = Uri.parse(apiBaseUrl + endpoint).replace(queryParameters: queryParams);
+    String endpoint, {
+    required bool isAuthRequired,
+    Map<String, String>? headers,
+    Map<String, String>? queryParams,
+  }) async {
+    final uri = Uri.parse(
+      apiBaseUrl + endpoint,
+    ).replace(queryParameters: queryParams);
     _logger.info("GET: $uri");
 
-    return http.get(uri, headers: {
-      ...headers ?? {},
-      ...await _headers(isAuthRequired: isAuthRequired),
-    });
+    return http.get(
+      uri,
+      headers: {
+        ...headers ?? {},
+        ...await _headers(isAuthRequired: isAuthRequired),
+      },
+    );
   }
 
   static Future<http.Response> post(
@@ -34,12 +39,14 @@ class ApiClient {
   }) async {
     final url = apiBaseUrl + endpoint;
     _logger.info("POST: $url");
-    return http.post(Uri.parse(url),
-        headers: {
-          ...headers ?? {},
-          ...await _headers(isAuthRequired: isAuthRequired),
-        },
-        body: json.encode(body));
+    return http.post(
+      Uri.parse(url),
+      headers: {
+        ...headers ?? {},
+        ...await _headers(isAuthRequired: isAuthRequired),
+      },
+      body: json.encode(body),
+    );
   }
 
   static Future<http.Response> put(
@@ -50,12 +57,14 @@ class ApiClient {
   }) async {
     final url = apiBaseUrl + endpoint;
     _logger.info("PUT: $url");
-    return http.put(Uri.parse(url),
-        headers: {
-          ...headers ?? {},
-          ...await _headers(isAuthRequired: isAuthRequired),
-        },
-        body: json.encode(body));
+    return http.put(
+      Uri.parse(url),
+      headers: {
+        ...headers ?? {},
+        ...await _headers(isAuthRequired: isAuthRequired),
+      },
+      body: json.encode(body),
+    );
   }
 
   static Future<http.Response> delete(
@@ -74,18 +83,17 @@ class ApiClient {
     );
   }
 
-  static Future<Map<String, String>> _headers({required bool isAuthRequired}) async {
+  static Future<Map<String, String>> _headers({
+    required bool isAuthRequired,
+  }) async {
     const defaultHeaders = {"Content-Type": "application/json"};
 
     if (isAuthRequired) {
+      final accessToken = await GetIt.I.get<FlutterSecureStorage>().read(
+        key: "access_token",
+      );
 
-      final accessToken = await GetIt.I.get<FlutterSecureStorage>().read(key: "access_token");
-
-
-      return {
-        ...defaultHeaders,
-        'Authorization': 'Bearer $accessToken',
-      };
+      return {...defaultHeaders, 'Authorization': 'Bearer $accessToken'};
     }
 
     return defaultHeaders;

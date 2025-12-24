@@ -83,15 +83,13 @@ class _SplashScreenState extends State<SplashScreen>
       curve: const Interval(0.30, 1.0, curve: Curves.easeIn),
     );
 
-    _textSlide = Tween<Offset>(
-      begin: const Offset(0, 0.00),
-      end: Offset.zero,
-    ).animate(
-      CurvedAnimation(
-        parent: _controller,
-        curve: const Interval(0.36, 1.0, curve: Curves.easeOut),
-      ),
-    );
+    _textSlide = Tween<Offset>(begin: const Offset(0, 0.00), end: Offset.zero)
+        .animate(
+          CurvedAnimation(
+            parent: _controller,
+            curve: const Interval(0.36, 1.0, curve: Curves.easeOut),
+          ),
+        );
 
     _controller.forward();
 
@@ -154,11 +152,15 @@ class _SplashScreenState extends State<SplashScreen>
         await configNotifier.load();
         await configNotifier.getConversionRates();
         if (!mounted) return;
-        Navigator.of(context, rootNavigator: true)
-            .pushReplacementNamed(MainContainer.routeName);
+        Navigator.of(
+          context,
+          rootNavigator: true,
+        ).pushReplacementNamed(MainContainer.routeName);
       } else {
-        Navigator.of(context, rootNavigator: true)
-            .pushReplacementNamed(WelcomeScreen.routeName);
+        Navigator.of(
+          context,
+          rootNavigator: true,
+        ).pushReplacementNamed(WelcomeScreen.routeName);
       }
     });
   }
@@ -180,9 +182,10 @@ class _SplashScreenState extends State<SplashScreen>
     );
 
     // Characters typed so far
-    final typedChars = IntTween(begin: 0, end: _tagline.length).animate(
-      CurvedAnimation(parent: _typeController, curve: Curves.easeOut),
-    );
+    final typedChars = IntTween(
+      begin: 0,
+      end: _tagline.length,
+    ).animate(CurvedAnimation(parent: _typeController, curve: Curves.easeOut));
 
     return Scaffold(
       backgroundColor: themeModel.secondBackgroundColor,
@@ -221,9 +224,8 @@ class _SplashScreenState extends State<SplashScreen>
                       // Optional blinking caret while typing
                       final ms =
                           _typeController.lastElapsedDuration?.inMilliseconds ??
-                              0;
-                      final showCaret =
-                          n < _tagline.length && (ms % 500) < 250;
+                          0;
+                      final showCaret = n < _tagline.length && (ms % 500) < 250;
 
                       return Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 20),

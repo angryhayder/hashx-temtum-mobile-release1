@@ -22,8 +22,11 @@ class ProductDetailsScreen extends StatefulWidget {
   final bool fromScan;
   final ProductModel product;
 
-  const ProductDetailsScreen(
-      {super.key, required this.product, this.fromScan = false});
+  const ProductDetailsScreen({
+    super.key,
+    required this.product,
+    this.fromScan = false,
+  });
 
   @override
   State<ProductDetailsScreen> createState() => _ProductDetailsScreenState();
@@ -62,11 +65,10 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                     fit: BoxFit.cover,
                     width: double.maxFinite,
                     placeholder: (context, url) => const Center(
-                        child: CircularProgressIndicator(strokeWidth: 2)),
-                    errorWidget: (context, url, error) => const Icon(
-                      Icons.error,
-                      color: Colors.red,
+                      child: CircularProgressIndicator(strokeWidth: 2),
                     ),
+                    errorWidget: (context, url, error) =>
+                        const Icon(Icons.error, color: Colors.red),
                   ),
                 ),
                 Positioned(
@@ -78,9 +80,10 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                         setState(() {
                           product = product.copyWith(is_favorite: false);
                         });
-                        context
-                            .read<HomeNotifier>()
-                            .removeFavourite(product.id, "product");
+                        context.read<HomeNotifier>().removeFavourite(
+                          product.id,
+                          "product",
+                        );
                       } else {
                         setState(() {
                           product = product.copyWith(is_favorite: true);
@@ -88,7 +91,9 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                         FavouriteModel favourite = FavouriteModel(
                           items: [
                             FavouriteItemModel(
-                                quantity: 1, product_id: widget.product.id)
+                              quantity: 1,
+                              product_id: widget.product.id,
+                            ),
                           ],
                         );
                         context.read<HomeNotifier>().addToFavourite(favourite);
@@ -141,7 +146,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                       ),
                     ),
                   ),
-                )
+                ),
               ],
             ),
             Expanded(
@@ -152,8 +157,9 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                   children: [
                     Text(
                       product.category ?? "",
-                      style: themeModel.theme.textTheme.bodySmall!
-                          .copyWith(fontSize: 14),
+                      style: themeModel.theme.textTheme.bodySmall!.copyWith(
+                        fontSize: 14,
+                      ),
                     ),
                     const SizedBox(height: 12),
                     Row(
@@ -173,15 +179,16 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                             style: themeModel.theme.textTheme.displayMedium,
                             textAlign: TextAlign.right,
                           ),
-                        )
+                        ),
                       ],
                     ),
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 24.0),
                       child: Text(
                         product.description,
-                        style: themeModel.theme.textTheme.bodySmall!
-                            .copyWith(fontSize: 14),
+                        style: themeModel.theme.textTheme.bodySmall!.copyWith(
+                          fontSize: 14,
+                        ),
                       ),
                     ),
                     const Spacer(),
@@ -205,21 +212,26 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                               if (context
                                                       .read<BasketNotifier>()
                                                       .getProductBasketCount(
-                                                          product.id) >
+                                                        product.id,
+                                                      ) >
                                                   0) {
                                                 await context
                                                     .read<BasketNotifier>()
                                                     .updateBasketItem(
                                                       context
                                                           .read<
-                                                              BasketNotifier>()
+                                                            BasketNotifier
+                                                          >()
                                                           .getItemIdByProduct(
-                                                              product.id),
+                                                            product.id,
+                                                          ),
                                                       context
                                                               .read<
-                                                                  BasketNotifier>()
+                                                                BasketNotifier
+                                                              >()
                                                               .getProductBasketCount(
-                                                                  product.id) +
+                                                                product.id,
+                                                              ) +
                                                           1,
                                                     );
                                               } else {
@@ -242,10 +254,12 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                     child: Text(
                                       'Add To Cart',
                                       style: themeModel
-                                          .theme.textTheme.displaySmall!
+                                          .theme
+                                          .textTheme
+                                          .displaySmall!
                                           .copyWith(
-                                              color:
-                                                  Constants.colorPrimaryDark),
+                                            color: Constants.colorPrimaryDark,
+                                          ),
                                     ),
                                   ),
                                 ),
@@ -286,7 +300,8 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                             if (context
                                                     .read<BasketNotifier>()
                                                     .getProductBasketCount(
-                                                        product.id) >
+                                                      product.id,
+                                                    ) >
                                                 0) {
                                               await context
                                                   .read<BasketNotifier>()
@@ -294,12 +309,15 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                                     context
                                                         .read<BasketNotifier>()
                                                         .getItemIdByProduct(
-                                                            product.id),
+                                                          product.id,
+                                                        ),
                                                     context
                                                             .read<
-                                                                BasketNotifier>()
+                                                              BasketNotifier
+                                                            >()
                                                             .getProductBasketCount(
-                                                                product.id) +
+                                                              product.id,
+                                                            ) +
                                                         1,
                                                   );
                                             } else {
@@ -310,17 +328,20 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                             BasketModel? basket = await context
                                                 .read<BasketNotifier>()
                                                 .getBasketByProductId(
-                                                    product.id);
+                                                  product.id,
+                                                );
                                             if (basket != null) {
                                               context
-                                                  .read<BasketNotifier>()
-                                                  .basketModel = basket;
+                                                      .read<BasketNotifier>()
+                                                      .basketModel =
+                                                  basket;
                                               if (mounted) {
-                                                Navigator.of(context,
-                                                        rootNavigator: true)
-                                                    .pushNamed(
-                                                        BasketDetailScreen
-                                                            .routeName);
+                                                Navigator.of(
+                                                  context,
+                                                  rootNavigator: true,
+                                                ).pushNamed(
+                                                  BasketDetailScreen.routeName,
+                                                );
                                               }
                                             }
                                           } finally {
@@ -332,7 +353,9 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                   child: Text(
                                     'Buy Now',
                                     style: themeModel
-                                        .theme.textTheme.displaySmall!
+                                        .theme
+                                        .textTheme
+                                        .displaySmall!
                                         .copyWith(color: Colors.white),
                                   ),
                                 ),
@@ -356,11 +379,11 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                           ),
                         ),
                       ],
-                    )
+                    ),
                   ],
                 ),
               ),
-            )
+            ),
           ],
         ),
       ),

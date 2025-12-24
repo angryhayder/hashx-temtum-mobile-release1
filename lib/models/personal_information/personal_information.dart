@@ -24,5 +24,6 @@ class PersonalInformation with _$PersonalInformation {
     required String nationality,
   }) = _PersonalInformation;
 
-  factory PersonalInformation.fromJson(Map<String, Object?> json) => _$PersonalInformationFromJson(json);
+  factory PersonalInformation.fromJson(Map<String, Object?> json) =>
+      _$PersonalInformationFromJson(json);
 }

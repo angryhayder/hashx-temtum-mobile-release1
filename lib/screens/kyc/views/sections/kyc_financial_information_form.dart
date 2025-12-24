@@ -9,10 +9,13 @@ class KycFinancialInformationForm extends StatefulWidget {
   const KycFinancialInformationForm({super.key});
 
   @override
-  State<KycFinancialInformationForm> createState() => _KycFinancialInformationFormState();
+  State<KycFinancialInformationForm> createState() =>
+      _KycFinancialInformationFormState();
 }
 
-class _KycFinancialInformationFormState extends State<KycFinancialInformationForm> with AutomaticKeepAliveClientMixin {
+class _KycFinancialInformationFormState
+    extends State<KycFinancialInformationForm>
+    with AutomaticKeepAliveClientMixin {
   SourceOfFunds? sourceOfFunds;
   String? estimatedAnnualIncome;
 
@@ -21,7 +24,7 @@ class _KycFinancialInformationFormState extends State<KycFinancialInformationFor
     "\$10,000-\$50,000",
     "\$50,000-\$100,000",
     "\$100,000-\$250,000",
-    "Above \$250,000"
+    "Above \$250,000",
   ];
 
   void submit() {
@@ -62,7 +65,9 @@ class _KycFinancialInformationFormState extends State<KycFinancialInformationFor
                   isExpanded: true,
                   hint: Text(
                     "Source of funds",
-                    style: themeModel.theme.textTheme.bodyMedium?.copyWith(color: themeModel.secondTextColor),
+                    style: themeModel.theme.textTheme.bodyMedium?.copyWith(
+                      color: themeModel.secondTextColor,
+                    ),
                   ),
                   value: sourceOfFunds,
                   items: SourceOfFunds.values
@@ -71,13 +76,19 @@ class _KycFinancialInformationFormState extends State<KycFinancialInformationFor
                           value: e,
                           child: Text(
                             e.title,
-                            style: themeModel.theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+                            style: themeModel.theme.textTheme.bodyMedium
+                                ?.copyWith(fontWeight: FontWeight.w600),
                           ),
                         ),
                       )
                       .toList(),
-                  onChanged: (sourceOfFunds) => setState(() => this.sourceOfFunds = sourceOfFunds!),
-                  underline: Container(height: 1, width: double.infinity, color: themeModel.secondTextColor),
+                  onChanged: (sourceOfFunds) =>
+                      setState(() => this.sourceOfFunds = sourceOfFunds!),
+                  underline: Container(
+                    height: 1,
+                    width: double.infinity,
+                    color: themeModel.secondTextColor,
+                  ),
                 ),
                 const SizedBox(height: 20),
                 DropdownButton(
@@ -85,7 +96,9 @@ class _KycFinancialInformationFormState extends State<KycFinancialInformationFor
                   isExpanded: true,
                   hint: Text(
                     "Estimated annual income",
-                    style: themeModel.theme.textTheme.bodyMedium?.copyWith(color: themeModel.secondTextColor),
+                    style: themeModel.theme.textTheme.bodyMedium?.copyWith(
+                      color: themeModel.secondTextColor,
+                    ),
                   ),
                   value: estimatedAnnualIncome,
                   items: estimatedAnnualIncomes
@@ -94,14 +107,20 @@ class _KycFinancialInformationFormState extends State<KycFinancialInformationFor
                           value: e,
                           child: Text(
                             e,
-                            style: themeModel.theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+                            style: themeModel.theme.textTheme.bodyMedium
+                                ?.copyWith(fontWeight: FontWeight.w600),
                           ),
                         ),
                       )
                       .toList(),
-                  onChanged: (estimatedAnnualIncome) =>
-                      setState(() => this.estimatedAnnualIncome = estimatedAnnualIncome!),
-                  underline: Container(height: 1, width: double.infinity, color: themeModel.secondTextColor),
+                  onChanged: (estimatedAnnualIncome) => setState(
+                    () => this.estimatedAnnualIncome = estimatedAnnualIncome!,
+                  ),
+                  underline: Container(
+                    height: 1,
+                    width: double.infinity,
+                    color: themeModel.secondTextColor,
+                  ),
                 ),
                 const SizedBox(height: 60),
                 DefaultButton(

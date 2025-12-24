@@ -65,10 +65,11 @@ class Auth with ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> register(
-      {required String email,
-      required String phone,
-      required String password}) async {
+  Future<void> register({
+    required String email,
+    required String phone,
+    required String password,
+  }) async {
     final cookies = await _authService.register(
       email: email,
       phone: phone,

@@ -36,7 +36,6 @@ class WsConnection {
       } else {
         debugPrint('No active WebSocket channel to close');
       }
-
     } catch (e, s) {
       debugPrint('Disconnect error: $e');
       debugPrint('$s');
@@ -48,11 +47,14 @@ class WsConnection {
 
     _accessToken = accessToken;
 
-    _channel = IOWebSocketChannel.connect(wsUrl, headers: {
-      'Content-type': 'application/json',
-      'Accept': 'application/json',
-      'Authorization': 'Bearer $_accessToken'
-    });
+    _channel = IOWebSocketChannel.connect(
+      wsUrl,
+      headers: {
+        'Content-type': 'application/json',
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $_accessToken',
+      },
+    );
 
     _channel?.stream.listen(
       (dynamic raw) {

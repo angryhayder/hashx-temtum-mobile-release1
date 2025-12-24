@@ -87,11 +87,12 @@ class _ExploreScreenState extends State<ExploreScreen> {
               carouselHeight + detailsControlsHeight + detailsLabelPadding;
 
           // Top white section height (chips + details)
-          final double topPanelHeight = chipsRowHeight + 8 + detailsSectionHeight;
+          final double topPanelHeight =
+              chipsRowHeight + 8 + detailsSectionHeight;
 
           // If you have a bottom sheet, expose its height via provider.
           // Fallback to a sane default if null.
-          const double bottomSheetHeight =  240;
+          const double bottomSheetHeight = 240;
 
           return Column(
             children: [
@@ -215,9 +216,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     const SizedBox(height: 8),
 
                     // Non-scrollable Service Detail (fixed height)
-                    _FixedServiceDetail(
-                      carouselHeight: carouselHeight,
-                    ),
+                    _FixedServiceDetail(carouselHeight: carouselHeight),
                   ],
                 ),
               ),
@@ -277,45 +276,46 @@ class _FixedServiceDetail extends StatelessWidget {
           //   provider.serviceItems[provider.selectedServiceIndex!]['label'],
           //   style: themeModel.theme.textTheme.bodyLarge,
           // ),
-
           const SizedBox(height: 8),
-
 
           // Carousel with fixed height
           SizedBox(
             height: carouselHeight,
-            child: provider.isLoading?Center(
-              child: SizedBox(
-                  height: 100,
-                  child: Lottie.asset("assets/images/progress.json")),
-            ):CarouselSlider(
-              carouselController: provider.carouselController,
-              options: CarouselOptions(
-                onPageChanged: (index, reason) {
-                  provider.setCurrentCarouselIndex(index);
-                  if (index == provider.services.length - 2) {
-                    if (provider.selectedServiceIndex == 0) {
-                      provider.setCurrentPage(provider.currentPage + 1);
-                      provider.getShops("shop");
-                    } else {
-                      provider.setCurrentPage(provider.currentPage + 1);
-                      provider.getShops("restaurant");
-                    }
-                  }
-                },
-                initialPage: provider.currentCarouselIndex,
-                enlargeFactor: 0.25,
-                viewportFraction: 0.83,
-                height: carouselHeight,
-                enlargeCenterPage: true,
-                enableInfiniteScroll: false,
-                autoPlay: false,
-              ),
-              items: List.generate(provider.services.length, (index) {
-                final shop = provider.services[index];
-                return ServiceCard(exploreServiceModel: shop);
-              }),
-            ),
+            child: provider.isLoading
+                ? Center(
+                    child: SizedBox(
+                      height: 100,
+                      child: Lottie.asset("assets/images/progress.json"),
+                    ),
+                  )
+                : CarouselSlider(
+                    carouselController: provider.carouselController,
+                    options: CarouselOptions(
+                      onPageChanged: (index, reason) {
+                        provider.setCurrentCarouselIndex(index);
+                        if (index == provider.services.length - 2) {
+                          if (provider.selectedServiceIndex == 0) {
+                            provider.setCurrentPage(provider.currentPage + 1);
+                            provider.getShops("shop");
+                          } else {
+                            provider.setCurrentPage(provider.currentPage + 1);
+                            provider.getShops("restaurant");
+                          }
+                        }
+                      },
+                      initialPage: provider.currentCarouselIndex,
+                      enlargeFactor: 0.25,
+                      viewportFraction: 0.83,
+                      height: carouselHeight,
+                      enlargeCenterPage: true,
+                      enableInfiniteScroll: false,
+                      autoPlay: false,
+                    ),
+                    items: List.generate(provider.services.length, (index) {
+                      final shop = provider.services[index];
+                      return ServiceCard(exploreServiceModel: shop);
+                    }),
+                  ),
           ),
 
           SizedBox(height: 10),

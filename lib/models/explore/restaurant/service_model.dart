@@ -117,7 +117,11 @@ class PriceVariant {
   final double price;
   bool isSelected;
 
-  PriceVariant({required this.name, required this.price, this.isSelected=false});
+  PriceVariant({
+    required this.name,
+    required this.price,
+    this.isSelected = false,
+  });
 
   factory PriceVariant.fromJson(Map<String, dynamic> json) {
     return PriceVariant(
@@ -162,12 +166,9 @@ class Addon {
   final double price;
   bool isAddOn;
 
-  Addon({required this.name, required this.price,this.isAddOn=false });
+  Addon({required this.name, required this.price, this.isAddOn = false});
 
   factory Addon.fromJson(Map<String, dynamic> json) {
-    return Addon(
-      name: json['name'],
-      price: (json['price'] as num).toDouble(),
-    );
+    return Addon(name: json['name'], price: (json['price'] as num).toDouble());
   }
 }

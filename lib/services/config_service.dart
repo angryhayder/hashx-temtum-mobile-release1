@@ -14,19 +14,30 @@ class ConfigService {
     if (result.statusCode == 200) {
       return Config.fromJson(data['result']);
     } else {
-      throw AppException(errorCode: result.statusCode, message: data['error'] ?? "Unknown Error!");
+      throw AppException(
+        errorCode: result.statusCode,
+        message: data['error'] ?? "Unknown Error!",
+      );
     }
   }
 
   Future<List<ConversionRates>> getConversionRates() async {
-    final result = await ApiClient.get(Endpoints.conversionRates, isAuthRequired: false);
+    final result = await ApiClient.get(
+      Endpoints.conversionRates,
+      isAuthRequired: false,
+    );
 
     final data = json.decode(result.body);
 
     if (result.statusCode == 200) {
-      return (data['result'] as List).map((conversion)=>ConversionRates.fromJson(conversion)).toList();
+      return (data['result'] as List)
+          .map((conversion) => ConversionRates.fromJson(conversion))
+          .toList();
     } else {
-      throw AppException(errorCode: result.statusCode, message: data['error'] ?? "Unknown Error!");
+      throw AppException(
+        errorCode: result.statusCode,
+        message: data['error'] ?? "Unknown Error!",
+      );
     }
   }
 }

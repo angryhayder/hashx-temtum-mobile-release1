@@ -2,11 +2,9 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 import 'package:tourist/models/basket/basket_model.dart';
-import 'package:tourist/models/explore/shop/product_model.dart';
 import 'package:tourist/models/restaurant_service_data/restaurant_service_data.dart';
 import 'package:tourist/models/restaurant_service_model/service_variant_model.dart';
 import 'package:tourist/services/basket_service.dart';
-import 'package:tourist/services/product_service.dart';
 import 'package:tourist/utils/toast_utils.dart';
 
 import '../models/app_exception.dart';
@@ -36,8 +34,10 @@ class BasketNotifier extends ChangeNotifier {
     try {
       isLoading = true;
       notifyListeners();
-      BasketModel basketModel =
-          await _basketService.addToBasket(productId, quantity);
+      BasketModel basketModel = await _basketService.addToBasket(
+        productId,
+        quantity,
+      );
       bool foundBasket = false;
       for (int i = 0; i < basketsResult.length; i++) {
         if (basketModel.id == basketsResult.elementAt(i).id) {
@@ -56,8 +56,8 @@ class BasketNotifier extends ChangeNotifier {
         e is SocketException
             ? "Unable to reach the server. Check your internet connection!"
             : e is AppException
-                ? e.message
-                : "Unknown error!",
+            ? e.message
+            : "Unknown error!",
       );
       debugPrint(e.toString());
     } finally {
@@ -66,13 +66,21 @@ class BasketNotifier extends ChangeNotifier {
     }
   }
 
-  Future<void> addServiceToBasket(int serviceId, int quantity,
-      List<String> addOns, List<String> beverages) async {
+  Future<void> addServiceToBasket(
+    int serviceId,
+    int quantity,
+    List<String> addOns,
+    List<String> beverages,
+  ) async {
     try {
       isLoading = true;
       notifyListeners();
       BasketModel basketModel = await _basketService.addServiceToBasket(
-          serviceId, quantity, addOns, beverages);
+        serviceId,
+        quantity,
+        addOns,
+        beverages,
+      );
       bool foundBasket = false;
       for (int i = 0; i < basketsResult.length; i++) {
         if (basketModel.id == basketsResult.elementAt(i).id) {
@@ -91,8 +99,8 @@ class BasketNotifier extends ChangeNotifier {
         e is SocketException
             ? "Unable to reach the server. Check your internet connection!"
             : e is AppException
-                ? e.message
-                : "Unknown error!",
+            ? e.message
+            : "Unknown error!",
       );
       debugPrint(e.toString());
     } finally {
@@ -105,23 +113,20 @@ class BasketNotifier extends ChangeNotifier {
     try {
       isLoading = true;
       notifyListeners();
-      bool result =
-          await _basketService.updateBasketItemQuantity(itemId, quantity);
+      bool result = await _basketService.updateBasketItemQuantity(
+        itemId,
+        quantity,
+      );
       for (int i = basketsResult.length - 1; i >= 0; i--) {
         final mutableItems = List.of(basketsResult[i].items);
 
         for (int j = mutableItems.length - 1; j >= 0; j--) {
           if (mutableItems[j].id == itemId) {
-            print("Matched item id " + itemId.toString());
             if (quantity == 0) {
               mutableItems.removeAt(j);
             } else {
-              mutableItems[j] = mutableItems[j].copyWith(
-                quantity: quantity,
-              );
+              mutableItems[j] = mutableItems[j].copyWith(quantity: quantity);
             }
-
-            print("Quantity set " + quantity.toString());
 
             basketsResult[i] = basketsResult[i].copyWith(
               items: mutableItems,
@@ -148,8 +153,8 @@ class BasketNotifier extends ChangeNotifier {
         e is SocketException
             ? "Unable to reach the server. Check your internet connection!"
             : e is AppException
-                ? e.message
-                : "Unknown error!",
+            ? e.message
+            : "Unknown error!",
       );
       debugPrint(e.toString());
       return false;
@@ -160,17 +165,28 @@ class BasketNotifier extends ChangeNotifier {
   }
 
   Future<bool> updateBasket(
-      int basketId, String from, String to, int guestsCount) async {
+    int basketId,
+    String from,
+    String to,
+    int guestsCount,
+  ) async {
     try {
       isLoading = true;
       notifyListeners();
-      bool result =
-          await _basketService.updateBasket(basketId, from, to, guestsCount);
+      bool result = await _basketService.updateBasket(
+        basketId,
+        from,
+        to,
+        guestsCount,
+      );
       for (int i = basketsResult.length - 1; i >= 0; i--) {
         if (basketsResult.elementAt(i).id == basketId) {
           basketsResult[i] = basketsResult[i].copyWith(
             data: RestaurantServiceData(
-                from: from, guests_count: guestsCount, to: to),
+              from: from,
+              guests_count: guestsCount,
+              to: to,
+            ),
           );
         }
 
@@ -187,8 +203,8 @@ class BasketNotifier extends ChangeNotifier {
         e is SocketException
             ? "Unable to reach the server. Check your internet connection!"
             : e is AppException
-                ? e.message
-                : "Unknown error!",
+            ? e.message
+            : "Unknown error!",
       );
       debugPrint(e.toString());
       return false;
@@ -377,7 +393,6 @@ class BasketNotifier extends ChangeNotifier {
         }
 
         if (mutableItems.isEmpty) {
-          print("Basket removed");
           if (basketModel != null &&
               basketModel!.id == basketsResult.elementAt(i).id) {
             basketModel = null;
@@ -400,8 +415,8 @@ class BasketNotifier extends ChangeNotifier {
         e is SocketException
             ? "Unable to reach the server. Check your internet connection!"
             : e is AppException
-                ? e.message
-                : "Unknown error!",
+            ? e.message
+            : "Unknown error!",
       );
       debugPrint(e.toString());
       return false;
@@ -430,8 +445,8 @@ class BasketNotifier extends ChangeNotifier {
         e is SocketException
             ? "Unable to reach the server. Check your internet connection - getTouristBasket!"
             : e is AppException
-                ? e.message
-                : "Unknown error - getTouristBasket notifier!",
+            ? e.message
+            : "Unknown error - getTouristBasket notifier!",
       );
       debugPrint(e.toString());
     } finally {
@@ -455,8 +470,8 @@ class BasketNotifier extends ChangeNotifier {
         e is SocketException
             ? "Unable to reach the server. Check your internet connection!"
             : e is AppException
-                ? e.message
-                : "Unknown error!",
+            ? e.message
+            : "Unknown error!",
       );
       debugPrint(e.toString());
       isLoading = false;
@@ -492,8 +507,8 @@ class BasketNotifier extends ChangeNotifier {
         e is SocketException
             ? "Unable to reach the server. Check your internet connection!"
             : e is AppException
-                ? e.message
-                : "Unknown error!",
+            ? e.message
+            : "Unknown error!",
       );
       debugPrint(e.toString());
       isLoading = false;
@@ -515,8 +530,8 @@ class BasketNotifier extends ChangeNotifier {
         e is SocketException
             ? "Unable to reach the server. Check your internet connection!"
             : e is AppException
-                ? e.message
-                : "Unknown error!",
+            ? e.message
+            : "Unknown error!",
       );
       debugPrint(e.toString());
       isLoading = false;

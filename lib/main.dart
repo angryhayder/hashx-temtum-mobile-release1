@@ -42,7 +42,6 @@ import 'package:tourist/screens/explore/providers/explore_provider.dart';
 import 'package:tourist/screens/shop/providers/products_provider.dart';
 import 'package:tourist/screens/shop/views/product_details_screen.dart';
 import 'package:tourist/screens/shop/views/products_screen.dart';
-import 'package:tourist/screens/home/views/home_screen.dart';
 import 'package:tourist/screens/kyc/views/document_scan_screen.dart';
 import 'package:tourist/screens/kyc/views/kyc_screen.dart';
 import 'package:tourist/screens/kyc/views/kyc_success_screen.dart';

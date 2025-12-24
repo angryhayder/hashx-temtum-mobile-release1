@@ -1,7 +1,3 @@
-
-
-
-
 import 'dart:io';
 
 import 'package:flutter/cupertino.dart';
@@ -14,13 +10,13 @@ import 'package:tourist/services/restaurant_service.dart';
 import '../models/app_exception.dart';
 import '../utils/toast_utils.dart';
 
-class RestaurantNotifier with ChangeNotifier{
+class RestaurantNotifier with ChangeNotifier {
   final _restaurantService = GetIt.I.get<RestaurantService>();
 
   bool _hasError = false;
   bool _isLoading = false;
-  RestaurantServiceModel? _restaurantServiceModel=null;
-  List<RestaurantServiceModel> _restaurantServices=[];
+  RestaurantServiceModel? _restaurantServiceModel = null;
+  List<RestaurantServiceModel> _restaurantServices = [];
 
   bool get hasError => _hasError;
   bool get isLoading => _isLoading;
@@ -48,31 +44,35 @@ class RestaurantNotifier with ChangeNotifier{
     notifyListeners();
   }
 
-  String _fromTime = DateFormat("hh:00 a").format(DateTime.now().add(Duration(hours: 1)));
+  String _fromTime = DateFormat(
+    "hh:00 a",
+  ).format(DateTime.now().add(Duration(hours: 1)));
   String get fromTime => _fromTime;
   set fromTime(String value) {
     _fromTime = value;
     notifyListeners();
   }
 
-  String _toTime = DateFormat("hh:00 a").format(DateTime.now().add(Duration(hours: 2)));
+  String _toTime = DateFormat(
+    "hh:00 a",
+  ).format(DateTime.now().add(Duration(hours: 2)));
   String get toTime => _toTime;
   set toTime(String value) {
     _toTime = value;
     notifyListeners();
   }
 
-  List<ServiceVariantModel> _addOns=[];
-  List<ServiceVariantModel> get addOns=>_addOns;
-  set addOns(List<ServiceVariantModel>value){
-    _addOns=value;
+  List<ServiceVariantModel> _addOns = [];
+  List<ServiceVariantModel> get addOns => _addOns;
+  set addOns(List<ServiceVariantModel> value) {
+    _addOns = value;
     notifyListeners();
   }
 
-  List<ServiceVariantModel> _beverages=[];
-  List<ServiceVariantModel> get beverages=>_beverages;
-  set beverages(List<ServiceVariantModel>value){
-    _beverages=value;
+  List<ServiceVariantModel> _beverages = [];
+  List<ServiceVariantModel> get beverages => _beverages;
+  set beverages(List<ServiceVariantModel> value) {
+    _beverages = value;
     notifyListeners();
   }
 
@@ -80,10 +80,10 @@ class RestaurantNotifier with ChangeNotifier{
     try {
       _hasError = false;
       _isLoading = true;
-      _restaurantServiceModel=null;
+      _restaurantServiceModel = null;
       notifyListeners();
-      _restaurantServiceModel = await _restaurantService.getRestaurantServiceById(serviceId);
-
+      _restaurantServiceModel = await _restaurantService
+          .getRestaurantServiceById(serviceId);
     } catch (e) {
       _hasError = true;
       ToastUtils.show(
@@ -99,16 +99,18 @@ class RestaurantNotifier with ChangeNotifier{
     }
   }
 
-
-  Future<void> getRestaurantServices(int merchantId,String filter) async {
+  Future<void> getRestaurantServices(int merchantId, String filter) async {
     try {
       _hasError = false;
       _isLoading = true;
       notifyListeners();
-      if(filter.isNotEmpty){
-        filter="?product_type="+filter;
+      if (filter.isNotEmpty) {
+        filter = "?product_type=" + filter;
       }
-      _restaurantServices = await _restaurantService.getRestaurantServices(merchantId,filter);
+      _restaurantServices = await _restaurantService.getRestaurantServices(
+        merchantId,
+        filter,
+      );
     } catch (e) {
       _hasError = true;
       ToastUtils.show(

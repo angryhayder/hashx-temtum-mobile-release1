@@ -27,13 +27,15 @@ class LoginNotifier with ChangeNotifier {
 
       await auth.login(email: email, password: password);
 
-
       await configNotifier.load();
       await configNotifier.getConversionRates();
 
       ToastUtils.show("User login successfully!");
       if (context.mounted) {
-        Navigator.of(context,rootNavigator: true).pushReplacementNamed(MainContainer.routeName);
+        Navigator.of(
+          context,
+          rootNavigator: true,
+        ).pushReplacementNamed(MainContainer.routeName);
       }
     } catch (e) {
       print(e);
@@ -41,8 +43,8 @@ class LoginNotifier with ChangeNotifier {
         e is SocketException
             ? "Unable to reach the server. Check your internet connection!"
             : e is AppException
-                ? e.message
-                : "Unknown error!",
+            ? e.message
+            : "Unknown error!",
       );
     } finally {
       _isLoading = false;

@@ -8,31 +8,27 @@ import 'package:tourist/common/theme_model.dart';
 import 'package:tourist/screens/scan/providers/scan_provider.dart';
 import 'package:tourist/widgets/buttons/default_button.dart';
 
-
-class QRScanScreen extends StatefulWidget{
+class QRScanScreen extends StatefulWidget {
   static const routeName = "/scan";
 
   const QRScanScreen({super.key});
 
   @override
-  State<StatefulWidget> createState() =>_QRScanScreenState();
+  State<StatefulWidget> createState() => _QRScanScreenState();
 }
 
 class _QRScanScreenState extends State<QRScanScreen> {
-
-
   @override
   void initState() {
     super.initState();
 
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-      context.read<ScanProvider>().isScanning=true;
+      context.read<ScanProvider>().isScanning = true;
       context.read<ScanProvider>().qrController = MobileScannerController(
         detectionSpeed: DetectionSpeed.normal,
         formats: [BarcodeFormat.qrCode],
       );
     });
-
   }
 
   @override
@@ -78,23 +74,27 @@ class _QRScanScreenState extends State<QRScanScreen> {
           ),
           if (!provider.isScanning || provider.isLoading)
             Positioned(
-            bottom: size.height / 10,
-            child: DefaultButton(
-              width: size.width / 2,
-              onPressed: provider.isLoading?null: () async {
-                provider.isScanning = true;
-                provider.qrController = MobileScannerController(
-                  detectionSpeed: DetectionSpeed.normal,
-                  formats: [BarcodeFormat.qrCode],
-                );
-              },
-              child: provider.isLoading?  const CircularProgressIndicator(color: Colors.white,) : Text(
-                'Scan Now',
-                style: themeModel.theme.textTheme.displaySmall!
-                    .copyWith(color: Colors.white),
+              bottom: size.height / 10,
+              child: DefaultButton(
+                width: size.width / 2,
+                onPressed: provider.isLoading
+                    ? null
+                    : () async {
+                        provider.isScanning = true;
+                        provider.qrController = MobileScannerController(
+                          detectionSpeed: DetectionSpeed.normal,
+                          formats: [BarcodeFormat.qrCode],
+                        );
+                      },
+                child: provider.isLoading
+                    ? const CircularProgressIndicator(color: Colors.white)
+                    : Text(
+                        'Scan Now',
+                        style: themeModel.theme.textTheme.displaySmall!
+                            .copyWith(color: Colors.white),
+                      ),
               ),
             ),
-          ),
         ],
       ),
     );

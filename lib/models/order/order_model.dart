@@ -16,7 +16,9 @@ class OrderModel {
       id: json['id'],
       createdAt: DateTime.parse(json['created_at']),
       updatedAt: DateTime.parse(json['updated_at']),
-      items: List<OrderItem>.from(json['items'].map((x) => OrderItem.fromJson(x))),
+      items: List<OrderItem>.from(
+        json['items'].map((x) => OrderItem.fromJson(x)),
+      ),
     );
   }
 
@@ -31,7 +33,7 @@ class OrderModel {
 class OrderItem {
   final int id;
   final Product product;
-  final int  quantity;
+  final int quantity;
   final String size;
 
   OrderItem({

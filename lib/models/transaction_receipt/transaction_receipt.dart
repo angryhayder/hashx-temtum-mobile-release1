@@ -1,13 +1,10 @@
-
-
-
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'transaction_receipt.freezed.dart';
 part 'transaction_receipt.g.dart';
 
 @freezed
-class TransactionReceipt with _$TransactionReceipt{
+class TransactionReceipt with _$TransactionReceipt {
   factory TransactionReceipt({
     required int amount,
     @Default("") String currency,
@@ -17,5 +14,6 @@ class TransactionReceipt with _$TransactionReceipt{
     @Default("") String created_at,
   }) = _TransactionReceipt;
 
-  factory TransactionReceipt.fromJson(Map<String,dynamic>json)=>_$TransactionReceiptFromJson(json);
+  factory TransactionReceipt.fromJson(Map<String, dynamic> json) =>
+      _$TransactionReceiptFromJson(json);
 }

@@ -4,22 +4,23 @@ import 'package:tourist/utils/constants.dart';
 
 class StoreCard extends StatelessWidget {
   String storeName;
-  double priceStartingAt;
+  String priceStartingAt;
   String storeTag;
   String storeRating;
   String storeDuration;
   String storeImage;
   bool showSubheading;
 
-  StoreCard(
-      {super.key,
-      required this.storeName,
-      required this.priceStartingAt,
-      required this.storeTag,
-      required this.storeRating,
-      required this.storeDuration,
-      required this.storeImage,
-      this.showSubheading = false});
+  StoreCard({
+    super.key,
+    required this.storeName,
+    required this.priceStartingAt,
+    required this.storeTag,
+    required this.storeRating,
+    required this.storeDuration,
+    required this.storeImage,
+    this.showSubheading = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -42,32 +43,37 @@ class StoreCard extends StatelessWidget {
                 ),
                 Container(
                   decoration: const BoxDecoration(
-                      borderRadius: BorderRadius.all(Radius.circular(8)),
-                      color: Constants.colorPrimary),
-                  margin:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                    borderRadius: BorderRadius.all(Radius.circular(8)),
+                    color: Constants.colorPrimary,
+                  ),
+                  margin: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 6,
+                  ),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 4,
+                    vertical: 2,
+                  ),
                   child: const Text(
                     "Buy 1, Get 1 free",
                     style: TextStyle(
-                        color: Constants.colorWhite,
-                        fontWeight: FontWeight.w600,
-                        fontSize: 12),
+                      color: Constants.colorWhite,
+                      fontWeight: FontWeight.w600,
+                      fontSize: 12,
+                    ),
                   ),
-                )
+                ),
               ],
             ),
           ),
-          const SizedBox(
-            height: 8,
-          ),
+          const SizedBox(height: 8),
           Text(
             storeName,
             style: const TextStyle(
-                color: Constants.colorBlack,
-                fontWeight: FontWeight.w700,
-                fontSize: 16),
+              color: Constants.colorBlack,
+              fontWeight: FontWeight.w700,
+              fontSize: 16,
+            ),
           ),
           if (showSubheading)
             Row(
@@ -75,9 +81,7 @@ class StoreCard extends StatelessWidget {
                 // Text(formatter.format(double.parse(priceStartingAt))),
                 // Text('${priceStartingAt.toString()} TSW'),
                 Text("2.3 TSW"),
-                const SizedBox(
-                  width: 4,
-                ),
+                const SizedBox(width: 4),
                 Container(
                   width: 4,
                   height: 4,
@@ -86,9 +90,7 @@ class StoreCard extends StatelessWidget {
                     color: Constants.colorBlack.withValues(alpha: 0.4),
                   ),
                 ),
-                const SizedBox(
-                  width: 4,
-                ),
+                const SizedBox(width: 4),
                 Text(storeTag),
               ],
             ),
@@ -96,22 +98,12 @@ class StoreCard extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Text(
-                    storeRating,
-                  ),
-                  const SizedBox(
-                    width: 2,
-                  ),
-                  const Icon(
-                    Icons.star,
-                    color: Constants.colorBlack,
-                    size: 14,
-                  )
+                  Text(storeRating),
+                  const SizedBox(width: 2),
+                  const Icon(Icons.star, color: Constants.colorBlack, size: 14),
                 ],
               ),
-              const SizedBox(
-                width: 4,
-              ),
+              const SizedBox(width: 4),
               Container(
                 width: 4,
                 height: 4,
@@ -120,12 +112,10 @@ class StoreCard extends StatelessWidget {
                   color: Constants.colorBlack.withValues(alpha: 0.4),
                 ),
               ),
-              const SizedBox(
-                width: 4,
-              ),
-              Text(storeDuration)
+              const SizedBox(width: 4),
+              Text(storeDuration),
             ],
-          )
+          ),
         ],
       ),
     );

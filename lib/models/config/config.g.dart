@@ -7,13 +7,13 @@ part of 'config.dart';
 // **************************************************************************
 
 _$ConfigImpl _$$ConfigImplFromJson(Map<String, dynamic> json) => _$ConfigImpl(
-      totalSupply: (json['total_supply'] as num).toInt(),
-      symbol: json['symbol'] as String,
-      tokenName: json['token_name'] as String,
-      decimals: (json['decimals'] as num).toInt(),
-      isPaused: json['is_paused'] as bool? ?? false,
-      conversionRate: json['conversion_rate'] as num,
-    );
+  totalSupply: (json['total_supply'] as num).toInt(),
+  symbol: json['symbol'] as String,
+  tokenName: json['token_name'] as String,
+  decimals: (json['decimals'] as num).toInt(),
+  isPaused: json['is_paused'] as bool? ?? false,
+  conversionRate: json['conversion_rate'] as num,
+);
 
 Map<String, dynamic> _$$ConfigImplToJson(_$ConfigImpl instance) =>
     <String, dynamic>{

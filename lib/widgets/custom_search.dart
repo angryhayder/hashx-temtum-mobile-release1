@@ -1,9 +1,7 @@
-
 import 'package:flutter/material.dart';
 import 'package:tourist/utils/constants.dart';
 
 class CustomSearchBar extends StatelessWidget {
-
   final String hintText;
   final ValueChanged<String>? onChanged;
   final ValueChanged<String>? onSubmitted;
@@ -30,7 +28,7 @@ class CustomSearchBar extends StatelessWidget {
         onChanged: onChanged,
         onSubmitted: onSubmitted,
         decoration: InputDecoration(
-          icon: const Icon(Icons.search_rounded, color: Constants.colorBlack,),
+          icon: const Icon(Icons.search_rounded, color: Constants.colorBlack),
           fillColor: Constants.colorSecondaryBackground,
           filled: true,
           contentPadding: EdgeInsets.zero,
@@ -39,7 +37,7 @@ class CustomSearchBar extends StatelessWidget {
           hintStyle: TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.w400,
-            color: Constants.colorBlack.withValues(alpha: 0.6)
+            color: Constants.colorBlack.withValues(alpha: 0.6),
           ),
           enabledBorder: InputBorder.none,
           focusedBorder: InputBorder.none,

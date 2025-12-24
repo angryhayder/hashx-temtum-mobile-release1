@@ -6,7 +6,10 @@ import 'package:tourist/utils/endpoints.dart';
 
 class TransactionsService {
   Future<List<Transaction>> getTransactions(int page) async {
-    final result = await ApiClient.get(Endpoints.transactions(page), isAuthRequired: true);
+    final result = await ApiClient.get(
+      Endpoints.transactions(page),
+      isAuthRequired: true,
+    );
 
     final data = json.decode(result.body);
 
@@ -15,7 +18,10 @@ class TransactionsService {
         return Transaction.fromJson(e);
       }).toList();
     } else {
-      throw AppException(errorCode: result.statusCode, message: data['error'] ?? "Unknown Error!");
+      throw AppException(
+        errorCode: result.statusCode,
+        message: data['error'] ?? "Unknown Error!",
+      );
     }
   }
 }

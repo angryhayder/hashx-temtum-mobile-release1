@@ -12,5 +12,6 @@ class PaymentMethod with _$PaymentMethod {
     @JsonKey(name: "last_four") required String last4,
   }) = _PaymentMethod;
 
-  factory PaymentMethod.fromJson(Map<String, Object?> json) => _$PaymentMethodFromJson(json);
+  factory PaymentMethod.fromJson(Map<String, Object?> json) =>
+      _$PaymentMethodFromJson(json);
 }

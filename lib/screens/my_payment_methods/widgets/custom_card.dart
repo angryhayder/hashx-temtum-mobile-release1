@@ -3,7 +3,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 import 'package:tourist/utils/constants.dart';
 import 'package:tourist/widgets/bounce.dart';
-
 import '../../../common/theme_model.dart';
 
 class DebitCard extends StatefulWidget {
@@ -12,7 +11,6 @@ class DebitCard extends StatefulWidget {
   final String lastDigit;
   final void Function() onPressed;
   final bool? isSelected;
-
 
   DebitCard({
     required this.index,
@@ -40,22 +38,25 @@ class _DebitCardState extends State<DebitCard> {
   @override
   Widget build(BuildContext context) {
     // Ensure index is safe
-    final String backgroundAsset = cardBackgrounds[
-    widget.index % cardBackgrounds.length]; // wraps around if index > 4
+    final String backgroundAsset =
+        cardBackgrounds[widget.index %
+            cardBackgrounds.length]; // wraps around if index > 4
     final themeModel = Provider.of<ThemeModel>(context);
 
     return Bounce(
       onPressed: widget.onPressed,
       child: InkWell(
-        onTap: (){
+        onTap: () {
           widget.onPressed();
         },
         child: Stack(
           children: [
             Card(
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+              ),
               clipBehavior: Clip.antiAlias,
-              margin: const EdgeInsets.symmetric(horizontal: 12,vertical: 8),
+              margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               child: SizedBox(
                 height: 200,
                 child: Stack(
@@ -117,8 +118,8 @@ class _DebitCardState extends State<DebitCard> {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              const SizedBox(width: 4,),
-                              Image.asset("assets/images/logoa.png",width: 60,)
+                              const SizedBox(width: 4),
+                              Image.asset("assets/images/logoa.png", width: 60),
                             ],
                           ),
                           const Spacer(),
@@ -160,23 +161,34 @@ class _DebitCardState extends State<DebitCard> {
             Positioned(
               top: 0,
               right: 6,
-              child: widget.isSelected!=null && widget.isSelected!? Container(
-              decoration: BoxDecoration(
-                  color: Colors.green,
-                  borderRadius: BorderRadius.circular(6),
-                  border: Border.all(color: Constants.colorWhite,width: 1)
-              ),
-              padding: EdgeInsets.symmetric(horizontal: 8,vertical: 2),
-              child: Text("Selected",style: TextStyle(color: Constants.colorWhite,fontSize: 12,fontWeight: FontWeight.w600),),
-            ):SizedBox(),)
-
+              child: widget.isSelected != null && widget.isSelected!
+                  ? Container(
+                      decoration: BoxDecoration(
+                        color: Colors.green,
+                        borderRadius: BorderRadius.circular(6),
+                        border: Border.all(
+                          color: Constants.colorWhite,
+                          width: 1,
+                        ),
+                      ),
+                      padding: EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                      child: Text(
+                        "Selected",
+                        style: TextStyle(
+                          color: Constants.colorWhite,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    )
+                  : SizedBox(),
+            ),
           ],
         ),
       ),
     );
   }
 }
-
 
 class FoldedBadge extends StatelessWidget {
   final String text;

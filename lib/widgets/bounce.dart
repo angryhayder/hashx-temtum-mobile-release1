@@ -6,12 +6,12 @@ class Bounce extends StatefulWidget {
   final Duration duration;
   // This will get the models from the pages
   // Makes sure child won't be passed as null
-  const Bounce(
-      {Key? key,
-      required this.child,
-       this.duration=const Duration(milliseconds: 300),
-      required this.onPressed})
-      : super(key: key);
+  const Bounce({
+    Key? key,
+    required this.child,
+    this.duration = const Duration(milliseconds: 300),
+    required this.onPressed,
+  }) : super(key: key);
 
   @override
   BounceState createState() => BounceState();
@@ -33,15 +33,17 @@ class BounceState extends State<Bounce> with SingleTickerProviderStateMixin {
   @override
   void initState() {
     //defining the controller
-    _animate = AnimationController(
-        vsync: this,
-        duration: const Duration(
-            milliseconds: 200), //This is an inital controller duration
-        lowerBound: 0.0,
-        upperBound: 0.1)
-      ..addListener(() {
-        setState(() {});
-      }); // Can do something in the listener, but not required
+    _animate =
+        AnimationController(
+          vsync: this,
+          duration: const Duration(
+            milliseconds: 200,
+          ), //This is an inital controller duration
+          lowerBound: 0.0,
+          upperBound: 0.1,
+        )..addListener(() {
+          setState(() {});
+        }); // Can do something in the listener, but not required
     super.initState();
   }
 
@@ -56,12 +58,10 @@ class BounceState extends State<Bounce> with SingleTickerProviderStateMixin {
   Widget build(BuildContext context) {
     _scale = 1 - _animate.value;
     return GestureDetector(
-        onTap: _onTap,
-        behavior: HitTestBehavior.translucent,
-        child: Transform.scale(
-          scale: _scale,
-          child: widget.child,
-        ));
+      onTap: _onTap,
+      behavior: HitTestBehavior.translucent,
+      child: Transform.scale(scale: _scale, child: widget.child),
+    );
   }
 
   //This is where the animation works out for us

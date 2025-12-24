@@ -25,5 +25,6 @@ class FinancialInformation with _$FinancialInformation {
     required String estimatedAnnualIncome,
   }) = _FinancialInformation;
 
-  factory FinancialInformation.fromJson(Map<String, Object?> json) => _$FinancialInformationFromJson(json);
+  factory FinancialInformation.fromJson(Map<String, Object?> json) =>
+      _$FinancialInformationFromJson(json);
 }

@@ -12,7 +12,8 @@ class ErrorScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
-    final isPortrait = MediaQuery.of(context).orientation == Orientation.portrait;
+    final isPortrait =
+        MediaQuery.of(context).orientation == Orientation.portrait;
     final themeModel = Provider.of<ThemeModel>(context);
 
     return Center(
@@ -27,26 +28,31 @@ class ErrorScreen extends StatelessWidget {
             padding: const EdgeInsets.only(top: 10, bottom: 10),
             child: Text(
               "There is an error!",
-              style: themeModel.theme.textTheme.headlineSmall!.apply(color: Colors.red),
+              style: themeModel.theme.textTheme.headlineSmall!.apply(
+                color: Colors.red,
+              ),
             ),
           ),
           DefaultButton(
-              height: 40,
-              color: Colors.red,
-              onPressed: onReload,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(Icons.refresh),
-                  Padding(
-                    padding: const EdgeInsetsDirectional.only(start: 5),
-                    child: Text(
-                      "Reload",
-                      style: themeModel.theme.textTheme.bodyMedium?.copyWith(color: Colors.white),
+            height: 40,
+            color: Colors.red,
+            onPressed: onReload,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.refresh),
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(start: 5),
+                  child: Text(
+                    "Reload",
+                    style: themeModel.theme.textTheme.bodyMedium?.copyWith(
+                      color: Colors.white,
                     ),
                   ),
-                ],
-              ))
+                ),
+              ],
+            ),
+          ),
         ],
       ),
     );

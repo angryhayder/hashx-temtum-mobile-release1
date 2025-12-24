@@ -1,6 +1,3 @@
-
-
-
 class VariantModel{
   String variantName;
   String variantPrice;

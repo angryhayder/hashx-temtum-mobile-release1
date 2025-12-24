@@ -9,7 +9,6 @@ import 'package:tourist/models/document.dart';
 import 'package:tourist/utils/constants.dart';
 import 'package:tourist/screens/kyc/providers/kyc_notifier.dart';
 import 'package:tourist/screens/kyc/views/document_scan_screen.dart';
-import 'package:tourist/widgets/bounce.dart';
 import 'package:tourist/widgets/buttons/default_button.dart';
 
 class KycScanId extends StatefulWidget {
@@ -19,7 +18,8 @@ class KycScanId extends StatefulWidget {
   State<KycScanId> createState() => KycScanIdState();
 }
 
-class KycScanIdState extends State<KycScanId>  with AutomaticKeepAliveClientMixin{
+class KycScanIdState extends State<KycScanId>
+    with AutomaticKeepAliveClientMixin {
   late Document document;
 
   @override
@@ -40,9 +40,11 @@ class KycScanIdState extends State<KycScanId>  with AutomaticKeepAliveClientMixi
     if (document is Passport) {
       return (document as Passport).image != null;
     } else if (document is NationalId) {
-      return (document as NationalId).frontSide != null && (document as NationalId).backSide != null;
+      return (document as NationalId).frontSide != null &&
+          (document as NationalId).backSide != null;
     } else {
-      return (document as DriverLicence).frontSide != null && (document as DriverLicence).backSide != null;
+      return (document as DriverLicence).frontSide != null &&
+          (document as DriverLicence).backSide != null;
     }
   }
 
@@ -67,7 +69,9 @@ class KycScanIdState extends State<KycScanId>  with AutomaticKeepAliveClientMixi
           children: [
             Text(
               "Have a final check if all models is clearly visible and that it matches the information you have  entered in previous steps.",
-              style: themeModel.theme.textTheme.bodyMedium?.copyWith(color: themeModel.thirdTextColor),
+              style: themeModel.theme.textTheme.bodyMedium?.copyWith(
+                color: themeModel.thirdTextColor,
+              ),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 20),
@@ -78,7 +82,12 @@ class KycScanIdState extends State<KycScanId>  with AutomaticKeepAliveClientMixi
                 hint: "Tap to capture Front Side",
                 file: (document as NationalId).frontSide,
                 onPressed: () async {
-                  final file = await Navigator.of(context,rootNavigator: true).pushNamed(DocumentScanScreen.routeName) as CroppedFile?;
+                  final file =
+                      await Navigator.of(
+                            context,
+                            rootNavigator: true,
+                          ).pushNamed(DocumentScanScreen.routeName)
+                          as CroppedFile?;
 
                   if (file != null) {
                     setState(() {
@@ -94,7 +103,12 @@ class KycScanIdState extends State<KycScanId>  with AutomaticKeepAliveClientMixi
                 hint: "Tap to capture Back Side",
                 file: (document as NationalId).backSide,
                 onPressed: () async {
-                  final file = await Navigator.of(context,rootNavigator: true).pushNamed(DocumentScanScreen.routeName) as CroppedFile?;
+                  final file =
+                      await Navigator.of(
+                            context,
+                            rootNavigator: true,
+                          ).pushNamed(DocumentScanScreen.routeName)
+                          as CroppedFile?;
 
                   if (file != null) {
                     setState(() {
@@ -110,7 +124,12 @@ class KycScanIdState extends State<KycScanId>  with AutomaticKeepAliveClientMixi
                 hint: "Tap to capture Passport",
                 file: (document as Passport).image,
                 onPressed: () async {
-                  final file = await Navigator.of(context,rootNavigator: true).pushNamed(DocumentScanScreen.routeName) as CroppedFile?;
+                  final file =
+                      await Navigator.of(
+                            context,
+                            rootNavigator: true,
+                          ).pushNamed(DocumentScanScreen.routeName)
+                          as CroppedFile?;
 
                   if (file != null) {
                     setState(() {
@@ -126,7 +145,12 @@ class KycScanIdState extends State<KycScanId>  with AutomaticKeepAliveClientMixi
                 hint: "Tap to capture Front Side",
                 file: (document as DriverLicence).frontSide,
                 onPressed: () async {
-                  final file = await Navigator.of(context,rootNavigator: true).pushNamed(DocumentScanScreen.routeName) as CroppedFile?;
+                  final file =
+                      await Navigator.of(
+                            context,
+                            rootNavigator: true,
+                          ).pushNamed(DocumentScanScreen.routeName)
+                          as CroppedFile?;
 
                   if (file != null) {
                     setState(() {
@@ -142,7 +166,12 @@ class KycScanIdState extends State<KycScanId>  with AutomaticKeepAliveClientMixi
                 hint: "Tap to capture Back Side",
                 file: (document as DriverLicence).backSide,
                 onPressed: () async {
-                  final file = await Navigator.of(context,rootNavigator: true).pushNamed(DocumentScanScreen.routeName) as CroppedFile?;
+                  final file =
+                      await Navigator.of(
+                            context,
+                            rootNavigator: true,
+                          ).pushNamed(DocumentScanScreen.routeName)
+                          as CroppedFile?;
 
                   if (file != null) {
                     setState(() {
@@ -165,7 +194,7 @@ class KycScanIdState extends State<KycScanId>  with AutomaticKeepAliveClientMixi
       ),
     );
   }
-  
+
   @override
   bool get wantKeepAlive => true;
 }
@@ -181,7 +210,7 @@ class _FileCard extends StatelessWidget {
     required this.asset,
     required this.file,
     required this.onPressed,
-    required this.hint
+    required this.hint,
   });
 
   @override
@@ -196,27 +225,31 @@ class _FileCard extends StatelessWidget {
           children: [
             Text(
               title,
-              style: themeModel.theme.textTheme.displayMedium?.copyWith(color: themeModel.thirdTextColor),
+              style: themeModel.theme.textTheme.displayMedium?.copyWith(
+                color: themeModel.thirdTextColor,
+              ),
               textAlign: TextAlign.center,
             ),
 
-            if(file!=null)
-            SizedBox(
-              height: 32,
-              child: ElevatedButton(
-                onPressed: onPressed,
-                style: ElevatedButton.styleFrom(
-                  padding: EdgeInsets.symmetric(horizontal: 16,),
-                  backgroundColor: Constants.colorPrimaryDark
-                ),
-                child: Text(
-                  "Scan again",
-                  style: themeModel.theme.textTheme.bodySmall?.copyWith(color: Constants.colorWhite,fontWeight: FontWeight.w700),
-                  textAlign: TextAlign.center,
+            if (file != null)
+              SizedBox(
+                height: 32,
+                child: ElevatedButton(
+                  onPressed: onPressed,
+                  style: ElevatedButton.styleFrom(
+                    padding: EdgeInsets.symmetric(horizontal: 16),
+                    backgroundColor: Constants.colorPrimaryDark,
+                  ),
+                  child: Text(
+                    "Scan again",
+                    style: themeModel.theme.textTheme.bodySmall?.copyWith(
+                      color: Constants.colorWhite,
+                      fontWeight: FontWeight.w700,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
                 ),
               ),
-            ),
-
           ],
         ),
         const SizedBox(height: 10),
@@ -234,34 +267,44 @@ class _FileCard extends StatelessWidget {
                   ),
                 )
               : InkWell(
-                onTap: onPressed,
-                child: Stack(
-                  children: [
-                    SvgPicture.asset(
+                  onTap: onPressed,
+                  child: Stack(
+                    children: [
+                      SvgPicture.asset(
                         asset,
                         width: double.infinity,
                         height: double.infinity,
                         fit: BoxFit.fitWidth,
                       ),
-                    Container(
-                      height: double.infinity,
-                      width: double.infinity,
-                      decoration: BoxDecoration(
-                        color: Constants.colorWhite.withValues(alpha: 0.6),
-                      ),
-                      child: Center(
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(Icons.camera_alt_outlined,size: 48,color: Constants.colorPrimary,),
-                            Text(hint,style: TextStyle(color: Constants.colorPrimary,fontWeight: FontWeight.w600),),
-                          ],
+                      Container(
+                        height: double.infinity,
+                        width: double.infinity,
+                        decoration: BoxDecoration(
+                          color: Constants.colorWhite.withValues(alpha: 0.6),
+                        ),
+                        child: Center(
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                Icons.camera_alt_outlined,
+                                size: 48,
+                                color: Constants.colorPrimary,
+                              ),
+                              Text(
+                                hint,
+                                style: TextStyle(
+                                  color: Constants.colorPrimary,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
-                    )
-                  ],
+                    ],
+                  ),
                 ),
-              ),
         ),
       ],
     );

@@ -1,5 +1,3 @@
-
-
 import 'package:flutter/material.dart';
 import 'package:tourist/utils/constants.dart';
 
@@ -18,7 +16,8 @@ class SearchBarStyleContainer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final content = Container(
-      padding: padding ?? const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      padding:
+          padding ?? const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
         color: Constants.colorSecondaryBackground,
         borderRadius: BorderRadius.circular(40),
@@ -32,10 +31,7 @@ class SearchBarStyleContainer extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(
-              Icons.search_rounded,
-              color: Constants.colorBlack,
-            ),
+            const Icon(Icons.search_rounded, color: Constants.colorBlack),
             const SizedBox(width: 8),
             if (child != null) child!,
           ],
@@ -45,10 +41,10 @@ class SearchBarStyleContainer extends StatelessWidget {
 
     return onTap != null
         ? InkWell(
-      borderRadius: BorderRadius.circular(40),
-      onTap: onTap,
-      child: content,
-    )
+            borderRadius: BorderRadius.circular(40),
+            onTap: onTap,
+            child: content,
+          )
         : content;
   }
 }

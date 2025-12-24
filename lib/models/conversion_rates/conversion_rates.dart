@@ -1,7 +1,3 @@
-
-
-
-
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'conversion_rates.freezed.dart';

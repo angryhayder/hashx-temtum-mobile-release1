@@ -9,15 +9,15 @@ class DefaultAppBar extends StatelessWidget implements PreferredSizeWidget {
   final double height;
   final PreferredSizeWidget? bottom;
   final bool centreTitle;
-  const DefaultAppBar(
-      {Key? key,
-      this.title,
-      this.leading,
-      this.actions = const [],
-      this.height = 56,
-      this.bottom,
-      this.centreTitle = false})
-      : super(key: key);
+  const DefaultAppBar({
+    Key? key,
+    this.title,
+    this.leading,
+    this.actions = const [],
+    this.height = 56,
+    this.bottom,
+    this.centreTitle = false,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

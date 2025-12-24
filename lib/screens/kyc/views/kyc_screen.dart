@@ -16,9 +16,9 @@ class KycScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ChangeNotifierProvider(
-        create: (context) => KycNotifier(),
-        child: const _KycScreen(),
-      );
+    create: (context) => KycNotifier(),
+    child: const _KycScreen(),
+  );
 }
 
 class _KycScreen extends StatefulWidget {
@@ -118,7 +118,8 @@ class _AppBar extends StatelessWidget {
                     child: page == 0
                         ? const SizedBox()
                         : IconButton(
-                            onPressed: () => context.read<KycNotifier>().goToPreviousPage(),
+                            onPressed: () =>
+                                context.read<KycNotifier>().goToPreviousPage(),
                             icon: Icon(
                               Icons.arrow_back_ios,
                               color: themeModel.accentColor,
@@ -131,7 +132,8 @@ class _AppBar extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(vertical: 20),
                       child: Text(
                         title,
-                        style: themeModel.theme.textTheme.displayLarge?.copyWith(color: themeModel.accentColor),
+                        style: themeModel.theme.textTheme.displayLarge
+                            ?.copyWith(color: themeModel.accentColor),
                         textAlign: TextAlign.center,
                       ),
                     ),

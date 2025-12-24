@@ -12,8 +12,7 @@ class HomeData with _$HomeData {
     @JsonKey(name: "fastest_restaurant_near_you")
     required RestaurantStoreGroup fastestRestaurantNearYou,
 
-    @JsonKey(name: "todays_offer")
-    required List<MerchantModel> todaysOffer,
+    @JsonKey(name: "todays_offer") required List<MerchantModel> todaysOffer,
 
     @JsonKey(name: "featured_restaurants")
     required List<MerchantModel> featuredRestaurants,
@@ -30,8 +29,7 @@ class HomeData with _$HomeData {
     @JsonKey(name: "featured_grocery_stores")
     required List<MerchantModel> featuredGroceryStores,
 
-    @JsonKey(name: "all_shops")
-    required List<ShopModel> allShops,
+    @JsonKey(name: "all_shops") required List<ShopModel> allShops,
 
     @JsonKey(name: "all_experiences")
     required List<ExperienceModel> allExperiences,
