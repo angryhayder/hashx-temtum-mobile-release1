@@ -12,12 +12,10 @@ part of 'restaurant_service_data.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 RestaurantServiceData _$RestaurantServiceDataFromJson(
-  Map<String, dynamic> json,
-) {
+    Map<String, dynamic> json) {
   return _RestaurantServiceData.fromJson(json);
 }
 
@@ -35,19 +33,16 @@ mixin _$RestaurantServiceData {
 
 /// @nodoc
 abstract class $RestaurantServiceDataCopyWith<$Res> {
-  factory $RestaurantServiceDataCopyWith(
-    RestaurantServiceData value,
-    $Res Function(RestaurantServiceData) then,
-  ) = _$RestaurantServiceDataCopyWithImpl<$Res, RestaurantServiceData>;
+  factory $RestaurantServiceDataCopyWith(RestaurantServiceData value,
+          $Res Function(RestaurantServiceData) then) =
+      _$RestaurantServiceDataCopyWithImpl<$Res, RestaurantServiceData>;
   @useResult
   $Res call({String from, int guests_count, String to});
 }
 
 /// @nodoc
-class _$RestaurantServiceDataCopyWithImpl<
-  $Res,
-  $Val extends RestaurantServiceData
->
+class _$RestaurantServiceDataCopyWithImpl<$Res,
+        $Val extends RestaurantServiceData>
     implements $RestaurantServiceDataCopyWith<$Res> {
   _$RestaurantServiceDataCopyWithImpl(this._value, this._then);
 
@@ -63,23 +58,20 @@ class _$RestaurantServiceDataCopyWithImpl<
     Object? guests_count = null,
     Object? to = null,
   }) {
-    return _then(
-      _value.copyWith(
-            from: null == from
-                ? _value.from
-                : from // ignore: cast_nullable_to_non_nullable
-                      as String,
-            guests_count: null == guests_count
-                ? _value.guests_count
-                : guests_count // ignore: cast_nullable_to_non_nullable
-                      as int,
-            to: null == to
-                ? _value.to
-                : to // ignore: cast_nullable_to_non_nullable
-                      as String,
-          )
-          as $Val,
-    );
+    return _then(_value.copyWith(
+      from: null == from
+          ? _value.from
+          : from // ignore: cast_nullable_to_non_nullable
+              as String,
+      guests_count: null == guests_count
+          ? _value.guests_count
+          : guests_count // ignore: cast_nullable_to_non_nullable
+              as int,
+      to: null == to
+          ? _value.to
+          : to // ignore: cast_nullable_to_non_nullable
+              as String,
+    ) as $Val);
   }
 }
 
@@ -87,9 +79,9 @@ class _$RestaurantServiceDataCopyWithImpl<
 abstract class _$$RestaurantServiceDataImplCopyWith<$Res>
     implements $RestaurantServiceDataCopyWith<$Res> {
   factory _$$RestaurantServiceDataImplCopyWith(
-    _$RestaurantServiceDataImpl value,
-    $Res Function(_$RestaurantServiceDataImpl) then,
-  ) = __$$RestaurantServiceDataImplCopyWithImpl<$Res>;
+          _$RestaurantServiceDataImpl value,
+          $Res Function(_$RestaurantServiceDataImpl) then) =
+      __$$RestaurantServiceDataImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({String from, int guests_count, String to});
@@ -97,13 +89,12 @@ abstract class _$$RestaurantServiceDataImplCopyWith<$Res>
 
 /// @nodoc
 class __$$RestaurantServiceDataImplCopyWithImpl<$Res>
-    extends
-        _$RestaurantServiceDataCopyWithImpl<$Res, _$RestaurantServiceDataImpl>
+    extends _$RestaurantServiceDataCopyWithImpl<$Res,
+        _$RestaurantServiceDataImpl>
     implements _$$RestaurantServiceDataImplCopyWith<$Res> {
-  __$$RestaurantServiceDataImplCopyWithImpl(
-    _$RestaurantServiceDataImpl _value,
-    $Res Function(_$RestaurantServiceDataImpl) _then,
-  ) : super(_value, _then);
+  __$$RestaurantServiceDataImplCopyWithImpl(_$RestaurantServiceDataImpl _value,
+      $Res Function(_$RestaurantServiceDataImpl) _then)
+      : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
@@ -112,33 +103,28 @@ class __$$RestaurantServiceDataImplCopyWithImpl<$Res>
     Object? guests_count = null,
     Object? to = null,
   }) {
-    return _then(
-      _$RestaurantServiceDataImpl(
-        from: null == from
-            ? _value.from
-            : from // ignore: cast_nullable_to_non_nullable
-                  as String,
-        guests_count: null == guests_count
-            ? _value.guests_count
-            : guests_count // ignore: cast_nullable_to_non_nullable
-                  as int,
-        to: null == to
-            ? _value.to
-            : to // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
+    return _then(_$RestaurantServiceDataImpl(
+      from: null == from
+          ? _value.from
+          : from // ignore: cast_nullable_to_non_nullable
+              as String,
+      guests_count: null == guests_count
+          ? _value.guests_count
+          : guests_count // ignore: cast_nullable_to_non_nullable
+              as int,
+      to: null == to
+          ? _value.to
+          : to // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$RestaurantServiceDataImpl implements _RestaurantServiceData {
-  _$RestaurantServiceDataImpl({
-    this.from = "",
-    this.guests_count = 0,
-    this.to = "",
-  });
+  _$RestaurantServiceDataImpl(
+      {this.from = "", this.guests_count = 0, this.to = ""});
 
   factory _$RestaurantServiceDataImpl.fromJson(Map<String, dynamic> json) =>
       _$$RestaurantServiceDataImplFromJson(json);
@@ -177,24 +163,22 @@ class _$RestaurantServiceDataImpl implements _RestaurantServiceData {
   @override
   @pragma('vm:prefer-inline')
   _$$RestaurantServiceDataImplCopyWith<_$RestaurantServiceDataImpl>
-  get copyWith =>
-      __$$RestaurantServiceDataImplCopyWithImpl<_$RestaurantServiceDataImpl>(
-        this,
-        _$identity,
-      );
+      get copyWith => __$$RestaurantServiceDataImplCopyWithImpl<
+          _$RestaurantServiceDataImpl>(this, _$identity);
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$RestaurantServiceDataImplToJson(this);
+    return _$$RestaurantServiceDataImplToJson(
+      this,
+    );
   }
 }
 
 abstract class _RestaurantServiceData implements RestaurantServiceData {
-  factory _RestaurantServiceData({
-    final String from,
-    final int guests_count,
-    final String to,
-  }) = _$RestaurantServiceDataImpl;
+  factory _RestaurantServiceData(
+      {final String from,
+      final int guests_count,
+      final String to}) = _$RestaurantServiceDataImpl;
 
   factory _RestaurantServiceData.fromJson(Map<String, dynamic> json) =
       _$RestaurantServiceDataImpl.fromJson;
@@ -208,5 +192,5 @@ abstract class _RestaurantServiceData implements RestaurantServiceData {
   @override
   @JsonKey(ignore: true)
   _$$RestaurantServiceDataImplCopyWith<_$RestaurantServiceDataImpl>
-  get copyWith => throw _privateConstructorUsedError;
+      get copyWith => throw _privateConstructorUsedError;
 }

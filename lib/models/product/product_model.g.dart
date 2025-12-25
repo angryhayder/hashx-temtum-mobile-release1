@@ -14,8 +14,7 @@ _$ProductModelImpl _$$ProductModelImplFromJson(Map<String, dynamic> json) =>
       description: json['description'] as String? ?? "",
       category: json['category'] as String? ?? "",
       pricing: (json['pricing'] as num?)?.toDouble() ?? 0.0,
-      images:
-          (json['images'] as List<dynamic>?)
+      images: (json['images'] as List<dynamic>?)
               ?.map((e) => e as String)
               .toList() ??
           const [],

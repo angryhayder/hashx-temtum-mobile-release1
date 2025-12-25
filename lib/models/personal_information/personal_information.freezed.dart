@@ -12,8 +12,7 @@ part of 'personal_information.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 PersonalInformation _$PersonalInformationFromJson(Map<String, dynamic> json) {
   return _PersonalInformation.fromJson(json);
@@ -36,17 +35,15 @@ mixin _$PersonalInformation {
 /// @nodoc
 abstract class $PersonalInformationCopyWith<$Res> {
   factory $PersonalInformationCopyWith(
-    PersonalInformation value,
-    $Res Function(PersonalInformation) then,
-  ) = _$PersonalInformationCopyWithImpl<$Res, PersonalInformation>;
+          PersonalInformation value, $Res Function(PersonalInformation) then) =
+      _$PersonalInformationCopyWithImpl<$Res, PersonalInformation>;
   @useResult
-  $Res call({
-    String firstName,
-    String lastName,
-    Gender gender,
-    String birthDay,
-    String nationality,
-  });
+  $Res call(
+      {String firstName,
+      String lastName,
+      Gender gender,
+      String birthDay,
+      String nationality});
 }
 
 /// @nodoc
@@ -68,60 +65,54 @@ class _$PersonalInformationCopyWithImpl<$Res, $Val extends PersonalInformation>
     Object? birthDay = null,
     Object? nationality = null,
   }) {
-    return _then(
-      _value.copyWith(
-            firstName: null == firstName
-                ? _value.firstName
-                : firstName // ignore: cast_nullable_to_non_nullable
-                      as String,
-            lastName: null == lastName
-                ? _value.lastName
-                : lastName // ignore: cast_nullable_to_non_nullable
-                      as String,
-            gender: null == gender
-                ? _value.gender
-                : gender // ignore: cast_nullable_to_non_nullable
-                      as Gender,
-            birthDay: null == birthDay
-                ? _value.birthDay
-                : birthDay // ignore: cast_nullable_to_non_nullable
-                      as String,
-            nationality: null == nationality
-                ? _value.nationality
-                : nationality // ignore: cast_nullable_to_non_nullable
-                      as String,
-          )
-          as $Val,
-    );
+    return _then(_value.copyWith(
+      firstName: null == firstName
+          ? _value.firstName
+          : firstName // ignore: cast_nullable_to_non_nullable
+              as String,
+      lastName: null == lastName
+          ? _value.lastName
+          : lastName // ignore: cast_nullable_to_non_nullable
+              as String,
+      gender: null == gender
+          ? _value.gender
+          : gender // ignore: cast_nullable_to_non_nullable
+              as Gender,
+      birthDay: null == birthDay
+          ? _value.birthDay
+          : birthDay // ignore: cast_nullable_to_non_nullable
+              as String,
+      nationality: null == nationality
+          ? _value.nationality
+          : nationality // ignore: cast_nullable_to_non_nullable
+              as String,
+    ) as $Val);
   }
 }
 
 /// @nodoc
 abstract class _$$PersonalInformationImplCopyWith<$Res>
     implements $PersonalInformationCopyWith<$Res> {
-  factory _$$PersonalInformationImplCopyWith(
-    _$PersonalInformationImpl value,
-    $Res Function(_$PersonalInformationImpl) then,
-  ) = __$$PersonalInformationImplCopyWithImpl<$Res>;
+  factory _$$PersonalInformationImplCopyWith(_$PersonalInformationImpl value,
+          $Res Function(_$PersonalInformationImpl) then) =
+      __$$PersonalInformationImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({
-    String firstName,
-    String lastName,
-    Gender gender,
-    String birthDay,
-    String nationality,
-  });
+  $Res call(
+      {String firstName,
+      String lastName,
+      Gender gender,
+      String birthDay,
+      String nationality});
 }
 
 /// @nodoc
 class __$$PersonalInformationImplCopyWithImpl<$Res>
     extends _$PersonalInformationCopyWithImpl<$Res, _$PersonalInformationImpl>
     implements _$$PersonalInformationImplCopyWith<$Res> {
-  __$$PersonalInformationImplCopyWithImpl(
-    _$PersonalInformationImpl _value,
-    $Res Function(_$PersonalInformationImpl) _then,
-  ) : super(_value, _then);
+  __$$PersonalInformationImplCopyWithImpl(_$PersonalInformationImpl _value,
+      $Res Function(_$PersonalInformationImpl) _then)
+      : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
@@ -132,43 +123,40 @@ class __$$PersonalInformationImplCopyWithImpl<$Res>
     Object? birthDay = null,
     Object? nationality = null,
   }) {
-    return _then(
-      _$PersonalInformationImpl(
-        firstName: null == firstName
-            ? _value.firstName
-            : firstName // ignore: cast_nullable_to_non_nullable
-                  as String,
-        lastName: null == lastName
-            ? _value.lastName
-            : lastName // ignore: cast_nullable_to_non_nullable
-                  as String,
-        gender: null == gender
-            ? _value.gender
-            : gender // ignore: cast_nullable_to_non_nullable
-                  as Gender,
-        birthDay: null == birthDay
-            ? _value.birthDay
-            : birthDay // ignore: cast_nullable_to_non_nullable
-                  as String,
-        nationality: null == nationality
-            ? _value.nationality
-            : nationality // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
+    return _then(_$PersonalInformationImpl(
+      firstName: null == firstName
+          ? _value.firstName
+          : firstName // ignore: cast_nullable_to_non_nullable
+              as String,
+      lastName: null == lastName
+          ? _value.lastName
+          : lastName // ignore: cast_nullable_to_non_nullable
+              as String,
+      gender: null == gender
+          ? _value.gender
+          : gender // ignore: cast_nullable_to_non_nullable
+              as Gender,
+      birthDay: null == birthDay
+          ? _value.birthDay
+          : birthDay // ignore: cast_nullable_to_non_nullable
+              as String,
+      nationality: null == nationality
+          ? _value.nationality
+          : nationality // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$PersonalInformationImpl implements _PersonalInformation {
-  const _$PersonalInformationImpl({
-    required this.firstName,
-    required this.lastName,
-    required this.gender,
-    required this.birthDay,
-    required this.nationality,
-  });
+  const _$PersonalInformationImpl(
+      {required this.firstName,
+      required this.lastName,
+      required this.gender,
+      required this.birthDay,
+      required this.nationality});
 
   factory _$PersonalInformationImpl.fromJson(Map<String, dynamic> json) =>
       _$$PersonalInformationImplFromJson(json);
@@ -208,37 +196,30 @@ class _$PersonalInformationImpl implements _PersonalInformation {
   @JsonKey(ignore: true)
   @override
   int get hashCode => Object.hash(
-    runtimeType,
-    firstName,
-    lastName,
-    gender,
-    birthDay,
-    nationality,
-  );
+      runtimeType, firstName, lastName, gender, birthDay, nationality);
 
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$PersonalInformationImplCopyWith<_$PersonalInformationImpl> get copyWith =>
       __$$PersonalInformationImplCopyWithImpl<_$PersonalInformationImpl>(
-        this,
-        _$identity,
-      );
+          this, _$identity);
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$PersonalInformationImplToJson(this);
+    return _$$PersonalInformationImplToJson(
+      this,
+    );
   }
 }
 
 abstract class _PersonalInformation implements PersonalInformation {
-  const factory _PersonalInformation({
-    required final String firstName,
-    required final String lastName,
-    required final Gender gender,
-    required final String birthDay,
-    required final String nationality,
-  }) = _$PersonalInformationImpl;
+  const factory _PersonalInformation(
+      {required final String firstName,
+      required final String lastName,
+      required final Gender gender,
+      required final String birthDay,
+      required final String nationality}) = _$PersonalInformationImpl;
 
   factory _PersonalInformation.fromJson(Map<String, dynamic> json) =
       _$PersonalInformationImpl.fromJson;

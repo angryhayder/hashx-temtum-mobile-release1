@@ -12,8 +12,7 @@ part of 'service_variant_model.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 ServiceVariantModel _$ServiceVariantModelFromJson(Map<String, dynamic> json) {
   return _ServiceVariantModel.fromJson(json);
@@ -33,9 +32,8 @@ mixin _$ServiceVariantModel {
 /// @nodoc
 abstract class $ServiceVariantModelCopyWith<$Res> {
   factory $ServiceVariantModelCopyWith(
-    ServiceVariantModel value,
-    $Res Function(ServiceVariantModel) then,
-  ) = _$ServiceVariantModelCopyWithImpl<$Res, ServiceVariantModel>;
+          ServiceVariantModel value, $Res Function(ServiceVariantModel) then) =
+      _$ServiceVariantModelCopyWithImpl<$Res, ServiceVariantModel>;
   @useResult
   $Res call({String name, double price});
 }
@@ -52,30 +50,29 @@ class _$ServiceVariantModelCopyWithImpl<$Res, $Val extends ServiceVariantModel>
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? name = null, Object? price = null}) {
-    return _then(
-      _value.copyWith(
-            name: null == name
-                ? _value.name
-                : name // ignore: cast_nullable_to_non_nullable
-                      as String,
-            price: null == price
-                ? _value.price
-                : price // ignore: cast_nullable_to_non_nullable
-                      as double,
-          )
-          as $Val,
-    );
+  $Res call({
+    Object? name = null,
+    Object? price = null,
+  }) {
+    return _then(_value.copyWith(
+      name: null == name
+          ? _value.name
+          : name // ignore: cast_nullable_to_non_nullable
+              as String,
+      price: null == price
+          ? _value.price
+          : price // ignore: cast_nullable_to_non_nullable
+              as double,
+    ) as $Val);
   }
 }
 
 /// @nodoc
 abstract class _$$ServiceVariantModelImplCopyWith<$Res>
     implements $ServiceVariantModelCopyWith<$Res> {
-  factory _$$ServiceVariantModelImplCopyWith(
-    _$ServiceVariantModelImpl value,
-    $Res Function(_$ServiceVariantModelImpl) then,
-  ) = __$$ServiceVariantModelImplCopyWithImpl<$Res>;
+  factory _$$ServiceVariantModelImplCopyWith(_$ServiceVariantModelImpl value,
+          $Res Function(_$ServiceVariantModelImpl) then) =
+      __$$ServiceVariantModelImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({String name, double price});
@@ -85,26 +82,26 @@ abstract class _$$ServiceVariantModelImplCopyWith<$Res>
 class __$$ServiceVariantModelImplCopyWithImpl<$Res>
     extends _$ServiceVariantModelCopyWithImpl<$Res, _$ServiceVariantModelImpl>
     implements _$$ServiceVariantModelImplCopyWith<$Res> {
-  __$$ServiceVariantModelImplCopyWithImpl(
-    _$ServiceVariantModelImpl _value,
-    $Res Function(_$ServiceVariantModelImpl) _then,
-  ) : super(_value, _then);
+  __$$ServiceVariantModelImplCopyWithImpl(_$ServiceVariantModelImpl _value,
+      $Res Function(_$ServiceVariantModelImpl) _then)
+      : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? name = null, Object? price = null}) {
-    return _then(
-      _$ServiceVariantModelImpl(
-        name: null == name
-            ? _value.name
-            : name // ignore: cast_nullable_to_non_nullable
-                  as String,
-        price: null == price
-            ? _value.price
-            : price // ignore: cast_nullable_to_non_nullable
-                  as double,
-      ),
-    );
+  $Res call({
+    Object? name = null,
+    Object? price = null,
+  }) {
+    return _then(_$ServiceVariantModelImpl(
+      name: null == name
+          ? _value.name
+          : name // ignore: cast_nullable_to_non_nullable
+              as String,
+      price: null == price
+          ? _value.price
+          : price // ignore: cast_nullable_to_non_nullable
+              as double,
+    ));
   }
 }
 
@@ -144,21 +141,20 @@ class _$ServiceVariantModelImpl implements _ServiceVariantModel {
   @pragma('vm:prefer-inline')
   _$$ServiceVariantModelImplCopyWith<_$ServiceVariantModelImpl> get copyWith =>
       __$$ServiceVariantModelImplCopyWithImpl<_$ServiceVariantModelImpl>(
-        this,
-        _$identity,
-      );
+          this, _$identity);
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$ServiceVariantModelImplToJson(this);
+    return _$$ServiceVariantModelImplToJson(
+      this,
+    );
   }
 }
 
 abstract class _ServiceVariantModel implements ServiceVariantModel {
-  factory _ServiceVariantModel({
-    required final String name,
-    required final double price,
-  }) = _$ServiceVariantModelImpl;
+  factory _ServiceVariantModel(
+      {required final String name,
+      required final double price}) = _$ServiceVariantModelImpl;
 
   factory _ServiceVariantModel.fromJson(Map<String, dynamic> json) =
       _$ServiceVariantModelImpl.fromJson;

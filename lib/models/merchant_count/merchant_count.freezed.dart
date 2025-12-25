@@ -12,8 +12,7 @@ part of 'merchant_count.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 MerchantCount _$MerchantCountFromJson(Map<String, dynamic> json) {
   return _MerchantCount.fromJson(json);
@@ -33,9 +32,8 @@ mixin _$MerchantCount {
 /// @nodoc
 abstract class $MerchantCountCopyWith<$Res> {
   factory $MerchantCountCopyWith(
-    MerchantCount value,
-    $Res Function(MerchantCount) then,
-  ) = _$MerchantCountCopyWithImpl<$Res, MerchantCount>;
+          MerchantCount value, $Res Function(MerchantCount) then) =
+      _$MerchantCountCopyWithImpl<$Res, MerchantCount>;
   @useResult
   $Res call({int shops, int restaurants});
 }
@@ -52,20 +50,20 @@ class _$MerchantCountCopyWithImpl<$Res, $Val extends MerchantCount>
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? shops = null, Object? restaurants = null}) {
-    return _then(
-      _value.copyWith(
-            shops: null == shops
-                ? _value.shops
-                : shops // ignore: cast_nullable_to_non_nullable
-                      as int,
-            restaurants: null == restaurants
-                ? _value.restaurants
-                : restaurants // ignore: cast_nullable_to_non_nullable
-                      as int,
-          )
-          as $Val,
-    );
+  $Res call({
+    Object? shops = null,
+    Object? restaurants = null,
+  }) {
+    return _then(_value.copyWith(
+      shops: null == shops
+          ? _value.shops
+          : shops // ignore: cast_nullable_to_non_nullable
+              as int,
+      restaurants: null == restaurants
+          ? _value.restaurants
+          : restaurants // ignore: cast_nullable_to_non_nullable
+              as int,
+    ) as $Val);
   }
 }
 
@@ -73,9 +71,8 @@ class _$MerchantCountCopyWithImpl<$Res, $Val extends MerchantCount>
 abstract class _$$MerchantCountImplCopyWith<$Res>
     implements $MerchantCountCopyWith<$Res> {
   factory _$$MerchantCountImplCopyWith(
-    _$MerchantCountImpl value,
-    $Res Function(_$MerchantCountImpl) then,
-  ) = __$$MerchantCountImplCopyWithImpl<$Res>;
+          _$MerchantCountImpl value, $Res Function(_$MerchantCountImpl) then) =
+      __$$MerchantCountImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({int shops, int restaurants});
@@ -86,25 +83,25 @@ class __$$MerchantCountImplCopyWithImpl<$Res>
     extends _$MerchantCountCopyWithImpl<$Res, _$MerchantCountImpl>
     implements _$$MerchantCountImplCopyWith<$Res> {
   __$$MerchantCountImplCopyWithImpl(
-    _$MerchantCountImpl _value,
-    $Res Function(_$MerchantCountImpl) _then,
-  ) : super(_value, _then);
+      _$MerchantCountImpl _value, $Res Function(_$MerchantCountImpl) _then)
+      : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? shops = null, Object? restaurants = null}) {
-    return _then(
-      _$MerchantCountImpl(
-        shops: null == shops
-            ? _value.shops
-            : shops // ignore: cast_nullable_to_non_nullable
-                  as int,
-        restaurants: null == restaurants
-            ? _value.restaurants
-            : restaurants // ignore: cast_nullable_to_non_nullable
-                  as int,
-      ),
-    );
+  $Res call({
+    Object? shops = null,
+    Object? restaurants = null,
+  }) {
+    return _then(_$MerchantCountImpl(
+      shops: null == shops
+          ? _value.shops
+          : shops // ignore: cast_nullable_to_non_nullable
+              as int,
+      restaurants: null == restaurants
+          ? _value.restaurants
+          : restaurants // ignore: cast_nullable_to_non_nullable
+              as int,
+    ));
   }
 }
 
@@ -148,15 +145,16 @@ class _$MerchantCountImpl implements _MerchantCount {
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$MerchantCountImplToJson(this);
+    return _$$MerchantCountImplToJson(
+      this,
+    );
   }
 }
 
 abstract class _MerchantCount implements MerchantCount {
-  factory _MerchantCount({
-    required final int shops,
-    required final int restaurants,
-  }) = _$MerchantCountImpl;
+  factory _MerchantCount(
+      {required final int shops,
+      required final int restaurants}) = _$MerchantCountImpl;
 
   factory _MerchantCount.fromJson(Map<String, dynamic> json) =
       _$MerchantCountImpl.fromJson;

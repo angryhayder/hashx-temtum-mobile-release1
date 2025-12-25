@@ -12,8 +12,7 @@ part of 'financial_information.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 FinancialInformation _$FinancialInformationFromJson(Map<String, dynamic> json) {
   return _FinancialInformation.fromJson(json);
@@ -32,19 +31,16 @@ mixin _$FinancialInformation {
 
 /// @nodoc
 abstract class $FinancialInformationCopyWith<$Res> {
-  factory $FinancialInformationCopyWith(
-    FinancialInformation value,
-    $Res Function(FinancialInformation) then,
-  ) = _$FinancialInformationCopyWithImpl<$Res, FinancialInformation>;
+  factory $FinancialInformationCopyWith(FinancialInformation value,
+          $Res Function(FinancialInformation) then) =
+      _$FinancialInformationCopyWithImpl<$Res, FinancialInformation>;
   @useResult
   $Res call({SourceOfFunds sourceOfFunds, String estimatedAnnualIncome});
 }
 
 /// @nodoc
-class _$FinancialInformationCopyWithImpl<
-  $Res,
-  $Val extends FinancialInformation
->
+class _$FinancialInformationCopyWithImpl<$Res,
+        $Val extends FinancialInformation>
     implements $FinancialInformationCopyWith<$Res> {
   _$FinancialInformationCopyWithImpl(this._value, this._then);
 
@@ -59,29 +55,25 @@ class _$FinancialInformationCopyWithImpl<
     Object? sourceOfFunds = null,
     Object? estimatedAnnualIncome = null,
   }) {
-    return _then(
-      _value.copyWith(
-            sourceOfFunds: null == sourceOfFunds
-                ? _value.sourceOfFunds
-                : sourceOfFunds // ignore: cast_nullable_to_non_nullable
-                      as SourceOfFunds,
-            estimatedAnnualIncome: null == estimatedAnnualIncome
-                ? _value.estimatedAnnualIncome
-                : estimatedAnnualIncome // ignore: cast_nullable_to_non_nullable
-                      as String,
-          )
-          as $Val,
-    );
+    return _then(_value.copyWith(
+      sourceOfFunds: null == sourceOfFunds
+          ? _value.sourceOfFunds
+          : sourceOfFunds // ignore: cast_nullable_to_non_nullable
+              as SourceOfFunds,
+      estimatedAnnualIncome: null == estimatedAnnualIncome
+          ? _value.estimatedAnnualIncome
+          : estimatedAnnualIncome // ignore: cast_nullable_to_non_nullable
+              as String,
+    ) as $Val);
   }
 }
 
 /// @nodoc
 abstract class _$$FinancialInformationImplCopyWith<$Res>
     implements $FinancialInformationCopyWith<$Res> {
-  factory _$$FinancialInformationImplCopyWith(
-    _$FinancialInformationImpl value,
-    $Res Function(_$FinancialInformationImpl) then,
-  ) = __$$FinancialInformationImplCopyWithImpl<$Res>;
+  factory _$$FinancialInformationImplCopyWith(_$FinancialInformationImpl value,
+          $Res Function(_$FinancialInformationImpl) then) =
+      __$$FinancialInformationImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({SourceOfFunds sourceOfFunds, String estimatedAnnualIncome});
@@ -91,10 +83,9 @@ abstract class _$$FinancialInformationImplCopyWith<$Res>
 class __$$FinancialInformationImplCopyWithImpl<$Res>
     extends _$FinancialInformationCopyWithImpl<$Res, _$FinancialInformationImpl>
     implements _$$FinancialInformationImplCopyWith<$Res> {
-  __$$FinancialInformationImplCopyWithImpl(
-    _$FinancialInformationImpl _value,
-    $Res Function(_$FinancialInformationImpl) _then,
-  ) : super(_value, _then);
+  __$$FinancialInformationImplCopyWithImpl(_$FinancialInformationImpl _value,
+      $Res Function(_$FinancialInformationImpl) _then)
+      : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
@@ -102,28 +93,24 @@ class __$$FinancialInformationImplCopyWithImpl<$Res>
     Object? sourceOfFunds = null,
     Object? estimatedAnnualIncome = null,
   }) {
-    return _then(
-      _$FinancialInformationImpl(
-        sourceOfFunds: null == sourceOfFunds
-            ? _value.sourceOfFunds
-            : sourceOfFunds // ignore: cast_nullable_to_non_nullable
-                  as SourceOfFunds,
-        estimatedAnnualIncome: null == estimatedAnnualIncome
-            ? _value.estimatedAnnualIncome
-            : estimatedAnnualIncome // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
+    return _then(_$FinancialInformationImpl(
+      sourceOfFunds: null == sourceOfFunds
+          ? _value.sourceOfFunds
+          : sourceOfFunds // ignore: cast_nullable_to_non_nullable
+              as SourceOfFunds,
+      estimatedAnnualIncome: null == estimatedAnnualIncome
+          ? _value.estimatedAnnualIncome
+          : estimatedAnnualIncome // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$FinancialInformationImpl implements _FinancialInformation {
-  const _$FinancialInformationImpl({
-    required this.sourceOfFunds,
-    required this.estimatedAnnualIncome,
-  });
+  const _$FinancialInformationImpl(
+      {required this.sourceOfFunds, required this.estimatedAnnualIncome});
 
   factory _$FinancialInformationImpl.fromJson(Map<String, dynamic> json) =>
       _$$FinancialInformationImplFromJson(json);
@@ -158,23 +145,23 @@ class _$FinancialInformationImpl implements _FinancialInformation {
   @override
   @pragma('vm:prefer-inline')
   _$$FinancialInformationImplCopyWith<_$FinancialInformationImpl>
-  get copyWith =>
-      __$$FinancialInformationImplCopyWithImpl<_$FinancialInformationImpl>(
-        this,
-        _$identity,
-      );
+      get copyWith =>
+          __$$FinancialInformationImplCopyWithImpl<_$FinancialInformationImpl>(
+              this, _$identity);
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$FinancialInformationImplToJson(this);
+    return _$$FinancialInformationImplToJson(
+      this,
+    );
   }
 }
 
 abstract class _FinancialInformation implements FinancialInformation {
-  const factory _FinancialInformation({
-    required final SourceOfFunds sourceOfFunds,
-    required final String estimatedAnnualIncome,
-  }) = _$FinancialInformationImpl;
+  const factory _FinancialInformation(
+          {required final SourceOfFunds sourceOfFunds,
+          required final String estimatedAnnualIncome}) =
+      _$FinancialInformationImpl;
 
   factory _FinancialInformation.fromJson(Map<String, dynamic> json) =
       _$FinancialInformationImpl.fromJson;
@@ -186,5 +173,5 @@ abstract class _FinancialInformation implements FinancialInformation {
   @override
   @JsonKey(ignore: true)
   _$$FinancialInformationImplCopyWith<_$FinancialInformationImpl>
-  get copyWith => throw _privateConstructorUsedError;
+      get copyWith => throw _privateConstructorUsedError;
 }

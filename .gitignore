@@ -45,4 +45,7 @@ app.*.map.json
 /android/app/release
 
 # FVM Version Cache
-.fvm/
+.fvm/"android/key.properties" 
+"android/keystores/" 
+"*.jks" 
+/android/java_pid10680.hprof

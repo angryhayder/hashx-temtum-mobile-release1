@@ -9,8 +9,7 @@ part of 'home_data.dart';
 _$HomeDataImpl _$$HomeDataImplFromJson(Map<String, dynamic> json) =>
     _$HomeDataImpl(
       fastestRestaurantNearYou: RestaurantStoreGroup.fromJson(
-        json['fastest_restaurant_near_you'] as Map<String, dynamic>,
-      ),
+          json['fastest_restaurant_near_you'] as Map<String, dynamic>),
       todaysOffer: (json['todays_offer'] as List<dynamic>)
           .map((e) => MerchantModel.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -21,8 +20,7 @@ _$HomeDataImpl _$$HomeDataImplFromJson(Map<String, dynamic> json) =>
           .map((e) => MerchantModel.fromJson(e as Map<String, dynamic>))
           .toList(),
       storesNearYou: RestaurantStoreGroup.fromJson(
-        json['stores_near_you'] as Map<String, dynamic>,
-      ),
+          json['stores_near_you'] as Map<String, dynamic>),
       trySomethingNew: (json['try_something_new'] as List<dynamic>)
           .map((e) => MerchantModel.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -51,19 +49,19 @@ Map<String, dynamic> _$$HomeDataImplToJson(_$HomeDataImpl instance) =>
     };
 
 _$RestaurantStoreGroupImpl _$$RestaurantStoreGroupImplFromJson(
-  Map<String, dynamic> json,
-) => _$RestaurantStoreGroupImpl(
-  stores: (json['stores'] as List<dynamic>)
-      .map((e) => MerchantModel.fromJson(e as Map<String, dynamic>))
-      .toList(),
-  restaurants: (json['restaurants'] as List<dynamic>)
-      .map((e) => MerchantModel.fromJson(e as Map<String, dynamic>))
-      .toList(),
-);
+        Map<String, dynamic> json) =>
+    _$RestaurantStoreGroupImpl(
+      stores: (json['stores'] as List<dynamic>)
+          .map((e) => MerchantModel.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      restaurants: (json['restaurants'] as List<dynamic>)
+          .map((e) => MerchantModel.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    );
 
 Map<String, dynamic> _$$RestaurantStoreGroupImplToJson(
-  _$RestaurantStoreGroupImpl instance,
-) => <String, dynamic>{
-  'stores': instance.stores,
-  'restaurants': instance.restaurants,
-};
+        _$RestaurantStoreGroupImpl instance) =>
+    <String, dynamic>{
+      'stores': instance.stores,
+      'restaurants': instance.restaurants,
+    };

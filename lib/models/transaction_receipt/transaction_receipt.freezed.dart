@@ -12,8 +12,7 @@ part of 'transaction_receipt.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 TransactionReceipt _$TransactionReceiptFromJson(Map<String, dynamic> json) {
   return _TransactionReceipt.fromJson(json);
@@ -37,18 +36,16 @@ mixin _$TransactionReceipt {
 /// @nodoc
 abstract class $TransactionReceiptCopyWith<$Res> {
   factory $TransactionReceiptCopyWith(
-    TransactionReceipt value,
-    $Res Function(TransactionReceipt) then,
-  ) = _$TransactionReceiptCopyWithImpl<$Res, TransactionReceipt>;
+          TransactionReceipt value, $Res Function(TransactionReceipt) then) =
+      _$TransactionReceiptCopyWithImpl<$Res, TransactionReceipt>;
   @useResult
-  $Res call({
-    int amount,
-    String currency,
-    String hash,
-    double rate,
-    String status,
-    String created_at,
-  });
+  $Res call(
+      {int amount,
+      String currency,
+      String hash,
+      double rate,
+      String status,
+      String created_at});
 }
 
 /// @nodoc
@@ -71,65 +68,59 @@ class _$TransactionReceiptCopyWithImpl<$Res, $Val extends TransactionReceipt>
     Object? status = null,
     Object? created_at = null,
   }) {
-    return _then(
-      _value.copyWith(
-            amount: null == amount
-                ? _value.amount
-                : amount // ignore: cast_nullable_to_non_nullable
-                      as int,
-            currency: null == currency
-                ? _value.currency
-                : currency // ignore: cast_nullable_to_non_nullable
-                      as String,
-            hash: null == hash
-                ? _value.hash
-                : hash // ignore: cast_nullable_to_non_nullable
-                      as String,
-            rate: null == rate
-                ? _value.rate
-                : rate // ignore: cast_nullable_to_non_nullable
-                      as double,
-            status: null == status
-                ? _value.status
-                : status // ignore: cast_nullable_to_non_nullable
-                      as String,
-            created_at: null == created_at
-                ? _value.created_at
-                : created_at // ignore: cast_nullable_to_non_nullable
-                      as String,
-          )
-          as $Val,
-    );
+    return _then(_value.copyWith(
+      amount: null == amount
+          ? _value.amount
+          : amount // ignore: cast_nullable_to_non_nullable
+              as int,
+      currency: null == currency
+          ? _value.currency
+          : currency // ignore: cast_nullable_to_non_nullable
+              as String,
+      hash: null == hash
+          ? _value.hash
+          : hash // ignore: cast_nullable_to_non_nullable
+              as String,
+      rate: null == rate
+          ? _value.rate
+          : rate // ignore: cast_nullable_to_non_nullable
+              as double,
+      status: null == status
+          ? _value.status
+          : status // ignore: cast_nullable_to_non_nullable
+              as String,
+      created_at: null == created_at
+          ? _value.created_at
+          : created_at // ignore: cast_nullable_to_non_nullable
+              as String,
+    ) as $Val);
   }
 }
 
 /// @nodoc
 abstract class _$$TransactionReceiptImplCopyWith<$Res>
     implements $TransactionReceiptCopyWith<$Res> {
-  factory _$$TransactionReceiptImplCopyWith(
-    _$TransactionReceiptImpl value,
-    $Res Function(_$TransactionReceiptImpl) then,
-  ) = __$$TransactionReceiptImplCopyWithImpl<$Res>;
+  factory _$$TransactionReceiptImplCopyWith(_$TransactionReceiptImpl value,
+          $Res Function(_$TransactionReceiptImpl) then) =
+      __$$TransactionReceiptImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({
-    int amount,
-    String currency,
-    String hash,
-    double rate,
-    String status,
-    String created_at,
-  });
+  $Res call(
+      {int amount,
+      String currency,
+      String hash,
+      double rate,
+      String status,
+      String created_at});
 }
 
 /// @nodoc
 class __$$TransactionReceiptImplCopyWithImpl<$Res>
     extends _$TransactionReceiptCopyWithImpl<$Res, _$TransactionReceiptImpl>
     implements _$$TransactionReceiptImplCopyWith<$Res> {
-  __$$TransactionReceiptImplCopyWithImpl(
-    _$TransactionReceiptImpl _value,
-    $Res Function(_$TransactionReceiptImpl) _then,
-  ) : super(_value, _then);
+  __$$TransactionReceiptImplCopyWithImpl(_$TransactionReceiptImpl _value,
+      $Res Function(_$TransactionReceiptImpl) _then)
+      : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
@@ -141,48 +132,45 @@ class __$$TransactionReceiptImplCopyWithImpl<$Res>
     Object? status = null,
     Object? created_at = null,
   }) {
-    return _then(
-      _$TransactionReceiptImpl(
-        amount: null == amount
-            ? _value.amount
-            : amount // ignore: cast_nullable_to_non_nullable
-                  as int,
-        currency: null == currency
-            ? _value.currency
-            : currency // ignore: cast_nullable_to_non_nullable
-                  as String,
-        hash: null == hash
-            ? _value.hash
-            : hash // ignore: cast_nullable_to_non_nullable
-                  as String,
-        rate: null == rate
-            ? _value.rate
-            : rate // ignore: cast_nullable_to_non_nullable
-                  as double,
-        status: null == status
-            ? _value.status
-            : status // ignore: cast_nullable_to_non_nullable
-                  as String,
-        created_at: null == created_at
-            ? _value.created_at
-            : created_at // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
+    return _then(_$TransactionReceiptImpl(
+      amount: null == amount
+          ? _value.amount
+          : amount // ignore: cast_nullable_to_non_nullable
+              as int,
+      currency: null == currency
+          ? _value.currency
+          : currency // ignore: cast_nullable_to_non_nullable
+              as String,
+      hash: null == hash
+          ? _value.hash
+          : hash // ignore: cast_nullable_to_non_nullable
+              as String,
+      rate: null == rate
+          ? _value.rate
+          : rate // ignore: cast_nullable_to_non_nullable
+              as double,
+      status: null == status
+          ? _value.status
+          : status // ignore: cast_nullable_to_non_nullable
+              as String,
+      created_at: null == created_at
+          ? _value.created_at
+          : created_at // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$TransactionReceiptImpl implements _TransactionReceipt {
-  _$TransactionReceiptImpl({
-    required this.amount,
-    this.currency = "",
-    this.hash = "",
-    this.rate = 0.0,
-    this.status = "",
-    this.created_at = "",
-  });
+  _$TransactionReceiptImpl(
+      {required this.amount,
+      this.currency = "",
+      this.hash = "",
+      this.rate = 0.0,
+      this.status = "",
+      this.created_at = ""});
 
   factory _$TransactionReceiptImpl.fromJson(Map<String, dynamic> json) =>
       _$$TransactionReceiptImplFromJson(json);
@@ -228,39 +216,31 @@ class _$TransactionReceiptImpl implements _TransactionReceipt {
   @JsonKey(ignore: true)
   @override
   int get hashCode => Object.hash(
-    runtimeType,
-    amount,
-    currency,
-    hash,
-    rate,
-    status,
-    created_at,
-  );
+      runtimeType, amount, currency, hash, rate, status, created_at);
 
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$TransactionReceiptImplCopyWith<_$TransactionReceiptImpl> get copyWith =>
       __$$TransactionReceiptImplCopyWithImpl<_$TransactionReceiptImpl>(
-        this,
-        _$identity,
-      );
+          this, _$identity);
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$TransactionReceiptImplToJson(this);
+    return _$$TransactionReceiptImplToJson(
+      this,
+    );
   }
 }
 
 abstract class _TransactionReceipt implements TransactionReceipt {
-  factory _TransactionReceipt({
-    required final int amount,
-    final String currency,
-    final String hash,
-    final double rate,
-    final String status,
-    final String created_at,
-  }) = _$TransactionReceiptImpl;
+  factory _TransactionReceipt(
+      {required final int amount,
+      final String currency,
+      final String hash,
+      final double rate,
+      final String status,
+      final String created_at}) = _$TransactionReceiptImpl;
 
   factory _TransactionReceipt.fromJson(Map<String, dynamic> json) =
       _$TransactionReceiptImpl.fromJson;

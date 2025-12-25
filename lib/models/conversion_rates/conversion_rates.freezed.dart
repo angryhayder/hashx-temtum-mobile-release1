@@ -12,8 +12,7 @@ part of 'conversion_rates.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 ConversionRates _$ConversionRatesFromJson(Map<String, dynamic> json) {
   return _ConversionRates.fromJson(json);
@@ -33,9 +32,8 @@ mixin _$ConversionRates {
 /// @nodoc
 abstract class $ConversionRatesCopyWith<$Res> {
   factory $ConversionRatesCopyWith(
-    ConversionRates value,
-    $Res Function(ConversionRates) then,
-  ) = _$ConversionRatesCopyWithImpl<$Res, ConversionRates>;
+          ConversionRates value, $Res Function(ConversionRates) then) =
+      _$ConversionRatesCopyWithImpl<$Res, ConversionRates>;
   @useResult
   $Res call({String currency, double rate});
 }
@@ -52,30 +50,29 @@ class _$ConversionRatesCopyWithImpl<$Res, $Val extends ConversionRates>
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? currency = null, Object? rate = null}) {
-    return _then(
-      _value.copyWith(
-            currency: null == currency
-                ? _value.currency
-                : currency // ignore: cast_nullable_to_non_nullable
-                      as String,
-            rate: null == rate
-                ? _value.rate
-                : rate // ignore: cast_nullable_to_non_nullable
-                      as double,
-          )
-          as $Val,
-    );
+  $Res call({
+    Object? currency = null,
+    Object? rate = null,
+  }) {
+    return _then(_value.copyWith(
+      currency: null == currency
+          ? _value.currency
+          : currency // ignore: cast_nullable_to_non_nullable
+              as String,
+      rate: null == rate
+          ? _value.rate
+          : rate // ignore: cast_nullable_to_non_nullable
+              as double,
+    ) as $Val);
   }
 }
 
 /// @nodoc
 abstract class _$$ConversionRatesImplCopyWith<$Res>
     implements $ConversionRatesCopyWith<$Res> {
-  factory _$$ConversionRatesImplCopyWith(
-    _$ConversionRatesImpl value,
-    $Res Function(_$ConversionRatesImpl) then,
-  ) = __$$ConversionRatesImplCopyWithImpl<$Res>;
+  factory _$$ConversionRatesImplCopyWith(_$ConversionRatesImpl value,
+          $Res Function(_$ConversionRatesImpl) then) =
+      __$$ConversionRatesImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({String currency, double rate});
@@ -86,25 +83,25 @@ class __$$ConversionRatesImplCopyWithImpl<$Res>
     extends _$ConversionRatesCopyWithImpl<$Res, _$ConversionRatesImpl>
     implements _$$ConversionRatesImplCopyWith<$Res> {
   __$$ConversionRatesImplCopyWithImpl(
-    _$ConversionRatesImpl _value,
-    $Res Function(_$ConversionRatesImpl) _then,
-  ) : super(_value, _then);
+      _$ConversionRatesImpl _value, $Res Function(_$ConversionRatesImpl) _then)
+      : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? currency = null, Object? rate = null}) {
-    return _then(
-      _$ConversionRatesImpl(
-        currency: null == currency
-            ? _value.currency
-            : currency // ignore: cast_nullable_to_non_nullable
-                  as String,
-        rate: null == rate
-            ? _value.rate
-            : rate // ignore: cast_nullable_to_non_nullable
-                  as double,
-      ),
-    );
+  $Res call({
+    Object? currency = null,
+    Object? rate = null,
+  }) {
+    return _then(_$ConversionRatesImpl(
+      currency: null == currency
+          ? _value.currency
+          : currency // ignore: cast_nullable_to_non_nullable
+              as String,
+      rate: null == rate
+          ? _value.rate
+          : rate // ignore: cast_nullable_to_non_nullable
+              as double,
+    ));
   }
 }
 
@@ -145,21 +142,20 @@ class _$ConversionRatesImpl implements _ConversionRates {
   @pragma('vm:prefer-inline')
   _$$ConversionRatesImplCopyWith<_$ConversionRatesImpl> get copyWith =>
       __$$ConversionRatesImplCopyWithImpl<_$ConversionRatesImpl>(
-        this,
-        _$identity,
-      );
+          this, _$identity);
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$ConversionRatesImplToJson(this);
+    return _$$ConversionRatesImplToJson(
+      this,
+    );
   }
 }
 
 abstract class _ConversionRates implements ConversionRates {
-  factory _ConversionRates({
-    required final String currency,
-    required final double rate,
-  }) = _$ConversionRatesImpl;
+  factory _ConversionRates(
+      {required final String currency,
+      required final double rate}) = _$ConversionRatesImpl;
 
   factory _ConversionRates.fromJson(Map<String, dynamic> json) =
       _$ConversionRatesImpl.fromJson;

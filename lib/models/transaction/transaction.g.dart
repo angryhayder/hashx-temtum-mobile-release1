@@ -13,11 +13,8 @@ _$TransactionImpl _$$TransactionImplFromJson(Map<String, dynamic> json) =>
       to: json['to'] as String,
       amount: (json['amount'] as num).toInt(),
       hash: json['hash'] as String,
-      action: $enumDecode(
-        _$TransactionActionEnumMap,
-        json['action'],
-        unknownValue: TransactionAction.unknown,
-      ),
+      action: $enumDecode(_$TransactionActionEnumMap, json['action'],
+          unknownValue: TransactionAction.unknown),
       timestamp: json['timestamp'] as String,
       conversionRate: json['conversion_rate'] as num,
     );
