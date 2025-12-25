@@ -47,22 +47,17 @@ jobs:
       run: |
         echo "📦 Installing dependencies..."
         flutter pub get
-      
+            
     - name: Build AAB (with memory optimization)
+      working-directory: ./android
       run: |
         echo "🏗️ Starting optimized AAB build..."
-        flutter clean
-        
-        # Build with specific memory flags
-        cd android
         ./gradlew bundleRelease \
           --no-daemon \
           --max-workers=2 \
           -Dorg.gradle.jvmargs="-Xmx4g" \
           --stacktrace
-        
-        echo "✅ Build completed successfully!"
-      
+        echo "✅ Build completed successfully!" 
     - name: Upload AAB
       uses: actions/upload-artifact@v4
       with:
