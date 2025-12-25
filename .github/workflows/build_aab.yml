@@ -5,7 +5,7 @@ on: workflow_dispatch
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
 
     steps:
     - name: Checkout code
@@ -21,6 +21,21 @@ jobs:
         echo "📦 Installing Flutter dependencies..."
         flutter pub get
 
+    - name: 🔄 Regenerate Plugin Registry
+      run: |
+        echo "🔄 Regenerating plugin registry..."
+        # Delete the old generated files and plugin cache
+        rm -f android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java
+        rm -rf .dart_tool/
+        rm -f .flutter-plugins
+        rm -f .flutter-plugins-dependencies
+        
+        echo "🔧 Running flutter pub get to regenerate..."
+        flutter pub get
+        
+        echo "🎯 Running flutter_native_splash create"
+        flutter pub run flutter_native_splash:create || echo "Splash screen generation may fail if assets missing, but continuing"
+
     - name: 🛠️ Configure Gradle for Cloud Build
       run: |
         echo "🔧 Creating optimized gradle.properties for cloud..."
@@ -34,7 +49,6 @@ jobs:
         android.enableJetifier=true
         android.suppressUnsupportedCompileSdk=36
         android.enableR8=true
-        # REMOVED: android.r8.failOnMissingClasses=false (deprecated)
         EOF
 
     - name: 🏗️ Build AAB (Corrected)
