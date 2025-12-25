@@ -5,54 +5,44 @@ on: workflow_dispatch
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 25  # Prevents hanging
+    timeout-minutes: 25
 
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
-      
+
     - name: Setup Flutter
       uses: subosito/flutter-action@v2
       with:
         channel: 'stable'
-      
-    - name: Create optimized gradle.properties
+
+    - name: Install dependencies
       run: |
-        echo "🔧 Configuring Gradle for cloud build..."
-        cat > android/gradle.properties << EOF
-        # Memory settings for cloud runner (7GB RAM)
+        echo "📦 Installing Flutter dependencies..."
+        flutter pub get
+
+    - name: 🛠️ Configure Gradle for Cloud Build
+      run: |
+        echo "🔧 Creating optimized gradle.properties for cloud..."
+        cat > android/gradle.properties << 'EOF'
         org.gradle.jvmargs=-Xmx4g -Xms1g -XX:MaxMetaspaceSize=1g
         kotlin.daemon.jvmargs=-Xmx2g
-        
-        # Performance settings
         org.gradle.parallel=false
         org.gradle.configureondemand=false
         org.gradle.caching=true
-        
-        # AndroidX settings
         android.useAndroidX=true
         android.enableJetifier=true
-        
-        # Disable warnings
         android.suppressUnsupportedCompileSdk=36
-        
-        # R8/D8 settings
         android.enableR8=true
-        android.r8.failOnMissingClasses=false
+        # REMOVED: android.r8.failOnMissingClasses=false (deprecated)
         EOF
-        
-        echo "📁 Created gradle.properties with cloud-optimized settings"
-      
-    - name: Install dependencies
-      run: |
-        echo "📦 Installing dependencies..."
-        flutter pub get    
-    - name: 🏗️ Build AAB
+
+    - name: 🏗️ Build AAB (Corrected)
       working-directory: ./android
       run: |
-        echo "Setting execute permission for gradlew..."
+        echo "🔧 Setting execute permissions for gradlew..."
         chmod +x gradlew
-        echo "Starting Gradle build from the 'android' directory..."
+        echo "🏗️ Starting optimized AAB build..."
         ./gradlew bundleRelease \
           --no-daemon \
           --max-workers=2 \
@@ -65,8 +55,3 @@ jobs:
       with:
         name: app-release-aab
         path: build/app/outputs/bundle/release/app-release.aab
-        
-    - name: Verify and list artifacts
-      run: |
-        echo "📋 Build artifacts:"
-        find build/ -name "*.aab" -o -name "*.apk" | xargs ls -la 2>/dev/null || echo "No build artifacts found"
