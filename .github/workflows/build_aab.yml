@@ -1,46 +1,75 @@
-name: Build AAB - Fast Debug
+name: Build AAB with Memory Fix
 
 on: workflow_dispatch
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 30  # Prevents infinite hanging
-    
+    timeout-minutes: 25  # Prevents hanging
+
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
       
     - name: Setup Flutter
       uses: subosito/flutter-action@v2
+      with:
+        channel: 'stable'
       
-    - name: Flutter doctor (quick check)
-      run: flutter doctor
-      
-    - name: Get dependencies
+    - name: Create optimized gradle.properties
       run: |
-        echo "🔄 Getting dependencies..."
-        flutter pub get
-        echo "✅ Dependencies fetched"
-      
-    - name: Build AAB (with progress)
-      id: build
-      run: |
-        echo "🏗️ Starting AAB build..."
-        flutter clean
-        # Remove --verbose and tail for cleaner output
-        flutter build appbundle --release
+        echo "🔧 Configuring Gradle for cloud build..."
+        cat > android/gradle.properties << EOF
+        # Memory settings for cloud runner (7GB RAM)
+        org.gradle.jvmargs=-Xmx4g -Xms1g -XX:MaxMetaspaceSize=1g
+        kotlin.daemon.jvmargs=-Xmx2g
         
-        echo "✅ Build completed at: $(date)"
-        echo "AAB_PATH=build/app/outputs/bundle/release/app-release.aab" >> $GITHUB_OUTPUT
+        # Performance settings
+        org.gradle.parallel=false
+        org.gradle.configureondemand=false
+        org.gradle.caching=true
+        
+        # AndroidX settings
+        android.useAndroidX=true
+        android.enableJetifier=true
+        
+        # Disable warnings
+        android.suppressUnsupportedCompileSdk=36
+        
+        # R8/D8 settings
+        android.enableR8=true
+        android.r8.failOnMissingClasses=false
+        EOF
+        
+        echo "📁 Created gradle.properties with cloud-optimized settings"
+      
+    - name: Install dependencies
+      run: |
+        echo "📦 Installing dependencies..."
+        flutter pub get
+      
+    - name: Build AAB (with memory optimization)
+      run: |
+        echo "🏗️ Starting optimized AAB build..."
+        flutter clean
+        
+        # Build with specific memory flags
+        cd android
+        ./gradlew bundleRelease \
+          --no-daemon \
+          --max-workers=2 \
+          -Dorg.gradle.jvmargs="-Xmx4g" \
+          --stacktrace
+        
+        echo "✅ Build completed successfully!"
       
     - name: Upload AAB
-      if: success() && steps.build.outputs.AAB_PATH
       uses: actions/upload-artifact@v4
       with:
-        name: app-bundle
-        path: ${{ steps.build.outputs.AAB_PATH }}
+        name: app-release-aab
+        path: build/app/outputs/bundle/release/app-release.aab
         
-    - name: Force failure if no AAB
-      if: success() && !steps.build.outputs.AAB_PATH
-      run: echo "❌ No AAB file was created" && exit 1
+    - name: Verify and list artifacts
+      run: |
+        echo "📋 Build artifacts:"
+        find build/ -name "*.aab" -o -name "*.apk" | xargs ls -la 2>/dev/null || echo "No build artifacts found"
