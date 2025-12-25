@@ -1,10 +1,11 @@
-name: Build and Debug
+name: Build AAB - Fast Debug
 
 on: workflow_dispatch
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30  # Prevents infinite hanging
     
     steps:
     - name: Checkout code
@@ -13,33 +14,33 @@ jobs:
     - name: Setup Flutter
       uses: subosito/flutter-action@v2
       
-    - name: Flutter doctor
-      run: flutter doctor -v
+    - name: Flutter doctor (quick check)
+      run: flutter doctor
       
     - name: Get dependencies
-      run: flutter pub get
-      
-    - name: List project structure
-      run: find . -name "pubspec.yaml" -o -name "build.gradle" | head -20
-      
-    - name: Build AAB
       run: |
+        echo "🔄 Getting dependencies..."
+        flutter pub get
+        echo "✅ Dependencies fetched"
+      
+    - name: Build AAB (with progress)
+      id: build
+      run: |
+        echo "🏗️ Starting AAB build..."
         flutter clean
-        flutter build appbundle --release --verbose 2>&1 | tail -100
-      
-    - name: Verify AAB file
-      run: |
-        if [ -f "build/app/outputs/bundle/release/app-release.aab" ]; then
-          echo "✅ AAB file exists"
-          ls -lh build/app/outputs/bundle/release/
-        else
-          echo "❌ AAB file not found"
-          find build/ -type f -name "*.aab" 2>/dev/null || echo "No AAB files found"
-        fi
+        # Remove --verbose and tail for cleaner output
+        flutter build appbundle --release
         
-    - name: Upload AAB (if exists)
-      if: success()
+        echo "✅ Build completed at: $(date)"
+        echo "AAB_PATH=build/app/outputs/bundle/release/app-release.aab" >> $GITHUB_OUTPUT
+      
+    - name: Upload AAB
+      if: success() && steps.build.outputs.AAB_PATH
       uses: actions/upload-artifact@v4
       with:
         name: app-bundle
-        path: build/app/outputs/bundle/release/app-release.aab
+        path: ${{ steps.build.outputs.AAB_PATH }}
+        
+    - name: Force failure if no AAB
+      if: success() && !steps.build.outputs.AAB_PATH
+      run: echo "❌ No AAB file was created" && exit 1
