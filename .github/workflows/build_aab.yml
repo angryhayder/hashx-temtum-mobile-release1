@@ -24,22 +24,17 @@ jobs:
     - name: 🔄 Regenerate Plugin Registry
       run: |
         echo "🔄 Regenerating plugin registry..."
+        # Delete the old generated files and plugin cache
         rm -f android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java
         rm -rf .dart_tool/
         rm -f .flutter-plugins
         rm -f .flutter-plugins-dependencies
+        
+        echo "🔧 Running flutter pub get to regenerate..."
         flutter pub get
-
-    - name: 🚨 Direct Fix: Remove Old Plugin Reference
-      run: |
-        echo "🚨 Directly removing old plugin reference..."
-        if [ -f "android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java" ]; then
-          if grep -q "net.jonhanson" android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java; then
-            echo "❌ Old reference found. Removing line 34..."
-            sed -i '34d' android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java
-            echo "✅ Line removed"
-          fi
-        fi
+        
+        echo "🎯 Running flutter_native_splash create"
+        flutter pub run flutter_native_splash:create || echo "Splash screen generation may fail if assets missing, but continuing"
 
     - name: 🛠️ Configure Gradle for Cloud Build
       run: |
