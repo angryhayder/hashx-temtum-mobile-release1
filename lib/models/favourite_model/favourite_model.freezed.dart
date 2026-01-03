@@ -12,7 +12,8 @@ part of 'favourite_model.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
 
 FavouriteModel _$FavouriteModelFromJson(Map<String, dynamic> json) {
   return _FavouriteModel.fromJson(json);
@@ -32,8 +33,9 @@ mixin _$FavouriteModel {
 /// @nodoc
 abstract class $FavouriteModelCopyWith<$Res> {
   factory $FavouriteModelCopyWith(
-          FavouriteModel value, $Res Function(FavouriteModel) then) =
-      _$FavouriteModelCopyWithImpl<$Res, FavouriteModel>;
+    FavouriteModel value,
+    $Res Function(FavouriteModel) then,
+  ) = _$FavouriteModelCopyWithImpl<$Res, FavouriteModel>;
   @useResult
   $Res call({RestaurantServiceData? data, List<FavouriteItemModel> items});
 
@@ -52,20 +54,20 @@ class _$FavouriteModelCopyWithImpl<$Res, $Val extends FavouriteModel>
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? data = freezed,
-    Object? items = null,
-  }) {
-    return _then(_value.copyWith(
-      data: freezed == data
-          ? _value.data
-          : data // ignore: cast_nullable_to_non_nullable
-              as RestaurantServiceData?,
-      items: null == items
-          ? _value.items
-          : items // ignore: cast_nullable_to_non_nullable
-              as List<FavouriteItemModel>,
-    ) as $Val);
+  $Res call({Object? data = freezed, Object? items = null}) {
+    return _then(
+      _value.copyWith(
+            data: freezed == data
+                ? _value.data
+                : data // ignore: cast_nullable_to_non_nullable
+                      as RestaurantServiceData?,
+            items: null == items
+                ? _value.items
+                : items // ignore: cast_nullable_to_non_nullable
+                      as List<FavouriteItemModel>,
+          )
+          as $Val,
+    );
   }
 
   @override
@@ -84,9 +86,10 @@ class _$FavouriteModelCopyWithImpl<$Res, $Val extends FavouriteModel>
 /// @nodoc
 abstract class _$$FavouriteModelImplCopyWith<$Res>
     implements $FavouriteModelCopyWith<$Res> {
-  factory _$$FavouriteModelImplCopyWith(_$FavouriteModelImpl value,
-          $Res Function(_$FavouriteModelImpl) then) =
-      __$$FavouriteModelImplCopyWithImpl<$Res>;
+  factory _$$FavouriteModelImplCopyWith(
+    _$FavouriteModelImpl value,
+    $Res Function(_$FavouriteModelImpl) then,
+  ) = __$$FavouriteModelImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({RestaurantServiceData? data, List<FavouriteItemModel> items});
@@ -100,34 +103,35 @@ class __$$FavouriteModelImplCopyWithImpl<$Res>
     extends _$FavouriteModelCopyWithImpl<$Res, _$FavouriteModelImpl>
     implements _$$FavouriteModelImplCopyWith<$Res> {
   __$$FavouriteModelImplCopyWithImpl(
-      _$FavouriteModelImpl _value, $Res Function(_$FavouriteModelImpl) _then)
-      : super(_value, _then);
+    _$FavouriteModelImpl _value,
+    $Res Function(_$FavouriteModelImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? data = freezed,
-    Object? items = null,
-  }) {
-    return _then(_$FavouriteModelImpl(
-      data: freezed == data
-          ? _value.data
-          : data // ignore: cast_nullable_to_non_nullable
-              as RestaurantServiceData?,
-      items: null == items
-          ? _value._items
-          : items // ignore: cast_nullable_to_non_nullable
-              as List<FavouriteItemModel>,
-    ));
+  $Res call({Object? data = freezed, Object? items = null}) {
+    return _then(
+      _$FavouriteModelImpl(
+        data: freezed == data
+            ? _value.data
+            : data // ignore: cast_nullable_to_non_nullable
+                  as RestaurantServiceData?,
+        items: null == items
+            ? _value._items
+            : items // ignore: cast_nullable_to_non_nullable
+                  as List<FavouriteItemModel>,
+      ),
+    );
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$FavouriteModelImpl implements _FavouriteModel {
-  _$FavouriteModelImpl(
-      {this.data, final List<FavouriteItemModel> items = const []})
-      : _items = items;
+  _$FavouriteModelImpl({
+    this.data,
+    final List<FavouriteItemModel> items = const [],
+  }) : _items = items;
 
   factory _$FavouriteModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$FavouriteModelImplFromJson(json);
@@ -160,27 +164,31 @@ class _$FavouriteModelImpl implements _FavouriteModel {
   @JsonKey(ignore: true)
   @override
   int get hashCode => Object.hash(
-      runtimeType, data, const DeepCollectionEquality().hash(_items));
+    runtimeType,
+    data,
+    const DeepCollectionEquality().hash(_items),
+  );
 
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$FavouriteModelImplCopyWith<_$FavouriteModelImpl> get copyWith =>
       __$$FavouriteModelImplCopyWithImpl<_$FavouriteModelImpl>(
-          this, _$identity);
+        this,
+        _$identity,
+      );
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$FavouriteModelImplToJson(
-      this,
-    );
+    return _$$FavouriteModelImplToJson(this);
   }
 }
 
 abstract class _FavouriteModel implements FavouriteModel {
-  factory _FavouriteModel(
-      {final RestaurantServiceData? data,
-      final List<FavouriteItemModel> items}) = _$FavouriteModelImpl;
+  factory _FavouriteModel({
+    final RestaurantServiceData? data,
+    final List<FavouriteItemModel> items,
+  }) = _$FavouriteModelImpl;
 
   factory _FavouriteModel.fromJson(Map<String, dynamic> json) =
       _$FavouriteModelImpl.fromJson;

@@ -419,14 +419,15 @@ class _BasketDetailScreenState extends State<BasketDetailScreen> {
                                           context,
                                           rootNavigator: true,
                                         ).pushNamedAndRemoveUntil(
-                                          ProductsScreen.routeName,
+                                          RestaurantServiceScreen
+                                              .routeName,
                                           arguments: {
-                                            'serviceId': context
+                                            'merchantId': context
                                                 .read<BasketNotifier>()
                                                 .basketModel!
                                                 .merchant
                                                 .id,
-                                            'shopName': context
+                                            'merchantName': context
                                                 .read<BasketNotifier>()
                                                 .basketModel!
                                                 .merchant

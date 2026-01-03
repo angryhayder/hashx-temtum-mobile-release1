@@ -12,7 +12,8 @@ part of 'payment_method.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
 
 PaymentMethod _$PaymentMethodFromJson(Map<String, dynamic> json) {
   return _PaymentMethod.fromJson(json);
@@ -33,8 +34,9 @@ mixin _$PaymentMethod {
 /// @nodoc
 abstract class $PaymentMethodCopyWith<$Res> {
   factory $PaymentMethodCopyWith(
-          PaymentMethod value, $Res Function(PaymentMethod) then) =
-      _$PaymentMethodCopyWithImpl<$Res, PaymentMethod>;
+    PaymentMethod value,
+    $Res Function(PaymentMethod) then,
+  ) = _$PaymentMethodCopyWithImpl<$Res, PaymentMethod>;
   @useResult
   $Res call({String id, @JsonKey(name: "last_four") String last4});
 }
@@ -51,20 +53,20 @@ class _$PaymentMethodCopyWithImpl<$Res, $Val extends PaymentMethod>
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? id = null,
-    Object? last4 = null,
-  }) {
-    return _then(_value.copyWith(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as String,
-      last4: null == last4
-          ? _value.last4
-          : last4 // ignore: cast_nullable_to_non_nullable
-              as String,
-    ) as $Val);
+  $Res call({Object? id = null, Object? last4 = null}) {
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String,
+            last4: null == last4
+                ? _value.last4
+                : last4 // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
   }
 }
 
@@ -72,8 +74,9 @@ class _$PaymentMethodCopyWithImpl<$Res, $Val extends PaymentMethod>
 abstract class _$$PaymentMethodImplCopyWith<$Res>
     implements $PaymentMethodCopyWith<$Res> {
   factory _$$PaymentMethodImplCopyWith(
-          _$PaymentMethodImpl value, $Res Function(_$PaymentMethodImpl) then) =
-      __$$PaymentMethodImplCopyWithImpl<$Res>;
+    _$PaymentMethodImpl value,
+    $Res Function(_$PaymentMethodImpl) then,
+  ) = __$$PaymentMethodImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({String id, @JsonKey(name: "last_four") String last4});
@@ -84,33 +87,35 @@ class __$$PaymentMethodImplCopyWithImpl<$Res>
     extends _$PaymentMethodCopyWithImpl<$Res, _$PaymentMethodImpl>
     implements _$$PaymentMethodImplCopyWith<$Res> {
   __$$PaymentMethodImplCopyWithImpl(
-      _$PaymentMethodImpl _value, $Res Function(_$PaymentMethodImpl) _then)
-      : super(_value, _then);
+    _$PaymentMethodImpl _value,
+    $Res Function(_$PaymentMethodImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? id = null,
-    Object? last4 = null,
-  }) {
-    return _then(_$PaymentMethodImpl(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as String,
-      last4: null == last4
-          ? _value.last4
-          : last4 // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
+  $Res call({Object? id = null, Object? last4 = null}) {
+    return _then(
+      _$PaymentMethodImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String,
+        last4: null == last4
+            ? _value.last4
+            : last4 // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$PaymentMethodImpl implements _PaymentMethod {
-  const _$PaymentMethodImpl(
-      {required this.id, @JsonKey(name: "last_four") required this.last4});
+  const _$PaymentMethodImpl({
+    required this.id,
+    @JsonKey(name: "last_four") required this.last4,
+  });
 
   factory _$PaymentMethodImpl.fromJson(Map<String, dynamic> json) =>
       _$$PaymentMethodImplFromJson(json);
@@ -147,17 +152,15 @@ class _$PaymentMethodImpl implements _PaymentMethod {
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$PaymentMethodImplToJson(
-      this,
-    );
+    return _$$PaymentMethodImplToJson(this);
   }
 }
 
 abstract class _PaymentMethod implements PaymentMethod {
-  const factory _PaymentMethod(
-          {required final String id,
-          @JsonKey(name: "last_four") required final String last4}) =
-      _$PaymentMethodImpl;
+  const factory _PaymentMethod({
+    required final String id,
+    @JsonKey(name: "last_four") required final String last4,
+  }) = _$PaymentMethodImpl;
 
   factory _PaymentMethod.fromJson(Map<String, dynamic> json) =
       _$PaymentMethodImpl.fromJson;

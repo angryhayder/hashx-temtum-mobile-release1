@@ -484,7 +484,9 @@ class BasketNotifier extends ChangeNotifier {
     try {
       isLoading = true;
       notifyListeners();
+      print(basketId);
       var basket = await _basketService.deleteBasket(basketId);
+      print(basket);
       int foundIndex = -1;
       for (int i = 0; i < basketsResult.length; i++) {
         if (basketsResult.elementAt(i).id == basketId) {
@@ -493,9 +495,13 @@ class BasketNotifier extends ChangeNotifier {
         }
       }
 
+      print(foundIndex);
+
       if (foundIndex > -1) {
-        basketsResult.remove(foundIndex);
+        basketsResult.removeAt(foundIndex);
       }
+
+      print(basketsResult);
 
       isLoading = false;
       notifyListeners();

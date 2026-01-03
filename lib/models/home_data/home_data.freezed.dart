@@ -12,7 +12,8 @@ part of 'home_data.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
 
 HomeData _$HomeDataFromJson(Map<String, dynamic> json) {
   return _HomeData.fromJson(json);
@@ -55,20 +56,21 @@ abstract class $HomeDataCopyWith<$Res> {
   factory $HomeDataCopyWith(HomeData value, $Res Function(HomeData) then) =
       _$HomeDataCopyWithImpl<$Res, HomeData>;
   @useResult
-  $Res call(
-      {@JsonKey(name: "fastest_restaurant_near_you")
-      RestaurantStoreGroup fastestRestaurantNearYou,
-      @JsonKey(name: "todays_offer") List<MerchantModel> todaysOffer,
-      @JsonKey(name: "featured_restaurants")
-      List<MerchantModel> featuredRestaurants,
-      @JsonKey(name: "national_favourites")
-      List<MerchantModel> nationalFavourites,
-      @JsonKey(name: "stores_near_you") RestaurantStoreGroup storesNearYou,
-      @JsonKey(name: "try_something_new") List<MerchantModel> trySomethingNew,
-      @JsonKey(name: "featured_grocery_stores")
-      List<MerchantModel> featuredGroceryStores,
-      @JsonKey(name: "all_shops") List<ShopModel> allShops,
-      @JsonKey(name: "all_experiences") List<ExperienceModel> allExperiences});
+  $Res call({
+    @JsonKey(name: "fastest_restaurant_near_you")
+    RestaurantStoreGroup fastestRestaurantNearYou,
+    @JsonKey(name: "todays_offer") List<MerchantModel> todaysOffer,
+    @JsonKey(name: "featured_restaurants")
+    List<MerchantModel> featuredRestaurants,
+    @JsonKey(name: "national_favourites")
+    List<MerchantModel> nationalFavourites,
+    @JsonKey(name: "stores_near_you") RestaurantStoreGroup storesNearYou,
+    @JsonKey(name: "try_something_new") List<MerchantModel> trySomethingNew,
+    @JsonKey(name: "featured_grocery_stores")
+    List<MerchantModel> featuredGroceryStores,
+    @JsonKey(name: "all_shops") List<ShopModel> allShops,
+    @JsonKey(name: "all_experiences") List<ExperienceModel> allExperiences,
+  });
 
   $RestaurantStoreGroupCopyWith<$Res> get fastestRestaurantNearYou;
   $RestaurantStoreGroupCopyWith<$Res> get storesNearYou;
@@ -97,53 +99,58 @@ class _$HomeDataCopyWithImpl<$Res, $Val extends HomeData>
     Object? allShops = null,
     Object? allExperiences = null,
   }) {
-    return _then(_value.copyWith(
-      fastestRestaurantNearYou: null == fastestRestaurantNearYou
-          ? _value.fastestRestaurantNearYou
-          : fastestRestaurantNearYou // ignore: cast_nullable_to_non_nullable
-              as RestaurantStoreGroup,
-      todaysOffer: null == todaysOffer
-          ? _value.todaysOffer
-          : todaysOffer // ignore: cast_nullable_to_non_nullable
-              as List<MerchantModel>,
-      featuredRestaurants: null == featuredRestaurants
-          ? _value.featuredRestaurants
-          : featuredRestaurants // ignore: cast_nullable_to_non_nullable
-              as List<MerchantModel>,
-      nationalFavourites: null == nationalFavourites
-          ? _value.nationalFavourites
-          : nationalFavourites // ignore: cast_nullable_to_non_nullable
-              as List<MerchantModel>,
-      storesNearYou: null == storesNearYou
-          ? _value.storesNearYou
-          : storesNearYou // ignore: cast_nullable_to_non_nullable
-              as RestaurantStoreGroup,
-      trySomethingNew: null == trySomethingNew
-          ? _value.trySomethingNew
-          : trySomethingNew // ignore: cast_nullable_to_non_nullable
-              as List<MerchantModel>,
-      featuredGroceryStores: null == featuredGroceryStores
-          ? _value.featuredGroceryStores
-          : featuredGroceryStores // ignore: cast_nullable_to_non_nullable
-              as List<MerchantModel>,
-      allShops: null == allShops
-          ? _value.allShops
-          : allShops // ignore: cast_nullable_to_non_nullable
-              as List<ShopModel>,
-      allExperiences: null == allExperiences
-          ? _value.allExperiences
-          : allExperiences // ignore: cast_nullable_to_non_nullable
-              as List<ExperienceModel>,
-    ) as $Val);
+    return _then(
+      _value.copyWith(
+            fastestRestaurantNearYou: null == fastestRestaurantNearYou
+                ? _value.fastestRestaurantNearYou
+                : fastestRestaurantNearYou // ignore: cast_nullable_to_non_nullable
+                      as RestaurantStoreGroup,
+            todaysOffer: null == todaysOffer
+                ? _value.todaysOffer
+                : todaysOffer // ignore: cast_nullable_to_non_nullable
+                      as List<MerchantModel>,
+            featuredRestaurants: null == featuredRestaurants
+                ? _value.featuredRestaurants
+                : featuredRestaurants // ignore: cast_nullable_to_non_nullable
+                      as List<MerchantModel>,
+            nationalFavourites: null == nationalFavourites
+                ? _value.nationalFavourites
+                : nationalFavourites // ignore: cast_nullable_to_non_nullable
+                      as List<MerchantModel>,
+            storesNearYou: null == storesNearYou
+                ? _value.storesNearYou
+                : storesNearYou // ignore: cast_nullable_to_non_nullable
+                      as RestaurantStoreGroup,
+            trySomethingNew: null == trySomethingNew
+                ? _value.trySomethingNew
+                : trySomethingNew // ignore: cast_nullable_to_non_nullable
+                      as List<MerchantModel>,
+            featuredGroceryStores: null == featuredGroceryStores
+                ? _value.featuredGroceryStores
+                : featuredGroceryStores // ignore: cast_nullable_to_non_nullable
+                      as List<MerchantModel>,
+            allShops: null == allShops
+                ? _value.allShops
+                : allShops // ignore: cast_nullable_to_non_nullable
+                      as List<ShopModel>,
+            allExperiences: null == allExperiences
+                ? _value.allExperiences
+                : allExperiences // ignore: cast_nullable_to_non_nullable
+                      as List<ExperienceModel>,
+          )
+          as $Val,
+    );
   }
 
   @override
   @pragma('vm:prefer-inline')
   $RestaurantStoreGroupCopyWith<$Res> get fastestRestaurantNearYou {
-    return $RestaurantStoreGroupCopyWith<$Res>(_value.fastestRestaurantNearYou,
-        (value) {
-      return _then(_value.copyWith(fastestRestaurantNearYou: value) as $Val);
-    });
+    return $RestaurantStoreGroupCopyWith<$Res>(
+      _value.fastestRestaurantNearYou,
+      (value) {
+        return _then(_value.copyWith(fastestRestaurantNearYou: value) as $Val);
+      },
+    );
   }
 
   @override
@@ -159,24 +166,26 @@ class _$HomeDataCopyWithImpl<$Res, $Val extends HomeData>
 abstract class _$$HomeDataImplCopyWith<$Res>
     implements $HomeDataCopyWith<$Res> {
   factory _$$HomeDataImplCopyWith(
-          _$HomeDataImpl value, $Res Function(_$HomeDataImpl) then) =
-      __$$HomeDataImplCopyWithImpl<$Res>;
+    _$HomeDataImpl value,
+    $Res Function(_$HomeDataImpl) then,
+  ) = __$$HomeDataImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call(
-      {@JsonKey(name: "fastest_restaurant_near_you")
-      RestaurantStoreGroup fastestRestaurantNearYou,
-      @JsonKey(name: "todays_offer") List<MerchantModel> todaysOffer,
-      @JsonKey(name: "featured_restaurants")
-      List<MerchantModel> featuredRestaurants,
-      @JsonKey(name: "national_favourites")
-      List<MerchantModel> nationalFavourites,
-      @JsonKey(name: "stores_near_you") RestaurantStoreGroup storesNearYou,
-      @JsonKey(name: "try_something_new") List<MerchantModel> trySomethingNew,
-      @JsonKey(name: "featured_grocery_stores")
-      List<MerchantModel> featuredGroceryStores,
-      @JsonKey(name: "all_shops") List<ShopModel> allShops,
-      @JsonKey(name: "all_experiences") List<ExperienceModel> allExperiences});
+  $Res call({
+    @JsonKey(name: "fastest_restaurant_near_you")
+    RestaurantStoreGroup fastestRestaurantNearYou,
+    @JsonKey(name: "todays_offer") List<MerchantModel> todaysOffer,
+    @JsonKey(name: "featured_restaurants")
+    List<MerchantModel> featuredRestaurants,
+    @JsonKey(name: "national_favourites")
+    List<MerchantModel> nationalFavourites,
+    @JsonKey(name: "stores_near_you") RestaurantStoreGroup storesNearYou,
+    @JsonKey(name: "try_something_new") List<MerchantModel> trySomethingNew,
+    @JsonKey(name: "featured_grocery_stores")
+    List<MerchantModel> featuredGroceryStores,
+    @JsonKey(name: "all_shops") List<ShopModel> allShops,
+    @JsonKey(name: "all_experiences") List<ExperienceModel> allExperiences,
+  });
 
   @override
   $RestaurantStoreGroupCopyWith<$Res> get fastestRestaurantNearYou;
@@ -189,8 +198,9 @@ class __$$HomeDataImplCopyWithImpl<$Res>
     extends _$HomeDataCopyWithImpl<$Res, _$HomeDataImpl>
     implements _$$HomeDataImplCopyWith<$Res> {
   __$$HomeDataImplCopyWithImpl(
-      _$HomeDataImpl _value, $Res Function(_$HomeDataImpl) _then)
-      : super(_value, _then);
+    _$HomeDataImpl _value,
+    $Res Function(_$HomeDataImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
@@ -205,74 +215,76 @@ class __$$HomeDataImplCopyWithImpl<$Res>
     Object? allShops = null,
     Object? allExperiences = null,
   }) {
-    return _then(_$HomeDataImpl(
-      fastestRestaurantNearYou: null == fastestRestaurantNearYou
-          ? _value.fastestRestaurantNearYou
-          : fastestRestaurantNearYou // ignore: cast_nullable_to_non_nullable
-              as RestaurantStoreGroup,
-      todaysOffer: null == todaysOffer
-          ? _value._todaysOffer
-          : todaysOffer // ignore: cast_nullable_to_non_nullable
-              as List<MerchantModel>,
-      featuredRestaurants: null == featuredRestaurants
-          ? _value._featuredRestaurants
-          : featuredRestaurants // ignore: cast_nullable_to_non_nullable
-              as List<MerchantModel>,
-      nationalFavourites: null == nationalFavourites
-          ? _value._nationalFavourites
-          : nationalFavourites // ignore: cast_nullable_to_non_nullable
-              as List<MerchantModel>,
-      storesNearYou: null == storesNearYou
-          ? _value.storesNearYou
-          : storesNearYou // ignore: cast_nullable_to_non_nullable
-              as RestaurantStoreGroup,
-      trySomethingNew: null == trySomethingNew
-          ? _value._trySomethingNew
-          : trySomethingNew // ignore: cast_nullable_to_non_nullable
-              as List<MerchantModel>,
-      featuredGroceryStores: null == featuredGroceryStores
-          ? _value._featuredGroceryStores
-          : featuredGroceryStores // ignore: cast_nullable_to_non_nullable
-              as List<MerchantModel>,
-      allShops: null == allShops
-          ? _value._allShops
-          : allShops // ignore: cast_nullable_to_non_nullable
-              as List<ShopModel>,
-      allExperiences: null == allExperiences
-          ? _value._allExperiences
-          : allExperiences // ignore: cast_nullable_to_non_nullable
-              as List<ExperienceModel>,
-    ));
+    return _then(
+      _$HomeDataImpl(
+        fastestRestaurantNearYou: null == fastestRestaurantNearYou
+            ? _value.fastestRestaurantNearYou
+            : fastestRestaurantNearYou // ignore: cast_nullable_to_non_nullable
+                  as RestaurantStoreGroup,
+        todaysOffer: null == todaysOffer
+            ? _value._todaysOffer
+            : todaysOffer // ignore: cast_nullable_to_non_nullable
+                  as List<MerchantModel>,
+        featuredRestaurants: null == featuredRestaurants
+            ? _value._featuredRestaurants
+            : featuredRestaurants // ignore: cast_nullable_to_non_nullable
+                  as List<MerchantModel>,
+        nationalFavourites: null == nationalFavourites
+            ? _value._nationalFavourites
+            : nationalFavourites // ignore: cast_nullable_to_non_nullable
+                  as List<MerchantModel>,
+        storesNearYou: null == storesNearYou
+            ? _value.storesNearYou
+            : storesNearYou // ignore: cast_nullable_to_non_nullable
+                  as RestaurantStoreGroup,
+        trySomethingNew: null == trySomethingNew
+            ? _value._trySomethingNew
+            : trySomethingNew // ignore: cast_nullable_to_non_nullable
+                  as List<MerchantModel>,
+        featuredGroceryStores: null == featuredGroceryStores
+            ? _value._featuredGroceryStores
+            : featuredGroceryStores // ignore: cast_nullable_to_non_nullable
+                  as List<MerchantModel>,
+        allShops: null == allShops
+            ? _value._allShops
+            : allShops // ignore: cast_nullable_to_non_nullable
+                  as List<ShopModel>,
+        allExperiences: null == allExperiences
+            ? _value._allExperiences
+            : allExperiences // ignore: cast_nullable_to_non_nullable
+                  as List<ExperienceModel>,
+      ),
+    );
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$HomeDataImpl implements _HomeData {
-  const _$HomeDataImpl(
-      {@JsonKey(name: "fastest_restaurant_near_you")
-      required this.fastestRestaurantNearYou,
-      @JsonKey(name: "todays_offer")
-      required final List<MerchantModel> todaysOffer,
-      @JsonKey(name: "featured_restaurants")
-      required final List<MerchantModel> featuredRestaurants,
-      @JsonKey(name: "national_favourites")
-      required final List<MerchantModel> nationalFavourites,
-      @JsonKey(name: "stores_near_you") required this.storesNearYou,
-      @JsonKey(name: "try_something_new")
-      required final List<MerchantModel> trySomethingNew,
-      @JsonKey(name: "featured_grocery_stores")
-      required final List<MerchantModel> featuredGroceryStores,
-      @JsonKey(name: "all_shops") required final List<ShopModel> allShops,
-      @JsonKey(name: "all_experiences")
-      required final List<ExperienceModel> allExperiences})
-      : _todaysOffer = todaysOffer,
-        _featuredRestaurants = featuredRestaurants,
-        _nationalFavourites = nationalFavourites,
-        _trySomethingNew = trySomethingNew,
-        _featuredGroceryStores = featuredGroceryStores,
-        _allShops = allShops,
-        _allExperiences = allExperiences;
+  const _$HomeDataImpl({
+    @JsonKey(name: "fastest_restaurant_near_you")
+    required this.fastestRestaurantNearYou,
+    @JsonKey(name: "todays_offer")
+    required final List<MerchantModel> todaysOffer,
+    @JsonKey(name: "featured_restaurants")
+    required final List<MerchantModel> featuredRestaurants,
+    @JsonKey(name: "national_favourites")
+    required final List<MerchantModel> nationalFavourites,
+    @JsonKey(name: "stores_near_you") required this.storesNearYou,
+    @JsonKey(name: "try_something_new")
+    required final List<MerchantModel> trySomethingNew,
+    @JsonKey(name: "featured_grocery_stores")
+    required final List<MerchantModel> featuredGroceryStores,
+    @JsonKey(name: "all_shops") required final List<ShopModel> allShops,
+    @JsonKey(name: "all_experiences")
+    required final List<ExperienceModel> allExperiences,
+  }) : _todaysOffer = todaysOffer,
+       _featuredRestaurants = featuredRestaurants,
+       _nationalFavourites = nationalFavourites,
+       _trySomethingNew = trySomethingNew,
+       _featuredGroceryStores = featuredGroceryStores,
+       _allShops = allShops,
+       _allExperiences = allExperiences;
 
   factory _$HomeDataImpl.fromJson(Map<String, dynamic> json) =>
       _$$HomeDataImplFromJson(json);
@@ -360,38 +372,53 @@ class _$HomeDataImpl implements _HomeData {
         (other.runtimeType == runtimeType &&
             other is _$HomeDataImpl &&
             (identical(
-                    other.fastestRestaurantNearYou, fastestRestaurantNearYou) ||
+                  other.fastestRestaurantNearYou,
+                  fastestRestaurantNearYou,
+                ) ||
                 other.fastestRestaurantNearYou == fastestRestaurantNearYou) &&
-            const DeepCollectionEquality()
-                .equals(other._todaysOffer, _todaysOffer) &&
-            const DeepCollectionEquality()
-                .equals(other._featuredRestaurants, _featuredRestaurants) &&
-            const DeepCollectionEquality()
-                .equals(other._nationalFavourites, _nationalFavourites) &&
+            const DeepCollectionEquality().equals(
+              other._todaysOffer,
+              _todaysOffer,
+            ) &&
+            const DeepCollectionEquality().equals(
+              other._featuredRestaurants,
+              _featuredRestaurants,
+            ) &&
+            const DeepCollectionEquality().equals(
+              other._nationalFavourites,
+              _nationalFavourites,
+            ) &&
             (identical(other.storesNearYou, storesNearYou) ||
                 other.storesNearYou == storesNearYou) &&
-            const DeepCollectionEquality()
-                .equals(other._trySomethingNew, _trySomethingNew) &&
-            const DeepCollectionEquality()
-                .equals(other._featuredGroceryStores, _featuredGroceryStores) &&
+            const DeepCollectionEquality().equals(
+              other._trySomethingNew,
+              _trySomethingNew,
+            ) &&
+            const DeepCollectionEquality().equals(
+              other._featuredGroceryStores,
+              _featuredGroceryStores,
+            ) &&
             const DeepCollectionEquality().equals(other._allShops, _allShops) &&
-            const DeepCollectionEquality()
-                .equals(other._allExperiences, _allExperiences));
+            const DeepCollectionEquality().equals(
+              other._allExperiences,
+              _allExperiences,
+            ));
   }
 
   @JsonKey(ignore: true)
   @override
   int get hashCode => Object.hash(
-      runtimeType,
-      fastestRestaurantNearYou,
-      const DeepCollectionEquality().hash(_todaysOffer),
-      const DeepCollectionEquality().hash(_featuredRestaurants),
-      const DeepCollectionEquality().hash(_nationalFavourites),
-      storesNearYou,
-      const DeepCollectionEquality().hash(_trySomethingNew),
-      const DeepCollectionEquality().hash(_featuredGroceryStores),
-      const DeepCollectionEquality().hash(_allShops),
-      const DeepCollectionEquality().hash(_allExperiences));
+    runtimeType,
+    fastestRestaurantNearYou,
+    const DeepCollectionEquality().hash(_todaysOffer),
+    const DeepCollectionEquality().hash(_featuredRestaurants),
+    const DeepCollectionEquality().hash(_nationalFavourites),
+    storesNearYou,
+    const DeepCollectionEquality().hash(_trySomethingNew),
+    const DeepCollectionEquality().hash(_featuredGroceryStores),
+    const DeepCollectionEquality().hash(_allShops),
+    const DeepCollectionEquality().hash(_allExperiences),
+  );
 
   @JsonKey(ignore: true)
   @override
@@ -401,31 +428,30 @@ class _$HomeDataImpl implements _HomeData {
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$HomeDataImplToJson(
-      this,
-    );
+    return _$$HomeDataImplToJson(this);
   }
 }
 
 abstract class _HomeData implements HomeData {
-  const factory _HomeData(
-      {@JsonKey(name: "fastest_restaurant_near_you")
-      required final RestaurantStoreGroup fastestRestaurantNearYou,
-      @JsonKey(name: "todays_offer")
-      required final List<MerchantModel> todaysOffer,
-      @JsonKey(name: "featured_restaurants")
-      required final List<MerchantModel> featuredRestaurants,
-      @JsonKey(name: "national_favourites")
-      required final List<MerchantModel> nationalFavourites,
-      @JsonKey(name: "stores_near_you")
-      required final RestaurantStoreGroup storesNearYou,
-      @JsonKey(name: "try_something_new")
-      required final List<MerchantModel> trySomethingNew,
-      @JsonKey(name: "featured_grocery_stores")
-      required final List<MerchantModel> featuredGroceryStores,
-      @JsonKey(name: "all_shops") required final List<ShopModel> allShops,
-      @JsonKey(name: "all_experiences")
-      required final List<ExperienceModel> allExperiences}) = _$HomeDataImpl;
+  const factory _HomeData({
+    @JsonKey(name: "fastest_restaurant_near_you")
+    required final RestaurantStoreGroup fastestRestaurantNearYou,
+    @JsonKey(name: "todays_offer")
+    required final List<MerchantModel> todaysOffer,
+    @JsonKey(name: "featured_restaurants")
+    required final List<MerchantModel> featuredRestaurants,
+    @JsonKey(name: "national_favourites")
+    required final List<MerchantModel> nationalFavourites,
+    @JsonKey(name: "stores_near_you")
+    required final RestaurantStoreGroup storesNearYou,
+    @JsonKey(name: "try_something_new")
+    required final List<MerchantModel> trySomethingNew,
+    @JsonKey(name: "featured_grocery_stores")
+    required final List<MerchantModel> featuredGroceryStores,
+    @JsonKey(name: "all_shops") required final List<ShopModel> allShops,
+    @JsonKey(name: "all_experiences")
+    required final List<ExperienceModel> allExperiences,
+  }) = _$HomeDataImpl;
 
   factory _HomeData.fromJson(Map<String, dynamic> json) =
       _$HomeDataImpl.fromJson;
@@ -480,16 +506,19 @@ mixin _$RestaurantStoreGroup {
 
 /// @nodoc
 abstract class $RestaurantStoreGroupCopyWith<$Res> {
-  factory $RestaurantStoreGroupCopyWith(RestaurantStoreGroup value,
-          $Res Function(RestaurantStoreGroup) then) =
-      _$RestaurantStoreGroupCopyWithImpl<$Res, RestaurantStoreGroup>;
+  factory $RestaurantStoreGroupCopyWith(
+    RestaurantStoreGroup value,
+    $Res Function(RestaurantStoreGroup) then,
+  ) = _$RestaurantStoreGroupCopyWithImpl<$Res, RestaurantStoreGroup>;
   @useResult
   $Res call({List<MerchantModel> stores, List<MerchantModel> restaurants});
 }
 
 /// @nodoc
-class _$RestaurantStoreGroupCopyWithImpl<$Res,
-        $Val extends RestaurantStoreGroup>
+class _$RestaurantStoreGroupCopyWithImpl<
+  $Res,
+  $Val extends RestaurantStoreGroup
+>
     implements $RestaurantStoreGroupCopyWith<$Res> {
   _$RestaurantStoreGroupCopyWithImpl(this._value, this._then);
 
@@ -500,29 +529,30 @@ class _$RestaurantStoreGroupCopyWithImpl<$Res,
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? stores = null,
-    Object? restaurants = null,
-  }) {
-    return _then(_value.copyWith(
-      stores: null == stores
-          ? _value.stores
-          : stores // ignore: cast_nullable_to_non_nullable
-              as List<MerchantModel>,
-      restaurants: null == restaurants
-          ? _value.restaurants
-          : restaurants // ignore: cast_nullable_to_non_nullable
-              as List<MerchantModel>,
-    ) as $Val);
+  $Res call({Object? stores = null, Object? restaurants = null}) {
+    return _then(
+      _value.copyWith(
+            stores: null == stores
+                ? _value.stores
+                : stores // ignore: cast_nullable_to_non_nullable
+                      as List<MerchantModel>,
+            restaurants: null == restaurants
+                ? _value.restaurants
+                : restaurants // ignore: cast_nullable_to_non_nullable
+                      as List<MerchantModel>,
+          )
+          as $Val,
+    );
   }
 }
 
 /// @nodoc
 abstract class _$$RestaurantStoreGroupImplCopyWith<$Res>
     implements $RestaurantStoreGroupCopyWith<$Res> {
-  factory _$$RestaurantStoreGroupImplCopyWith(_$RestaurantStoreGroupImpl value,
-          $Res Function(_$RestaurantStoreGroupImpl) then) =
-      __$$RestaurantStoreGroupImplCopyWithImpl<$Res>;
+  factory _$$RestaurantStoreGroupImplCopyWith(
+    _$RestaurantStoreGroupImpl value,
+    $Res Function(_$RestaurantStoreGroupImpl) then,
+  ) = __$$RestaurantStoreGroupImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({List<MerchantModel> stores, List<MerchantModel> restaurants});
@@ -532,37 +562,37 @@ abstract class _$$RestaurantStoreGroupImplCopyWith<$Res>
 class __$$RestaurantStoreGroupImplCopyWithImpl<$Res>
     extends _$RestaurantStoreGroupCopyWithImpl<$Res, _$RestaurantStoreGroupImpl>
     implements _$$RestaurantStoreGroupImplCopyWith<$Res> {
-  __$$RestaurantStoreGroupImplCopyWithImpl(_$RestaurantStoreGroupImpl _value,
-      $Res Function(_$RestaurantStoreGroupImpl) _then)
-      : super(_value, _then);
+  __$$RestaurantStoreGroupImplCopyWithImpl(
+    _$RestaurantStoreGroupImpl _value,
+    $Res Function(_$RestaurantStoreGroupImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? stores = null,
-    Object? restaurants = null,
-  }) {
-    return _then(_$RestaurantStoreGroupImpl(
-      stores: null == stores
-          ? _value._stores
-          : stores // ignore: cast_nullable_to_non_nullable
-              as List<MerchantModel>,
-      restaurants: null == restaurants
-          ? _value._restaurants
-          : restaurants // ignore: cast_nullable_to_non_nullable
-              as List<MerchantModel>,
-    ));
+  $Res call({Object? stores = null, Object? restaurants = null}) {
+    return _then(
+      _$RestaurantStoreGroupImpl(
+        stores: null == stores
+            ? _value._stores
+            : stores // ignore: cast_nullable_to_non_nullable
+                  as List<MerchantModel>,
+        restaurants: null == restaurants
+            ? _value._restaurants
+            : restaurants // ignore: cast_nullable_to_non_nullable
+                  as List<MerchantModel>,
+      ),
+    );
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$RestaurantStoreGroupImpl implements _RestaurantStoreGroup {
-  const _$RestaurantStoreGroupImpl(
-      {required final List<MerchantModel> stores,
-      required final List<MerchantModel> restaurants})
-      : _stores = stores,
-        _restaurants = restaurants;
+  const _$RestaurantStoreGroupImpl({
+    required final List<MerchantModel> stores,
+    required final List<MerchantModel> restaurants,
+  }) : _stores = stores,
+       _restaurants = restaurants;
 
   factory _$RestaurantStoreGroupImpl.fromJson(Map<String, dynamic> json) =>
       _$$RestaurantStoreGroupImplFromJson(json);
@@ -594,38 +624,41 @@ class _$RestaurantStoreGroupImpl implements _RestaurantStoreGroup {
         (other.runtimeType == runtimeType &&
             other is _$RestaurantStoreGroupImpl &&
             const DeepCollectionEquality().equals(other._stores, _stores) &&
-            const DeepCollectionEquality()
-                .equals(other._restaurants, _restaurants));
+            const DeepCollectionEquality().equals(
+              other._restaurants,
+              _restaurants,
+            ));
   }
 
   @JsonKey(ignore: true)
   @override
   int get hashCode => Object.hash(
-      runtimeType,
-      const DeepCollectionEquality().hash(_stores),
-      const DeepCollectionEquality().hash(_restaurants));
+    runtimeType,
+    const DeepCollectionEquality().hash(_stores),
+    const DeepCollectionEquality().hash(_restaurants),
+  );
 
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$RestaurantStoreGroupImplCopyWith<_$RestaurantStoreGroupImpl>
-      get copyWith =>
-          __$$RestaurantStoreGroupImplCopyWithImpl<_$RestaurantStoreGroupImpl>(
-              this, _$identity);
+  get copyWith =>
+      __$$RestaurantStoreGroupImplCopyWithImpl<_$RestaurantStoreGroupImpl>(
+        this,
+        _$identity,
+      );
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$RestaurantStoreGroupImplToJson(
-      this,
-    );
+    return _$$RestaurantStoreGroupImplToJson(this);
   }
 }
 
 abstract class _RestaurantStoreGroup implements RestaurantStoreGroup {
-  const factory _RestaurantStoreGroup(
-          {required final List<MerchantModel> stores,
-          required final List<MerchantModel> restaurants}) =
-      _$RestaurantStoreGroupImpl;
+  const factory _RestaurantStoreGroup({
+    required final List<MerchantModel> stores,
+    required final List<MerchantModel> restaurants,
+  }) = _$RestaurantStoreGroupImpl;
 
   factory _RestaurantStoreGroup.fromJson(Map<String, dynamic> json) =
       _$RestaurantStoreGroupImpl.fromJson;
@@ -637,5 +670,5 @@ abstract class _RestaurantStoreGroup implements RestaurantStoreGroup {
   @override
   @JsonKey(ignore: true)
   _$$RestaurantStoreGroupImplCopyWith<_$RestaurantStoreGroupImpl>
-      get copyWith => throw _privateConstructorUsedError;
+  get copyWith => throw _privateConstructorUsedError;
 }

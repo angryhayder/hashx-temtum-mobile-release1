@@ -92,12 +92,16 @@ class BasketService {
       "models": {"from": from, "to": to, "guests_count": guestsCount},
     };
 
+    print(body);
+
     final result = await ApiClient.put(
       Endpoints.updateBasket(basketId),
       isAuthRequired: true,
       body: body,
     );
     final data = json.decode(result.body);
+
+    print(data);
 
     if (result.statusCode == 200) {
       return true;

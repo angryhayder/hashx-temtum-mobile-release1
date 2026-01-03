@@ -12,7 +12,8 @@ part of 'signature_information.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
 
 SignatureInformation _$SignatureInformationFromJson(Map<String, dynamic> json) {
   return _SignatureInformation.fromJson(json);
@@ -32,16 +33,19 @@ mixin _$SignatureInformation {
 
 /// @nodoc
 abstract class $SignatureInformationCopyWith<$Res> {
-  factory $SignatureInformationCopyWith(SignatureInformation value,
-          $Res Function(SignatureInformation) then) =
-      _$SignatureInformationCopyWithImpl<$Res, SignatureInformation>;
+  factory $SignatureInformationCopyWith(
+    SignatureInformation value,
+    $Res Function(SignatureInformation) then,
+  ) = _$SignatureInformationCopyWithImpl<$Res, SignatureInformation>;
   @useResult
   $Res call({String firstName, String lastName, String date});
 }
 
 /// @nodoc
-class _$SignatureInformationCopyWithImpl<$Res,
-        $Val extends SignatureInformation>
+class _$SignatureInformationCopyWithImpl<
+  $Res,
+  $Val extends SignatureInformation
+>
     implements $SignatureInformationCopyWith<$Res> {
   _$SignatureInformationCopyWithImpl(this._value, this._then);
 
@@ -57,29 +61,33 @@ class _$SignatureInformationCopyWithImpl<$Res,
     Object? lastName = null,
     Object? date = null,
   }) {
-    return _then(_value.copyWith(
-      firstName: null == firstName
-          ? _value.firstName
-          : firstName // ignore: cast_nullable_to_non_nullable
-              as String,
-      lastName: null == lastName
-          ? _value.lastName
-          : lastName // ignore: cast_nullable_to_non_nullable
-              as String,
-      date: null == date
-          ? _value.date
-          : date // ignore: cast_nullable_to_non_nullable
-              as String,
-    ) as $Val);
+    return _then(
+      _value.copyWith(
+            firstName: null == firstName
+                ? _value.firstName
+                : firstName // ignore: cast_nullable_to_non_nullable
+                      as String,
+            lastName: null == lastName
+                ? _value.lastName
+                : lastName // ignore: cast_nullable_to_non_nullable
+                      as String,
+            date: null == date
+                ? _value.date
+                : date // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
   }
 }
 
 /// @nodoc
 abstract class _$$SignatureInformationImplCopyWith<$Res>
     implements $SignatureInformationCopyWith<$Res> {
-  factory _$$SignatureInformationImplCopyWith(_$SignatureInformationImpl value,
-          $Res Function(_$SignatureInformationImpl) then) =
-      __$$SignatureInformationImplCopyWithImpl<$Res>;
+  factory _$$SignatureInformationImplCopyWith(
+    _$SignatureInformationImpl value,
+    $Res Function(_$SignatureInformationImpl) then,
+  ) = __$$SignatureInformationImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({String firstName, String lastName, String date});
@@ -89,9 +97,10 @@ abstract class _$$SignatureInformationImplCopyWith<$Res>
 class __$$SignatureInformationImplCopyWithImpl<$Res>
     extends _$SignatureInformationCopyWithImpl<$Res, _$SignatureInformationImpl>
     implements _$$SignatureInformationImplCopyWith<$Res> {
-  __$$SignatureInformationImplCopyWithImpl(_$SignatureInformationImpl _value,
-      $Res Function(_$SignatureInformationImpl) _then)
-      : super(_value, _then);
+  __$$SignatureInformationImplCopyWithImpl(
+    _$SignatureInformationImpl _value,
+    $Res Function(_$SignatureInformationImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
@@ -100,20 +109,22 @@ class __$$SignatureInformationImplCopyWithImpl<$Res>
     Object? lastName = null,
     Object? date = null,
   }) {
-    return _then(_$SignatureInformationImpl(
-      firstName: null == firstName
-          ? _value.firstName
-          : firstName // ignore: cast_nullable_to_non_nullable
-              as String,
-      lastName: null == lastName
-          ? _value.lastName
-          : lastName // ignore: cast_nullable_to_non_nullable
-              as String,
-      date: null == date
-          ? _value.date
-          : date // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
+    return _then(
+      _$SignatureInformationImpl(
+        firstName: null == firstName
+            ? _value.firstName
+            : firstName // ignore: cast_nullable_to_non_nullable
+                  as String,
+        lastName: null == lastName
+            ? _value.lastName
+            : lastName // ignore: cast_nullable_to_non_nullable
+                  as String,
+        date: null == date
+            ? _value.date
+            : date // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
   }
 }
 
@@ -122,8 +133,11 @@ class __$$SignatureInformationImplCopyWithImpl<$Res>
 class _$SignatureInformationImpl
     with DiagnosticableTreeMixin
     implements _SignatureInformation {
-  const _$SignatureInformationImpl(
-      {required this.firstName, required this.lastName, required this.date});
+  const _$SignatureInformationImpl({
+    required this.firstName,
+    required this.lastName,
+    required this.date,
+  });
 
   factory _$SignatureInformationImpl.fromJson(Map<String, dynamic> json) =>
       _$$SignatureInformationImplFromJson(json);
@@ -170,23 +184,24 @@ class _$SignatureInformationImpl
   @override
   @pragma('vm:prefer-inline')
   _$$SignatureInformationImplCopyWith<_$SignatureInformationImpl>
-      get copyWith =>
-          __$$SignatureInformationImplCopyWithImpl<_$SignatureInformationImpl>(
-              this, _$identity);
+  get copyWith =>
+      __$$SignatureInformationImplCopyWithImpl<_$SignatureInformationImpl>(
+        this,
+        _$identity,
+      );
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$SignatureInformationImplToJson(
-      this,
-    );
+    return _$$SignatureInformationImplToJson(this);
   }
 }
 
 abstract class _SignatureInformation implements SignatureInformation {
-  const factory _SignatureInformation(
-      {required final String firstName,
-      required final String lastName,
-      required final String date}) = _$SignatureInformationImpl;
+  const factory _SignatureInformation({
+    required final String firstName,
+    required final String lastName,
+    required final String date,
+  }) = _$SignatureInformationImpl;
 
   factory _SignatureInformation.fromJson(Map<String, dynamic> json) =
       _$SignatureInformationImpl.fromJson;
@@ -200,5 +215,5 @@ abstract class _SignatureInformation implements SignatureInformation {
   @override
   @JsonKey(ignore: true)
   _$$SignatureInformationImplCopyWith<_$SignatureInformationImpl>
-      get copyWith => throw _privateConstructorUsedError;
+  get copyWith => throw _privateConstructorUsedError;
 }

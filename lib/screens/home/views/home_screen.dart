@@ -120,24 +120,9 @@ class _HomeScreenState extends State<HomeScreen>
                 children: [
                   Row(
                     children: [
-                      InkWell(
-                        onTap: () {
-                          Navigator.of(
-                            context,
-                            rootNavigator: true,
-                          ).pushNamed(OrdersScreen.routeName);
-                        },
-                        child: Image.asset(
-                          "assets/images/logoa.png",
-                          height: 40,
-                        ),
-                        // const Text(
-                        //   "Welcome Back",
-                        //   style: TextStyle(
-                        //       color: Constants.colorBlack,
-                        //       fontSize: 20,
-                        //       fontWeight: FontWeight.w600),
-                        // ),
+                      Image.asset(
+                        "assets/images/logoa.png",
+                        height: 40,
                       ),
                       const Spacer(),
                       IconButton(

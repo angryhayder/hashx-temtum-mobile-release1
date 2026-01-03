@@ -12,7 +12,8 @@ part of 'basket_merchant_model.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
 
 BasketMerchantModel _$BasketMerchantModelFromJson(Map<String, dynamic> json) {
   return _BasketMerchantModel.fromJson(json);
@@ -36,16 +37,18 @@ mixin _$BasketMerchantModel {
 /// @nodoc
 abstract class $BasketMerchantModelCopyWith<$Res> {
   factory $BasketMerchantModelCopyWith(
-          BasketMerchantModel value, $Res Function(BasketMerchantModel) then) =
-      _$BasketMerchantModelCopyWithImpl<$Res, BasketMerchantModel>;
+    BasketMerchantModel value,
+    $Res Function(BasketMerchantModel) then,
+  ) = _$BasketMerchantModelCopyWithImpl<$Res, BasketMerchantModel>;
   @useResult
-  $Res call(
-      {int id,
-      String first_name,
-      String last_name,
-      String shopname,
-      String business_nature,
-      String front_image});
+  $Res call({
+    int id,
+    String first_name,
+    String last_name,
+    String shopname,
+    String business_nature,
+    String front_image,
+  });
 }
 
 /// @nodoc
@@ -68,59 +71,65 @@ class _$BasketMerchantModelCopyWithImpl<$Res, $Val extends BasketMerchantModel>
     Object? business_nature = null,
     Object? front_image = null,
   }) {
-    return _then(_value.copyWith(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as int,
-      first_name: null == first_name
-          ? _value.first_name
-          : first_name // ignore: cast_nullable_to_non_nullable
-              as String,
-      last_name: null == last_name
-          ? _value.last_name
-          : last_name // ignore: cast_nullable_to_non_nullable
-              as String,
-      shopname: null == shopname
-          ? _value.shopname
-          : shopname // ignore: cast_nullable_to_non_nullable
-              as String,
-      business_nature: null == business_nature
-          ? _value.business_nature
-          : business_nature // ignore: cast_nullable_to_non_nullable
-              as String,
-      front_image: null == front_image
-          ? _value.front_image
-          : front_image // ignore: cast_nullable_to_non_nullable
-              as String,
-    ) as $Val);
+    return _then(
+      _value.copyWith(
+            id: null == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as int,
+            first_name: null == first_name
+                ? _value.first_name
+                : first_name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            last_name: null == last_name
+                ? _value.last_name
+                : last_name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            shopname: null == shopname
+                ? _value.shopname
+                : shopname // ignore: cast_nullable_to_non_nullable
+                      as String,
+            business_nature: null == business_nature
+                ? _value.business_nature
+                : business_nature // ignore: cast_nullable_to_non_nullable
+                      as String,
+            front_image: null == front_image
+                ? _value.front_image
+                : front_image // ignore: cast_nullable_to_non_nullable
+                      as String,
+          )
+          as $Val,
+    );
   }
 }
 
 /// @nodoc
 abstract class _$$BasketMerchantModelImplCopyWith<$Res>
     implements $BasketMerchantModelCopyWith<$Res> {
-  factory _$$BasketMerchantModelImplCopyWith(_$BasketMerchantModelImpl value,
-          $Res Function(_$BasketMerchantModelImpl) then) =
-      __$$BasketMerchantModelImplCopyWithImpl<$Res>;
+  factory _$$BasketMerchantModelImplCopyWith(
+    _$BasketMerchantModelImpl value,
+    $Res Function(_$BasketMerchantModelImpl) then,
+  ) = __$$BasketMerchantModelImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call(
-      {int id,
-      String first_name,
-      String last_name,
-      String shopname,
-      String business_nature,
-      String front_image});
+  $Res call({
+    int id,
+    String first_name,
+    String last_name,
+    String shopname,
+    String business_nature,
+    String front_image,
+  });
 }
 
 /// @nodoc
 class __$$BasketMerchantModelImplCopyWithImpl<$Res>
     extends _$BasketMerchantModelCopyWithImpl<$Res, _$BasketMerchantModelImpl>
     implements _$$BasketMerchantModelImplCopyWith<$Res> {
-  __$$BasketMerchantModelImplCopyWithImpl(_$BasketMerchantModelImpl _value,
-      $Res Function(_$BasketMerchantModelImpl) _then)
-      : super(_value, _then);
+  __$$BasketMerchantModelImplCopyWithImpl(
+    _$BasketMerchantModelImpl _value,
+    $Res Function(_$BasketMerchantModelImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
@@ -132,45 +141,48 @@ class __$$BasketMerchantModelImplCopyWithImpl<$Res>
     Object? business_nature = null,
     Object? front_image = null,
   }) {
-    return _then(_$BasketMerchantModelImpl(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as int,
-      first_name: null == first_name
-          ? _value.first_name
-          : first_name // ignore: cast_nullable_to_non_nullable
-              as String,
-      last_name: null == last_name
-          ? _value.last_name
-          : last_name // ignore: cast_nullable_to_non_nullable
-              as String,
-      shopname: null == shopname
-          ? _value.shopname
-          : shopname // ignore: cast_nullable_to_non_nullable
-              as String,
-      business_nature: null == business_nature
-          ? _value.business_nature
-          : business_nature // ignore: cast_nullable_to_non_nullable
-              as String,
-      front_image: null == front_image
-          ? _value.front_image
-          : front_image // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
+    return _then(
+      _$BasketMerchantModelImpl(
+        id: null == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as int,
+        first_name: null == first_name
+            ? _value.first_name
+            : first_name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        last_name: null == last_name
+            ? _value.last_name
+            : last_name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        shopname: null == shopname
+            ? _value.shopname
+            : shopname // ignore: cast_nullable_to_non_nullable
+                  as String,
+        business_nature: null == business_nature
+            ? _value.business_nature
+            : business_nature // ignore: cast_nullable_to_non_nullable
+                  as String,
+        front_image: null == front_image
+            ? _value.front_image
+            : front_image // ignore: cast_nullable_to_non_nullable
+                  as String,
+      ),
+    );
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$BasketMerchantModelImpl implements _BasketMerchantModel {
-  _$BasketMerchantModelImpl(
-      {required this.id,
-      this.first_name = "",
-      this.last_name = "",
-      this.shopname = "",
-      this.business_nature = "",
-      this.front_image = ""});
+  _$BasketMerchantModelImpl({
+    required this.id,
+    this.first_name = "",
+    this.last_name = "",
+    this.shopname = "",
+    this.business_nature = "",
+    this.front_image = "",
+  });
 
   factory _$BasketMerchantModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$BasketMerchantModelImplFromJson(json);
@@ -218,32 +230,40 @@ class _$BasketMerchantModelImpl implements _BasketMerchantModel {
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(runtimeType, id, first_name, last_name,
-      shopname, business_nature, front_image);
+  int get hashCode => Object.hash(
+    runtimeType,
+    id,
+    first_name,
+    last_name,
+    shopname,
+    business_nature,
+    front_image,
+  );
 
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$BasketMerchantModelImplCopyWith<_$BasketMerchantModelImpl> get copyWith =>
       __$$BasketMerchantModelImplCopyWithImpl<_$BasketMerchantModelImpl>(
-          this, _$identity);
+        this,
+        _$identity,
+      );
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$BasketMerchantModelImplToJson(
-      this,
-    );
+    return _$$BasketMerchantModelImplToJson(this);
   }
 }
 
 abstract class _BasketMerchantModel implements BasketMerchantModel {
-  factory _BasketMerchantModel(
-      {required final int id,
-      final String first_name,
-      final String last_name,
-      final String shopname,
-      final String business_nature,
-      final String front_image}) = _$BasketMerchantModelImpl;
+  factory _BasketMerchantModel({
+    required final int id,
+    final String first_name,
+    final String last_name,
+    final String shopname,
+    final String business_nature,
+    final String front_image,
+  }) = _$BasketMerchantModelImpl;
 
   factory _BasketMerchantModel.fromJson(Map<String, dynamic> json) =
       _$BasketMerchantModelImpl.fromJson;

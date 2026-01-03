@@ -146,6 +146,8 @@ class _CategoryProductPageState extends State<CategoryProductPage> {
                               ? homeProvider.todaysOffer
                               : categoryType == "national_favourite"
                               ? homeProvider.nationalFavourite
+                              : categoryType == "try_something_new"
+                              ? homeProvider.trySomethingNew
                               : homeProvider.storesNearYou)[index];
                           return InkWell(
                             onTap: () {
