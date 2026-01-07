@@ -199,10 +199,10 @@ class _SplashScreenState extends State<SplashScreen>
               child: ScaleTransition(
                 scale: _logoScale,
                 child: Image.asset(
-                  "assets/images/logo.png",
+                  "assets/images/logo_primary.png",
                   width: 150,
                   fit: BoxFit.fitWidth,
-                  semanticLabel: "Temtum Logo",
+                  semanticLabel: "Temtum Tswana Logo",
                 ),
               ),
             ),
@@ -210,7 +210,7 @@ class _SplashScreenState extends State<SplashScreen>
             // Tight spacing
             // TAGLINE: subtle fade+slide, then typewriter
             Transform.translate(
-              offset: const Offset(0, -40), // pull text up ~6px
+              offset: const Offset(0, 20), // pull text up ~6px
               child: FadeTransition(
                 opacity: _textFade,
                 child: SlideTransition(

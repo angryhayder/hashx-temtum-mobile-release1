@@ -28,7 +28,6 @@ import '../widgets/store_card.dart';
 import '../widgets/experience_card.dart';
 import '../widgets/store_heading.dart';
 import '../../basket/views/basket_screen.dart';
-import '../../basket_history/views/orders_screen.dart';
 import '../../favourites/views/favourites_screen.dart';
 import '../../restaurant/views/restaurant_detail_screen.dart';
 import 'package:vibration/vibration.dart';

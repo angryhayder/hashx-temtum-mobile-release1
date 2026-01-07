@@ -63,7 +63,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                         Image.asset("assets/images/logoa.png", width: 40),
                         const SizedBox(width: 4),
                         const Text(
-                          "Welcome to the Tswana",
+                          "Welcome to the Temtum Tswana",
                           style: TextStyle(
                             color: Constants.colorGray,
                             fontSize: 16,

@@ -28,11 +28,11 @@ class WalletTermsContent extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: const [
-          SectionTitle('Temtum Wallet Terms and Conditions'),
+          SectionTitle('Temtum Tswana Wallet Terms and Conditions'),
           SectionSubtitle('Introduction'),
           SectionText(
             'These Wallet Terms and Conditions (“Terms”) govern your use of the cryptocurrency wallet (“Wallet”) '
-            'available at https://wallet.temtum.com/, operated by Temtum Services (Pty) Ltd (“TemtumServices”, '
+            'available at https://wallet.temtum.com/, operated by Temtum Tswana Services (Pty) Ltd (“TemtumServices”, '
             '“we”, “us” or “our”), a fintech company incorporated in Botswana and licensed and regulated by the '
             'Non-Bank Financial Institutions Regulatory Authority (NBFIRA).',
           ),
@@ -43,7 +43,7 @@ class WalletTermsContent extends StatelessWidget {
           ),
           SectionSubtitle('Non-Custodial Nature'),
           SectionText(
-            'The TSW Wallet is a non-custodial solution. This means that Temtum Services does not hold your private keys, '
+            'The TSW Wallet is a non-custodial solution. This means that Temtum Tswana Services does not hold your private keys, '
             'and you retain full control and responsibility over your wallet credentials, funds, and any transactions '
             'initiated through the Wallet.',
           ),
@@ -56,7 +56,7 @@ class WalletTermsContent extends StatelessWidget {
           SectionSubtitle('Security'),
           SectionText(
             'You must keep your private key, recovery phrase, and any security credentials confidential. '
-            'Temtum will never ask you for your private keys. If you suspect that your credentials have been compromised, '
+            'Temtum Tswana will never ask you for your private keys. If you suspect that your credentials have been compromised, '
             'you should discontinue use and take immediate action to protect your funds.',
           ),
           SectionSubtitle('Risks'),
@@ -76,12 +76,12 @@ class WalletTermsContent extends StatelessWidget {
           ),
           SectionSubtitle('Fees'),
           SectionText(
-            'Temtum Services may charge transaction or network-related fees. All applicable fees will be disclosed at '
+            'Temtum Tswana Services may charge transaction or network-related fees. All applicable fees will be disclosed at '
             'the time of transaction and are subject to change based on network conditions or regulatory requirements.',
           ),
           SectionSubtitle('Termination and Suspension'),
           SectionText(
-            'Temtum may suspend or terminate your access to the Wallet at its sole discretion if:',
+            'Temtum Tswana may suspend or terminate your access to the Wallet at its sole discretion if:',
           ),
           BulletText('You breach these Terms;'),
           BulletText('Required by law or regulatory authority;'),
@@ -89,7 +89,7 @@ class WalletTermsContent extends StatelessWidget {
               'Suspected fraudulent or suspicious activity is detected.'),
           SectionSubtitle('Limitation of Liability'),
           SectionText(
-            'To the fullest extent permitted by law, Temtum Services is not liable for any losses, including but not limited to:',
+            'To the fullest extent permitted by law, Temtum Tswana Services is not liable for any losses, including but not limited to:',
           ),
           BulletText('Loss of access due to loss of private keys;'),
           BulletText('Transaction errors or delays;'),

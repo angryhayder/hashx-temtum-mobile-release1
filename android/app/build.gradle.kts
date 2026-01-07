@@ -17,10 +17,12 @@ val storeFilePath: String? = if (keystorePropertiesFile.exists()) {
 
 val keystoreFile = storeFilePath?.let { rootProject.file(it) }
 val canUseReleaseSigning = (keystoreFile != null && keystoreFile.exists())
+println("keystoreFile = $keystoreFile")
+println("canUseReleaseSigning = $canUseReleaseSigning")
 
 android {
     namespace = "com.app.tswana"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 36
     ndkVersion = "27.0.12077973"
 
     compileOptions {
@@ -32,7 +34,7 @@ android {
     defaultConfig {
         applicationId = "com.app.tswana"
         minSdk = flutter.minSdkVersion
-        targetSdk = 34
+        targetSdk = 36
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }

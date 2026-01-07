@@ -142,7 +142,7 @@ class MyApp extends StatelessWidget {
       child: Consumer<ThemeModel>(builder: (context, model, _) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
-          title: 'Temtum',
+          title: 'Temtum Tswana',
           theme: model.theme.copyWith(
             pageTransitionsTheme: const PageTransitionsTheme(
               builders: <TargetPlatform, PageTransitionsBuilder>{

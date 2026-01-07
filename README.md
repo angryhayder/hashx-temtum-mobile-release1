@@ -1,4 +1,4 @@
-# 🌍 Tswana App
+# 🌍 Temtum Tswana App
 
 A cross-platform Flutter application that helps users **discover restaurants, shops, hotels and local experiences**, place customized orders, manage a **multi-store basket**, and pay using a built-in **wallet**.
 

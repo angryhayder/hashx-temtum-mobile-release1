@@ -22,8 +22,8 @@
         </intent>
     </queries>
 
-    <application
-        android:label="Tswana"
+    <application        
+        android:label="@string/app_name"
         android:name="${applicationName}"
         android:theme="@style/NormalTheme"
         android:icon="@mipmap/ic_launcher">
