@@ -1,5 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:tourist/common/theme_model.dart';
 import 'package:tourist/screens/authentication/providers/login_notifier.dart';
@@ -17,9 +18,9 @@ class LoginScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ChangeNotifierProvider(
-    create: (context) => LoginNotifier(),
-    child: const _LoginScreen(),
-  );
+        create: (context) => LoginNotifier(),
+        child: const _LoginScreen(),
+      );
 }
 
 class _LoginScreen extends StatefulWidget {
@@ -66,6 +67,17 @@ class _LoginScreenState extends State<_LoginScreen> {
         password: passwordController.text,
       );
     }
+  }
+
+  void _showSpaceWarning() {
+    ScaffoldMessenger.of(context).hideCurrentSnackBar();
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text("Spaces removed automatically!"),
+        duration: Duration(seconds: 2),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
   }
 
   @override
@@ -131,8 +143,8 @@ class _LoginScreenState extends State<_LoginScreen> {
                                         fit: BoxFit.cover,
                                         height:
                                             MediaQuery.of(context).size.height *
-                                                0.45 +
-                                            1, // add 1px
+                                                    0.45 +
+                                                1, // add 1px
                                       ),
                                     ),
                                   ],
@@ -160,6 +172,22 @@ class _LoginScreenState extends State<_LoginScreen> {
                                   textInputAction: TextInputAction.next,
                                   keyboardType: TextInputType.emailAddress,
                                   labelText: "Email address",
+                                  inputFormatters: [
+                                    TextInputFormatter.withFunction(
+                                        (oldValue, newValue) {
+                                      if (newValue.text.contains(' ') &&
+                                          !oldValue.text.contains(' ')) {
+                                        _showSpaceWarning();
+                                      }
+                                      final cleanedText =
+                                          newValue.text.replaceAll(' ', '');
+                                      return TextEditingValue(
+                                        text: cleanedText,
+                                        selection: TextSelection.collapsed(
+                                            offset: cleanedText.length),
+                                      );
+                                    }),
+                                  ],
                                   validator: (email) {
                                     if (Validators.isValidEmail(email)) {
                                       return null;
@@ -204,25 +232,22 @@ class _LoginScreenState extends State<_LoginScreen> {
                                 GestureDetector(
                                   onTap: isLoading
                                       ? null
-                                      : () =>
-                                            Navigator.of(
-                                              context,
-                                              rootNavigator: true,
-                                            ).pushNamed(
-                                              ForgotPasswordScreen.routeName,
-                                            ),
+                                      : () => Navigator.of(
+                                            context,
+                                            rootNavigator: true,
+                                          ).pushNamed(
+                                            ForgotPasswordScreen.routeName,
+                                          ),
                                   behavior: HitTestBehavior.translucent,
                                   child: Align(
                                     alignment: Alignment.centerRight,
                                     child: Text(
                                       "Forgot your password?",
                                       style: themeModel
-                                          .theme
-                                          .textTheme
-                                          .headlineSmall
+                                          .theme.textTheme.headlineSmall
                                           ?.copyWith(
-                                            color: themeModel.accentColor,
-                                          ),
+                                        color: themeModel.accentColor,
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -251,13 +276,12 @@ class _LoginScreenState extends State<_LoginScreen> {
                                         recognizer: TapGestureRecognizer()
                                           ..onTap = isLoading
                                               ? null
-                                              : () =>
-                                                    Navigator.of(
-                                                      context,
-                                                      rootNavigator: true,
-                                                    ).pushReplacementNamed(
-                                                      RegisterScreen.routeName,
-                                                    ),
+                                              : () => Navigator.of(
+                                                    context,
+                                                    rootNavigator: true,
+                                                  ).pushReplacementNamed(
+                                                    RegisterScreen.routeName,
+                                                  ),
                                       ),
                                     ],
                                   ),
