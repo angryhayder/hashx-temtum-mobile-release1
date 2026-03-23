@@ -1,7 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:tourist/models/app_exception.dart';
 import 'package:tourist/screens/basket_history/views/orders_screen.dart';
+import 'package:tourist/screens/my_profile/views/communication_preferences_screen.dart';
 import 'package:tourist/screens/my_profile/views/legal_privacy_screen.dart';
 import 'package:tourist/screens/my_profile/views/legal_terms_screen.dart';
 import 'package:tourist/screens/my_profile/views/legal_wallet_terms_screen.dart';
@@ -214,6 +216,63 @@ class _ProfilePageState extends State<ProfilePage> {
                             ),
                             _listOptions(
                               "assets/images/logout.png",
+                              "Delete account",
+                              10,
+                              () async {
+                                showDialog(
+                                  context: context,
+                                  builder: (BuildContext dialogContext) {
+                                    return AlertDialog(
+                                      title: const Text('Delete account'),
+                                      content: const Text(
+                                        'Are you sure you want to delete your account? '
+                                        'This action cannot be undone and all your data will be permanently removed.',
+                                      ),
+                                      actions: [
+                                        TextButton(
+                                          child: const Text('Cancel'),
+                                          onPressed: () =>
+                                              Navigator.of(dialogContext).pop(),
+                                        ),
+                                        TextButton(
+                                          child: const Text('Delete', style: TextStyle(color: Colors.red)),
+                                          onPressed: () async {
+                                            Navigator.of(dialogContext).pop();
+                                            final auth = context.read<Auth>();
+                                            try {
+                                              await auth.deleteAccount();
+                                              if (!context.mounted) return;
+                                              Navigator.of(
+                                                context,
+                                                rootNavigator: true,
+                                              ).pushReplacementNamed(
+                                                LoginScreen.routeName,
+                                              );
+                                            } catch (e, s) {
+                                              print('Delete account failed: $e');
+                                              print('$s');
+                                              if (!context.mounted) return;
+                                              final message = e is AppException
+                                                  ? e.message
+                                                  : e.toString().replaceFirst('Exception: ', '');
+                                              ScaffoldMessenger.of(context).showSnackBar(
+                                                SnackBar(
+                                                  content: Text(message),
+                                                  backgroundColor: Colors.red,
+                                                  behavior: SnackBarBehavior.floating,
+                                                ),
+                                              );
+                                            }
+                                          },
+                                        ),
+                                      ],
+                                    );
+                                  },
+                                );
+                              },
+                            ),
+                            _listOptions(
+                              "assets/images/logout.png",
                               "Logout",
                               4,
                               () async {
@@ -295,6 +354,17 @@ class _ProfilePageState extends State<ProfilePage> {
                                   context,
                                   rootNavigator: true,
                                 ).pushNamed(LegalPrivacyScreen.routeName);
+                              },
+                            ),
+                            _listOptions(
+                              "assets/images/user.png",
+                              "Communication preferences",
+                              8,
+                              () {
+                                Navigator.of(
+                                  context,
+                                  rootNavigator: true,
+                                ).pushNamed(CommunicationPreferencesScreen.routeName);
                               },
                             ),
                             _listOptions(

@@ -39,6 +39,10 @@ class PrivacyContent extends StatelessWidget {
           ),
           BulletText('Identity data (e.g., name, date of birth)'),
           BulletText('Contact data (e.g., email address, phone number)'),
+          SectionText(
+            'Phone number is required for booking confirmations, emergency park communication, '
+            'and coordination with licensed tourism operators in Botswana. It is not used for marketing without consent.',
+          ),
           BulletText('Financial data (e.g., wallet activity)'),
           BulletText('Technical data (e.g., IP address, browser type)'),
           BulletText('Usage data (e.g., user behaviour on the Website)'),
