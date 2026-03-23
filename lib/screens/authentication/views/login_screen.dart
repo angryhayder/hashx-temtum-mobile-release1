@@ -1,6 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 import 'package:tourist/common/theme_model.dart';
 import 'package:tourist/screens/authentication/providers/login_notifier.dart';
@@ -69,17 +69,6 @@ class _LoginScreenState extends State<_LoginScreen> {
     }
   }
 
-  void _showSpaceWarning() {
-    ScaffoldMessenger.of(context).hideCurrentSnackBar();
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text("Spaces removed automatically!"),
-        duration: Duration(seconds: 2),
-        behavior: SnackBarBehavior.floating,
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final themeModel = context.watch<ThemeModel>();
@@ -104,9 +93,7 @@ class _LoginScreenState extends State<_LoginScreen> {
                   padding: const EdgeInsets.symmetric(vertical: 10),
                   child: Text(
                     "Welcome Back!",
-                    style: themeModel.theme.textTheme.displayLarge?.copyWith(
-                      color: themeModel.accentColor,
-                    ),
+                    style: themeModel.theme.textTheme.displayLarge?.copyWith(color: themeModel.accentColor),
                   ),
                 ),
                 Expanded(
@@ -119,45 +106,36 @@ class _LoginScreenState extends State<_LoginScreen> {
                         child: hasFocus
                             ? const SizedBox()
                             : SizedBox(
-                                height:
-                                    MediaQuery.of(context).size.height * 0.4,
-                                child: Stack(
-                                  children: [
-                                    Positioned.fill(
-                                      // fills entire parent SizedBox
-                                      child: Container(
-                                        decoration: const BoxDecoration(
-                                          image: DecorationImage(
-                                            image: AssetImage(
-                                              "assets/images/pattern_lagoon_blue.png",
-                                            ),
-                                            repeat: ImageRepeat.repeat,
-                                          ),
-                                        ),
-                                      ),
+                          height: MediaQuery.of(context).size.height*0.4,
+                          child: Stack(
+                            children: [
+                              Positioned.fill( // fills entire parent SizedBox
+                                child: Container(
+                                  decoration: const BoxDecoration(
+                                    image: DecorationImage(
+                                      image: AssetImage("assets/images/pattern_lagoon_blue.png"),
+                                      repeat: ImageRepeat.repeat,
                                     ),
-                                    Align(
-                                      alignment: Alignment.center,
-                                      child: Image.asset(
-                                        "assets/images/login.png",
-                                        fit: BoxFit.cover,
-                                        height:
-                                            MediaQuery.of(context).size.height *
-                                                    0.45 +
-                                                1, // add 1px
-                                      ),
-                                    ),
-                                  ],
+                                  ),
                                 ),
                               ),
+                              Align(
+                                alignment: Alignment.center,
+                                child: Image.asset(
+                                  "assets/images/login.png",
+                                  fit: BoxFit.cover,
+                                  height: MediaQuery.of(context).size.height * 0.45 + 1, // add 1px
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
                       ),
                       Expanded(
                         child: Container(
                           decoration: BoxDecoration(
                             color: themeModel.secondBackgroundColor,
-                            borderRadius: const BorderRadius.vertical(
-                              top: Radius.circular(20),
-                            ),
+                            borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
                           ),
                           child: SingleChildScrollView(
                             physics: const BouncingScrollPhysics(),
@@ -172,22 +150,6 @@ class _LoginScreenState extends State<_LoginScreen> {
                                   textInputAction: TextInputAction.next,
                                   keyboardType: TextInputType.emailAddress,
                                   labelText: "Email address",
-                                  inputFormatters: [
-                                    TextInputFormatter.withFunction(
-                                        (oldValue, newValue) {
-                                      if (newValue.text.contains(' ') &&
-                                          !oldValue.text.contains(' ')) {
-                                        _showSpaceWarning();
-                                      }
-                                      final cleanedText =
-                                          newValue.text.replaceAll(' ', '');
-                                      return TextEditingValue(
-                                        text: cleanedText,
-                                        selection: TextSelection.collapsed(
-                                            offset: cleanedText.length),
-                                      );
-                                    }),
-                                  ],
                                   validator: (email) {
                                     if (Validators.isValidEmail(email)) {
                                       return null;
@@ -207,17 +169,10 @@ class _LoginScreenState extends State<_LoginScreen> {
                                   obscureText: !isPasswordVisible,
                                   labelText: "Password",
                                   suffixIcon: IconButton(
-                                    onPressed: () => setState(
-                                      () => isPasswordVisible =
-                                          !isPasswordVisible,
-                                    ),
+                                    onPressed: () => setState(() => isPasswordVisible = !isPasswordVisible),
                                     icon: Icon(
-                                      isPasswordVisible
-                                          ? Icons.visibility_outlined
-                                          : Icons.visibility_off,
-                                      color: isPasswordVisible
-                                          ? themeModel.accentColor
-                                          : themeModel.secondTextColor,
+                                      isPasswordVisible ? Icons.visibility_outlined : Icons.visibility_off,
+                                      color: isPasswordVisible ? themeModel.accentColor : themeModel.secondTextColor,
                                     ),
                                   ),
                                   validator: (password) {
@@ -232,22 +187,14 @@ class _LoginScreenState extends State<_LoginScreen> {
                                 GestureDetector(
                                   onTap: isLoading
                                       ? null
-                                      : () => Navigator.of(
-                                            context,
-                                            rootNavigator: true,
-                                          ).pushNamed(
-                                            ForgotPasswordScreen.routeName,
-                                          ),
+                                      : () => Navigator.of(context,rootNavigator: true).pushNamed(ForgotPasswordScreen.routeName),
                                   behavior: HitTestBehavior.translucent,
                                   child: Align(
                                     alignment: Alignment.centerRight,
                                     child: Text(
                                       "Forgot your password?",
-                                      style: themeModel
-                                          .theme.textTheme.headlineSmall
-                                          ?.copyWith(
-                                        color: themeModel.accentColor,
-                                      ),
+                                      style: themeModel.theme.textTheme.headlineSmall
+                                          ?.copyWith(color: themeModel.accentColor),
                                     ),
                                   ),
                                 ),
@@ -256,35 +203,24 @@ class _LoginScreenState extends State<_LoginScreen> {
                                   width: 250,
                                   height: 45,
                                   onPressed: isLoading ? null : submit,
-                                  child: isLoading
-                                      ? const LoadingIndicator()
-                                      : const Text("Login"),
+                                  child: isLoading ? const LoadingIndicator() : const Text("Login"),
                                 ),
                                 const SizedBox(height: 10),
                                 RichText(
                                   text: TextSpan(
-                                    text: 'Don\'t have an account?',
-                                    style:
-                                        themeModel.theme.textTheme.bodyMedium,
-                                    children: <TextSpan>[
-                                      TextSpan(
-                                        text: ' Sign up',
-                                        style: TextStyle(
-                                          color: themeModel.accentColor,
-                                          fontWeight: FontWeight.w600,
-                                        ),
-                                        recognizer: TapGestureRecognizer()
-                                          ..onTap = isLoading
-                                              ? null
-                                              : () => Navigator.of(
-                                                    context,
-                                                    rootNavigator: true,
-                                                  ).pushReplacementNamed(
-                                                    RegisterScreen.routeName,
-                                                  ),
-                                      ),
-                                    ],
-                                  ),
+                                      text: 'Don\'t have an account?',
+                                      style: themeModel.theme.textTheme.bodyMedium,
+                                      children: <TextSpan>[
+                                        TextSpan(
+                                          text: ' Sign up',
+                                          style: TextStyle(color: themeModel.accentColor, fontWeight: FontWeight.w600),
+                                          recognizer: TapGestureRecognizer()
+                                            ..onTap = isLoading
+                                                ? null
+                                                : () =>
+                                                    Navigator.of(context,rootNavigator: true).pushReplacementNamed(RegisterScreen.routeName),
+                                        )
+                                      ]),
                                 ),
                               ],
                             ),

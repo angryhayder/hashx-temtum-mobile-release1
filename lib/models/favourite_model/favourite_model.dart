@@ -1,3 +1,7 @@
+
+
+
+
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:tourist/models/favourite_model/favourite_item_model.dart';
 import 'package:tourist/models/restaurant_service_data/restaurant_service_data.dart';

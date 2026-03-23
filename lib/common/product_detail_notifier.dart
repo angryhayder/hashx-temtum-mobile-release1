@@ -27,9 +27,10 @@ class ProductDetailNotifier extends ChangeNotifier {
     notifyListeners();
   }
 
-  List<ProductModel> _products = [];
+  List<ProductModel> _products=[];
 
-  List<ProductModel> get products => _products;
+  List<ProductModel> get products=>_products;
+
 
   Future<void> getProductById(String id) async {
     try {
@@ -53,6 +54,7 @@ class ProductDetailNotifier extends ChangeNotifier {
     }
   }
 
+
   Future<void> getMerchantProducts(int merchantId) async {
     try {
       isLoading = true;
@@ -73,4 +75,5 @@ class ProductDetailNotifier extends ChangeNotifier {
       notifyListeners();
     }
   }
+
 }

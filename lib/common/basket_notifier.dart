@@ -2,9 +2,11 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 import 'package:tourist/models/basket/basket_model.dart';
+import 'package:tourist/models/explore/shop/product_model.dart';
 import 'package:tourist/models/restaurant_service_data/restaurant_service_data.dart';
 import 'package:tourist/models/restaurant_service_model/service_variant_model.dart';
 import 'package:tourist/services/basket_service.dart';
+import 'package:tourist/services/product_service.dart';
 import 'package:tourist/utils/toast_utils.dart';
 
 import '../models/app_exception.dart';
@@ -15,11 +17,11 @@ class BasketNotifier extends ChangeNotifier {
   List<BasketModel> basketHistory = [];
   bool _isLoading = false;
 
-  BasketModel? _basketModel = null;
-  BasketModel? get basketModel => _basketModel;
+  BasketModel? _basketModel=null;
+  BasketModel? get basketModel=>_basketModel;
 
-  set basketModel(BasketModel? value) {
-    _basketModel = value;
+  set basketModel(BasketModel? value){
+    _basketModel=value;
     notifyListeners();
   }
 
@@ -34,19 +36,16 @@ class BasketNotifier extends ChangeNotifier {
     try {
       isLoading = true;
       notifyListeners();
-      BasketModel basketModel = await _basketService.addToBasket(
-        productId,
-        quantity,
-      );
-      bool foundBasket = false;
-      for (int i = 0; i < basketsResult.length; i++) {
-        if (basketModel.id == basketsResult.elementAt(i).id) {
-          foundBasket = true;
-          basketsResult[i] = basketModel;
+      BasketModel basketModel = await _basketService.addToBasket(productId, quantity);
+      bool foundBasket=false;
+      for(int i=0;i<basketsResult.length;i++){
+        if(basketModel.id==basketsResult.elementAt(i).id){
+          foundBasket=true;
+          basketsResult[i]=basketModel;
           break;
         }
       }
-      if (!foundBasket) {
+      if(!foundBasket){
         basketsResult.add(basketModel);
       }
       // await getTouristBasket();
@@ -66,30 +65,21 @@ class BasketNotifier extends ChangeNotifier {
     }
   }
 
-  Future<void> addServiceToBasket(
-    int serviceId,
-    int quantity,
-    List<String> addOns,
-    List<String> beverages,
-  ) async {
+
+  Future<void> addServiceToBasket(int serviceId, int quantity,List<String>addOns, List<String>beverages) async {
     try {
       isLoading = true;
       notifyListeners();
-      BasketModel basketModel = await _basketService.addServiceToBasket(
-        serviceId,
-        quantity,
-        addOns,
-        beverages,
-      );
-      bool foundBasket = false;
-      for (int i = 0; i < basketsResult.length; i++) {
-        if (basketModel.id == basketsResult.elementAt(i).id) {
-          foundBasket = true;
-          basketsResult[i] = basketModel;
+      BasketModel basketModel = await _basketService.addServiceToBasket(serviceId, quantity,addOns,beverages);
+      bool foundBasket=false;
+      for(int i=0;i<basketsResult.length;i++){
+        if(basketModel.id==basketsResult.elementAt(i).id){
+          foundBasket=true;
+          basketsResult[i]=basketModel;
           break;
         }
       }
-      if (!foundBasket) {
+      if(!foundBasket){
         basketsResult.add(basketModel);
       }
       // await getTouristBasket();
@@ -113,20 +103,22 @@ class BasketNotifier extends ChangeNotifier {
     try {
       isLoading = true;
       notifyListeners();
-      bool result = await _basketService.updateBasketItemQuantity(
-        itemId,
-        quantity,
-      );
+      bool result=await _basketService.updateBasketItemQuantity(itemId, quantity);
       for (int i = basketsResult.length - 1; i >= 0; i--) {
         final mutableItems = List.of(basketsResult[i].items);
 
         for (int j = mutableItems.length - 1; j >= 0; j--) {
           if (mutableItems[j].id == itemId) {
+            print("Matched item id "+itemId.toString());
             if (quantity == 0) {
               mutableItems.removeAt(j);
             } else {
-              mutableItems[j] = mutableItems[j].copyWith(quantity: quantity);
+              mutableItems[j] = mutableItems[j].copyWith(
+                quantity: quantity,
+              );
             }
+
+            print("Quantity set "+quantity.toString());
 
             basketsResult[i] = basketsResult[i].copyWith(
               items: mutableItems,
@@ -139,9 +131,8 @@ class BasketNotifier extends ChangeNotifier {
           basketsResult.removeAt(i);
         }
 
-        if (basketModel != null &&
-            basketModel!.id == basketsResult.elementAt(i).id) {
-          basketModel = basketsResult.elementAt(i);
+        if(basketModel!=null && basketModel!.id==basketsResult.elementAt(i).id){
+          basketModel=basketsResult.elementAt(i);
         }
       }
       notifyListeners();
@@ -164,35 +155,21 @@ class BasketNotifier extends ChangeNotifier {
     }
   }
 
-  Future<bool> updateBasket(
-    int basketId,
-    String from,
-    String to,
-    int guestsCount,
-  ) async {
+
+  Future<bool> updateBasket(int basketId,String from,String to, int guestsCount) async {
     try {
       isLoading = true;
       notifyListeners();
-      bool result = await _basketService.updateBasket(
-        basketId,
-        from,
-        to,
-        guestsCount,
-      );
+      bool result=await _basketService.updateBasket(basketId,from,to, guestsCount);
       for (int i = basketsResult.length - 1; i >= 0; i--) {
-        if (basketsResult.elementAt(i).id == basketId) {
-          basketsResult[i] = basketsResult[i].copyWith(
-            data: RestaurantServiceData(
-              from: from,
-              guests_count: guestsCount,
-              to: to,
-            ),
+        if(basketsResult.elementAt(i).id==basketId){
+          basketsResult[i]=basketsResult[i].copyWith(
+            data: RestaurantServiceData(from: from, guests_count: guestsCount, to: to),
           );
         }
 
-        if (basketModel != null &&
-            basketModel!.id == basketsResult.elementAt(i).id) {
-          basketModel = basketsResult.elementAt(i);
+        if(basketModel!=null && basketModel!.id==basketsResult.elementAt(i).id){
+          basketModel=basketsResult.elementAt(i);
         }
       }
       notifyListeners();
@@ -214,13 +191,14 @@ class BasketNotifier extends ChangeNotifier {
     }
   }
 
-  int getServiceBasketCount(int serviceId) {
-    int quantity = 0;
 
-    for (int i = 0; i < basketsResult.length; i++) {
-      for (int j = 0; j < basketsResult.elementAt(i).items.length; j++) {
-        if (basketsResult.elementAt(i).items.elementAt(j).id == serviceId) {
-          quantity = basketsResult.elementAt(i).items.elementAt(j).quantity;
+  int getServiceBasketCount(int serviceId){
+    int quantity=0;
+
+    for(int i=0;i<basketsResult.length;i++){
+      for(int j=0;j<basketsResult.elementAt(i).items.length;j++){
+        if(basketsResult.elementAt(i).items.elementAt(j).id==serviceId){
+          quantity=basketsResult.elementAt(i).items.elementAt(j).quantity;
           break;
         }
       }
@@ -228,36 +206,35 @@ class BasketNotifier extends ChangeNotifier {
     return quantity;
   }
 
-  RestaurantServiceData? getDataByBasketId(int basketId) {
-    RestaurantServiceData? data = null;
-    for (int i = 0; i < basketsResult.length; i++) {
-      if (basketsResult.elementAt(i).id == basketId) {
-        data = basketsResult.elementAt(i).data;
+  RestaurantServiceData? getDataByBasketId(int basketId){
+    RestaurantServiceData? data=null;
+    for(int i=0;i<basketsResult.length;i++){
+      if(basketsResult.elementAt(i).id==basketId){
+        data=basketsResult.elementAt(i).data;
       }
     }
     return data;
   }
 
-  BasketModel? getBasketById(int id) {
-    BasketModel? basket = null;
+  BasketModel? getBasketById(int id){
+    BasketModel? basket=null;
 
-    for (int i = 0; i < basketsResult.length; i++) {
-      if (basketsResult.elementAt(i).id == id) {
-        basket = basketsResult.elementAt(i);
+    for(int i=0;i<basketsResult.length;i++){
+      if(basketsResult.elementAt(i).id==id){
+        basket=basketsResult.elementAt(i);
         break;
       }
     }
     return basket;
   }
 
-  BasketModel? getBasketByProductId(int id) {
-    BasketModel? basket = null;
+  BasketModel? getBasketByProductId(int id){
+    BasketModel? basket=null;
 
-    for (int i = 0; i < basketsResult.length; i++) {
-      for (int j = 0; j < basketsResult.elementAt(i).items.length; j++) {
-        if (basketsResult.elementAt(i).items.elementAt(j).product != null &&
-            basketsResult.elementAt(i).items.elementAt(j).product!.id == id) {
-          basket = basketsResult.elementAt(i);
+    for(int i=0;i<basketsResult.length;i++){
+      for(int j=0;j<basketsResult.elementAt(i).items.length;j++){
+        if(basketsResult.elementAt(i).items.elementAt(j).product!=null && basketsResult.elementAt(i).items.elementAt(j).product!.id==id){
+          basket=basketsResult.elementAt(i);
           break;
         }
       }
@@ -265,15 +242,13 @@ class BasketNotifier extends ChangeNotifier {
     return basket;
   }
 
-  int getProductBasketCount(int productId) {
-    int quantity = 0;
+  int getProductBasketCount(int productId){
+    int quantity=0;
 
-    for (int i = 0; i < basketsResult.length; i++) {
-      for (int j = 0; j < basketsResult.elementAt(i).items.length; j++) {
-        if (basketsResult.elementAt(i).items.elementAt(j).product != null &&
-            basketsResult.elementAt(i).items.elementAt(j).product!.id ==
-                productId) {
-          quantity = basketsResult.elementAt(i).items.elementAt(j).quantity;
+    for(int i=0;i<basketsResult.length;i++){
+      for(int j=0;j<basketsResult.elementAt(i).items.length;j++){
+        if(basketsResult.elementAt(i).items.elementAt(j).product!=null && basketsResult.elementAt(i).items.elementAt(j).product!.id==productId){
+          quantity=basketsResult.elementAt(i).items.elementAt(j).quantity;
           break;
         }
       }
@@ -281,15 +256,14 @@ class BasketNotifier extends ChangeNotifier {
     return quantity;
   }
 
-  int getItemIdByProduct(int productId) {
-    int itemId = -1;
 
-    for (int i = 0; i < basketsResult.length; i++) {
-      for (int j = 0; j < basketsResult.elementAt(i).items.length; j++) {
-        if (basketsResult.elementAt(i).items.elementAt(j).product != null &&
-            basketsResult.elementAt(i).items.elementAt(j).product!.id ==
-                productId) {
-          itemId = basketsResult.elementAt(i).items.elementAt(j).id;
+  int getItemIdByProduct(int productId){
+    int itemId=-1;
+
+    for(int i=0;i<basketsResult.length;i++){
+      for(int j=0;j<basketsResult.elementAt(i).items.length;j++){
+        if(basketsResult.elementAt(i).items.elementAt(j).product!=null && basketsResult.elementAt(i).items.elementAt(j).product!.id==productId){
+          itemId=basketsResult.elementAt(i).items.elementAt(j).id;
           break;
         }
       }
@@ -297,15 +271,13 @@ class BasketNotifier extends ChangeNotifier {
     return itemId;
   }
 
-  int getItemIdByService(int serviceId) {
-    int itemId = -1;
+  int getItemIdByService(int serviceId){
+    int itemId=-1;
 
-    for (int i = 0; i < basketsResult.length; i++) {
-      for (int j = 0; j < basketsResult.elementAt(i).items.length; j++) {
-        if (basketsResult.elementAt(i).items.elementAt(j).service != null &&
-            basketsResult.elementAt(i).items.elementAt(j).service!.id ==
-                serviceId) {
-          itemId = basketsResult.elementAt(i).items.elementAt(j).id;
+    for(int i=0;i<basketsResult.length;i++){
+      for(int j=0;j<basketsResult.elementAt(i).items.length;j++){
+        if(basketsResult.elementAt(i).items.elementAt(j).service!=null && basketsResult.elementAt(i).items.elementAt(j).service!.id==serviceId){
+          itemId=basketsResult.elementAt(i).items.elementAt(j).id;
           break;
         }
       }
@@ -313,15 +285,14 @@ class BasketNotifier extends ChangeNotifier {
     return itemId;
   }
 
-  int getBasketIdByService(int serviceId) {
-    int basketId = -1;
 
-    for (int i = 0; i < basketsResult.length; i++) {
-      for (int j = 0; j < basketsResult.elementAt(i).items.length; j++) {
-        if (basketsResult.elementAt(i).items.elementAt(j).service != null &&
-            basketsResult.elementAt(i).items.elementAt(j).service!.id ==
-                serviceId) {
-          basketId = basketsResult.elementAt(i).id;
+  int getBasketIdByService(int serviceId){
+    int basketId=-1;
+
+    for(int i=0;i<basketsResult.length;i++){
+      for(int j=0;j<basketsResult.elementAt(i).items.length;j++){
+        if(basketsResult.elementAt(i).items.elementAt(j).service!=null && basketsResult.elementAt(i).items.elementAt(j).service!.id==serviceId){
+          basketId=basketsResult.elementAt(i).id;
           break;
         }
       }
@@ -329,20 +300,13 @@ class BasketNotifier extends ChangeNotifier {
     return basketId;
   }
 
-  List<ServiceVariantModel> getServiceAddOns(int serviceId) {
-    List<ServiceVariantModel> variant = [];
+  List<ServiceVariantModel> getServiceAddOns(int serviceId){
+    List<ServiceVariantModel> variant=[];
 
-    for (int i = 0; i < basketsResult.length; i++) {
-      for (int j = 0; j < basketsResult.elementAt(i).items.length; j++) {
-        if (basketsResult.elementAt(i).items.elementAt(j).service != null &&
-            basketsResult.elementAt(i).items.elementAt(j).service!.id ==
-                serviceId) {
-          variant = basketsResult
-              .elementAt(i)
-              .items
-              .elementAt(j)
-              .service!
-              .suggested_addons;
+    for(int i=0;i<basketsResult.length;i++){
+      for(int j=0;j<basketsResult.elementAt(i).items.length;j++){
+        if(basketsResult.elementAt(i).items.elementAt(j).service!=null && basketsResult.elementAt(i).items.elementAt(j).service!.id==serviceId){
+          variant=basketsResult.elementAt(i).items.elementAt(j).service!.suggested_addons;
           break;
         }
       }
@@ -350,20 +314,13 @@ class BasketNotifier extends ChangeNotifier {
     return variant;
   }
 
-  List<ServiceVariantModel> getServiceBeverages(int serviceId) {
-    List<ServiceVariantModel> variant = [];
+  List<ServiceVariantModel> getServiceBeverages(int serviceId){
+    List<ServiceVariantModel> variant=[];
 
-    for (int i = 0; i < basketsResult.length; i++) {
-      for (int j = 0; j < basketsResult.elementAt(i).items.length; j++) {
-        if (basketsResult.elementAt(i).items.elementAt(j).service != null &&
-            basketsResult.elementAt(i).items.elementAt(j).service!.id ==
-                serviceId) {
-          variant = basketsResult
-              .elementAt(i)
-              .items
-              .elementAt(j)
-              .service!
-              .beverage_pairings;
+    for(int i=0;i<basketsResult.length;i++){
+      for(int j=0;j<basketsResult.elementAt(i).items.length;j++){
+        if(basketsResult.elementAt(i).items.elementAt(j).service!=null && basketsResult.elementAt(i).items.elementAt(j).service!.id==serviceId){
+          variant=basketsResult.elementAt(i).items.elementAt(j).service!.beverage_pairings;
           break;
         }
       }
@@ -375,8 +332,8 @@ class BasketNotifier extends ChangeNotifier {
     try {
       isLoading = true;
       notifyListeners();
-      bool result = await _basketService.deleteBasketItem(itemId);
-      for (int i = 0; i < basketsResult.length; i++) {
+      bool result=await _basketService.deleteBasketItem(itemId);
+      for(int i=0;i<basketsResult.length;i++){
         final mutableItems = List.of(basketsResult[i].items);
 
         for (int j = 0; j < mutableItems.length; j++) {
@@ -392,17 +349,17 @@ class BasketNotifier extends ChangeNotifier {
           }
         }
 
+
         if (mutableItems.isEmpty) {
-          if (basketModel != null &&
-              basketModel!.id == basketsResult.elementAt(i).id) {
-            basketModel = null;
+          print("Basket removed");
+          if(basketModel!=null && basketModel!.id==basketsResult.elementAt(i).id){
+            basketModel=null;
           }
           basketsResult.removeAt(i);
           i--;
-        } else {
-          if (basketModel != null &&
-              basketModel!.id == basketsResult.elementAt(i).id) {
-            basketModel = basketsResult.elementAt(i);
+        }else{
+          if(basketModel!=null && basketModel!.id==basketsResult.elementAt(i).id){
+            basketModel=basketsResult.elementAt(i);
           }
         }
       }
@@ -431,10 +388,10 @@ class BasketNotifier extends ChangeNotifier {
       isLoading = true;
       notifyListeners();
       basketsResult = await _basketService.getTouristBasket();
-      if (basketModel != null) {
+      if(basketModel!=null){
         for (var basket in basketsResult) {
-          if (basket.id == basketModel!.id) {
-            basketModel = basket;
+          if(basket.id==basketModel!.id){
+            basketModel=basket;
           }
         }
       }
@@ -443,10 +400,10 @@ class BasketNotifier extends ChangeNotifier {
       ToastUtils.show(
         color: Colors.red,
         e is SocketException
-            ? "Unable to reach the server. Check your internet connection - getTouristBasket!"
+            ? "Unable to reach the server. Check your internet connection!"
             : e is AppException
             ? e.message
-            : "Unknown error - getTouristBasket notifier!",
+            : "Unknown error!",
       );
       debugPrint(e.toString());
     } finally {
@@ -459,7 +416,7 @@ class BasketNotifier extends ChangeNotifier {
     try {
       isLoading = true;
       notifyListeners();
-      var basket = await _basketService.purchaseBasket(basketId);
+      var basket= await _basketService.purchaseBasket(basketId);
       isLoading = false;
       notifyListeners();
       await getTouristBasket();
@@ -484,24 +441,18 @@ class BasketNotifier extends ChangeNotifier {
     try {
       isLoading = true;
       notifyListeners();
-      print(basketId);
-      var basket = await _basketService.deleteBasket(basketId);
-      print(basket);
-      int foundIndex = -1;
-      for (int i = 0; i < basketsResult.length; i++) {
-        if (basketsResult.elementAt(i).id == basketId) {
-          foundIndex = i;
+      var basket= await _basketService.deleteBasket(basketId);
+      int foundIndex=-1;
+      for(int i=0;i<basketsResult.length;i++){
+        if(basketsResult.elementAt(i).id==basketId){
+          foundIndex=i;
           break;
         }
       }
 
-      print(foundIndex);
-
-      if (foundIndex > -1) {
-        basketsResult.removeAt(foundIndex);
+      if(foundIndex>-1){
+        basketsResult.remove(foundIndex);
       }
-
-      print(basketsResult);
 
       isLoading = false;
       notifyListeners();
@@ -523,11 +474,12 @@ class BasketNotifier extends ChangeNotifier {
     }
   }
 
+
   Future<void> getBasketHistory() async {
     try {
       isLoading = true;
       notifyListeners();
-      basketHistory = await _basketService.getBasketHistory();
+      basketHistory= await _basketService.getBasketHistory();
       isLoading = false;
       notifyListeners();
     } catch (e) {

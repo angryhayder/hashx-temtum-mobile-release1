@@ -1,7 +1,7 @@
 import 'package:carousel_slider/carousel_slider.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:tourist/utils/constants.dart';
-import 'package:tourist/utils/safe_net_image.dart';
 import 'package:tourist/widgets/rounded_icon_button.dart';
 
 class CustomImageCarousel extends StatefulWidget {
@@ -15,11 +15,6 @@ class CustomImageCarousel extends StatefulWidget {
 class _CustomImageCarouselState extends State<CustomImageCarousel> {
   int _current = 0;
   final CarouselSliderController _controller = CarouselSliderController();
-
-  @override
-  void initState() {
-    super.initState();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -42,12 +37,12 @@ class _CustomImageCarouselState extends State<CustomImageCarousel> {
           itemBuilder: (context, index, realIndex) {
             return ClipRRect(
               borderRadius: const BorderRadius.all(Radius.circular(12)),
-              child: SafeNetImage(
-                widget.imageUrls[index],
+              child: CachedNetworkImage(
+                imageUrl: widget.imageUrls[index],
                 fit: BoxFit.cover,
                 width: double.infinity,
-                placeholder: const Center(child: CircularProgressIndicator()),
-                error: const Icon(Icons.error),
+                placeholder: (context, url) => const Center(child: CircularProgressIndicator()),
+                errorWidget: (context, url, error) => const Icon(Icons.error),
               ),
             );
           },
@@ -57,11 +52,8 @@ class _CustomImageCarouselState extends State<CustomImageCarousel> {
           bottom: 0,
           left: 8,
           child: RoundedIconButton(
-            const Icon(
-              Icons.arrow_back_ios_outlined,
-              color: Constants.colorBlack,
-            ),
-            () => _controller.previousPage(),
+            const Icon(Icons.arrow_back_ios_outlined, color: Constants.colorBlack),
+                () => _controller.previousPage(),
           ),
         ),
         Positioned(
@@ -69,11 +61,8 @@ class _CustomImageCarouselState extends State<CustomImageCarousel> {
           bottom: 0,
           right: 8,
           child: RoundedIconButton(
-            const Icon(
-              Icons.arrow_forward_ios_outlined,
-              color: Constants.colorBlack,
-            ),
-            () => _controller.nextPage(),
+            const Icon(Icons.arrow_forward_ios_outlined, color: Constants.colorBlack),
+                () => _controller.nextPage(),
           ),
         ),
       ],

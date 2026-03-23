@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 import 'package:provider/provider.dart';
@@ -21,8 +22,7 @@ class KycSignatureForm extends StatefulWidget {
   State<KycSignatureForm> createState() => _KycSignatureFormState();
 }
 
-class _KycSignatureFormState extends State<KycSignatureForm>
-    with AutomaticKeepAliveClientMixin {
+class _KycSignatureFormState extends State<KycSignatureForm> with AutomaticKeepAliveClientMixin {
   final firstNameController = TextEditingController();
   final lastNameController = TextEditingController();
 
@@ -52,10 +52,7 @@ class _KycSignatureFormState extends State<KycSignatureForm>
       signatureController.isNotEmpty;
 
   Future<void> submit() async {
-    final signature = await signatureController.toPngBytes(
-      height: 666,
-      width: 1000,
-    );
+    final signature = await signatureController.toPngBytes(height: 666, width: 1000);
     if (!mounted) return;
 
     final signatureInformation = SignatureInformation(
@@ -86,18 +83,15 @@ class _KycSignatureFormState extends State<KycSignatureForm>
       if (mounted) {
         Navigator.pop(context);
 
-        Navigator.of(
-          context,
-          rootNavigator: true,
-        ).pushReplacementNamed(KycSuccessScreen.routeName);
+        Navigator.of(context,rootNavigator: true).pushReplacementNamed(KycSuccessScreen.routeName);
       }
     } catch (e) {
       ToastUtils.show(
         e is SocketException
             ? "Unable to reach the server. Check your internet connection!"
             : e is AppException
-            ? e.message
-            : "Unknown error!",
+                ? e.message
+                : "Unknown error!",
       );
       if (mounted) Navigator.pop(context);
     } finally {}
@@ -145,9 +139,7 @@ class _KycSignatureFormState extends State<KycSignatureForm>
                 alignment: Alignment.centerLeft,
                 child: Text(
                   "Signature:",
-                  style: themeModel.theme.textTheme.bodyMedium?.copyWith(
-                    fontWeight: FontWeight.w600,
-                  ),
+                  style: themeModel.theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
                 ),
               ),
               const SizedBox(height: 10),

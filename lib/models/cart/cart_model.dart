@@ -21,6 +21,7 @@ class CartModel {
     quantity: json['quantity'],
   );
 
+
   Map<String, dynamic> toJson() => {
     'product_id': id,
     'title': title,
@@ -28,4 +29,5 @@ class CartModel {
     'price': price,
     'quantity': quantity,
   };
+
 }

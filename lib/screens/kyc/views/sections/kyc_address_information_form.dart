@@ -13,12 +13,10 @@ class KycAddressInformationForm extends StatefulWidget {
   const KycAddressInformationForm({super.key});
 
   @override
-  State<KycAddressInformationForm> createState() =>
-      _KycAddressInformationFormState();
+  State<KycAddressInformationForm> createState() => _KycAddressInformationFormState();
 }
 
-class _KycAddressInformationFormState extends State<KycAddressInformationForm>
-    with AutomaticKeepAliveClientMixin {
+class _KycAddressInformationFormState extends State<KycAddressInformationForm> with AutomaticKeepAliveClientMixin {
   final streetNameController = TextEditingController();
   final cityController = TextEditingController();
   final stateController = TextEditingController();
@@ -45,9 +43,7 @@ class _KycAddressInformationFormState extends State<KycAddressInformationForm>
     showCountryPicker(
       context: context,
       showPhoneCode: false,
-      countryListTheme: CountryListThemeData(
-        backgroundColor: themeModel.secondBackgroundColor,
-      ),
+      countryListTheme: CountryListThemeData(backgroundColor: themeModel.secondBackgroundColor),
       onSelect: (country) => setState(() => this.country = country),
     );
   }
@@ -203,18 +199,14 @@ class _InputCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     title!,
-                    style: themeModel.theme.textTheme.bodyMedium?.copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
+                    style: themeModel.theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
                   ),
                 )
               else
                 Expanded(
                   child: Text(
                     hint,
-                    style: themeModel.theme.textTheme.bodyMedium?.copyWith(
-                      color: themeModel.secondTextColor,
-                    ),
+                    style: themeModel.theme.textTheme.bodyMedium?.copyWith(color: themeModel.secondTextColor),
                   ),
                 ),
               const SizedBox(width: 10),

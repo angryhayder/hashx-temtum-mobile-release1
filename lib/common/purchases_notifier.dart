@@ -19,14 +19,18 @@ class PurchasesNotifier with ChangeNotifier {
   }) async {
     try {
       LoadingDialog.create(context);
-      final clientSecret = await _txService.purchase(
-        amount: double.parse(amount),
-        paymentMethodId: paymentMethodId,
-      );
 
-      await _stripe.confirmPayment(
-        paymentIntentClientSecret: clientSecret['client_secret'],
-      );
+      print("Before stripe");
+      print(amount);
+      print(paymentMethodId);
+
+      final clientSecret = await _txService.purchase(amount: double.parse(amount), paymentMethodId: paymentMethodId);
+
+      print("After purchase");
+      print(clientSecret);
+      await _stripe.confirmPayment(paymentIntentClientSecret: clientSecret['client_secret']);
+      print("After confirmation");
+
       ToastUtils.show("Payment made successfully!");
       return clientSecret['tx_id'];
     } on StripeException catch (e) {
@@ -37,16 +41,17 @@ class PurchasesNotifier with ChangeNotifier {
       }
       return -1;
     } catch (e) {
+
       print(e);
 
       ToastUtils.show(
         e is SocketException
             ? "Unable to reach the server. Check your internet connection!"
             : e is AppException
-            ? e.message
-            : "Unknown error!",
+                ? e.message
+                : "Unknown error!",
       );
-      if (context.mounted) Navigator.of(context, rootNavigator: true).pop();
+      if (context.mounted) Navigator.of(context,rootNavigator: true).pop();
       return -1;
     }
   }

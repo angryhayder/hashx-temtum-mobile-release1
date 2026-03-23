@@ -12,8 +12,7 @@ part of 'shop_model.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-providers');
 
 ShopModel _$ShopModelFromJson(Map<String, dynamic> json) {
   return _ShopModel.fromJson(json);
@@ -38,13 +37,12 @@ abstract class $ShopModelCopyWith<$Res> {
   factory $ShopModelCopyWith(ShopModel value, $Res Function(ShopModel) then) =
       _$ShopModelCopyWithImpl<$Res, ShopModel>;
   @useResult
-  $Res call({
-    int id,
-    String firstname,
-    String lastname,
-    String shop_front_image,
-    String shop_name,
-  });
+  $Res call(
+      {int id,
+      String firstname,
+      String lastname,
+      String shop_front_image,
+      String shop_name});
 }
 
 /// @nodoc
@@ -66,31 +64,28 @@ class _$ShopModelCopyWithImpl<$Res, $Val extends ShopModel>
     Object? shop_front_image = null,
     Object? shop_name = null,
   }) {
-    return _then(
-      _value.copyWith(
-            id: null == id
-                ? _value.id
-                : id // ignore: cast_nullable_to_non_nullable
-                      as int,
-            firstname: null == firstname
-                ? _value.firstname
-                : firstname // ignore: cast_nullable_to_non_nullable
-                      as String,
-            lastname: null == lastname
-                ? _value.lastname
-                : lastname // ignore: cast_nullable_to_non_nullable
-                      as String,
-            shop_front_image: null == shop_front_image
-                ? _value.shop_front_image
-                : shop_front_image // ignore: cast_nullable_to_non_nullable
-                      as String,
-            shop_name: null == shop_name
-                ? _value.shop_name
-                : shop_name // ignore: cast_nullable_to_non_nullable
-                      as String,
-          )
-          as $Val,
-    );
+    return _then(_value.copyWith(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int,
+      firstname: null == firstname
+          ? _value.firstname
+          : firstname // ignore: cast_nullable_to_non_nullable
+              as String,
+      lastname: null == lastname
+          ? _value.lastname
+          : lastname // ignore: cast_nullable_to_non_nullable
+              as String,
+      shop_front_image: null == shop_front_image
+          ? _value.shop_front_image
+          : shop_front_image // ignore: cast_nullable_to_non_nullable
+              as String,
+      shop_name: null == shop_name
+          ? _value.shop_name
+          : shop_name // ignore: cast_nullable_to_non_nullable
+              as String,
+    ) as $Val);
   }
 }
 
@@ -98,18 +93,16 @@ class _$ShopModelCopyWithImpl<$Res, $Val extends ShopModel>
 abstract class _$$ShopModelImplCopyWith<$Res>
     implements $ShopModelCopyWith<$Res> {
   factory _$$ShopModelImplCopyWith(
-    _$ShopModelImpl value,
-    $Res Function(_$ShopModelImpl) then,
-  ) = __$$ShopModelImplCopyWithImpl<$Res>;
+          _$ShopModelImpl value, $Res Function(_$ShopModelImpl) then) =
+      __$$ShopModelImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({
-    int id,
-    String firstname,
-    String lastname,
-    String shop_front_image,
-    String shop_name,
-  });
+  $Res call(
+      {int id,
+      String firstname,
+      String lastname,
+      String shop_front_image,
+      String shop_name});
 }
 
 /// @nodoc
@@ -117,9 +110,8 @@ class __$$ShopModelImplCopyWithImpl<$Res>
     extends _$ShopModelCopyWithImpl<$Res, _$ShopModelImpl>
     implements _$$ShopModelImplCopyWith<$Res> {
   __$$ShopModelImplCopyWithImpl(
-    _$ShopModelImpl _value,
-    $Res Function(_$ShopModelImpl) _then,
-  ) : super(_value, _then);
+      _$ShopModelImpl _value, $Res Function(_$ShopModelImpl) _then)
+      : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
@@ -130,43 +122,40 @@ class __$$ShopModelImplCopyWithImpl<$Res>
     Object? shop_front_image = null,
     Object? shop_name = null,
   }) {
-    return _then(
-      _$ShopModelImpl(
-        id: null == id
-            ? _value.id
-            : id // ignore: cast_nullable_to_non_nullable
-                  as int,
-        firstname: null == firstname
-            ? _value.firstname
-            : firstname // ignore: cast_nullable_to_non_nullable
-                  as String,
-        lastname: null == lastname
-            ? _value.lastname
-            : lastname // ignore: cast_nullable_to_non_nullable
-                  as String,
-        shop_front_image: null == shop_front_image
-            ? _value.shop_front_image
-            : shop_front_image // ignore: cast_nullable_to_non_nullable
-                  as String,
-        shop_name: null == shop_name
-            ? _value.shop_name
-            : shop_name // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
+    return _then(_$ShopModelImpl(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int,
+      firstname: null == firstname
+          ? _value.firstname
+          : firstname // ignore: cast_nullable_to_non_nullable
+              as String,
+      lastname: null == lastname
+          ? _value.lastname
+          : lastname // ignore: cast_nullable_to_non_nullable
+              as String,
+      shop_front_image: null == shop_front_image
+          ? _value.shop_front_image
+          : shop_front_image // ignore: cast_nullable_to_non_nullable
+              as String,
+      shop_name: null == shop_name
+          ? _value.shop_name
+          : shop_name // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$ShopModelImpl implements _ShopModel {
-  const _$ShopModelImpl({
-    required this.id,
-    required this.firstname,
-    required this.lastname,
-    required this.shop_front_image,
-    required this.shop_name,
-  });
+  const _$ShopModelImpl(
+      {required this.id,
+      required this.firstname,
+      required this.lastname,
+      required this.shop_front_image,
+      required this.shop_name});
 
   factory _$ShopModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$ShopModelImplFromJson(json);
@@ -206,13 +195,7 @@ class _$ShopModelImpl implements _ShopModel {
   @JsonKey(ignore: true)
   @override
   int get hashCode => Object.hash(
-    runtimeType,
-    id,
-    firstname,
-    lastname,
-    shop_front_image,
-    shop_name,
-  );
+      runtimeType, id, firstname, lastname, shop_front_image, shop_name);
 
   @JsonKey(ignore: true)
   @override
@@ -222,18 +205,19 @@ class _$ShopModelImpl implements _ShopModel {
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$ShopModelImplToJson(this);
+    return _$$ShopModelImplToJson(
+      this,
+    );
   }
 }
 
 abstract class _ShopModel implements ShopModel {
-  const factory _ShopModel({
-    required final int id,
-    required final String firstname,
-    required final String lastname,
-    required final String shop_front_image,
-    required final String shop_name,
-  }) = _$ShopModelImpl;
+  const factory _ShopModel(
+      {required final int id,
+      required final String firstname,
+      required final String lastname,
+      required final String shop_front_image,
+      required final String shop_name}) = _$ShopModelImpl;
 
   factory _ShopModel.fromJson(Map<String, dynamic> json) =
       _$ShopModelImpl.fromJson;

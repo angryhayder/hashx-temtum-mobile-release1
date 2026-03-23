@@ -22,22 +22,18 @@ class _DocumentScanScreenState extends State<DocumentScanScreen> {
     super.initState();
 
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) async {
-      final camera = (await availableCameras()).firstWhere(
-        (camera) => camera.lensDirection == CameraLensDirection.back,
-      );
+      final camera =
+          (await availableCameras()).firstWhere((camera) => camera.lensDirection == CameraLensDirection.back);
 
       controller = CameraController(camera, ResolutionPreset.max);
-      controller
-          ?.initialize()
-          .then((_) {
-            if (!mounted) {
-              return;
-            }
-            setState(() {});
-          })
-          .catchError((Object e) {
-            Navigator.pop(context);
-          });
+      controller?.initialize().then((_) {
+        if (!mounted) {
+          return;
+        }
+        setState(() {});
+      }).catchError((Object e) {
+        Navigator.pop(context);
+      });
     });
   }
 
@@ -63,19 +59,18 @@ class _DocumentScanScreenState extends State<DocumentScanScreen> {
       // ],
       uiSettings: [
         AndroidUiSettings(
-          toolbarTitle:
-              'Please crop the image so that it only contains the scanned document.',
+          toolbarTitle: 'Please crop the image so that it only contains the scanned document.',
           toolbarColor: themeModel.accentColor,
           toolbarWidgetColor: Colors.white,
           initAspectRatio: CropAspectRatioPreset.original,
           lockAspectRatio: false,
         ),
         IOSUiSettings(
-          title:
-              'Please crop the image so that it only contains the scanned document.',
+          title: 'Please crop the image so that it only contains the scanned document.',
         ),
       ],
     );
+    
 
     if (croppedFile != null && mounted) Navigator.pop(context, croppedFile);
   }
@@ -88,14 +83,12 @@ class _DocumentScanScreenState extends State<DocumentScanScreen> {
     return Stack(
       children: [
         Positioned.fill(
-          child: Builder(
-            builder: (context) {
-              if (!(controller?.value.isInitialized ?? false)) {
-                return Container();
-              }
-              return CameraPreview(controller!);
-            },
-          ),
+          child: Builder(builder: (context) {
+            if (!(controller?.value.isInitialized ?? false)) {
+              return Container();
+            }
+            return CameraPreview(controller!);
+          }),
         ),
         Positioned.fill(
           child: Container(
@@ -115,9 +108,7 @@ class _DocumentScanScreenState extends State<DocumentScanScreen> {
             children: [
               Text(
                 "Position your document inside the frame. Make sure that all the models is clearly visible.",
-                style: themeModel.theme.textTheme.bodyMedium?.copyWith(
-                  color: Colors.white,
-                ),
+                style: themeModel.theme.textTheme.bodyMedium?.copyWith(color: Colors.white),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 20),

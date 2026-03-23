@@ -22,12 +22,11 @@
         </intent>
     </queries>
 
-    <application        
-        android:label="@string/app_name"
+    <application
+        android:label="Tswana"
         android:name="${applicationName}"
         android:theme="@style/NormalTheme"
-        android:icon="@mipmap/ic_launcher"
-        android:enableOnBackInvokedCallback="true">
+        android:icon="@mipmap/ic_launcher">
         <activity
             android:name=".MainActivity"
             android:exported="true"

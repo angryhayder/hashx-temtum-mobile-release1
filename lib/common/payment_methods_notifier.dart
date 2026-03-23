@@ -43,8 +43,8 @@ class PaymentMethodsNotifier with ChangeNotifier {
         e is SocketException
             ? "Unable to reach the server. Check your internet connection!"
             : e is AppException
-            ? e.message
-            : "Unknown error!",
+                ? e.message
+                : "Unknown error!",
       );
     } finally {
       _isLoading = false;
@@ -66,13 +66,23 @@ class PaymentMethodsNotifier with ChangeNotifier {
       final configNotifier = context.read<ConfigNotifier>();
 
       final clientSecret = await _paymentMethodsService.addPaymentMethod();
-      var ss = await _stripe.initPaymentSheet(
+
+      print("Client secret");
+      print(clientSecret);
+      var ss=await _stripe.initPaymentSheet(
         paymentSheetParameters: SetupPaymentSheetParameters(
           setupIntentClientSecret: clientSecret,
           merchantDisplayName: configNotifier.config!.tokenName,
         ),
       );
-      var se = await _stripe.presentPaymentSheet();
+
+      print("SSSSS");
+      print(ss);
+
+      var se =await _stripe.presentPaymentSheet();
+
+      print("SERRRR");
+      print(se);
 
       ToastUtils.show("Card added successfully!");
     } on StripeException catch (e) {
@@ -86,8 +96,8 @@ class PaymentMethodsNotifier with ChangeNotifier {
         e is SocketException
             ? "Unable to reach the server. Check your internet connection!"
             : e is AppException
-            ? e.message
-            : "Unknown error!",
+                ? e.message
+                : "Unknown error!",
       );
     } finally {
       if (context.mounted) Navigator.pop(context);

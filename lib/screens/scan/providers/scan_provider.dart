@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
+import 'package:http/http.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:provider/provider.dart';
 import 'package:tourist/models/app_exception.dart';
@@ -45,18 +46,18 @@ class ScanProvider with ChangeNotifier {
     try {
       isLoading = true;
       productModel = await _productService.getProductsById(qrCodeResult);
-      Navigator.of(context, rootNavigator: true).pushNamed(
-        ProductDetailsScreen.routeName,
-        arguments: {'product': productModel, 'fromScan': true},
-      );
+      Navigator.of(context,rootNavigator: true).pushNamed(ProductDetailsScreen.routeName,arguments: {
+        'product': productModel,
+        'fromScan': true,
+      },);
     } catch (e) {
       ToastUtils.show(
         color: Colors.red,
         e is SocketException
             ? "Unable to reach the server. Check your internet connection!"
             : e is AppException
-            ? e.message
-            : "Unknown error!",
+                ? e.message
+                : "Unknown error!",
       );
       debugPrint(e.toString());
     } finally {
@@ -64,12 +65,11 @@ class ScanProvider with ChangeNotifier {
     }
   }
 
+
   Future<String> getMerchantById(BuildContext context) async {
     try {
       isLoading = true;
-      MerchantModel merchantModel = await _productService.getMerchantData(
-        qrCodeResult,
-      );
+      MerchantModel merchantModel = await _productService.getMerchantData(qrCodeResult);
       return merchantModel.shop_name;
     } catch (e) {
       return "";
@@ -102,49 +102,45 @@ class ScanProvider with ChangeNotifier {
   // }
 
   Future handleQrDetection(BarcodeCapture capture, BuildContext context) async {
-    final List<Barcode> barcodes = capture.barcodes
-        .where((element) => element.rawValue != null)
-        .toList();
-    String type = "";
-    if (barcodes.first.rawValue!.contains("-")) {
-      type = barcodes.first.rawValue!.split("-")[0];
-      qrCodeResult = barcodes.first.rawValue!.split("-")[1];
-    } else {
+    final List<Barcode> barcodes = capture.barcodes.where((element) => element.rawValue != null).toList();
+    String type="";
+    if(barcodes.first.rawValue!.contains("-")){
+      type=barcodes.first.rawValue!.split("-")[0];
+      qrCodeResult=barcodes.first.rawValue!.split("-")[1];
+    }else{
       qrCodeResult = barcodes.first.rawValue!;
     }
 
     if (int.tryParse(qrCodeResult) != null) {
-      if (!isLoading) {
-        if (type == "PRODUCT") {
+      if(!isLoading) {
+        if(type=="PRODUCT"){
           await getProductById(context);
-        } else if (type == "SHOP") {
+        }else if(type=="SHOP"){
           context.read<ExploreProvider>().showServiceDetails(0);
-          String merchantName = await getMerchantById(context);
-          Navigator.of(context, rootNavigator: true).pushNamed(
-            ProductsScreen.routeName,
-            arguments: {
-              'serviceId': int.parse(qrCodeResult),
-              'shopName': merchantName,
-            },
-          );
-        } else if (type == "RESTAURANT") {
-          String merchantName = await getMerchantById(context);
-          Navigator.of(context, rootNavigator: true).pushNamed(
-            RestaurantServiceScreen.routeName,
-            arguments: {
-              'merchantId': int.parse(qrCodeResult),
-              'merchantName': merchantName,
-            },
-          );
-        } else if (type == "RESTAURANT_SERVICE") {
-          Navigator.of(context, rootNavigator: true).pushNamed(
+          String merchantName=await getMerchantById(context);
+          Navigator.of(context,rootNavigator: true).pushNamed(ProductsScreen.routeName,arguments: {
+            'serviceId': int.parse(qrCodeResult),
+            'shopName': merchantName,
+          });
+        }else if(type=="RESTAURANT"){
+          String merchantName=await getMerchantById(context);
+          Navigator.of(context,rootNavigator: true).pushNamed(RestaurantServiceScreen.routeName, arguments: {'merchantId': int.parse(qrCodeResult),'merchantName': merchantName},);
+        }else if(type=="RESTAURANT_SERVICE"){
+          Navigator.of(context,
+              rootNavigator: true)
+              .pushNamed(
             RestaurantDetailScreen.routeName,
-            arguments: {'serviceId': int.parse(qrCodeResult)},
+            arguments: {
+              'serviceId': int.parse(qrCodeResult)
+            },
           );
         }
       }
     } else {
-      ToastUtils.show(color: Colors.red, 'Invalid QR code !');
+      ToastUtils.show(
+        color: Colors.red,
+        'Invalid QR code !',
+      );
     }
 
     isScanning = false;

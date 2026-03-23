@@ -46,9 +46,3 @@ app.*.map.json
 
 # FVM Version Cache
 .fvm/
-
-.cursorignore
-
-#Ignore Java heap dump files
-android/java_pid*.hprof
-*.hprof

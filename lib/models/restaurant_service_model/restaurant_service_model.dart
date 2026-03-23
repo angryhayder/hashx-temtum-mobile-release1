@@ -1,3 +1,5 @@
+
+
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:tourist/models/restaurant_service_model/service_variant_model.dart';
 
@@ -5,7 +7,7 @@ part 'restaurant_service_model.freezed.dart';
 part 'restaurant_service_model.g.dart';
 
 @freezed
-class RestaurantServiceModel with _$RestaurantServiceModel {
+class RestaurantServiceModel with _$RestaurantServiceModel{
   factory RestaurantServiceModel({
     required int id,
     required int merchant_id,
@@ -33,9 +35,8 @@ class RestaurantServiceModel with _$RestaurantServiceModel {
     @Default("") String special_order_rules,
     @Default("") String cancellation_window,
     required bool is_favorite,
-    @Default(0.0) double rating,
-  }) = _RestaurantServiceModel;
+    @Default(0.0) double rating
+})=_RestaurantServiceModel;
 
-  factory RestaurantServiceModel.fromJson(Map<String, dynamic> json) =>
-      _$RestaurantServiceModelFromJson(json);
+  factory RestaurantServiceModel.fromJson(Map<String,dynamic>json)=>_$RestaurantServiceModelFromJson(json);
 }

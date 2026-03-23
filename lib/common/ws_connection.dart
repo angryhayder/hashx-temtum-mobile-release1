@@ -36,6 +36,7 @@ class WsConnection {
       } else {
         debugPrint('No active WebSocket channel to close');
       }
+
     } catch (e, s) {
       debugPrint('Disconnect error: $e');
       debugPrint('$s');
@@ -47,64 +48,25 @@ class WsConnection {
 
     _accessToken = accessToken;
 
-    // Fix WebSocket URL: remove trailing # and ensure ws:// or wss:// protocol
-    String fixedUrl = wsUrl.trim();
-    // Remove trailing # if present
-    if (fixedUrl.endsWith('#')) {
-      fixedUrl = fixedUrl.substring(0, fixedUrl.length - 1);
-    }
-    // Convert http:// to ws:// and https:// to wss://
-    if (fixedUrl.startsWith('http://')) {
-      fixedUrl = fixedUrl.replaceFirst('http://', 'ws://');
-    } else if (fixedUrl.startsWith('https://')) {
-      fixedUrl = fixedUrl.replaceFirst('https://', 'wss://');
-    }
-    // Ensure it starts with ws:// or wss://
-    if (!fixedUrl.startsWith('ws://') && !fixedUrl.startsWith('wss://')) {
-      fixedUrl = 'ws://$fixedUrl';
-    }
+    _channel = IOWebSocketChannel.connect(wsUrl, headers: {
+      'Content-type': 'application/json',
+      'Accept': 'application/json',
+      'Authorization': 'Bearer $_accessToken'
+    });
 
-    debugPrint('Connecting to WebSocket: $fixedUrl');
+    _channel?.stream.listen(
+      (dynamic raw) {
+        final data = json.decode(raw);
 
-    try {
-      _channel = IOWebSocketChannel.connect(
-        fixedUrl,
-        headers: {
-          'Content-type': 'application/json',
-          'Accept': 'application/json',
-          'Authorization': 'Bearer $_accessToken',
-        },
-      );
+        final event = WsResponse.fromJson(data);
 
-      _channel?.stream.listen(
-        (dynamic raw) {
-          try {
-            final data = json.decode(raw);
-            final event = WsResponse.fromJson(data);
-            onEventReceived(event.event);
-          } catch (e) {
-            debugPrint('Error parsing WebSocket message: $e');
-          }
-        },
-        onDone: () {
-          debugPrint('WebSocket connection closed');
-        },
-        onError: (error) {
-          debugPrint('WebSocket error: $error');
-          // Only retry if we still have an access token
-          if (_accessToken != null) {
-            Future.delayed(const Duration(seconds: 4), () {
-              if (_accessToken != null) {
-                connect(_accessToken!);
-              }
-            });
-          }
-        },
-        cancelOnError: false,
-      );
-    } catch (e) {
-      debugPrint('Failed to connect WebSocket: $e');
-      // Don't retry on connection failure, let the error handler manage retries
-    }
+        onEventReceived(event.event);
+      },
+      onDone: () async {},
+      onError: (error) async {
+        await Future.delayed(const Duration(seconds: 4));
+        connect(accessToken);
+      },
+    );
   }
 }

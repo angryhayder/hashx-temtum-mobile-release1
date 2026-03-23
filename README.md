@@ -1,15 +1,7 @@
-# 🌍 Temtum Tswana App
+# 🌍 Tswana App
 
 A cross-platform Flutter application that helps users **discover restaurants, shops, hotels and local experiences**, place customized orders, manage a **multi-store basket**, and pay using a built-in **wallet**.
 
----
-
-## Android release AAB
-
-storePassword=tswana123
-keyPassword=tswana123
-keyAlias=tswana
-storeFile=upload-keystore.jks
 ---
 
 ## Table of Contents

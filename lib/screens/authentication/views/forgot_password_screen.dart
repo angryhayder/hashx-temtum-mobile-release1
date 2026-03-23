@@ -38,10 +38,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
   Future<void> submit() async {
     if (_formKey.currentState!.validate()) {
-      Navigator.of(
-        context,
-        rootNavigator: true,
-      ).pushReplacementNamed(ResetPasswordEmailSentScreen.routeName);
+      Navigator.of(context,rootNavigator: true).pushReplacementNamed(ResetPasswordEmailSentScreen.routeName);
     }
   }
 
@@ -79,8 +76,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                         padding: const EdgeInsets.symmetric(vertical: 20),
                         child: Text(
                           "Forgot Password?",
-                          style: themeModel.theme.textTheme.displayLarge
-                              ?.copyWith(color: themeModel.accentColor),
+                          style: themeModel.theme.textTheme.displayLarge?.copyWith(color: themeModel.accentColor),
                           textAlign: TextAlign.center,
                         ),
                       ),
@@ -96,8 +92,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                         padding: const EdgeInsets.symmetric(horizontal: 40),
                         child: Text(
                           "Enter your registrated email address to receive password reset instruction.",
-                          style: themeModel.theme.textTheme.bodyMedium
-                              ?.copyWith(color: const Color(0xFF485068)),
+                          style: themeModel.theme.textTheme.bodyMedium?.copyWith(color: const Color(0xFF485068)),
                           textAlign: TextAlign.center,
                         ),
                       ),
@@ -109,9 +104,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                         child: Container(
                           decoration: BoxDecoration(
                             color: themeModel.secondBackgroundColor,
-                            borderRadius: const BorderRadius.vertical(
-                              top: Radius.circular(20),
-                            ),
+                            borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
                           ),
                           child: SingleChildScrollView(
                             physics: const BouncingScrollPhysics(),

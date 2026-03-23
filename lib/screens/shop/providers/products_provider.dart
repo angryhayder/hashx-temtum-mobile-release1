@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
+import 'package:provider/provider.dart';
+import 'package:tourist/screens/authentication/providers/auth_notifier.dart';
+import 'package:tourist/common/transactions_notifier.dart';
 import 'package:tourist/models/explore/category_model.dart';
+import 'package:tourist/models/explore/restaurant/booking_request_model.dart';
 import 'package:tourist/models/explore/restaurant/service_model.dart';
 import 'package:tourist/models/explore/shop/product_model.dart';
 import 'package:tourist/models/restaurant_service_model/restaurant_service_model.dart';
+import 'package:tourist/screens/home/views/home_screen.dart';
 import 'package:tourist/services/product_service.dart';
 
 class ProductsProvider extends ChangeNotifier {
@@ -65,10 +70,16 @@ class ProductsProvider extends ChangeNotifier {
     );
 
     fromTime =
-        "${fromDateTime.year.toString().padLeft(4, '0')}-${fromDateTime.month.toString().padLeft(2, '0')}-${fromDateTime.day.toString().padLeft(2, '0')} ${fromDateTime.hour.toString().padLeft(2, '0')}:${fromDateTime.minute.toString().padLeft(2, '0')}";
+    "${fromDateTime.year.toString().padLeft(4, '0')}-${fromDateTime.month
+        .toString().padLeft(2, '0')}-${fromDateTime.day.toString().padLeft(
+        2, '0')} ${fromDateTime.hour.toString().padLeft(2, '0')}:${fromDateTime
+        .minute.toString().padLeft(2, '0')}";
 
     toTime =
-        "${toDateTime.year.toString().padLeft(4, '0')}-${toDateTime.month.toString().padLeft(2, '0')}-${toDateTime.day.toString().padLeft(2, '0')} ${toDateTime.hour.toString().padLeft(2, '0')}:${toDateTime.minute.toString().padLeft(2, '0')}";
+    "${toDateTime.year.toString().padLeft(4, '0')}-${toDateTime.month.toString()
+        .padLeft(2, '0')}-${toDateTime.day.toString().padLeft(
+        2, '0')} ${toDateTime.hour.toString().padLeft(2, '0')}:${toDateTime
+        .minute.toString().padLeft(2, '0')}";
 
     notifyListeners();
   }
@@ -87,17 +98,22 @@ class ProductsProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  List<CategoryModel> _categories = [];
+  List<CategoryModel> _categories=[];
+
+
+
 
   CategoryModel _selectedCategory = CategoryModel(id: 0, label: "All");
 
   List<CategoryModel> get categories => _categories;
+
   List<ProductModel> get items => _items;
+
 
   CategoryModel get selectedCategory => _selectedCategory;
 
   void selectCategory(int id) {
-    _selectedCategory = _categories.firstWhere((element) => element.id == id);
+    _selectedCategory = _categories.firstWhere((element) => element.id==id);
     notifyListeners();
   }
 
@@ -107,7 +123,7 @@ class ProductsProvider extends ChangeNotifier {
     try {
       isLoading = true;
       _items = await _productService.getProductsByMerchant(id);
-      _categories = await _productService.getShopCategories();
+      _categories= await _productService.getShopCategories();
     } catch (e) {
       debugPrint(e.toString());
     } finally {
@@ -119,7 +135,7 @@ class ProductsProvider extends ChangeNotifier {
     try {
       isLoading = true;
       _services = await _productService.getServicesByMerchant(id);
-      _categories = await _productService.getRestaurantCategories();
+      _categories= await _productService.getRestaurantCategories();
     } catch (e) {
       debugPrint(e.toString());
     } finally {
@@ -132,11 +148,7 @@ class ProductsProvider extends ChangeNotifier {
       return _items;
     }
     return _items
-        .where(
-          (item) =>
-              item.category!.toUpperCase() ==
-              _selectedCategory.label.toUpperCase(),
-        )
+        .where((item) => item.category!.toUpperCase() == _selectedCategory.label.toUpperCase())
         .toList();
   }
 
@@ -145,11 +157,7 @@ class ProductsProvider extends ChangeNotifier {
       return _services;
     }
     return _services
-        .where(
-          (item) =>
-              item.category!.toUpperCase() ==
-              _selectedCategory.label.toUpperCase(),
-        )
+        .where((item) => item.category!.toUpperCase() == _selectedCategory.label.toUpperCase())
         .toList();
   }
 
@@ -179,4 +187,5 @@ class ProductsProvider extends ChangeNotifier {
         .where((e) => e.isAddOn == true)
         .toList();
   }
+
 }

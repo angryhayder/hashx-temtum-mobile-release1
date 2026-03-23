@@ -12,12 +12,10 @@ class KycPersonalInformationForm extends StatefulWidget {
   const KycPersonalInformationForm({super.key});
 
   @override
-  State<KycPersonalInformationForm> createState() =>
-      _KycPersonalInformationFormState();
+  State<KycPersonalInformationForm> createState() => _KycPersonalInformationFormState();
 }
 
-class _KycPersonalInformationFormState extends State<KycPersonalInformationForm>
-    with AutomaticKeepAliveClientMixin {
+class _KycPersonalInformationFormState extends State<KycPersonalInformationForm> with AutomaticKeepAliveClientMixin {
   final firstNameController = TextEditingController();
   final lastNameController = TextEditingController();
 
@@ -41,9 +39,7 @@ class _KycPersonalInformationFormState extends State<KycPersonalInformationForm>
     showCountryPicker(
       context: context,
       showPhoneCode: false,
-      countryListTheme: CountryListThemeData(
-        backgroundColor: themeModel.secondBackgroundColor,
-      ),
+      countryListTheme: CountryListThemeData(backgroundColor: themeModel.secondBackgroundColor),
       onSelect: (country) => setState(() => this.country = country),
     );
   }
@@ -121,9 +117,7 @@ class _KycPersonalInformationFormState extends State<KycPersonalInformationForm>
                 const SizedBox(height: 30),
                 _InputCard(
                   onPressed: selectBirthday,
-                  title: birthDay != null
-                      ? DateFormat("yyyy-MM- dd").format(birthDay!)
-                      : null,
+                  title: birthDay != null ? DateFormat("yyyy-MM- dd").format(birthDay!) : null,
                   hint: "Birth date",
                   iconData: Icons.calendar_month,
                 ),
@@ -133,9 +127,7 @@ class _KycPersonalInformationFormState extends State<KycPersonalInformationForm>
                   isExpanded: true,
                   hint: Text(
                     "Gender",
-                    style: themeModel.theme.textTheme.bodyMedium?.copyWith(
-                      color: themeModel.secondTextColor,
-                    ),
+                    style: themeModel.theme.textTheme.bodyMedium?.copyWith(color: themeModel.secondTextColor),
                   ),
                   value: gender,
                   items: Gender.values
@@ -144,18 +136,13 @@ class _KycPersonalInformationFormState extends State<KycPersonalInformationForm>
                           value: e,
                           child: Text(
                             e.title,
-                            style: themeModel.theme.textTheme.bodyMedium
-                                ?.copyWith(fontWeight: FontWeight.w600),
+                            style: themeModel.theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
                           ),
                         ),
                       )
                       .toList(),
                   onChanged: (gender) => setState(() => this.gender = gender!),
-                  underline: Container(
-                    height: 1,
-                    width: double.infinity,
-                    color: themeModel.secondTextColor,
-                  ),
+                  underline: Container(height: 1, width: double.infinity, color: themeModel.secondTextColor),
                 ),
                 const SizedBox(height: 20),
                 _InputCard(
@@ -179,7 +166,7 @@ class _KycPersonalInformationFormState extends State<KycPersonalInformationForm>
       ),
     );
   }
-
+  
   @override
   bool get wantKeepAlive => true;
 }
@@ -210,18 +197,14 @@ class _InputCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     title!,
-                    style: themeModel.theme.textTheme.bodyMedium?.copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
+                    style: themeModel.theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
                   ),
                 )
               else
                 Expanded(
                   child: Text(
                     hint,
-                    style: themeModel.theme.textTheme.bodyMedium?.copyWith(
-                      color: themeModel.secondTextColor,
-                    ),
+                    style: themeModel.theme.textTheme.bodyMedium?.copyWith(color: themeModel.secondTextColor),
                   ),
                 ),
               const SizedBox(width: 10),

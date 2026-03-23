@@ -12,8 +12,7 @@ part of 'basket_model.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-providers');
 
 BasketModel _$BasketModelFromJson(Map<String, dynamic> json) {
   return _BasketModel.fromJson(json);
@@ -41,22 +40,20 @@ mixin _$BasketModel {
 /// @nodoc
 abstract class $BasketModelCopyWith<$Res> {
   factory $BasketModelCopyWith(
-    BasketModel value,
-    $Res Function(BasketModel) then,
-  ) = _$BasketModelCopyWithImpl<$Res, BasketModel>;
+          BasketModel value, $Res Function(BasketModel) then) =
+      _$BasketModelCopyWithImpl<$Res, BasketModel>;
   @useResult
-  $Res call({
-    int id,
-    int items_count,
-    double total,
-    double service_fees,
-    BasketMerchantModel merchant,
-    RestaurantServiceData? data,
-    List<BasketItemModel> items,
-    String tx_hash,
-    double previous_balance,
-    double new_balance,
-  });
+  $Res call(
+      {int id,
+      int items_count,
+      double total,
+      double service_fees,
+      BasketMerchantModel merchant,
+      RestaurantServiceData? data,
+      List<BasketItemModel> items,
+      String tx_hash,
+      double previous_balance,
+      double new_balance});
 
   $BasketMerchantModelCopyWith<$Res> get merchant;
   $RestaurantServiceDataCopyWith<$Res>? get data;
@@ -86,51 +83,48 @@ class _$BasketModelCopyWithImpl<$Res, $Val extends BasketModel>
     Object? previous_balance = null,
     Object? new_balance = null,
   }) {
-    return _then(
-      _value.copyWith(
-            id: null == id
-                ? _value.id
-                : id // ignore: cast_nullable_to_non_nullable
-                      as int,
-            items_count: null == items_count
-                ? _value.items_count
-                : items_count // ignore: cast_nullable_to_non_nullable
-                      as int,
-            total: null == total
-                ? _value.total
-                : total // ignore: cast_nullable_to_non_nullable
-                      as double,
-            service_fees: null == service_fees
-                ? _value.service_fees
-                : service_fees // ignore: cast_nullable_to_non_nullable
-                      as double,
-            merchant: null == merchant
-                ? _value.merchant
-                : merchant // ignore: cast_nullable_to_non_nullable
-                      as BasketMerchantModel,
-            data: freezed == data
-                ? _value.data
-                : data // ignore: cast_nullable_to_non_nullable
-                      as RestaurantServiceData?,
-            items: null == items
-                ? _value.items
-                : items // ignore: cast_nullable_to_non_nullable
-                      as List<BasketItemModel>,
-            tx_hash: null == tx_hash
-                ? _value.tx_hash
-                : tx_hash // ignore: cast_nullable_to_non_nullable
-                      as String,
-            previous_balance: null == previous_balance
-                ? _value.previous_balance
-                : previous_balance // ignore: cast_nullable_to_non_nullable
-                      as double,
-            new_balance: null == new_balance
-                ? _value.new_balance
-                : new_balance // ignore: cast_nullable_to_non_nullable
-                      as double,
-          )
-          as $Val,
-    );
+    return _then(_value.copyWith(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int,
+      items_count: null == items_count
+          ? _value.items_count
+          : items_count // ignore: cast_nullable_to_non_nullable
+              as int,
+      total: null == total
+          ? _value.total
+          : total // ignore: cast_nullable_to_non_nullable
+              as double,
+      service_fees: null == service_fees
+          ? _value.service_fees
+          : service_fees // ignore: cast_nullable_to_non_nullable
+              as double,
+      merchant: null == merchant
+          ? _value.merchant
+          : merchant // ignore: cast_nullable_to_non_nullable
+              as BasketMerchantModel,
+      data: freezed == data
+          ? _value.data
+          : data // ignore: cast_nullable_to_non_nullable
+              as RestaurantServiceData?,
+      items: null == items
+          ? _value.items
+          : items // ignore: cast_nullable_to_non_nullable
+              as List<BasketItemModel>,
+      tx_hash: null == tx_hash
+          ? _value.tx_hash
+          : tx_hash // ignore: cast_nullable_to_non_nullable
+              as String,
+      previous_balance: null == previous_balance
+          ? _value.previous_balance
+          : previous_balance // ignore: cast_nullable_to_non_nullable
+              as double,
+      new_balance: null == new_balance
+          ? _value.new_balance
+          : new_balance // ignore: cast_nullable_to_non_nullable
+              as double,
+    ) as $Val);
   }
 
   @override
@@ -158,23 +152,21 @@ class _$BasketModelCopyWithImpl<$Res, $Val extends BasketModel>
 abstract class _$$BasketModelImplCopyWith<$Res>
     implements $BasketModelCopyWith<$Res> {
   factory _$$BasketModelImplCopyWith(
-    _$BasketModelImpl value,
-    $Res Function(_$BasketModelImpl) then,
-  ) = __$$BasketModelImplCopyWithImpl<$Res>;
+          _$BasketModelImpl value, $Res Function(_$BasketModelImpl) then) =
+      __$$BasketModelImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({
-    int id,
-    int items_count,
-    double total,
-    double service_fees,
-    BasketMerchantModel merchant,
-    RestaurantServiceData? data,
-    List<BasketItemModel> items,
-    String tx_hash,
-    double previous_balance,
-    double new_balance,
-  });
+  $Res call(
+      {int id,
+      int items_count,
+      double total,
+      double service_fees,
+      BasketMerchantModel merchant,
+      RestaurantServiceData? data,
+      List<BasketItemModel> items,
+      String tx_hash,
+      double previous_balance,
+      double new_balance});
 
   @override
   $BasketMerchantModelCopyWith<$Res> get merchant;
@@ -187,9 +179,8 @@ class __$$BasketModelImplCopyWithImpl<$Res>
     extends _$BasketModelCopyWithImpl<$Res, _$BasketModelImpl>
     implements _$$BasketModelImplCopyWith<$Res> {
   __$$BasketModelImplCopyWithImpl(
-    _$BasketModelImpl _value,
-    $Res Function(_$BasketModelImpl) _then,
-  ) : super(_value, _then);
+      _$BasketModelImpl _value, $Res Function(_$BasketModelImpl) _then)
+      : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
@@ -205,68 +196,66 @@ class __$$BasketModelImplCopyWithImpl<$Res>
     Object? previous_balance = null,
     Object? new_balance = null,
   }) {
-    return _then(
-      _$BasketModelImpl(
-        id: null == id
-            ? _value.id
-            : id // ignore: cast_nullable_to_non_nullable
-                  as int,
-        items_count: null == items_count
-            ? _value.items_count
-            : items_count // ignore: cast_nullable_to_non_nullable
-                  as int,
-        total: null == total
-            ? _value.total
-            : total // ignore: cast_nullable_to_non_nullable
-                  as double,
-        service_fees: null == service_fees
-            ? _value.service_fees
-            : service_fees // ignore: cast_nullable_to_non_nullable
-                  as double,
-        merchant: null == merchant
-            ? _value.merchant
-            : merchant // ignore: cast_nullable_to_non_nullable
-                  as BasketMerchantModel,
-        data: freezed == data
-            ? _value.data
-            : data // ignore: cast_nullable_to_non_nullable
-                  as RestaurantServiceData?,
-        items: null == items
-            ? _value._items
-            : items // ignore: cast_nullable_to_non_nullable
-                  as List<BasketItemModel>,
-        tx_hash: null == tx_hash
-            ? _value.tx_hash
-            : tx_hash // ignore: cast_nullable_to_non_nullable
-                  as String,
-        previous_balance: null == previous_balance
-            ? _value.previous_balance
-            : previous_balance // ignore: cast_nullable_to_non_nullable
-                  as double,
-        new_balance: null == new_balance
-            ? _value.new_balance
-            : new_balance // ignore: cast_nullable_to_non_nullable
-                  as double,
-      ),
-    );
+    return _then(_$BasketModelImpl(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int,
+      items_count: null == items_count
+          ? _value.items_count
+          : items_count // ignore: cast_nullable_to_non_nullable
+              as int,
+      total: null == total
+          ? _value.total
+          : total // ignore: cast_nullable_to_non_nullable
+              as double,
+      service_fees: null == service_fees
+          ? _value.service_fees
+          : service_fees // ignore: cast_nullable_to_non_nullable
+              as double,
+      merchant: null == merchant
+          ? _value.merchant
+          : merchant // ignore: cast_nullable_to_non_nullable
+              as BasketMerchantModel,
+      data: freezed == data
+          ? _value.data
+          : data // ignore: cast_nullable_to_non_nullable
+              as RestaurantServiceData?,
+      items: null == items
+          ? _value._items
+          : items // ignore: cast_nullable_to_non_nullable
+              as List<BasketItemModel>,
+      tx_hash: null == tx_hash
+          ? _value.tx_hash
+          : tx_hash // ignore: cast_nullable_to_non_nullable
+              as String,
+      previous_balance: null == previous_balance
+          ? _value.previous_balance
+          : previous_balance // ignore: cast_nullable_to_non_nullable
+              as double,
+      new_balance: null == new_balance
+          ? _value.new_balance
+          : new_balance // ignore: cast_nullable_to_non_nullable
+              as double,
+    ));
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$BasketModelImpl implements _BasketModel {
-  _$BasketModelImpl({
-    required this.id,
-    this.items_count = 0,
-    this.total = 0.0,
-    this.service_fees = 0.0,
-    required this.merchant,
-    this.data,
-    required final List<BasketItemModel> items,
-    this.tx_hash = "",
-    this.previous_balance = 0.0,
-    this.new_balance = 0.0,
-  }) : _items = items;
+  _$BasketModelImpl(
+      {required this.id,
+      this.items_count = 0,
+      this.total = 0.0,
+      this.service_fees = 0.0,
+      required this.merchant,
+      this.data,
+      required final List<BasketItemModel> items,
+      this.tx_hash = "",
+      this.previous_balance = 0.0,
+      this.new_balance = 0.0})
+      : _items = items;
 
   factory _$BasketModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$BasketModelImplFromJson(json);
@@ -306,7 +295,7 @@ class _$BasketModelImpl implements _BasketModel {
 
   @override
   String toString() {
-    return 'BasketModel(id: $id, items_count: $items_count, total: $total, service_fees: $service_fees, merchant: $merchant, data: $data, items: $items, tx_hash: $tx_hash, previous_balance: $previous_balance, new_balance: $new_balance)';
+    return 'BasketModel(id: $id, items_count: $items_count, total: $total, service_fees: $service_fees, merchant: $merchant, models: $data, items: $items, tx_hash: $tx_hash, previous_balance: $previous_balance, new_balance: $new_balance)';
   }
 
   @override
@@ -334,18 +323,17 @@ class _$BasketModelImpl implements _BasketModel {
   @JsonKey(ignore: true)
   @override
   int get hashCode => Object.hash(
-    runtimeType,
-    id,
-    items_count,
-    total,
-    service_fees,
-    merchant,
-    data,
-    const DeepCollectionEquality().hash(_items),
-    tx_hash,
-    previous_balance,
-    new_balance,
-  );
+      runtimeType,
+      id,
+      items_count,
+      total,
+      service_fees,
+      merchant,
+      data,
+      const DeepCollectionEquality().hash(_items),
+      tx_hash,
+      previous_balance,
+      new_balance);
 
   @JsonKey(ignore: true)
   @override
@@ -355,23 +343,24 @@ class _$BasketModelImpl implements _BasketModel {
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$BasketModelImplToJson(this);
+    return _$$BasketModelImplToJson(
+      this,
+    );
   }
 }
 
 abstract class _BasketModel implements BasketModel {
-  factory _BasketModel({
-    required final int id,
-    final int items_count,
-    final double total,
-    final double service_fees,
-    required final BasketMerchantModel merchant,
-    final RestaurantServiceData? data,
-    required final List<BasketItemModel> items,
-    final String tx_hash,
-    final double previous_balance,
-    final double new_balance,
-  }) = _$BasketModelImpl;
+  factory _BasketModel(
+      {required final int id,
+      final int items_count,
+      final double total,
+      final double service_fees,
+      required final BasketMerchantModel merchant,
+      final RestaurantServiceData? data,
+      required final List<BasketItemModel> items,
+      final String tx_hash,
+      final double previous_balance,
+      final double new_balance}) = _$BasketModelImpl;
 
   factory _BasketModel.fromJson(Map<String, dynamic> json) =
       _$BasketModelImpl.fromJson;

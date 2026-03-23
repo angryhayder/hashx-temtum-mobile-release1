@@ -36,7 +36,10 @@ class ServiceItem {
   final Product item;
   final int count;
 
-  ServiceItem({required this.item, required this.count});
+  ServiceItem({
+    required this.item,
+    required this.count,
+  });
 
   factory ServiceItem.fromJson(Map<String, dynamic> json) {
     return ServiceItem(

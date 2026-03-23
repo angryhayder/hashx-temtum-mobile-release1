@@ -22,9 +22,7 @@ class KycSuccessScreen extends StatelessWidget {
             children: [
               Text(
                 "Well Done!",
-                style: themeModel.theme.textTheme.displayLarge?.copyWith(
-                  color: themeModel.accentColor,
-                ),
+                style: themeModel.theme.textTheme.displayLarge?.copyWith(color: themeModel.accentColor),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 10),
@@ -32,9 +30,7 @@ class KycSuccessScreen extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 40),
                 child: Text(
                   "Your profile is now being reviewed. You can expect it to finish in the next 24 hours.",
-                  style: themeModel.theme.textTheme.bodyMedium?.copyWith(
-                    color: themeModel.thirdTextColor,
-                  ),
+                  style: themeModel.theme.textTheme.bodyMedium?.copyWith(color: themeModel.thirdTextColor),
                   textAlign: TextAlign.center,
                 ),
               ),
@@ -57,10 +53,7 @@ class KycSuccessScreen extends StatelessWidget {
                 child: DefaultButton(
                   width: 250,
                   height: 45,
-                  onPressed: () => Navigator.of(
-                    context,
-                    rootNavigator: true,
-                  ).pushReplacementNamed(LoginScreen.routeName),
+                  onPressed: () => Navigator.of(context,rootNavigator: true).pushReplacementNamed(LoginScreen.routeName),
                   child: const Text("Go Back"),
                 ),
               ),

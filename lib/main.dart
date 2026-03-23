@@ -5,7 +5,6 @@ import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:logging/logging.dart';
 import 'package:provider/provider.dart';
 import 'package:showcaseview/showcaseview.dart';
-import 'package:tourist/common/navigation_notifier.dart';
 import 'package:tourist/screens/authentication/providers/auth_notifier.dart';
 import 'package:tourist/common/config_notifier.dart';
 import 'package:tourist/common/home_notifier.dart';
@@ -14,6 +13,7 @@ import 'package:tourist/common/restaurant_notifier.dart';
 import 'package:tourist/common/theme_model.dart';
 import 'package:tourist/common/transactions_notifier.dart';
 import 'package:tourist/common/wallet_notifier.dart';
+import 'package:tourist/models/explore/restaurant/service_model.dart';
 import 'package:tourist/models/explore/shop/product_model.dart';
 import 'package:tourist/common/basket_notifier.dart';
 import 'package:tourist/common/merchant_products_notifier.dart';
@@ -29,7 +29,6 @@ import 'package:tourist/screens/home/widgets/category_product_screen.dart';
 import 'package:tourist/screens/home/views/home_screen.dart';
 import 'package:tourist/screens/main_container/views/main_container.dart';
 import 'package:tourist/screens/my_profile/providers/history_provider.dart';
-import 'package:tourist/screens/my_profile/views/legal_wallet_terms_screen.dart';
 import 'package:tourist/screens/restaurant/views/restaurant_detail_screen.dart';
 import 'package:tourist/screens/restaurant/views/make_reservation_screen.dart';
 import 'package:tourist/screens/restaurant/views/restaurant_service_configure_screen.dart';
@@ -42,6 +41,7 @@ import 'package:tourist/screens/explore/providers/explore_provider.dart';
 import 'package:tourist/screens/shop/providers/products_provider.dart';
 import 'package:tourist/screens/shop/views/product_details_screen.dart';
 import 'package:tourist/screens/shop/views/products_screen.dart';
+import 'package:tourist/screens/home/views/home_screen.dart';
 import 'package:tourist/screens/kyc/views/document_scan_screen.dart';
 import 'package:tourist/screens/kyc/views/kyc_screen.dart';
 import 'package:tourist/screens/kyc/views/kyc_success_screen.dart';
@@ -61,9 +61,8 @@ import 'package:tuple/tuple.dart';
 
 import 'common/product_detail_notifier.dart';
 import 'screens/basket_history/views/receipt_screen.dart';
-import 'screens/my_profile/views/legal_terms_screen.dart';
-import 'package:tourist/screens/my_profile/views/legal_privacy_screen.dart';
-import 'package:tourist/screens/my_profile/views/communication_preferences_screen.dart';
+
+
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -93,13 +92,11 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        // ChangeNotifierProvider(create: (context) => ThemeModel()),
         Provider(create: (context) => ThemeModel()),
         ChangeNotifierProvider(create: (_) => ScanProvider()),
         ChangeNotifierProvider(create: (_) => ExploreProvider()),
         ChangeNotifierProvider(create: (_) => ProductsProvider()),
         ChangeNotifierProvider(create: (_) => HistoryProvider()),
-        ChangeNotifierProvider(create: (_) => NavigationNotifier()),
         ChangeNotifierProvider(create: (context) => Auth()),
         ChangeNotifierProvider(create: (context) => HomeNotifier()),
         ChangeNotifierProxyProvider<Auth, PaymentMethodsNotifier>(
@@ -142,8 +139,7 @@ class MyApp extends StatelessWidget {
       ],
       child: Consumer<ThemeModel>(builder: (context, model, _) {
         return MaterialApp(
-          debugShowCheckedModeBanner: false,
-          title: 'Temtum Tswana',
+          title: 'Temtum',
           theme: model.theme.copyWith(
             pageTransitionsTheme: const PageTransitionsTheme(
               builders: <TargetPlatform, PageTransitionsBuilder>{
@@ -157,8 +153,7 @@ class MyApp extends StatelessWidget {
             ),
           ),
           routes: {
-            ReservationHistoryScreen.routeName: (context) =>
-                const ReservationHistoryScreen(),
+            ReservationHistoryScreen.routeName: (context) => const ReservationHistoryScreen(),
             QRScanScreen.routeName: (context) => const QRScanScreen(),
             ExploreScreen.routeName: (context) => const ExploreScreen(),
             LoginScreen.routeName: (context) => const LoginScreen(),
@@ -183,47 +178,27 @@ class MyApp extends StatelessWidget {
             MyProfileScreen.routeName: (context) => const MyProfileScreen(),
             PersonalInformationScreen.routeName: (context) =>
                 const PersonalInformationScreen(),
-            RestaurantDetailScreen.routeName: (context) =>
-                const RestaurantDetailScreen(),
-            RestaurantServiceConfigureScreen.routeName: (context) =>
-                const RestaurantServiceConfigureScreen(),
-            MakeReservationScreen.routeName: (context) =>
-                const MakeReservationScreen(),
+            RestaurantDetailScreen.routeName: (context) => const RestaurantDetailScreen(),
+
+            RestaurantServiceConfigureScreen.routeName: (context) => const RestaurantServiceConfigureScreen(),
+            MakeReservationScreen.routeName: (context) => const MakeReservationScreen(),
             BasketScreen.routeName: (context) => const BasketScreen(),
-            BasketDetailScreen.routeName: (context) =>
-                const BasketDetailScreen(),
-            TransactionReceiptScreen.routeName: (context) =>
-                const TransactionReceiptScreen(),
+            BasketDetailScreen.routeName: (context) => const BasketDetailScreen(),
+            TransactionReceiptScreen.routeName: (context) => const TransactionReceiptScreen(),
             CheckoutScreen.routeName: (context) => const CheckoutScreen(),
             OrderStatusScreen.routeName: (context) => const OrderStatusScreen(),
             OrdersScreen.routeName: (context) => const OrdersScreen(),
             OrderDetailScreen.routeName: (context) => const OrderDetailScreen(),
             HomeScreen.routeName: (context) => const HomeScreen(),
-            CategoryProductPage.routeName: (context) =>
-                const CategoryProductPage(),
-            MainContainer.routeName: (context) {
-              final args = ModalRoute.of(context)?.settings.arguments
-                  as Map<String, dynamic>?;
-              final initialTab = args?['initialTab'] as int?;
-              return ShowCaseWidget(
-                  builder: (context) => MainContainer(initialTab: initialTab));
-            },
-            FavouritesScreen.routeName: (context) => const FavouritesScreen(),
-            ProfilePage.routeName: (context) => const ProfilePage(),
-            WalletScreen.routeName: (context) =>
-                ShowCaseWidget(builder: (context) => const WalletScreen()),
-            WelcomeScreen.routeName: (context) => const WelcomeScreen(),
-            RestaurantServiceScreen.routeName: (context) =>
-                const RestaurantServiceScreen(),
-            ReceiptScreen.routeName: (context) => const ReceiptScreen(),
+            CategoryProductPage.routeName: (context) => const CategoryProductPage(),
+            MainContainer.routeName: (context) => ShowCaseWidget(builder: (context)=> const MainContainer()),
+            FavouritesScreen.routeName: (context) => const FavouritesScreen() ,
+            ProfilePage.routeName: (context) => const ProfilePage() ,
+            WalletScreen.routeName: (context) => ShowCaseWidget(builder: (context)=> const WalletScreen()) ,
+            WelcomeScreen.routeName: (context) => const WelcomeScreen() ,
+            RestaurantServiceScreen.routeName: (context) => const RestaurantServiceScreen() ,
+            ReceiptScreen.routeName: (context) => const ReceiptScreen() ,
             SplashScreen.routeName: (context) => const SplashScreen(),
-            TermsScreen.routeName: (context) => const TermsScreen(),
-            LegalPrivacyScreen.routeName: (context) =>
-                const LegalPrivacyScreen(),
-            CommunicationPreferencesScreen.routeName: (context) =>
-                const CommunicationPreferencesScreen(),
-            LegalWalletTermsScreen.routeName: (context) =>
-                const LegalWalletTermsScreen(),
           },
           onGenerateRoute: (settings) {
             if (settings.name == ProductDetailsScreen.routeName) {
@@ -259,7 +234,8 @@ class MyApp extends StatelessWidget {
               );
             }
 
-            if (settings.name == HomeScreen.routeName) {
+
+            if(settings.name==HomeScreen.routeName){
               return createRoute(HomeScreen());
             }
 
@@ -287,24 +263,24 @@ class MyApp extends StatelessWidget {
   }
 }
 
+
 // put this anywhere (e.g., under MyApp)
 class SlideFadePageTransitionsBuilder extends PageTransitionsBuilder {
   const SlideFadePageTransitionsBuilder();
 
   @override
   Widget buildTransitions<T>(
-    PageRoute<T> route,
-    BuildContext context,
-    Animation<double> animation,
-    Animation<double> secondaryAnimation,
-    Widget child,
-  ) {
+      PageRoute<T> route,
+      BuildContext context,
+      Animation<double> animation,
+      Animation<double> secondaryAnimation,
+      Widget child,
+      ) {
     // iOS back-swipe should remain native on Cupertino routes
     if (route is PageRoute && route.fullscreenDialog) return child;
 
-    final offsetTween =
-        Tween<Offset>(begin: const Offset(1, 0), end: Offset.zero)
-            .chain(CurveTween(curve: Curves.easeInOut));
+    final offsetTween = Tween<Offset>(begin: const Offset(1, 0), end: Offset.zero)
+        .chain(CurveTween(curve: Curves.easeInOut));
 
     return FadeTransition(
       opacity: animation,

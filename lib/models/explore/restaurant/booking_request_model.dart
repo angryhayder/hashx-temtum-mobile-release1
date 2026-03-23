@@ -28,10 +28,18 @@ class ServiceItem {
   final ServiceData data;
   final int count;
 
-  ServiceItem({required this.id, required this.data, required this.count});
+  ServiceItem({
+    required this.id,
+    required this.data,
+    required this.count,
+  });
 
   Map<String, dynamic> toJson() {
-    return {'item': id, 'models': data.toJson(), 'count': count};
+    return {
+      'item': id,
+      'models': data.toJson(),
+      'count': count,
+    };
   }
 }
 
@@ -39,7 +47,10 @@ class ServiceData {
   final List<Addon> addOns;
   final List<Addon> beveragePairings;
 
-  ServiceData({required this.addOns, required this.beveragePairings});
+  ServiceData({
+    required this.addOns,
+    required this.beveragePairings,
+  });
   Map<String, dynamic> toJson() {
     return {
       'add_ons': addOns.map((e) => e.name).toList(),

@@ -8,7 +8,7 @@ class HistoryProvider with ChangeNotifier {
   final _ordersService = GetIt.I.get<OrdersService>();
   List<OrderModel> orders = [];
   List<ReservationModel> reservations = [];
-  bool _isLoading = false;
+  bool _isLoading=false;
 
   bool get isLoading => _isLoading;
 
@@ -17,27 +17,28 @@ class HistoryProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> getOrdersHistory() async {
-    try {
-      isLoading = true;
+  Future<void> getOrdersHistory()async{
+    try{
+      isLoading=true;
       orders = await _ordersService.getOrdersHistory();
-      orders = orders.reversed.toList();
-    } catch (e) {
+      orders=orders.reversed.toList();
+    }catch(e){
       debugPrint(e.toString());
-    } finally {
-      isLoading = false;
+    }finally{
+      isLoading=false;
     }
   }
 
-  Future<void> getReservationHistory() async {
-    try {
-      isLoading = true;
+  Future<void> getReservationHistory()async{
+    try{
+      isLoading=true;
       reservations = await _ordersService.getReservationHistory();
-      reservations = reservations.reversed.toList();
-    } catch (e) {
+      reservations=reservations.reversed.toList();
+    }catch(e){
       debugPrint(e.toString());
-    } finally {
-      isLoading = false;
+    }finally{
+      isLoading=false;
     }
   }
+
 }

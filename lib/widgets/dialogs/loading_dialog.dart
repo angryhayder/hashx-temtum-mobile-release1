@@ -10,10 +10,11 @@ import 'package:provider/provider.dart';
 class LoadingDialog extends StatelessWidget {
   static Future<bool?> create(BuildContext context, {bool canCancel = false}) {
     return showDialog(
-      context: context,
-      builder: (context) => LoadingDialog._(canCancel: canCancel),
-      barrierDismissible: false,
-    );
+        context: context,
+        builder: (context) => LoadingDialog._(
+              canCancel: canCancel,
+            ),
+        barrierDismissible: false);
   }
 
   final bool canCancel;
@@ -28,39 +29,30 @@ class LoadingDialog extends StatelessWidget {
       child: AlertDialog(
         content: Row(
           children: [
-            Platform.isIOS
-                ? const CupertinoActivityIndicator()
-                : const CircularProgressIndicator(),
+            Platform.isIOS ? const CupertinoActivityIndicator() : const CircularProgressIndicator(),
             const Spacer(),
             Padding(
-              padding: const EdgeInsets.only(left: 5, right: 5),
-              child: Text(
-                "Loading...",
-                style: themeModel.theme.textTheme.headlineMedium,
-              ),
-            ),
+                padding: const EdgeInsets.only(left: 5, right: 5),
+                child: Text(
+                  "Loading...",
+                  style: themeModel.theme.textTheme.headlineMedium,
+                )),
             const Spacer(),
           ],
         ),
         actionsAlignment: MainAxisAlignment.center,
-        contentPadding: EdgeInsets.only(
-          left: 20,
-          right: 20,
-          top: 20,
-          bottom: canCancel ? 10 : 20,
-        ),
+        contentPadding: EdgeInsets.only(left: 20, right: 20, top: 20, bottom: canCancel ? 10 : 20),
         actions: canCancel
             ? [
                 SizedBox(
                   width: 150,
                   child: DefaultOutlinedButton(
-                    height: 40,
-                    child: const AutoSizeText("Cancel wait"),
-                    onPressed: () {
-                      Navigator.pop(context, true);
-                    },
-                  ),
-                ),
+                      height: 40,
+                      child: const AutoSizeText("Cancel wait"),
+                      onPressed: () {
+                        Navigator.pop(context, true);
+                      }),
+                )
               ]
             : null,
       ),

@@ -22,55 +22,32 @@ class MyProfileScreen extends StatelessWidget {
       body: Column(
         children: [
           // const _AppBar(),
-          const SizedBox(height: 20),
+          const SizedBox(height: 20,),
           Expanded(
             child: GestureDetector(
               onTap: FocusScope.of(context).unfocus,
               child: Container(
                 decoration: BoxDecoration(
-                  borderRadius: const BorderRadius.vertical(
-                    top: Radius.circular(20),
-                  ),
+                  borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
                   color: themeModel.secondBackgroundColor,
                 ),
                 child: SingleChildScrollView(
                   physics: const ClampingScrollPhysics(),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 20,
-                    vertical: 30,
-                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 30),
                   child: SafeArea(
                     top: false,
                     child: Column(
                       children: [
                         _MyProfileCard(
                           title: "Personal information",
-                          onPressed: () => Navigator.of(
-                            context,
-                            rootNavigator: true,
-                          ).pushNamed(PersonalInformationScreen.routeName),
+                          onPressed: () => Navigator.of(context,rootNavigator: true).pushNamed(PersonalInformationScreen.routeName),
                         ),
                         _MyProfileCard(
                           title: "My cards",
-                          onPressed: () => Navigator.of(
-                            context,
-                            rootNavigator: true,
-                          ).pushNamed(MyPaymentMethods.routeName),
+                          onPressed: () => Navigator.of(context,rootNavigator: true).pushNamed(MyPaymentMethods.routeName),
                         ),
-                        _MyProfileCard(
-                          title: "Order history",
-                          onPressed: () => Navigator.of(
-                            context,
-                            rootNavigator: true,
-                          ).pushNamed(OrdersScreen.routeName),
-                        ),
-                        _MyProfileCard(
-                          title: "Reservation history",
-                          onPressed: () => Navigator.of(
-                            context,
-                            rootNavigator: true,
-                          ).pushNamed(ReservationHistoryScreen.routeName),
-                        ),
+                        _MyProfileCard(title: "Order history", onPressed: () => Navigator.of(context,rootNavigator: true).pushNamed(OrdersScreen.routeName)),
+                        _MyProfileCard(title: "Reservation history", onPressed: () => Navigator.of(context,rootNavigator: true).pushNamed(ReservationHistoryScreen.routeName)),
                         _MyProfileCard(
                           title: "Logout",
                           onPressed: () async {
@@ -81,11 +58,8 @@ class MyProfileScreen extends StatelessWidget {
                               print('Logout failed: $e');
                               print('$s');
                             }
-                            // Navigator.pushReplacementNamed(context, LoginScreen.routeName);
-                            Navigator.of(
-                              context,
-                              rootNavigator: true,
-                            ).pushNamed(LoginScreen.routeName);
+                                                      // Navigator.pushReplacementNamed(context, LoginScreen.routeName);
+                            Navigator.of(context,rootNavigator: true).pushNamed(LoginScreen.routeName);
                           },
                           icon: const Icon(Icons.logout, color: Colors.red),
                         ),
@@ -94,22 +68,12 @@ class MyProfileScreen extends StatelessWidget {
                           alignment: Alignment.centerLeft,
                           child: Text(
                             "Settings",
-                            style: themeModel.theme.textTheme.bodyMedium
-                                ?.copyWith(fontWeight: FontWeight.w600),
+                            style: themeModel.theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
                           ),
                         ),
-                        _MyProfileCard(
-                          title: "Privacy",
-                          onPressed: () => Navigator.of(
-                            context,
-                            rootNavigator: true,
-                          ).pushNamed(OrdersScreen.routeName),
-                        ),
-                        _MyProfileCard(
-                          title: "Legal",
-                          onPressed: () {},
-                        ), // terms
-                        _MyProfileCard(title: "Wallet Terms", onPressed: () {}),
+                        _MyProfileCard(title: "Security", onPressed: () {}),
+                        _MyProfileCard(title: "Help & Support", onPressed: () {}),
+                        _MyProfileCard(title: "Legal", onPressed: () {}),
                       ],
                     ),
                   ),
@@ -117,6 +81,7 @@ class MyProfileScreen extends StatelessWidget {
               ),
             ),
           ),
+      
         ],
       ),
     );
@@ -140,11 +105,7 @@ class _AppBar extends StatelessWidget {
                 width: 50,
                 child: IconButton(
                   onPressed: Navigator.of(context).pop,
-                  icon: Icon(
-                    Icons.arrow_back_ios,
-                    color: themeModel.accentColor,
-                    size: 20,
-                  ),
+                  icon: Icon(Icons.arrow_back_ios, color: themeModel.accentColor, size: 20),
                 ),
               ),
               Expanded(
@@ -152,9 +113,7 @@ class _AppBar extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: 20),
                   child: Text(
                     "My profile",
-                    style: themeModel.theme.textTheme.displayLarge?.copyWith(
-                      color: themeModel.accentColor,
-                    ),
+                    style: themeModel.theme.textTheme.displayLarge?.copyWith(color: themeModel.accentColor),
                     textAlign: TextAlign.center,
                   ),
                 ),
@@ -173,11 +132,7 @@ class _MyProfileCard extends StatelessWidget {
   final String title;
   final void Function() onPressed;
   final Icon? icon;
-  const _MyProfileCard({
-    required this.title,
-    required this.onPressed,
-    this.icon,
-  });
+  const _MyProfileCard({required this.title, required this.onPressed, this.icon});
 
   @override
   Widget build(BuildContext context) {
@@ -188,10 +143,7 @@ class _MyProfileCard extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
         margin: const EdgeInsets.only(bottom: 20),
-        decoration: BoxDecoration(
-          color: themeModel.backgroundColor,
-          borderRadius: BorderRadius.circular(20),
-        ),
+        decoration: BoxDecoration(color: themeModel.backgroundColor, borderRadius: BorderRadius.circular(20)),
         child: Row(
           children: [
             Expanded(

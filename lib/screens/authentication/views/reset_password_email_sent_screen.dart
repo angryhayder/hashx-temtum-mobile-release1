@@ -36,9 +36,7 @@ class ResetPasswordEmailSentScreen extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(vertical: 20),
                     child: Text(
                       "Check Your Email",
-                      style: themeModel.theme.textTheme.displayLarge?.copyWith(
-                        color: themeModel.accentColor,
-                      ),
+                      style: themeModel.theme.textTheme.displayLarge?.copyWith(color: themeModel.accentColor),
                       textAlign: TextAlign.center,
                     ),
                   ),
@@ -50,9 +48,7 @@ class ResetPasswordEmailSentScreen extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 40),
               child: Text(
                 "Follow a password recovery instructions we have just sent to your email address ",
-                style: themeModel.theme.textTheme.bodyMedium?.copyWith(
-                  color: const Color(0xFF485068),
-                ),
+                style: themeModel.theme.textTheme.bodyMedium?.copyWith(color: const Color(0xFF485068)),
                 textAlign: TextAlign.center,
               ),
             ),

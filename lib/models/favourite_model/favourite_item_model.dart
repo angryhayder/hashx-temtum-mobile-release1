@@ -1,3 +1,5 @@
+
+
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../restaurant_service_model/service_variant_model.dart';

@@ -22,10 +22,10 @@ class ServiceItemCard extends StatelessWidget {
     final isShop = context.read<ExploreProvider>().selectedServiceIndex == 0;
     return Bounce(
       onPressed: () {
-        Navigator.of(context, rootNavigator: true).pushNamed(
-          ProductDetailsScreen.routeName,
-          arguments: {'product': item},
-        );
+          Navigator.of(context,rootNavigator: true).pushNamed(ProductDetailsScreen.routeName,
+              arguments: {
+                'product': item,
+              });
       },
       child: Container(
         width: double.infinity,
@@ -53,8 +53,7 @@ class ServiceItemCard extends StatelessWidget {
                       width: double.infinity,
                       fit: BoxFit.cover,
                       placeholder: (context, url) => const Center(
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      ),
+                          child: CircularProgressIndicator(strokeWidth: 2)),
                       errorWidget: (context, url, error) =>
                           const Icon(Icons.error),
                     ),
@@ -67,23 +66,21 @@ class ServiceItemCard extends StatelessWidget {
                     onPressed: () {},
                     child: CircleAvatar(
                       radius: 17,
-                      backgroundColor: themeModel.secondBackgroundColor
-                          .withOpacity(.4),
+                      backgroundColor:
+                          themeModel.secondBackgroundColor.withOpacity(.4),
                       child: const Icon(
                         false ? Icons.favorite : Icons.favorite_border,
                         color: false ? Colors.red : Colors.black,
                       ),
                     ),
                   ),
-                ),
+                )
               ],
             ),
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 8.0,
-                  vertical: 8,
-                ),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 8.0, vertical: 8),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -96,36 +93,20 @@ class ServiceItemCard extends StatelessWidget {
                     const Spacer(),
                     Row(
                       children: [
-                        Text(
-                          item.category,
-                          style: themeModel.theme.textTheme.bodySmall!.copyWith(
-                            fontSize: 14,
-                          ),
-                        ),
+                        Text(item.category,
+                            style: themeModel.theme.textTheme.bodySmall!.copyWith(fontSize:14 )),
                         if (!isShop) ...[
                           Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 5),
-                            child: Text(
-                              '|',
-                              style: themeModel.theme.textTheme.bodySmall!
-                                  .copyWith(fontSize: 12),
-                            ),
+                            child: Text('|',style:themeModel.theme.textTheme.bodySmall!.copyWith(fontSize:12 ) ,),
                           ),
-                          const Icon(
-                            Icons.watch_later_outlined,
-                            size: 16,
-                            color: Colors.black,
-                          ),
-                          const SizedBox(width: 3),
-                          Text(
-                            (item.prepTime as String).toTotalMinutes(),
-                            style: themeModel.theme.textTheme.bodySmall!
-                                .copyWith(fontSize: 14),
-                          ),
-                        ],
+                          const Icon(Icons.watch_later_outlined,size: 16,color: Colors.black,),
+                          const SizedBox(width: 3,),
+                          Text((item.prepTime as String).toTotalMinutes(),style: themeModel.theme.textTheme.bodySmall!.copyWith(fontSize:14 ))
+                        ]
                       ],
                     ),
-                    const Spacer(flex: 10),
+                    const Spacer(flex: 10,),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: _buildRowChildren(
@@ -145,10 +126,7 @@ class ServiceItemCard extends StatelessWidget {
   }
 
   List<Widget> _buildRowChildren(
-    bool isShop,
-    ThemeModel themeModel,
-    ConfigNotifier configNotifier,
-  ) {
+      bool isShop, ThemeModel themeModel, ConfigNotifier configNotifier) {
     final price = Expanded(
       child: Text.rich(
         TextSpan(
@@ -163,8 +141,7 @@ class ServiceItemCard extends StatelessWidget {
                 ),
               ),
             TextSpan(
-              text:
-                  '${formatter.format(item.pricing - calculateDiscount(item.has_discount, item.discount_type, item.pricing, item.discount_amount))} ${configNotifier.config!.symbol}',
+              text: '${formatter.format(item.pricing - calculateDiscount(item.has_discount, item.discount_type, item.pricing, item.discount_amount))} ${configNotifier.config!.symbol}',
               style: themeModel.theme.textTheme.displaySmall!.copyWith(
                 fontSize: 14,
                 fontWeight: FontWeight.w700, // bolder for price
@@ -177,12 +154,15 @@ class ServiceItemCard extends StatelessWidget {
     );
     final row = Row(
       children: [
-        const Icon(Icons.star_border_rounded, size: 20, color: Colors.black87),
+        const Icon(
+          Icons.star_border_rounded,
+          size: 20,
+          color: Colors.black87,
+        ),
         Text(
           '3.1',
-          style: themeModel.theme.textTheme.displaySmall!.copyWith(
-            fontSize: 14,
-          ),
+          style:
+              themeModel.theme.textTheme.displaySmall!.copyWith(fontSize: 14),
         ),
       ],
     );

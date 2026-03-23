@@ -12,8 +12,7 @@ part of 'config.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-providers');
 
 Config _$ConfigFromJson(Map<String, dynamic> json) {
   return _Config.fromJson(json);
@@ -42,14 +41,13 @@ abstract class $ConfigCopyWith<$Res> {
   factory $ConfigCopyWith(Config value, $Res Function(Config) then) =
       _$ConfigCopyWithImpl<$Res, Config>;
   @useResult
-  $Res call({
-    @JsonKey(name: "total_supply") int totalSupply,
-    String symbol,
-    @JsonKey(name: "token_name") String tokenName,
-    int decimals,
-    @JsonKey(name: "is_paused") bool isPaused,
-    @JsonKey(name: "conversion_rate") num conversionRate,
-  });
+  $Res call(
+      {@JsonKey(name: "total_supply") int totalSupply,
+      String symbol,
+      @JsonKey(name: "token_name") String tokenName,
+      int decimals,
+      @JsonKey(name: "is_paused") bool isPaused,
+      @JsonKey(name: "conversion_rate") num conversionRate});
 }
 
 /// @nodoc
@@ -72,54 +70,49 @@ class _$ConfigCopyWithImpl<$Res, $Val extends Config>
     Object? isPaused = null,
     Object? conversionRate = null,
   }) {
-    return _then(
-      _value.copyWith(
-            totalSupply: null == totalSupply
-                ? _value.totalSupply
-                : totalSupply // ignore: cast_nullable_to_non_nullable
-                      as int,
-            symbol: null == symbol
-                ? _value.symbol
-                : symbol // ignore: cast_nullable_to_non_nullable
-                      as String,
-            tokenName: null == tokenName
-                ? _value.tokenName
-                : tokenName // ignore: cast_nullable_to_non_nullable
-                      as String,
-            decimals: null == decimals
-                ? _value.decimals
-                : decimals // ignore: cast_nullable_to_non_nullable
-                      as int,
-            isPaused: null == isPaused
-                ? _value.isPaused
-                : isPaused // ignore: cast_nullable_to_non_nullable
-                      as bool,
-            conversionRate: null == conversionRate
-                ? _value.conversionRate
-                : conversionRate // ignore: cast_nullable_to_non_nullable
-                      as num,
-          )
-          as $Val,
-    );
+    return _then(_value.copyWith(
+      totalSupply: null == totalSupply
+          ? _value.totalSupply
+          : totalSupply // ignore: cast_nullable_to_non_nullable
+              as int,
+      symbol: null == symbol
+          ? _value.symbol
+          : symbol // ignore: cast_nullable_to_non_nullable
+              as String,
+      tokenName: null == tokenName
+          ? _value.tokenName
+          : tokenName // ignore: cast_nullable_to_non_nullable
+              as String,
+      decimals: null == decimals
+          ? _value.decimals
+          : decimals // ignore: cast_nullable_to_non_nullable
+              as int,
+      isPaused: null == isPaused
+          ? _value.isPaused
+          : isPaused // ignore: cast_nullable_to_non_nullable
+              as bool,
+      conversionRate: null == conversionRate
+          ? _value.conversionRate
+          : conversionRate // ignore: cast_nullable_to_non_nullable
+              as num,
+    ) as $Val);
   }
 }
 
 /// @nodoc
 abstract class _$$ConfigImplCopyWith<$Res> implements $ConfigCopyWith<$Res> {
   factory _$$ConfigImplCopyWith(
-    _$ConfigImpl value,
-    $Res Function(_$ConfigImpl) then,
-  ) = __$$ConfigImplCopyWithImpl<$Res>;
+          _$ConfigImpl value, $Res Function(_$ConfigImpl) then) =
+      __$$ConfigImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({
-    @JsonKey(name: "total_supply") int totalSupply,
-    String symbol,
-    @JsonKey(name: "token_name") String tokenName,
-    int decimals,
-    @JsonKey(name: "is_paused") bool isPaused,
-    @JsonKey(name: "conversion_rate") num conversionRate,
-  });
+  $Res call(
+      {@JsonKey(name: "total_supply") int totalSupply,
+      String symbol,
+      @JsonKey(name: "token_name") String tokenName,
+      int decimals,
+      @JsonKey(name: "is_paused") bool isPaused,
+      @JsonKey(name: "conversion_rate") num conversionRate});
 }
 
 /// @nodoc
@@ -127,9 +120,8 @@ class __$$ConfigImplCopyWithImpl<$Res>
     extends _$ConfigCopyWithImpl<$Res, _$ConfigImpl>
     implements _$$ConfigImplCopyWith<$Res> {
   __$$ConfigImplCopyWithImpl(
-    _$ConfigImpl _value,
-    $Res Function(_$ConfigImpl) _then,
-  ) : super(_value, _then);
+      _$ConfigImpl _value, $Res Function(_$ConfigImpl) _then)
+      : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
@@ -141,48 +133,45 @@ class __$$ConfigImplCopyWithImpl<$Res>
     Object? isPaused = null,
     Object? conversionRate = null,
   }) {
-    return _then(
-      _$ConfigImpl(
-        totalSupply: null == totalSupply
-            ? _value.totalSupply
-            : totalSupply // ignore: cast_nullable_to_non_nullable
-                  as int,
-        symbol: null == symbol
-            ? _value.symbol
-            : symbol // ignore: cast_nullable_to_non_nullable
-                  as String,
-        tokenName: null == tokenName
-            ? _value.tokenName
-            : tokenName // ignore: cast_nullable_to_non_nullable
-                  as String,
-        decimals: null == decimals
-            ? _value.decimals
-            : decimals // ignore: cast_nullable_to_non_nullable
-                  as int,
-        isPaused: null == isPaused
-            ? _value.isPaused
-            : isPaused // ignore: cast_nullable_to_non_nullable
-                  as bool,
-        conversionRate: null == conversionRate
-            ? _value.conversionRate
-            : conversionRate // ignore: cast_nullable_to_non_nullable
-                  as num,
-      ),
-    );
+    return _then(_$ConfigImpl(
+      totalSupply: null == totalSupply
+          ? _value.totalSupply
+          : totalSupply // ignore: cast_nullable_to_non_nullable
+              as int,
+      symbol: null == symbol
+          ? _value.symbol
+          : symbol // ignore: cast_nullable_to_non_nullable
+              as String,
+      tokenName: null == tokenName
+          ? _value.tokenName
+          : tokenName // ignore: cast_nullable_to_non_nullable
+              as String,
+      decimals: null == decimals
+          ? _value.decimals
+          : decimals // ignore: cast_nullable_to_non_nullable
+              as int,
+      isPaused: null == isPaused
+          ? _value.isPaused
+          : isPaused // ignore: cast_nullable_to_non_nullable
+              as bool,
+      conversionRate: null == conversionRate
+          ? _value.conversionRate
+          : conversionRate // ignore: cast_nullable_to_non_nullable
+              as num,
+    ));
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$ConfigImpl implements _Config {
-  const _$ConfigImpl({
-    @JsonKey(name: "total_supply") required this.totalSupply,
-    required this.symbol,
-    @JsonKey(name: "token_name") required this.tokenName,
-    required this.decimals,
-    @JsonKey(name: "is_paused") this.isPaused = false,
-    @JsonKey(name: "conversion_rate") required this.conversionRate,
-  });
+  const _$ConfigImpl(
+      {@JsonKey(name: "total_supply") required this.totalSupply,
+      required this.symbol,
+      @JsonKey(name: "token_name") required this.tokenName,
+      required this.decimals,
+      @JsonKey(name: "is_paused") this.isPaused = false,
+      @JsonKey(name: "conversion_rate") required this.conversionRate});
 
   factory _$ConfigImpl.fromJson(Map<String, dynamic> json) =>
       _$$ConfigImplFromJson(json);
@@ -229,15 +218,8 @@ class _$ConfigImpl implements _Config {
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    totalSupply,
-    symbol,
-    tokenName,
-    decimals,
-    isPaused,
-    conversionRate,
-  );
+  int get hashCode => Object.hash(runtimeType, totalSupply, symbol, tokenName,
+      decimals, isPaused, conversionRate);
 
   @JsonKey(ignore: true)
   @override
@@ -247,19 +229,21 @@ class _$ConfigImpl implements _Config {
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$ConfigImplToJson(this);
+    return _$$ConfigImplToJson(
+      this,
+    );
   }
 }
 
 abstract class _Config implements Config {
-  const factory _Config({
-    @JsonKey(name: "total_supply") required final int totalSupply,
-    required final String symbol,
-    @JsonKey(name: "token_name") required final String tokenName,
-    required final int decimals,
-    @JsonKey(name: "is_paused") final bool isPaused,
-    @JsonKey(name: "conversion_rate") required final num conversionRate,
-  }) = _$ConfigImpl;
+  const factory _Config(
+      {@JsonKey(name: "total_supply") required final int totalSupply,
+      required final String symbol,
+      @JsonKey(name: "token_name") required final String tokenName,
+      required final int decimals,
+      @JsonKey(name: "is_paused") final bool isPaused,
+      @JsonKey(name: "conversion_rate")
+      required final num conversionRate}) = _$ConfigImpl;
 
   factory _Config.fromJson(Map<String, dynamic> json) = _$ConfigImpl.fromJson;
 

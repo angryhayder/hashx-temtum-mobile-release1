@@ -12,12 +12,10 @@ part of 'restaurant_service_model.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-providers');
 
 RestaurantServiceModel _$RestaurantServiceModelFromJson(
-  Map<String, dynamic> json,
-) {
+    Map<String, dynamic> json) {
   return _RestaurantServiceModel.fromJson(json);
 }
 
@@ -62,47 +60,43 @@ mixin _$RestaurantServiceModel {
 
 /// @nodoc
 abstract class $RestaurantServiceModelCopyWith<$Res> {
-  factory $RestaurantServiceModelCopyWith(
-    RestaurantServiceModel value,
-    $Res Function(RestaurantServiceModel) then,
-  ) = _$RestaurantServiceModelCopyWithImpl<$Res, RestaurantServiceModel>;
+  factory $RestaurantServiceModelCopyWith(RestaurantServiceModel value,
+          $Res Function(RestaurantServiceModel) then) =
+      _$RestaurantServiceModelCopyWithImpl<$Res, RestaurantServiceModel>;
   @useResult
-  $Res call({
-    int id,
-    int merchant_id,
-    String product_type,
-    String product_code,
-    String public_name,
-    String short_description,
-    String full_description,
-    String status,
-    String hero_image,
-    String? category,
-    String? alt_text,
-    List<String> gallery,
-    List<String> ingredient_list,
-    List<String> dietary_tags,
-    String side_origin,
-    String serving_size,
-    String? garnish,
-    double base_price,
-    List<ServiceVariantModel> price_variants,
-    String prep_time,
-    List<ServiceVariantModel> suggested_addons,
-    List<ServiceVariantModel> beverage_pairings,
-    String allergy_disclaimer,
-    String special_order_rules,
-    String cancellation_window,
-    bool is_favorite,
-    double rating,
-  });
+  $Res call(
+      {int id,
+      int merchant_id,
+      String product_type,
+      String product_code,
+      String public_name,
+      String short_description,
+      String full_description,
+      String status,
+      String hero_image,
+      String? category,
+      String? alt_text,
+      List<String> gallery,
+      List<String> ingredient_list,
+      List<String> dietary_tags,
+      String side_origin,
+      String serving_size,
+      String? garnish,
+      double base_price,
+      List<ServiceVariantModel> price_variants,
+      String prep_time,
+      List<ServiceVariantModel> suggested_addons,
+      List<ServiceVariantModel> beverage_pairings,
+      String allergy_disclaimer,
+      String special_order_rules,
+      String cancellation_window,
+      bool is_favorite,
+      double rating});
 }
 
 /// @nodoc
-class _$RestaurantServiceModelCopyWithImpl<
-  $Res,
-  $Val extends RestaurantServiceModel
->
+class _$RestaurantServiceModelCopyWithImpl<$Res,
+        $Val extends RestaurantServiceModel>
     implements $RestaurantServiceModelCopyWith<$Res> {
   _$RestaurantServiceModelCopyWithImpl(this._value, this._then);
 
@@ -142,119 +136,116 @@ class _$RestaurantServiceModelCopyWithImpl<
     Object? is_favorite = null,
     Object? rating = null,
   }) {
-    return _then(
-      _value.copyWith(
-            id: null == id
-                ? _value.id
-                : id // ignore: cast_nullable_to_non_nullable
-                      as int,
-            merchant_id: null == merchant_id
-                ? _value.merchant_id
-                : merchant_id // ignore: cast_nullable_to_non_nullable
-                      as int,
-            product_type: null == product_type
-                ? _value.product_type
-                : product_type // ignore: cast_nullable_to_non_nullable
-                      as String,
-            product_code: null == product_code
-                ? _value.product_code
-                : product_code // ignore: cast_nullable_to_non_nullable
-                      as String,
-            public_name: null == public_name
-                ? _value.public_name
-                : public_name // ignore: cast_nullable_to_non_nullable
-                      as String,
-            short_description: null == short_description
-                ? _value.short_description
-                : short_description // ignore: cast_nullable_to_non_nullable
-                      as String,
-            full_description: null == full_description
-                ? _value.full_description
-                : full_description // ignore: cast_nullable_to_non_nullable
-                      as String,
-            status: null == status
-                ? _value.status
-                : status // ignore: cast_nullable_to_non_nullable
-                      as String,
-            hero_image: null == hero_image
-                ? _value.hero_image
-                : hero_image // ignore: cast_nullable_to_non_nullable
-                      as String,
-            category: freezed == category
-                ? _value.category
-                : category // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            alt_text: freezed == alt_text
-                ? _value.alt_text
-                : alt_text // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            gallery: null == gallery
-                ? _value.gallery
-                : gallery // ignore: cast_nullable_to_non_nullable
-                      as List<String>,
-            ingredient_list: null == ingredient_list
-                ? _value.ingredient_list
-                : ingredient_list // ignore: cast_nullable_to_non_nullable
-                      as List<String>,
-            dietary_tags: null == dietary_tags
-                ? _value.dietary_tags
-                : dietary_tags // ignore: cast_nullable_to_non_nullable
-                      as List<String>,
-            side_origin: null == side_origin
-                ? _value.side_origin
-                : side_origin // ignore: cast_nullable_to_non_nullable
-                      as String,
-            serving_size: null == serving_size
-                ? _value.serving_size
-                : serving_size // ignore: cast_nullable_to_non_nullable
-                      as String,
-            garnish: freezed == garnish
-                ? _value.garnish
-                : garnish // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            base_price: null == base_price
-                ? _value.base_price
-                : base_price // ignore: cast_nullable_to_non_nullable
-                      as double,
-            price_variants: null == price_variants
-                ? _value.price_variants
-                : price_variants // ignore: cast_nullable_to_non_nullable
-                      as List<ServiceVariantModel>,
-            prep_time: null == prep_time
-                ? _value.prep_time
-                : prep_time // ignore: cast_nullable_to_non_nullable
-                      as String,
-            suggested_addons: null == suggested_addons
-                ? _value.suggested_addons
-                : suggested_addons // ignore: cast_nullable_to_non_nullable
-                      as List<ServiceVariantModel>,
-            beverage_pairings: null == beverage_pairings
-                ? _value.beverage_pairings
-                : beverage_pairings // ignore: cast_nullable_to_non_nullable
-                      as List<ServiceVariantModel>,
-            allergy_disclaimer: null == allergy_disclaimer
-                ? _value.allergy_disclaimer
-                : allergy_disclaimer // ignore: cast_nullable_to_non_nullable
-                      as String,
-            special_order_rules: null == special_order_rules
-                ? _value.special_order_rules
-                : special_order_rules // ignore: cast_nullable_to_non_nullable
-                      as String,
-            cancellation_window: null == cancellation_window
-                ? _value.cancellation_window
-                : cancellation_window // ignore: cast_nullable_to_non_nullable
-                      as String,
-            is_favorite: null == is_favorite
-                ? _value.is_favorite
-                : is_favorite // ignore: cast_nullable_to_non_nullable
-                      as bool,
-            rating: null == rating
-                ? _value.rating
-                : rating // ignore: cast_nullable_to_non_nullable
-                      as double,
-          )
-          as $Val,
-    );
+    return _then(_value.copyWith(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int,
+      merchant_id: null == merchant_id
+          ? _value.merchant_id
+          : merchant_id // ignore: cast_nullable_to_non_nullable
+              as int,
+      product_type: null == product_type
+          ? _value.product_type
+          : product_type // ignore: cast_nullable_to_non_nullable
+              as String,
+      product_code: null == product_code
+          ? _value.product_code
+          : product_code // ignore: cast_nullable_to_non_nullable
+              as String,
+      public_name: null == public_name
+          ? _value.public_name
+          : public_name // ignore: cast_nullable_to_non_nullable
+              as String,
+      short_description: null == short_description
+          ? _value.short_description
+          : short_description // ignore: cast_nullable_to_non_nullable
+              as String,
+      full_description: null == full_description
+          ? _value.full_description
+          : full_description // ignore: cast_nullable_to_non_nullable
+              as String,
+      status: null == status
+          ? _value.status
+          : status // ignore: cast_nullable_to_non_nullable
+              as String,
+      hero_image: null == hero_image
+          ? _value.hero_image
+          : hero_image // ignore: cast_nullable_to_non_nullable
+              as String,
+      category: freezed == category
+          ? _value.category
+          : category // ignore: cast_nullable_to_non_nullable
+              as String?,
+      alt_text: freezed == alt_text
+          ? _value.alt_text
+          : alt_text // ignore: cast_nullable_to_non_nullable
+              as String?,
+      gallery: null == gallery
+          ? _value.gallery
+          : gallery // ignore: cast_nullable_to_non_nullable
+              as List<String>,
+      ingredient_list: null == ingredient_list
+          ? _value.ingredient_list
+          : ingredient_list // ignore: cast_nullable_to_non_nullable
+              as List<String>,
+      dietary_tags: null == dietary_tags
+          ? _value.dietary_tags
+          : dietary_tags // ignore: cast_nullable_to_non_nullable
+              as List<String>,
+      side_origin: null == side_origin
+          ? _value.side_origin
+          : side_origin // ignore: cast_nullable_to_non_nullable
+              as String,
+      serving_size: null == serving_size
+          ? _value.serving_size
+          : serving_size // ignore: cast_nullable_to_non_nullable
+              as String,
+      garnish: freezed == garnish
+          ? _value.garnish
+          : garnish // ignore: cast_nullable_to_non_nullable
+              as String?,
+      base_price: null == base_price
+          ? _value.base_price
+          : base_price // ignore: cast_nullable_to_non_nullable
+              as double,
+      price_variants: null == price_variants
+          ? _value.price_variants
+          : price_variants // ignore: cast_nullable_to_non_nullable
+              as List<ServiceVariantModel>,
+      prep_time: null == prep_time
+          ? _value.prep_time
+          : prep_time // ignore: cast_nullable_to_non_nullable
+              as String,
+      suggested_addons: null == suggested_addons
+          ? _value.suggested_addons
+          : suggested_addons // ignore: cast_nullable_to_non_nullable
+              as List<ServiceVariantModel>,
+      beverage_pairings: null == beverage_pairings
+          ? _value.beverage_pairings
+          : beverage_pairings // ignore: cast_nullable_to_non_nullable
+              as List<ServiceVariantModel>,
+      allergy_disclaimer: null == allergy_disclaimer
+          ? _value.allergy_disclaimer
+          : allergy_disclaimer // ignore: cast_nullable_to_non_nullable
+              as String,
+      special_order_rules: null == special_order_rules
+          ? _value.special_order_rules
+          : special_order_rules // ignore: cast_nullable_to_non_nullable
+              as String,
+      cancellation_window: null == cancellation_window
+          ? _value.cancellation_window
+          : cancellation_window // ignore: cast_nullable_to_non_nullable
+              as String,
+      is_favorite: null == is_favorite
+          ? _value.is_favorite
+          : is_favorite // ignore: cast_nullable_to_non_nullable
+              as bool,
+      rating: null == rating
+          ? _value.rating
+          : rating // ignore: cast_nullable_to_non_nullable
+              as double,
+    ) as $Val);
   }
 }
 
@@ -262,51 +253,50 @@ class _$RestaurantServiceModelCopyWithImpl<
 abstract class _$$RestaurantServiceModelImplCopyWith<$Res>
     implements $RestaurantServiceModelCopyWith<$Res> {
   factory _$$RestaurantServiceModelImplCopyWith(
-    _$RestaurantServiceModelImpl value,
-    $Res Function(_$RestaurantServiceModelImpl) then,
-  ) = __$$RestaurantServiceModelImplCopyWithImpl<$Res>;
+          _$RestaurantServiceModelImpl value,
+          $Res Function(_$RestaurantServiceModelImpl) then) =
+      __$$RestaurantServiceModelImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({
-    int id,
-    int merchant_id,
-    String product_type,
-    String product_code,
-    String public_name,
-    String short_description,
-    String full_description,
-    String status,
-    String hero_image,
-    String? category,
-    String? alt_text,
-    List<String> gallery,
-    List<String> ingredient_list,
-    List<String> dietary_tags,
-    String side_origin,
-    String serving_size,
-    String? garnish,
-    double base_price,
-    List<ServiceVariantModel> price_variants,
-    String prep_time,
-    List<ServiceVariantModel> suggested_addons,
-    List<ServiceVariantModel> beverage_pairings,
-    String allergy_disclaimer,
-    String special_order_rules,
-    String cancellation_window,
-    bool is_favorite,
-    double rating,
-  });
+  $Res call(
+      {int id,
+      int merchant_id,
+      String product_type,
+      String product_code,
+      String public_name,
+      String short_description,
+      String full_description,
+      String status,
+      String hero_image,
+      String? category,
+      String? alt_text,
+      List<String> gallery,
+      List<String> ingredient_list,
+      List<String> dietary_tags,
+      String side_origin,
+      String serving_size,
+      String? garnish,
+      double base_price,
+      List<ServiceVariantModel> price_variants,
+      String prep_time,
+      List<ServiceVariantModel> suggested_addons,
+      List<ServiceVariantModel> beverage_pairings,
+      String allergy_disclaimer,
+      String special_order_rules,
+      String cancellation_window,
+      bool is_favorite,
+      double rating});
 }
 
 /// @nodoc
 class __$$RestaurantServiceModelImplCopyWithImpl<$Res>
-    extends
-        _$RestaurantServiceModelCopyWithImpl<$Res, _$RestaurantServiceModelImpl>
+    extends _$RestaurantServiceModelCopyWithImpl<$Res,
+        _$RestaurantServiceModelImpl>
     implements _$$RestaurantServiceModelImplCopyWith<$Res> {
   __$$RestaurantServiceModelImplCopyWithImpl(
-    _$RestaurantServiceModelImpl _value,
-    $Res Function(_$RestaurantServiceModelImpl) _then,
-  ) : super(_value, _then);
+      _$RestaurantServiceModelImpl _value,
+      $Res Function(_$RestaurantServiceModelImpl) _then)
+      : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
@@ -339,158 +329,156 @@ class __$$RestaurantServiceModelImplCopyWithImpl<$Res>
     Object? is_favorite = null,
     Object? rating = null,
   }) {
-    return _then(
-      _$RestaurantServiceModelImpl(
-        id: null == id
-            ? _value.id
-            : id // ignore: cast_nullable_to_non_nullable
-                  as int,
-        merchant_id: null == merchant_id
-            ? _value.merchant_id
-            : merchant_id // ignore: cast_nullable_to_non_nullable
-                  as int,
-        product_type: null == product_type
-            ? _value.product_type
-            : product_type // ignore: cast_nullable_to_non_nullable
-                  as String,
-        product_code: null == product_code
-            ? _value.product_code
-            : product_code // ignore: cast_nullable_to_non_nullable
-                  as String,
-        public_name: null == public_name
-            ? _value.public_name
-            : public_name // ignore: cast_nullable_to_non_nullable
-                  as String,
-        short_description: null == short_description
-            ? _value.short_description
-            : short_description // ignore: cast_nullable_to_non_nullable
-                  as String,
-        full_description: null == full_description
-            ? _value.full_description
-            : full_description // ignore: cast_nullable_to_non_nullable
-                  as String,
-        status: null == status
-            ? _value.status
-            : status // ignore: cast_nullable_to_non_nullable
-                  as String,
-        hero_image: null == hero_image
-            ? _value.hero_image
-            : hero_image // ignore: cast_nullable_to_non_nullable
-                  as String,
-        category: freezed == category
-            ? _value.category
-            : category // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        alt_text: freezed == alt_text
-            ? _value.alt_text
-            : alt_text // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        gallery: null == gallery
-            ? _value._gallery
-            : gallery // ignore: cast_nullable_to_non_nullable
-                  as List<String>,
-        ingredient_list: null == ingredient_list
-            ? _value._ingredient_list
-            : ingredient_list // ignore: cast_nullable_to_non_nullable
-                  as List<String>,
-        dietary_tags: null == dietary_tags
-            ? _value._dietary_tags
-            : dietary_tags // ignore: cast_nullable_to_non_nullable
-                  as List<String>,
-        side_origin: null == side_origin
-            ? _value.side_origin
-            : side_origin // ignore: cast_nullable_to_non_nullable
-                  as String,
-        serving_size: null == serving_size
-            ? _value.serving_size
-            : serving_size // ignore: cast_nullable_to_non_nullable
-                  as String,
-        garnish: freezed == garnish
-            ? _value.garnish
-            : garnish // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        base_price: null == base_price
-            ? _value.base_price
-            : base_price // ignore: cast_nullable_to_non_nullable
-                  as double,
-        price_variants: null == price_variants
-            ? _value._price_variants
-            : price_variants // ignore: cast_nullable_to_non_nullable
-                  as List<ServiceVariantModel>,
-        prep_time: null == prep_time
-            ? _value.prep_time
-            : prep_time // ignore: cast_nullable_to_non_nullable
-                  as String,
-        suggested_addons: null == suggested_addons
-            ? _value._suggested_addons
-            : suggested_addons // ignore: cast_nullable_to_non_nullable
-                  as List<ServiceVariantModel>,
-        beverage_pairings: null == beverage_pairings
-            ? _value._beverage_pairings
-            : beverage_pairings // ignore: cast_nullable_to_non_nullable
-                  as List<ServiceVariantModel>,
-        allergy_disclaimer: null == allergy_disclaimer
-            ? _value.allergy_disclaimer
-            : allergy_disclaimer // ignore: cast_nullable_to_non_nullable
-                  as String,
-        special_order_rules: null == special_order_rules
-            ? _value.special_order_rules
-            : special_order_rules // ignore: cast_nullable_to_non_nullable
-                  as String,
-        cancellation_window: null == cancellation_window
-            ? _value.cancellation_window
-            : cancellation_window // ignore: cast_nullable_to_non_nullable
-                  as String,
-        is_favorite: null == is_favorite
-            ? _value.is_favorite
-            : is_favorite // ignore: cast_nullable_to_non_nullable
-                  as bool,
-        rating: null == rating
-            ? _value.rating
-            : rating // ignore: cast_nullable_to_non_nullable
-                  as double,
-      ),
-    );
+    return _then(_$RestaurantServiceModelImpl(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int,
+      merchant_id: null == merchant_id
+          ? _value.merchant_id
+          : merchant_id // ignore: cast_nullable_to_non_nullable
+              as int,
+      product_type: null == product_type
+          ? _value.product_type
+          : product_type // ignore: cast_nullable_to_non_nullable
+              as String,
+      product_code: null == product_code
+          ? _value.product_code
+          : product_code // ignore: cast_nullable_to_non_nullable
+              as String,
+      public_name: null == public_name
+          ? _value.public_name
+          : public_name // ignore: cast_nullable_to_non_nullable
+              as String,
+      short_description: null == short_description
+          ? _value.short_description
+          : short_description // ignore: cast_nullable_to_non_nullable
+              as String,
+      full_description: null == full_description
+          ? _value.full_description
+          : full_description // ignore: cast_nullable_to_non_nullable
+              as String,
+      status: null == status
+          ? _value.status
+          : status // ignore: cast_nullable_to_non_nullable
+              as String,
+      hero_image: null == hero_image
+          ? _value.hero_image
+          : hero_image // ignore: cast_nullable_to_non_nullable
+              as String,
+      category: freezed == category
+          ? _value.category
+          : category // ignore: cast_nullable_to_non_nullable
+              as String?,
+      alt_text: freezed == alt_text
+          ? _value.alt_text
+          : alt_text // ignore: cast_nullable_to_non_nullable
+              as String?,
+      gallery: null == gallery
+          ? _value._gallery
+          : gallery // ignore: cast_nullable_to_non_nullable
+              as List<String>,
+      ingredient_list: null == ingredient_list
+          ? _value._ingredient_list
+          : ingredient_list // ignore: cast_nullable_to_non_nullable
+              as List<String>,
+      dietary_tags: null == dietary_tags
+          ? _value._dietary_tags
+          : dietary_tags // ignore: cast_nullable_to_non_nullable
+              as List<String>,
+      side_origin: null == side_origin
+          ? _value.side_origin
+          : side_origin // ignore: cast_nullable_to_non_nullable
+              as String,
+      serving_size: null == serving_size
+          ? _value.serving_size
+          : serving_size // ignore: cast_nullable_to_non_nullable
+              as String,
+      garnish: freezed == garnish
+          ? _value.garnish
+          : garnish // ignore: cast_nullable_to_non_nullable
+              as String?,
+      base_price: null == base_price
+          ? _value.base_price
+          : base_price // ignore: cast_nullable_to_non_nullable
+              as double,
+      price_variants: null == price_variants
+          ? _value._price_variants
+          : price_variants // ignore: cast_nullable_to_non_nullable
+              as List<ServiceVariantModel>,
+      prep_time: null == prep_time
+          ? _value.prep_time
+          : prep_time // ignore: cast_nullable_to_non_nullable
+              as String,
+      suggested_addons: null == suggested_addons
+          ? _value._suggested_addons
+          : suggested_addons // ignore: cast_nullable_to_non_nullable
+              as List<ServiceVariantModel>,
+      beverage_pairings: null == beverage_pairings
+          ? _value._beverage_pairings
+          : beverage_pairings // ignore: cast_nullable_to_non_nullable
+              as List<ServiceVariantModel>,
+      allergy_disclaimer: null == allergy_disclaimer
+          ? _value.allergy_disclaimer
+          : allergy_disclaimer // ignore: cast_nullable_to_non_nullable
+              as String,
+      special_order_rules: null == special_order_rules
+          ? _value.special_order_rules
+          : special_order_rules // ignore: cast_nullable_to_non_nullable
+              as String,
+      cancellation_window: null == cancellation_window
+          ? _value.cancellation_window
+          : cancellation_window // ignore: cast_nullable_to_non_nullable
+              as String,
+      is_favorite: null == is_favorite
+          ? _value.is_favorite
+          : is_favorite // ignore: cast_nullable_to_non_nullable
+              as bool,
+      rating: null == rating
+          ? _value.rating
+          : rating // ignore: cast_nullable_to_non_nullable
+              as double,
+    ));
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$RestaurantServiceModelImpl implements _RestaurantServiceModel {
-  _$RestaurantServiceModelImpl({
-    required this.id,
-    required this.merchant_id,
-    this.product_type = "",
-    this.product_code = "",
-    this.public_name = "",
-    this.short_description = "",
-    this.full_description = "",
-    this.status = "",
-    this.hero_image = "",
-    this.category,
-    this.alt_text,
-    final List<String> gallery = const [],
-    final List<String> ingredient_list = const [],
-    final List<String> dietary_tags = const [],
-    this.side_origin = "",
-    this.serving_size = "",
-    this.garnish,
-    this.base_price = 0.0,
-    final List<ServiceVariantModel> price_variants = const [],
-    this.prep_time = "",
-    final List<ServiceVariantModel> suggested_addons = const [],
-    final List<ServiceVariantModel> beverage_pairings = const [],
-    this.allergy_disclaimer = "",
-    this.special_order_rules = "",
-    this.cancellation_window = "",
-    required this.is_favorite,
-    this.rating = 0.0,
-  }) : _gallery = gallery,
-       _ingredient_list = ingredient_list,
-       _dietary_tags = dietary_tags,
-       _price_variants = price_variants,
-       _suggested_addons = suggested_addons,
-       _beverage_pairings = beverage_pairings;
+  _$RestaurantServiceModelImpl(
+      {required this.id,
+      required this.merchant_id,
+      this.product_type = "",
+      this.product_code = "",
+      this.public_name = "",
+      this.short_description = "",
+      this.full_description = "",
+      this.status = "",
+      this.hero_image = "",
+      this.category,
+      this.alt_text,
+      final List<String> gallery = const [],
+      final List<String> ingredient_list = const [],
+      final List<String> dietary_tags = const [],
+      this.side_origin = "",
+      this.serving_size = "",
+      this.garnish,
+      this.base_price = 0.0,
+      final List<ServiceVariantModel> price_variants = const [],
+      this.prep_time = "",
+      final List<ServiceVariantModel> suggested_addons = const [],
+      final List<ServiceVariantModel> beverage_pairings = const [],
+      this.allergy_disclaimer = "",
+      this.special_order_rules = "",
+      this.cancellation_window = "",
+      required this.is_favorite,
+      this.rating = 0.0})
+      : _gallery = gallery,
+        _ingredient_list = ingredient_list,
+        _dietary_tags = dietary_tags,
+        _price_variants = price_variants,
+        _suggested_addons = suggested_addons,
+        _beverage_pairings = beverage_pairings;
 
   factory _$RestaurantServiceModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$RestaurantServiceModelImplFromJson(json);
@@ -640,14 +628,10 @@ class _$RestaurantServiceModelImpl implements _RestaurantServiceModel {
             (identical(other.alt_text, alt_text) ||
                 other.alt_text == alt_text) &&
             const DeepCollectionEquality().equals(other._gallery, _gallery) &&
-            const DeepCollectionEquality().equals(
-              other._ingredient_list,
-              _ingredient_list,
-            ) &&
-            const DeepCollectionEquality().equals(
-              other._dietary_tags,
-              _dietary_tags,
-            ) &&
+            const DeepCollectionEquality()
+                .equals(other._ingredient_list, _ingredient_list) &&
+            const DeepCollectionEquality()
+                .equals(other._dietary_tags, _dietary_tags) &&
             (identical(other.side_origin, side_origin) ||
                 other.side_origin == side_origin) &&
             (identical(other.serving_size, serving_size) ||
@@ -655,20 +639,14 @@ class _$RestaurantServiceModelImpl implements _RestaurantServiceModel {
             (identical(other.garnish, garnish) || other.garnish == garnish) &&
             (identical(other.base_price, base_price) ||
                 other.base_price == base_price) &&
-            const DeepCollectionEquality().equals(
-              other._price_variants,
-              _price_variants,
-            ) &&
+            const DeepCollectionEquality()
+                .equals(other._price_variants, _price_variants) &&
             (identical(other.prep_time, prep_time) ||
                 other.prep_time == prep_time) &&
-            const DeepCollectionEquality().equals(
-              other._suggested_addons,
-              _suggested_addons,
-            ) &&
-            const DeepCollectionEquality().equals(
-              other._beverage_pairings,
-              _beverage_pairings,
-            ) &&
+            const DeepCollectionEquality()
+                .equals(other._suggested_addons, _suggested_addons) &&
+            const DeepCollectionEquality()
+                .equals(other._beverage_pairings, _beverage_pairings) &&
             (identical(other.allergy_disclaimer, allergy_disclaimer) ||
                 other.allergy_disclaimer == allergy_disclaimer) &&
             (identical(other.special_order_rules, special_order_rules) ||
@@ -683,82 +661,80 @@ class _$RestaurantServiceModelImpl implements _RestaurantServiceModel {
   @JsonKey(ignore: true)
   @override
   int get hashCode => Object.hashAll([
-    runtimeType,
-    id,
-    merchant_id,
-    product_type,
-    product_code,
-    public_name,
-    short_description,
-    full_description,
-    status,
-    hero_image,
-    category,
-    alt_text,
-    const DeepCollectionEquality().hash(_gallery),
-    const DeepCollectionEquality().hash(_ingredient_list),
-    const DeepCollectionEquality().hash(_dietary_tags),
-    side_origin,
-    serving_size,
-    garnish,
-    base_price,
-    const DeepCollectionEquality().hash(_price_variants),
-    prep_time,
-    const DeepCollectionEquality().hash(_suggested_addons),
-    const DeepCollectionEquality().hash(_beverage_pairings),
-    allergy_disclaimer,
-    special_order_rules,
-    cancellation_window,
-    is_favorite,
-    rating,
-  ]);
+        runtimeType,
+        id,
+        merchant_id,
+        product_type,
+        product_code,
+        public_name,
+        short_description,
+        full_description,
+        status,
+        hero_image,
+        category,
+        alt_text,
+        const DeepCollectionEquality().hash(_gallery),
+        const DeepCollectionEquality().hash(_ingredient_list),
+        const DeepCollectionEquality().hash(_dietary_tags),
+        side_origin,
+        serving_size,
+        garnish,
+        base_price,
+        const DeepCollectionEquality().hash(_price_variants),
+        prep_time,
+        const DeepCollectionEquality().hash(_suggested_addons),
+        const DeepCollectionEquality().hash(_beverage_pairings),
+        allergy_disclaimer,
+        special_order_rules,
+        cancellation_window,
+        is_favorite,
+        rating
+      ]);
 
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$RestaurantServiceModelImplCopyWith<_$RestaurantServiceModelImpl>
-  get copyWith =>
-      __$$RestaurantServiceModelImplCopyWithImpl<_$RestaurantServiceModelImpl>(
-        this,
-        _$identity,
-      );
+      get copyWith => __$$RestaurantServiceModelImplCopyWithImpl<
+          _$RestaurantServiceModelImpl>(this, _$identity);
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$RestaurantServiceModelImplToJson(this);
+    return _$$RestaurantServiceModelImplToJson(
+      this,
+    );
   }
 }
 
 abstract class _RestaurantServiceModel implements RestaurantServiceModel {
-  factory _RestaurantServiceModel({
-    required final int id,
-    required final int merchant_id,
-    final String product_type,
-    final String product_code,
-    final String public_name,
-    final String short_description,
-    final String full_description,
-    final String status,
-    final String hero_image,
-    final String? category,
-    final String? alt_text,
-    final List<String> gallery,
-    final List<String> ingredient_list,
-    final List<String> dietary_tags,
-    final String side_origin,
-    final String serving_size,
-    final String? garnish,
-    final double base_price,
-    final List<ServiceVariantModel> price_variants,
-    final String prep_time,
-    final List<ServiceVariantModel> suggested_addons,
-    final List<ServiceVariantModel> beverage_pairings,
-    final String allergy_disclaimer,
-    final String special_order_rules,
-    final String cancellation_window,
-    required final bool is_favorite,
-    final double rating,
-  }) = _$RestaurantServiceModelImpl;
+  factory _RestaurantServiceModel(
+      {required final int id,
+      required final int merchant_id,
+      final String product_type,
+      final String product_code,
+      final String public_name,
+      final String short_description,
+      final String full_description,
+      final String status,
+      final String hero_image,
+      final String? category,
+      final String? alt_text,
+      final List<String> gallery,
+      final List<String> ingredient_list,
+      final List<String> dietary_tags,
+      final String side_origin,
+      final String serving_size,
+      final String? garnish,
+      final double base_price,
+      final List<ServiceVariantModel> price_variants,
+      final String prep_time,
+      final List<ServiceVariantModel> suggested_addons,
+      final List<ServiceVariantModel> beverage_pairings,
+      final String allergy_disclaimer,
+      final String special_order_rules,
+      final String cancellation_window,
+      required final bool is_favorite,
+      final double rating}) = _$RestaurantServiceModelImpl;
 
   factory _RestaurantServiceModel.fromJson(Map<String, dynamic> json) =
       _$RestaurantServiceModelImpl.fromJson;
@@ -820,5 +796,5 @@ abstract class _RestaurantServiceModel implements RestaurantServiceModel {
   @override
   @JsonKey(ignore: true)
   _$$RestaurantServiceModelImplCopyWith<_$RestaurantServiceModelImpl>
-  get copyWith => throw _privateConstructorUsedError;
+      get copyWith => throw _privateConstructorUsedError;
 }

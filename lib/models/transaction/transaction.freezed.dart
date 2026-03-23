@@ -12,8 +12,7 @@ part of 'transaction.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-providers');
 
 Transaction _$TransactionFromJson(Map<String, dynamic> json) {
   return _Transaction.fromJson(json);
@@ -41,21 +40,19 @@ mixin _$Transaction {
 /// @nodoc
 abstract class $TransactionCopyWith<$Res> {
   factory $TransactionCopyWith(
-    Transaction value,
-    $Res Function(Transaction) then,
-  ) = _$TransactionCopyWithImpl<$Res, Transaction>;
+          Transaction value, $Res Function(Transaction) then) =
+      _$TransactionCopyWithImpl<$Res, Transaction>;
   @useResult
-  $Res call({
-    int id,
-    String from,
-    String to,
-    int amount,
-    String hash,
-    @JsonKey(unknownEnumValue: TransactionAction.unknown)
-    TransactionAction action,
-    String timestamp,
-    @JsonKey(name: "conversion_rate") num conversionRate,
-  });
+  $Res call(
+      {int id,
+      String from,
+      String to,
+      int amount,
+      String hash,
+      @JsonKey(unknownEnumValue: TransactionAction.unknown)
+      TransactionAction action,
+      String timestamp,
+      @JsonKey(name: "conversion_rate") num conversionRate});
 }
 
 /// @nodoc
@@ -80,43 +77,40 @@ class _$TransactionCopyWithImpl<$Res, $Val extends Transaction>
     Object? timestamp = null,
     Object? conversionRate = null,
   }) {
-    return _then(
-      _value.copyWith(
-            id: null == id
-                ? _value.id
-                : id // ignore: cast_nullable_to_non_nullable
-                      as int,
-            from: null == from
-                ? _value.from
-                : from // ignore: cast_nullable_to_non_nullable
-                      as String,
-            to: null == to
-                ? _value.to
-                : to // ignore: cast_nullable_to_non_nullable
-                      as String,
-            amount: null == amount
-                ? _value.amount
-                : amount // ignore: cast_nullable_to_non_nullable
-                      as int,
-            hash: null == hash
-                ? _value.hash
-                : hash // ignore: cast_nullable_to_non_nullable
-                      as String,
-            action: null == action
-                ? _value.action
-                : action // ignore: cast_nullable_to_non_nullable
-                      as TransactionAction,
-            timestamp: null == timestamp
-                ? _value.timestamp
-                : timestamp // ignore: cast_nullable_to_non_nullable
-                      as String,
-            conversionRate: null == conversionRate
-                ? _value.conversionRate
-                : conversionRate // ignore: cast_nullable_to_non_nullable
-                      as num,
-          )
-          as $Val,
-    );
+    return _then(_value.copyWith(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int,
+      from: null == from
+          ? _value.from
+          : from // ignore: cast_nullable_to_non_nullable
+              as String,
+      to: null == to
+          ? _value.to
+          : to // ignore: cast_nullable_to_non_nullable
+              as String,
+      amount: null == amount
+          ? _value.amount
+          : amount // ignore: cast_nullable_to_non_nullable
+              as int,
+      hash: null == hash
+          ? _value.hash
+          : hash // ignore: cast_nullable_to_non_nullable
+              as String,
+      action: null == action
+          ? _value.action
+          : action // ignore: cast_nullable_to_non_nullable
+              as TransactionAction,
+      timestamp: null == timestamp
+          ? _value.timestamp
+          : timestamp // ignore: cast_nullable_to_non_nullable
+              as String,
+      conversionRate: null == conversionRate
+          ? _value.conversionRate
+          : conversionRate // ignore: cast_nullable_to_non_nullable
+              as num,
+    ) as $Val);
   }
 }
 
@@ -124,22 +118,20 @@ class _$TransactionCopyWithImpl<$Res, $Val extends Transaction>
 abstract class _$$TransactionImplCopyWith<$Res>
     implements $TransactionCopyWith<$Res> {
   factory _$$TransactionImplCopyWith(
-    _$TransactionImpl value,
-    $Res Function(_$TransactionImpl) then,
-  ) = __$$TransactionImplCopyWithImpl<$Res>;
+          _$TransactionImpl value, $Res Function(_$TransactionImpl) then) =
+      __$$TransactionImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({
-    int id,
-    String from,
-    String to,
-    int amount,
-    String hash,
-    @JsonKey(unknownEnumValue: TransactionAction.unknown)
-    TransactionAction action,
-    String timestamp,
-    @JsonKey(name: "conversion_rate") num conversionRate,
-  });
+  $Res call(
+      {int id,
+      String from,
+      String to,
+      int amount,
+      String hash,
+      @JsonKey(unknownEnumValue: TransactionAction.unknown)
+      TransactionAction action,
+      String timestamp,
+      @JsonKey(name: "conversion_rate") num conversionRate});
 }
 
 /// @nodoc
@@ -147,9 +139,8 @@ class __$$TransactionImplCopyWithImpl<$Res>
     extends _$TransactionCopyWithImpl<$Res, _$TransactionImpl>
     implements _$$TransactionImplCopyWith<$Res> {
   __$$TransactionImplCopyWithImpl(
-    _$TransactionImpl _value,
-    $Res Function(_$TransactionImpl) _then,
-  ) : super(_value, _then);
+      _$TransactionImpl _value, $Res Function(_$TransactionImpl) _then)
+      : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
@@ -163,58 +154,56 @@ class __$$TransactionImplCopyWithImpl<$Res>
     Object? timestamp = null,
     Object? conversionRate = null,
   }) {
-    return _then(
-      _$TransactionImpl(
-        id: null == id
-            ? _value.id
-            : id // ignore: cast_nullable_to_non_nullable
-                  as int,
-        from: null == from
-            ? _value.from
-            : from // ignore: cast_nullable_to_non_nullable
-                  as String,
-        to: null == to
-            ? _value.to
-            : to // ignore: cast_nullable_to_non_nullable
-                  as String,
-        amount: null == amount
-            ? _value.amount
-            : amount // ignore: cast_nullable_to_non_nullable
-                  as int,
-        hash: null == hash
-            ? _value.hash
-            : hash // ignore: cast_nullable_to_non_nullable
-                  as String,
-        action: null == action
-            ? _value.action
-            : action // ignore: cast_nullable_to_non_nullable
-                  as TransactionAction,
-        timestamp: null == timestamp
-            ? _value.timestamp
-            : timestamp // ignore: cast_nullable_to_non_nullable
-                  as String,
-        conversionRate: null == conversionRate
-            ? _value.conversionRate
-            : conversionRate // ignore: cast_nullable_to_non_nullable
-                  as num,
-      ),
-    );
+    return _then(_$TransactionImpl(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int,
+      from: null == from
+          ? _value.from
+          : from // ignore: cast_nullable_to_non_nullable
+              as String,
+      to: null == to
+          ? _value.to
+          : to // ignore: cast_nullable_to_non_nullable
+              as String,
+      amount: null == amount
+          ? _value.amount
+          : amount // ignore: cast_nullable_to_non_nullable
+              as int,
+      hash: null == hash
+          ? _value.hash
+          : hash // ignore: cast_nullable_to_non_nullable
+              as String,
+      action: null == action
+          ? _value.action
+          : action // ignore: cast_nullable_to_non_nullable
+              as TransactionAction,
+      timestamp: null == timestamp
+          ? _value.timestamp
+          : timestamp // ignore: cast_nullable_to_non_nullable
+              as String,
+      conversionRate: null == conversionRate
+          ? _value.conversionRate
+          : conversionRate // ignore: cast_nullable_to_non_nullable
+              as num,
+    ));
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$TransactionImpl implements _Transaction {
-  const _$TransactionImpl({
-    required this.id,
-    required this.from,
-    required this.to,
-    required this.amount,
-    required this.hash,
-    @JsonKey(unknownEnumValue: TransactionAction.unknown) required this.action,
-    required this.timestamp,
-    @JsonKey(name: "conversion_rate") required this.conversionRate,
-  });
+  const _$TransactionImpl(
+      {required this.id,
+      required this.from,
+      required this.to,
+      required this.amount,
+      required this.hash,
+      @JsonKey(unknownEnumValue: TransactionAction.unknown)
+      required this.action,
+      required this.timestamp,
+      @JsonKey(name: "conversion_rate") required this.conversionRate});
 
   factory _$TransactionImpl.fromJson(Map<String, dynamic> json) =>
       _$$TransactionImplFromJson(json);
@@ -262,17 +251,8 @@ class _$TransactionImpl implements _Transaction {
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    id,
-    from,
-    to,
-    amount,
-    hash,
-    action,
-    timestamp,
-    conversionRate,
-  );
+  int get hashCode => Object.hash(runtimeType, id, from, to, amount, hash,
+      action, timestamp, conversionRate);
 
   @JsonKey(ignore: true)
   @override
@@ -282,22 +262,24 @@ class _$TransactionImpl implements _Transaction {
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$TransactionImplToJson(this);
+    return _$$TransactionImplToJson(
+      this,
+    );
   }
 }
 
 abstract class _Transaction implements Transaction {
-  const factory _Transaction({
-    required final int id,
-    required final String from,
-    required final String to,
-    required final int amount,
-    required final String hash,
-    @JsonKey(unknownEnumValue: TransactionAction.unknown)
-    required final TransactionAction action,
-    required final String timestamp,
-    @JsonKey(name: "conversion_rate") required final num conversionRate,
-  }) = _$TransactionImpl;
+  const factory _Transaction(
+      {required final int id,
+      required final String from,
+      required final String to,
+      required final int amount,
+      required final String hash,
+      @JsonKey(unknownEnumValue: TransactionAction.unknown)
+      required final TransactionAction action,
+      required final String timestamp,
+      @JsonKey(name: "conversion_rate")
+      required final num conversionRate}) = _$TransactionImpl;
 
   factory _Transaction.fromJson(Map<String, dynamic> json) =
       _$TransactionImpl.fromJson;

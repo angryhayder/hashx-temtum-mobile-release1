@@ -28,27 +28,25 @@ class ProductModel {
     required this.rating,
     required this.has_discount,
     required this.discount_type,
-    required this.discount_amount,
+    required this.discount_amount
   });
 
   factory ProductModel.fromJson(Map<String, dynamic> json) {
     return ProductModel(
-      description: json['description'] ?? '',
+      description:  json['description']??'',
       id: json['id'],
-      merchantId: json['merchant_id'] ?? -1,
+      merchantId: json['merchant_id']??-1,
       name: json['name'],
-      category: json['category'] ?? "",
+      category: json['category']??"",
       imageUrl: json['images'][0],
       images: List<String>.from(json['images'] ?? []),
       sizes: List<String>.from(json['sizes'] ?? []),
       pricing: (json['pricing'] as num).toDouble(),
-      is_favorite: json['is_favorite'] ?? false,
-      rating: double.parse((json['rating'] ?? 0.0).toString()),
-      has_discount: json['has_discount'] ?? false,
+      is_favorite: json['is_favorite']??false,
+      rating: double.parse((json['rating']??0.0).toString()),
+      has_discount: json['has_discount']??false,
       discount_type: json['discount_type'],
-      discount_amount: double.parse(
-        (json['discount_amount'] ?? 0.0).toString(),
-      ),
+      discount_amount: double.parse((json['discount_amount']??0.0).toString())
     );
   }
 
@@ -63,13 +61,14 @@ class ProductModel {
       'sizes': sizes,
       'pricing': pricing,
       'description': description,
-      'is_favorite': is_favorite,
-      'rating': rating,
-      'has_discount': has_discount,
-      'discount_type': discount_type,
-      'discount_amount': discount_amount,
+      'is_favorite':is_favorite,
+      'rating':rating,
+      'has_discount':has_discount,
+      'discount_type':discount_type,
+      'discount_amount':discount_amount
     };
   }
+
 
   ProductModel copyWith({
     int? id,

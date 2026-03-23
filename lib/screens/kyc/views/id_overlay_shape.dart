@@ -1,5 +1,7 @@
 // ignore_for_file: no_leading_underscores_for_local_identifiers
+
 import 'dart:math';
+
 import 'package:flutter/material.dart';
 
 class DocumentOverlayShape extends ShapeBorder {
@@ -13,18 +15,16 @@ class DocumentOverlayShape extends ShapeBorder {
     double? cutOutWidth,
     double? cutOutHeight,
     this.cutOutBottomOffset = 0,
-  }) : cutOutWidth = cutOutWidth ?? cutOutSize ?? 250,
-       cutOutHeight = cutOutHeight ?? cutOutSize ?? 250 {
+  })  : cutOutWidth = cutOutWidth ?? cutOutSize ?? 250,
+        cutOutHeight = cutOutHeight ?? cutOutSize ?? 250 {
     assert(
-      borderLength <=
-          min(this.cutOutWidth, this.cutOutHeight) / 2 + borderWidth * 2,
+      borderLength <= min(this.cutOutWidth, this.cutOutHeight) / 2 + borderWidth * 2,
       "Border can't be larger than ${min(this.cutOutWidth, this.cutOutHeight) / 2 + borderWidth * 2}",
     );
     assert(
-      (cutOutWidth == null && cutOutHeight == null) ||
-          (cutOutSize == null && cutOutWidth != null && cutOutHeight != null),
-      'Use only cutOutWidth and cutOutHeight or only cutOutSize',
-    );
+        (cutOutWidth == null && cutOutHeight == null) ||
+            (cutOutSize == null && cutOutWidth != null && cutOutHeight != null),
+        'Use only cutOutWidth and cutOutHeight or only cutOutSize');
   }
 
   final Color borderColor;
@@ -56,9 +56,18 @@ class DocumentOverlayShape extends ShapeBorder {
     }
 
     return getLeftTopPath(rect)
-      ..lineTo(rect.right, rect.bottom)
-      ..lineTo(rect.left, rect.bottom)
-      ..lineTo(rect.left, rect.top);
+      ..lineTo(
+        rect.right,
+        rect.bottom,
+      )
+      ..lineTo(
+        rect.left,
+        rect.bottom,
+      )
+      ..lineTo(
+        rect.left,
+        rect.top,
+      );
   }
 
   @override
@@ -68,15 +77,9 @@ class DocumentOverlayShape extends ShapeBorder {
     final height = rect.height;
     final borderOffset = borderWidth / 2;
     final _borderLength =
-        borderLength > min(cutOutHeight, cutOutHeight) / 2 + borderWidth * 2
-        ? borderWidthSize / 2
-        : borderLength;
-    final _cutOutWidth = cutOutWidth < width
-        ? cutOutWidth
-        : width - borderOffset;
-    final _cutOutHeight = cutOutHeight < height
-        ? cutOutHeight
-        : height - borderOffset;
+        borderLength > min(cutOutHeight, cutOutHeight) / 2 + borderWidth * 2 ? borderWidthSize / 2 : borderLength;
+    final _cutOutWidth = cutOutWidth < width ? cutOutWidth : width - borderOffset;
+    final _cutOutHeight = cutOutHeight < height ? cutOutHeight : height - borderOffset;
 
     final backgroundPaint = Paint()
       ..color = overlayColor
@@ -94,18 +97,20 @@ class DocumentOverlayShape extends ShapeBorder {
 
     final cutOutRect = Rect.fromLTWH(
       rect.left + width / 2 - _cutOutWidth / 2 + borderOffset,
-      -cutOutBottomOffset +
-          rect.top +
-          height / 2 -
-          _cutOutHeight / 2 +
-          borderOffset,
+      -cutOutBottomOffset + rect.top + height / 2 - _cutOutHeight / 2 + borderOffset,
       _cutOutWidth - borderOffset * 2,
       _cutOutHeight - borderOffset * 2,
     );
 
     canvas
-      ..saveLayer(rect, backgroundPaint)
-      ..drawRect(rect, backgroundPaint)
+      ..saveLayer(
+        rect,
+        backgroundPaint,
+      )
+      ..drawRect(
+        rect,
+        backgroundPaint,
+      )
       // Draw top right corner
       ..drawRRect(
         RRect.fromLTRBAndCorners(
@@ -151,7 +156,10 @@ class DocumentOverlayShape extends ShapeBorder {
         borderPaint,
       )
       ..drawRRect(
-        RRect.fromRectAndRadius(cutOutRect, Radius.circular(borderRadius)),
+        RRect.fromRectAndRadius(
+          cutOutRect,
+          Radius.circular(borderRadius),
+        ),
         boxPaint,
       )
       ..restore();
