@@ -109,60 +109,141 @@ class _SplashScreenState extends State<SplashScreen>
   }
 
   Future<void> _initializeApp() async {
-    // Register services/singletons
-    GetIt.I.registerSingleton(const FlutterSecureStorage());
-    GetIt.I.registerSingleton(AuthService());
-    GetIt.I.registerSingleton(HomeService());
-    GetIt.I.registerSingleton(RestaurantService());
-    GetIt.I.registerSingleton(PaymentMethodsService());
-    GetIt.I.registerSingleton(TxService());
-    GetIt.I.registerSingleton(ConfigService());
-    GetIt.I.registerSingleton(TransactionsService());
-    GetIt.I.registerSingleton(ProductService());
-    GetIt.I.registerSingleton(OrdersService());
-    GetIt.I.registerLazySingleton(() => ExploreService());
-    GetIt.I.registerSingleton(BasketService());
-    GetIt.I.registerSingleton(WalletService());
+    // Register services/singletons (only if not already registered)
+    try {
+      if (!GetIt.I.isRegistered<FlutterSecureStorage>()) {
+        GetIt.I.registerSingleton(const FlutterSecureStorage());
+      }
+      if (!GetIt.I.isRegistered<AuthService>()) {
+        GetIt.I.registerSingleton(AuthService());
+      }
+      if (!GetIt.I.isRegistered<HomeService>()) {
+        GetIt.I.registerSingleton(HomeService());
+      }
+      if (!GetIt.I.isRegistered<RestaurantService>()) {
+        GetIt.I.registerSingleton(RestaurantService());
+      }
+      if (!GetIt.I.isRegistered<PaymentMethodsService>()) {
+        GetIt.I.registerSingleton(PaymentMethodsService());
+      }
+      if (!GetIt.I.isRegistered<TxService>()) {
+        GetIt.I.registerSingleton(TxService());
+      }
+      if (!GetIt.I.isRegistered<ConfigService>()) {
+        GetIt.I.registerSingleton(ConfigService());
+      }
+      if (!GetIt.I.isRegistered<TransactionsService>()) {
+        GetIt.I.registerSingleton(TransactionsService());
+      }
+      if (!GetIt.I.isRegistered<ProductService>()) {
+        GetIt.I.registerSingleton(ProductService());
+      }
+      if (!GetIt.I.isRegistered<OrdersService>()) {
+        GetIt.I.registerSingleton(OrdersService());
+      }
+      if (!GetIt.I.isRegistered<ExploreService>()) {
+        GetIt.I.registerLazySingleton(() => ExploreService());
+      }
+      if (!GetIt.I.isRegistered<BasketService>()) {
+        GetIt.I.registerSingleton(BasketService());
+      }
+      if (!GetIt.I.isRegistered<WalletService>()) {
+        GetIt.I.registerSingleton(WalletService());
+      }
+    } catch (e) {
+      print("Error registering services: $e");
+      // Continue anyway, services might already be registered
+    }
 
     final auth = context.read<Auth>();
     final transactionsNotifier = context.read<TransactionsNotifier>();
     final paymentMethodsNotifier = context.read<PaymentMethodsNotifier>();
     final configNotifier = context.read<ConfigNotifier>();
 
-    GetIt.I.registerSingleton(
-      WsConnection((EventType event) {
-        if (event == EventType.paymentTransactionSuccess ||
-            event == EventType.airdropTransactionSuccess) {
-          auth.refresh();
-          transactionsNotifier.load();
-        } else if (event == EventType.paymentMethodAdded) {
-          paymentMethodsNotifier.load();
-        } else if (event == EventType.conversionRateUpdated) {
-          configNotifier.load();
-          configNotifier.getConversionRates();
-        }
-      }),
-    );
+    try {
+      if (!GetIt.I.isRegistered<WsConnection>()) {
+        GetIt.I.registerSingleton(
+          WsConnection((EventType event) {
+            if (event == EventType.paymentTransactionSuccess ||
+                event == EventType.airdropTransactionSuccess) {
+              auth.refresh();
+              transactionsNotifier.load();
+            } else if (event == EventType.paymentMethodAdded) {
+              paymentMethodsNotifier.load();
+            } else if (event == EventType.conversionRateUpdated) {
+              configNotifier.load();
+              configNotifier.getConversionRates();
+            }
+          }),
+        );
+      }
+    } catch (e) {
+      print("Error registering WsConnection: $e");
+      // Continue anyway
+    }
 
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      await auth.init();
-      if (!mounted) return;
+      try {
+        // Add timeout to prevent hanging
+        await Future.any([
+          _initializeAuthAndNavigate(auth, configNotifier),
+          Future.delayed(const Duration(seconds: 10), () {
+            print("Splash screen timeout - forcing navigation");
+            if (mounted) {
+              Navigator.of(context).pushReplacementNamed(WelcomeScreen.routeName);
+            }
+          }),
+        ]);
+      } catch (e, stackTrace) {
+        print("Splash screen initialization error: $e");
+        print("Stack trace: $stackTrace");
+        // Fallback: navigate to welcome screen on error
+        if (mounted) {
+          try {
+            Navigator.of(context).pushReplacementNamed(WelcomeScreen.routeName);
+          } catch (e2) {
+            print("Fallback navigation also failed: $e2");
+          }
+        }
+      }
+    });
+  }
 
-      if (auth.isConnected) {
+  Future<void> _initializeAuthAndNavigate(Auth auth, ConfigNotifier configNotifier) async {
+    await auth.init();
+    if (!mounted) return;
+
+    if (auth.isConnected) {
+      try {
         await configNotifier.load();
         await configNotifier.getConversionRates();
-        if (!mounted) return;
+      } catch (e) {
+        print("Error loading config: $e");
+        // Continue even if config loading fails
+      }
+      
+      if (!mounted) return;
+      
+      try {
         Navigator.of(
           context,
           rootNavigator: true,
         ).pushReplacementNamed(MainContainer.routeName);
-      } else {
-        Navigator.of(
-          context,
-          rootNavigator: true,
-        ).pushReplacementNamed(WelcomeScreen.routeName);
+      } catch (e, stackTrace) {
+        print("Navigation error in splash: $e");
+        print("Stack trace: $stackTrace");
+        // Fallback navigation
+        if (mounted) {
+          Navigator.of(context).pushReplacementNamed(MainContainer.routeName);
+        }
       }
-    });
+    } else {
+      if (!mounted) return;
+      Navigator.of(
+        context,
+        rootNavigator: true,
+      ).pushReplacementNamed(WelcomeScreen.routeName);
+    }
   }
 
   @override

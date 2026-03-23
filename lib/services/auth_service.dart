@@ -83,6 +83,22 @@ class AuthService {
     }
   }
 
+  /// DELETE /tourist - deletes the current user account. Requires Authorization.
+  Future<void> deleteAccount() async {
+    final result = await ApiClient.delete(
+      Endpoints.me,
+      isAuthRequired: true,
+    );
+    if (result.statusCode >= 200 && result.statusCode < 300) {
+      return;
+    }
+    final data = json.decode(result.body) as Map<String, dynamic>;
+    throw AppException(
+      errorCode: result.statusCode,
+      message: data['error'] ?? "Failed to delete account",
+    );
+  }
+
   Future<void> submitKyc({
     required PersonalInformation personalInformation,
     required AddressInformation addressInformation,

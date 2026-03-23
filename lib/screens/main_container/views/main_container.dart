@@ -30,6 +30,10 @@ class _MainContainerState extends State<MainContainer> {
   final GlobalKey _three = GlobalKey();
   final GlobalKey _four = GlobalKey();
 
+  /// Stored so we can remove the listener in dispose without using context.
+  NavigationNotifier? _navigationNotifier;
+  bool _navigationListenerAdded = false;
+
   @override
   void initState() {
     super.initState();
@@ -43,20 +47,19 @@ class _MainContainerState extends State<MainContainer> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      // Listen to navigation changes
-      Provider.of<NavigationNotifier>(
-        context,
-        listen: false,
-      ).addListener(_handleNavigationChange);
-    });
+    _navigationNotifier ??= Provider.of<NavigationNotifier>(
+      context,
+      listen: false,
+    );
+    if (!_navigationListenerAdded && _navigationNotifier != null) {
+      _navigationListenerAdded = true;
+      _navigationNotifier!.addListener(_handleNavigationChange);
+    }
   }
 
   void _handleNavigationChange() {
-    final newIndex = Provider.of<NavigationNotifier>(
-      context,
-      listen: false,
-    ).currentIndex;
+    if (!mounted || _navigationNotifier == null) return;
+    final newIndex = _navigationNotifier!.currentIndex;
     if (_controller.index != newIndex) {
       _controller.index = newIndex;
     }
@@ -64,10 +67,8 @@ class _MainContainerState extends State<MainContainer> {
 
   @override
   void dispose() {
-    Provider.of<NavigationNotifier>(
-      context,
-      listen: false,
-    ).removeListener(_handleNavigationChange);
+    _navigationNotifier?.removeListener(_handleNavigationChange);
+    _navigationNotifier = null;
     _controller.dispose();
     super.dispose();
   }

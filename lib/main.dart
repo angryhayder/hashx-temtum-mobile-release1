@@ -63,6 +63,7 @@ import 'common/product_detail_notifier.dart';
 import 'screens/basket_history/views/receipt_screen.dart';
 import 'screens/my_profile/views/legal_terms_screen.dart';
 import 'package:tourist/screens/my_profile/views/legal_privacy_screen.dart';
+import 'package:tourist/screens/my_profile/views/communication_preferences_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -219,6 +220,8 @@ class MyApp extends StatelessWidget {
             TermsScreen.routeName: (context) => const TermsScreen(),
             LegalPrivacyScreen.routeName: (context) =>
                 const LegalPrivacyScreen(),
+            CommunicationPreferencesScreen.routeName: (context) =>
+                const CommunicationPreferencesScreen(),
             LegalWalletTermsScreen.routeName: (context) =>
                 const LegalWalletTermsScreen(),
           },
